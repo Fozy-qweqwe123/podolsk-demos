@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>G.S. Detailing — Тонировка, бронеплёнка и полировка в Подольске</title>
+  <meta name="description" content="Студия G.S. Detailing в Подольске (ул. Клемента Готвальда, 6В, 4 эт., бокс 20): тонировка, атермальная плёнка, полиуретан, полировка, керамика, антихром и химчистка. Рейтинг 5.0." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23141619'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23ffffff' font-family='Arial,sans-serif' font-weight='600' font-size='26'%3EGS%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #fafafa; --ivory: #f3f1ec; --surface: #ffffff; --ink: #141619; --ink-secondary: #5e646e; --ink-muted: #8c919b;
+      --line: rgba(20, 22, 25, 0.08); --line-strong: rgba(20, 22, 25, 0.14);
+      --accent: #9a7b4f; --accent-soft: rgba(154, 123, 79, 0.11); --accent-line: rgba(154, 123, 79, 0.28);
+      --wa: #146c43; --wa-hover: #0f5635;
+      --shadow-card: 0 1px 2px rgba(16, 18, 22, 0.03), 0 18px 44px -16px rgba(16, 18, 22, 0.08);
+      --shadow-hero: 0 2px 6px rgba(16, 18, 22, 0.04), 0 32px 72px -24px rgba(16, 20, 28, 0.18);
+      --shadow-btn: 0 10px 24px -10px rgba(20, 22, 25, 0.42);
+      --shadow-soft: 0 1px 3px rgba(16, 18, 22, 0.03), 0 10px 28px -12px rgba(16, 18, 22, 0.06);
+      --font: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+      --container: 1200px;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; background: var(--bg); color: var(--ink); font-family: var(--font); -webkit-font-smoothing: antialiased; overflow-x: clip; }
+    body { background: var(--bg); color: var(--ink); line-height: 1.55; overflow-x: clip; font-feature-settings: "cv02", "cv03", "cv04", "cv11"; }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; color: inherit; cursor: pointer; border: none; background: none; }
+    img { max-width: 100%; display: block; }
+    .tabular { font-variant-numeric: tabular-nums; }
+    .container { width: 100%; max-width: var(--container); margin: 0 auto; padding: 0 28px; }
+
+    .demo-strip { background: #efece5; border-bottom: 1px solid var(--line); font-size: 12.5px; color: var(--ink-secondary); }
+    .demo-strip-inner { display: flex; align-items: center; justify-content: center; gap: 14px; min-height: 36px; padding-top: 6px; padding-bottom: 6px; position: relative; text-align: center; }
+    .demo-dismiss { position: absolute; right: 28px; top: 50%; transform: translateY(-50%); font-size: 12px; font-weight: 500; color: var(--ink-secondary); padding: 4px 10px; border-radius: 999px; transition: 0.16s ease; }
+    .demo-dismiss:hover { background: rgba(20, 22, 25, 0.06); color: var(--ink); }
+
+    .header { position: sticky; top: 0; z-index: 50; background: rgba(250, 250, 250, 0.82); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border-bottom: 1px solid var(--line); }
+    .header-inner { display: flex; align-items: center; justify-content: space-between; height: 76px; gap: 24px; }
+    .brand { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+    .brand-name { font-size: 16px; font-weight: 600; letter-spacing: -0.02em; }
+    .brand-sep { width: 3px; height: 3px; border-radius: 999px; background: var(--accent); }
+    .brand-city { font-size: 13.5px; color: var(--ink-muted); }
+    .nav { display: flex; align-items: center; gap: 32px; }
+    .nav a { font-size: 14px; font-weight: 500; color: var(--ink-secondary); transition: color 0.18s ease; }
+    .nav a:hover { color: var(--ink); }
+    .header-right { display: flex; align-items: center; gap: 20px; flex-shrink: 0; }
+    .header-phone { font-size: 14px; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 14px 28px; border-radius: 999px; font-size: 14.5px; font-weight: 600; letter-spacing: -0.01em; transition: 0.18s ease; white-space: nowrap; }
+    .btn-dark { background: var(--ink); color: #fff; box-shadow: var(--shadow-btn); }
+    .btn-dark:hover { background: #272a2f; transform: translateY(-1px); }
+    .btn-light { background: var(--surface); color: var(--ink); border: 1px solid var(--line-strong); box-shadow: var(--shadow-soft); }
+    .btn-light:hover { border-color: rgba(20, 22, 25, 0.26); transform: translateY(-1px); }
+    .btn-wa { background: var(--wa); color: #fff; box-shadow: 0 10px 24px -10px rgba(20, 108, 67, 0.45); }
+    .btn-wa:hover { background: var(--wa-hover); transform: translateY(-1px); }
+    .btn-sm { padding: 10px 20px; font-size: 13.5px; }
+
+    .hero { padding: 48px 0 76px; background: radial-gradient(ellipse 80% 55% at 50% 0%, #f3efe6 0%, rgba(250, 250, 250, 0) 70%), var(--bg); }
+    .hero-copy { text-align: center; max-width: 940px; margin: 0 auto 36px; }
+    .rating-pill { display: inline-flex; align-items: center; gap: 8px; padding: 8px 18px; border-radius: 999px; background: var(--accent-soft); border: 1px solid var(--accent-line); color: #745b36; font-size: 13px; font-weight: 600; margin-bottom: 20px; }
+    .rating-pill .star { color: var(--accent); }
+    .hero h1 { font-size: clamp(32px, 4.3vw, 56px); font-weight: 500; line-height: 1.07; letter-spacing: -0.036em; margin-bottom: 16px; }
+    .hero-lead { font-size: clamp(15.5px, 1.4vw, 17.5px); line-height: 1.56; color: var(--ink-secondary); max-width: 660px; margin: 0 auto 26px; }
+    .hero-actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; }
+    .hero-media { border-radius: 24px; overflow: hidden; background: var(--ivory); box-shadow: var(--shadow-hero); border: 1px solid rgba(255, 255, 255, 0.7); margin-bottom: 28px; }
+    .hero-media img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+    .hero-info-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+    .info-card { background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 22px 24px; box-shadow: var(--shadow-soft); }
+    .info-label { font-size: 12px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--accent); margin-bottom: 6px; }
+    .info-value { font-size: 15.5px; font-weight: 600; }
+    .info-sub { font-size: 13px; color: var(--ink-muted); margin-top: 3px; }
+
+    .section { padding: 92px 0; }
+    .section-pearl { background: var(--bg); }
+    .section-ivory { background: var(--ivory); }
+    .section-head { max-width: 680px; margin-bottom: 44px; }
+    .section-eyebrow { display: inline-block; font-size: 12.5px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent); margin-bottom: 12px; }
+    .section-title { font-size: clamp(28px, 3.4vw, 44px); font-weight: 500; line-height: 1.1; letter-spacing: -0.035em; margin-bottom: 14px; }
+    .section-desc { font-size: 16px; color: var(--ink-secondary); line-height: 1.6; }
+
+    .price-card { background: var(--surface); border: 1px solid var(--line); border-radius: 24px; box-shadow: var(--shadow-card); overflow: hidden; }
+    .price-row { display: grid; grid-template-columns: minmax(0, 1.6fr) 170px 148px; gap: 24px; align-items: center; padding: 24px 32px; border-bottom: 1px solid var(--line); transition: 0.16s ease; }
+    .price-row:last-child { border-bottom: none; }
+    .price-row:hover { background: #faf9f6; }
+    .price-name { font-size: 17px; font-weight: 600; letter-spacing: -0.015em; margin-bottom: 4px; }
+    .price-scope { font-size: 14px; color: var(--ink-secondary); }
+    .price-val { font-size: 17px; font-weight: 600; font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
+    .price-toggle { justify-self: end; padding: 9px 18px; border-radius: 999px; font-size: 13px; font-weight: 600; border: 1px solid var(--line-strong); background: var(--surface); white-space: nowrap; transition: 0.16s ease; }
+    .price-toggle:hover { border-color: var(--ink); }
+    .price-toggle.active { background: var(--ink); border-color: var(--ink); color: #fff; }
+    .section-note { margin-top: 20px; font-size: 13.5px; color: var(--ink-muted); max-width: 720px; }
+
+    .config-layout { display: grid; grid-template-columns: minmax(0, 1.32fr) minmax(0, 0.88fr); gap: 32px; align-items: start; }
+    .config-controls { display: flex; flex-direction: column; gap: 34px; }
+    .config-group-label { font-size: 13.5px; font-weight: 600; margin-bottom: 14px; display: flex; align-items: center; gap: 10px; }
+    .config-step { display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); font-size: 12px; font-weight: 700; }
+    .option-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+    .option-grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .opt-card { position: relative; text-align: left; padding: 18px 20px; border-radius: 16px; background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow-soft); transition: 0.16s ease; min-width: 0; }
+    .opt-card:hover { border-color: var(--line-strong); transform: translateY(-1px); }
+    .opt-card.active { background: var(--ink); border-color: var(--ink); color: #fff; box-shadow: 0 12px 28px -14px rgba(20, 22, 25, 0.45); }
+    .opt-title { display: block; font-size: 14.5px; font-weight: 600; line-height: 1.3; padding-right: 22px; }
+    .opt-sub { display: block; font-size: 12.5px; color: var(--ink-muted); margin-top: 5px; font-variant-numeric: tabular-nums; }
+    .opt-card.active .opt-sub { color: rgba(255, 255, 255, 0.68); }
+    .opt-check { position: absolute; top: 16px; right: 16px; width: 18px; height: 18px; border-radius: 999px; border: 1px solid var(--line-strong); display: grid; place-items: center; font-size: 10px; color: transparent; transition: 0.16s ease; }
+    .opt-card.active .opt-check { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+    .estimate-card { background: var(--surface); border: 1px solid var(--line); border-radius: 24px; padding: 34px; box-shadow: var(--shadow-card); position: sticky; top: 100px; overflow: hidden; }
+    .estimate-card::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, #b89868 0%, #9a7b4f 50%, #c9af84 100%); }
+    .estimate-label { font-size: 12.5px; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; color: var(--accent); margin-bottom: 12px; }
+    .estimate-price { font-size: clamp(24px, 2.5vw, 33px); font-weight: 600; letter-spacing: -0.035em; font-variant-numeric: tabular-nums; white-space: nowrap; line-height: 1.15; margin-bottom: 6px; }
+    .estimate-days { font-size: 14px; color: var(--ink-secondary); margin-bottom: 24px; }
+    .estimate-rows { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 18px 0; margin-bottom: 24px; display: flex; flex-direction: column; gap: 12px; }
+    .estimate-row { display: flex; justify-content: space-between; gap: 16px; font-size: 14px; }
+    .estimate-row span { color: var(--ink-muted); flex-shrink: 0; }
+    .estimate-row strong { font-weight: 600; text-align: right; }
+    .estimate-actions { display: flex; flex-direction: column; gap: 10px; }
+    .estimate-actions .btn { width: 100%; }
+    .estimate-note { font-size: 12.5px; color: var(--ink-muted); line-height: 1.5; margin-top: 16px; text-align: center; }
+
+    .gallery-grid { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr); gap: 24px; margin-bottom: 44px; }
+    .gallery-item { margin: 0; }
+    .gallery-frame { border-radius: 24px; overflow: hidden; background: var(--ivory); box-shadow: var(--shadow-card); border: 1px solid var(--line); }
+    .gallery-frame img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+    .gallery-caption { margin-top: 14px; display: flex; justify-content: space-between; gap: 12px; padding: 0 4px; }
+    .gallery-caption strong { font-size: 14.5px; font-weight: 600; }
+    .gallery-caption span { font-size: 12.5px; color: var(--ink-muted); white-space: nowrap; }
+
+    .features-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+    .feature-card { background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 28px; box-shadow: var(--shadow-soft); }
+    .feature-num { font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent); margin-bottom: 10px; display: block; }
+    .feature-card h3 { font-size: 18px; font-weight: 600; margin-bottom: 8px; }
+    .feature-card p { font-size: 14.5px; color: var(--ink-secondary); line-height: 1.58; }
+
+    .reviews-layout { display: grid; grid-template-columns: minmax(0, 320px) minmax(0, 1fr); gap: 48px; align-items: start; }
+    .score-panel { background: var(--ivory); border: 1px solid var(--line); border-radius: 24px; padding: 36px 32px; }
+    .score-value { font-size: clamp(64px, 7vw, 88px); font-weight: 500; line-height: 0.95; letter-spacing: -0.05em; font-variant-numeric: tabular-nums; margin-bottom: 12px; }
+    .score-stars { color: var(--accent); font-size: 18px; letter-spacing: 3px; margin-bottom: 14px; }
+    .score-title { font-size: 16px; font-weight: 600; margin-bottom: 4px; }
+    .score-meta { font-size: 13.5px; color: var(--ink-secondary); }
+    .quotes-stack { display: grid; gap: 16px; }
+    .quote-card { background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 28px 30px; box-shadow: var(--shadow-soft); }
+    .quote-card blockquote { font-size: 17px; line-height: 1.58; margin-bottom: 10px; }
+    .quote-source { font-size: 13px; color: var(--ink-muted); font-weight: 500; }
+
+    .contacts-grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: 24px; align-items: stretch; }
+    .contact-panel { background: var(--surface); border: 1px solid var(--line); border-radius: 24px; padding: 12px 32px; box-shadow: var(--shadow-card); min-width: 0; }
+    .contact-row { display: grid; grid-template-columns: 128px minmax(0, 1fr); gap: 20px; padding: 22px 0; border-bottom: 1px solid var(--line); align-items: start; }
+    .contact-row:last-child { border-bottom: none; }
+    .contact-key { font-size: 12.5px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--ink-muted); padding-top: 3px; }
+    .contact-val { min-width: 0; font-size: 16px; font-weight: 600; line-height: 1.45; overflow-wrap: anywhere; }
+    .contact-sub { font-size: 13.5px; font-weight: 400; color: var(--ink-secondary); margin-top: 4px; }
+    .location-panel { background: var(--ivory); border: 1px solid var(--line); border-radius: 24px; padding: 36px; display: flex; flex-direction: column; justify-content: space-between; gap: 28px; min-width: 0; }
+    .location-eyebrow { font-size: 12px; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; color: var(--accent); margin-bottom: 10px; }
+    .location-title { font-size: 24px; font-weight: 500; letter-spacing: -0.025em; line-height: 1.25; margin-bottom: 12px; }
+    .location-desc { font-size: 14.5px; color: var(--ink-secondary); line-height: 1.6; }
+    .location-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+
+    .footer { background: var(--bg); border-top: 1px solid var(--line); padding: 32px 0; font-size: 13px; color: var(--ink-muted); }
+    .footer-inner { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+    .mobile-bar { display: none; position: fixed; left: 0; right: 0; bottom: 0; width: 100%; max-width: 100vw; box-sizing: border-box; z-index: 60; background: rgba(255, 255, 255, 0.92); backdrop-filter: blur(18px); border-top: 1px solid var(--line); padding: 10px 12px calc(10px + env(safe-area-inset-bottom)); grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.05fr); gap: 8px; }
+    .mobile-bar .btn { padding: 11px 6px; font-size: 13px; border-radius: 999px; min-width: 0; box-shadow: none; }
+    .toast { position: fixed; bottom: 28px; left: 50%; transform: translateX(-50%) translateY(16px); background: var(--ink); color: #fff; padding: 12px 22px; border-radius: 999px; font-size: 13.5px; font-weight: 500; box-shadow: 0 14px 34px rgba(16, 18, 22, 0.28); opacity: 0; visibility: hidden; pointer-events: none; transition: 0.2s ease; z-index: 90; }
+    .toast.show { opacity: 1; visibility: visible; transform: translateX(-50%) translateY(0); }
+
+    @media (max-width: 1024px) {
+      .nav { display: none; }
+      .config-layout, .gallery-grid, .reviews-layout, .contacts-grid { grid-template-columns: 1fr; }
+      .estimate-card { position: static; }
+      .hero-info-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 767px) {
+      body { padding-bottom: 74px; }
+      .container { padding: 0 18px; }
+      .demo-strip-inner { justify-content: space-between; text-align: left; font-size: 11.5px; padding-right: 18px; }
+      .demo-dismiss { position: static; transform: none; flex-shrink: 0; }
+      .header-inner { height: 64px; }
+      .header-phone { display: none; }
+      .hero { padding: 36px 0 48px; }
+      .hero-copy { margin-bottom: 28px; }
+      .hero-actions .btn { width: 100%; }
+      .hero-media { border-radius: 18px; }
+      .section { padding: 60px 0; }
+      .price-card { border-radius: 20px; }
+      .price-row { grid-template-columns: minmax(0, 1fr) auto; gap: 10px 14px; padding: 20px; }
+      .price-name { font-size: 15.5px; }
+      .price-val { font-size: 15px; }
+      .price-toggle { grid-column: 1 / -1; justify-self: start; }
+      .option-grid, .option-grid-2, .features-grid { grid-template-columns: 1fr; }
+      .estimate-card { padding: 24px; border-radius: 20px; }
+      .estimate-price { font-size: clamp(22px, 6.2vw, 28px); }
+      .gallery-frame { border-radius: 18px; }
+      .gallery-caption { flex-direction: column; gap: 2px; }
+      .score-panel, .contact-panel, .location-panel { border-radius: 20px; }
+      .contact-panel { padding: 6px 22px; }
+      .contact-row { grid-template-columns: 1fr; gap: 6px; padding: 18px 0; }
+      .location-panel { padding: 26px 22px; }
+      .location-actions .btn { width: 100%; }
+      .mobile-bar { display: grid; }
+      .toast { bottom: 84px; max-width: calc(100vw - 32px); text-align: center; }
+    }
+  </style>
+</head>
+<body>
+  <div class="demo-strip" id="demoStrip">
+    <div class="container demo-strip-inner">
+      <span>Демо-концепт сайта для <strong>«G.S. Detailing»</strong> (Подольск) · Запуск под ключ за 2 дня</span>
+      <button type="button" class="demo-dismiss" id="closeDemo">Скрыть</button>
+    </div>
+  </div>
+
+  <header class="header">
+    <div class="container header-inner">
+      <a href="#top" class="brand">
+        <span class="brand-name">G.S. Detailing</span>
+        <span class="brand-sep" aria-hidden="true"></span>
+        <span class="brand-city">Подольск</span>
+      </a>
+      <nav class="nav" aria-label="Навигация">
+        <a href="#services">Прайс</a>
+        <a href="#calculator">Расчёт</a>
+        <a href="#advantages">О студии</a>
+        <a href="#contacts">Контакты</a>
+      </nav>
+      <div class="header-right">
+        <a href="tel:+79670900880" class="header-phone">+7 (967) 090-08-80</a>
+        <a href="#calculator" class="btn btn-dark btn-sm">Запись до 22:00</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container">
+        <div class="hero-copy">
+          <div class="rating-pill">
+            <span class="star" aria-hidden="true">★</span>
+            <span>5.0 на Яндекс Картах · 40+ отзывов на Авито</span>
+          </div>
+          <h1>Тонировка, бронеплёнка и&nbsp;детейлинг в&nbsp;Подольске</h1>
+          <p class="hero-lead">
+            Атермальная и классическая тонировка, защита полиуретаном, полировка, керамика, антихром и химчистка салона — ул. Клемента Готвальда, 6В.
+          </p>
+          <div class="hero-actions">
+            <a href="#calculator" class="btn btn-dark">Рассчитать стоимость</a>
+            <a href="https://wa.me/79670900880?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D0%B0%D1%82%D1%8C%D1%81%D1%8F%20%D0%B2%20G.S.%20Detailing." target="_blank" rel="noopener" class="btn btn-light">Написать в WhatsApp</a>
+          </div>
+        </div>
+
+        <div class="hero-media">
+          <img src="./assets/hero.jpg" alt="Студия тонировки и детейлинга G.S. Detailing в Подольске" />
+        </div>
+
+        <div class="hero-info-grid">
+          <div class="info-card">
+            <div class="info-label">Адрес бокса</div>
+            <div class="info-value">ул. Клемента Готвальда, 6В</div>
+            <div class="info-sub">4 этаж, бокс 20 · Подольск</div>
+          </div>
+          <div class="info-card">
+            <div class="info-label">Удобный график</div>
+            <div class="info-value">Запись до 22:00</div>
+            <div class="info-sub">Можно сдать авто после работы</div>
+          </div>
+          <div class="info-card">
+            <div class="info-label">Рейтинг</div>
+            <div class="info-value">5.0 ★ Яндекс и Авито</div>
+            <div class="info-sub">Более 40 положительных отзывов</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-pearl" id="services">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-eyebrow">Прайс-лист</span>
+          <h2 class="section-title">Услуги и ориентировочные цены</h2>
+          <p class="section-desc">
+            Нажмите «Добавить», чтобы собрать пакет в калькуляторе ниже. Точную сумму уточним по марке автомобиля и выбранной плёнке.
+          </p>
+        </div>
+
+        <div class="price-card" id="priceLedger">
+          <div class="price-row">
+            <div><div class="price-name">Тонировка задней полусферы</div><div class="price-scope">Аккуратная формовка без заломов и пыли, подбор светопропускаемости</div></div>
+            <div class="price-val">от 5&nbsp;500&nbsp;₽</div>
+            <button type="button" class="price-toggle active" data-service="tint">В расчёте ✓</button>
+          </div>
+          <div class="price-row">
+            <div><div class="price-name">Атермальная тонировка по ГОСТ</div><div class="price-scope">Защита салона от жары и ультрафиолета с сохранением прозрачности</div></div>
+            <div class="price-val">от 7&nbsp;000&nbsp;₽</div>
+            <button type="button" class="price-toggle" data-service="aterm">Добавить</button>
+          </div>
+          <div class="price-row">
+            <div><div class="price-name">Оклейка зон риска полиуретаном</div><div class="price-scope">Бампер, капот, крылья, фары, зеркала и кромки дверей</div></div>
+            <div class="price-val">от 50&nbsp;000&nbsp;₽</div>
+            <button type="button" class="price-toggle" data-service="ppf">Добавить</button>
+          </div>
+          <div class="price-row">
+            <div><div class="price-name">Восстановительная полировка кузова</div><div class="price-scope">Удаление мелких царапин, затёртостей и возвращение глубины цвета</div></div>
+            <div class="price-val">от 15&nbsp;000&nbsp;₽</div>
+            <button type="button" class="price-toggle" data-service="polish">Добавить</button>
+          </div>
+          <div class="price-row">
+            <div><div class="price-name">Керамическое покрытие кузова</div><div class="price-scope">Устойчивый гидрофоб и защита лака от химии и выгорания</div></div>
+            <div class="price-val">от 18&nbsp;000&nbsp;₽</div>
+            <button type="button" class="price-toggle" data-service="ceramic">Добавить</button>
+          </div>
+          <div class="price-row">
+            <div><div class="price-name">Антихром элементов кузова</div><div class="price-scope">Оклейка молдингов, решётки радиатора и шильдиков</div></div>
+            <div class="price-val">от 10&nbsp;000&nbsp;₽</div>
+            <button type="button" class="price-toggle" data-service="antichrome">Добавить</button>
+          </div>
+          <div class="price-row">
+            <div><div class="price-name">Комплексная химчистка салона</div><div class="price-scope">Чистка кожи, ткани, пластика, потолка и багажника</div></div>
+            <div class="price-val">от 11&nbsp;000&nbsp;₽</div>
+            <button type="button" class="price-toggle" data-service="interior">Добавить</button>
+          </div>
+        </div>
+        <p class="section-note">Расценки ориентировочные — итоговая стоимость зависит от класса автомобиля, типа плёнки и состояния поверхностей.</p>
+      </div>
+    </section>
+
+    <section class="section section-ivory" id="calculator">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-eyebrow">Конфигуратор</span>
+          <h2 class="section-title">Быстрый расчёт стоимости</h2>
+          <p class="section-desc">Соберите нужный комплекс и отправьте готовое сообщение в WhatsApp или Telegram для записи.</p>
+        </div>
+
+        <div class="config-layout">
+          <div class="config-controls">
+            <div>
+              <div class="config-group-label"><span class="config-step">1</span> Класс автомобиля</div>
+              <div class="option-grid" id="classGroup">
+                <button type="button" class="opt-card active" data-mult="1" data-label="Седан / Хэтчбек"><span class="opt-check">✓</span><span class="opt-title">Седан / Хэтчбек</span><span class="opt-sub">базовый тариф</span></button>
+                <button type="button" class="opt-card" data-mult="1.15" data-label="Кроссовер"><span class="opt-check">✓</span><span class="opt-title">Кроссовер</span><span class="opt-sub">+15% к объёму</span></button>
+                <button type="button" class="opt-card" data-mult="1.28" data-label="Внедорожник / Бизнес"><span class="opt-check">✓</span><span class="opt-title">Внедорожник</span><span class="opt-sub">+28% к объёму</span></button>
+              </div>
+            </div>
+
+            <div>
+              <div class="config-group-label"><span class="config-step">2</span> Выбранные услуги</div>
+              <div class="option-grid option-grid-2" id="serviceGroup">
+                <button type="button" class="opt-card active" data-id="tint" data-price="5500" data-days="1" data-label="Тонировка задней полусферы"><span class="opt-check">✓</span><span class="opt-title">Тонировка полусферы</span><span class="opt-sub">от 5 500 ₽</span></button>
+                <button type="button" class="opt-card" data-id="aterm" data-price="7000" data-days="1" data-label="Атермальная тонировка"><span class="opt-check">✓</span><span class="opt-title">Атермальная плёнка</span><span class="opt-sub">от 7 000 ₽</span></button>
+                <button type="button" class="opt-card" data-id="ppf" data-price="50000" data-days="2" data-label="Оклейка зон риска PPF"><span class="opt-check">✓</span><span class="opt-title">Зоны риска PPF</span><span class="opt-sub">от 50 000 ₽</span></button>
+                <button type="button" class="opt-card" data-id="polish" data-price="15000" data-days="2" data-label="Полировка кузова"><span class="opt-check">✓</span><span class="opt-title">Полировка кузова</span><span class="opt-sub">от 15 000 ₽</span></button>
+                <button type="button" class="opt-card" data-id="ceramic" data-price="18000" data-days="2" data-label="Керамика кузова"><span class="opt-check">✓</span><span class="opt-title">Керамика кузова</span><span class="opt-sub">от 18 000 ₽</span></button>
+                <button type="button" class="opt-card" data-id="antichrome" data-price="10000" data-days="1" data-label="Антихром"><span class="opt-check">✓</span><span class="opt-title">Антихром</span><span class="opt-sub">от 10 000 ₽</span></button>
+                <button type="button" class="opt-card" data-id="interior" data-price="11000" data-days="1" data-label="Химчистка салона"><span class="opt-check">✓</span><span class="opt-title">Химчистка салона</span><span class="opt-sub">от 11 000 ₽</span></button>
+              </div>
+            </div>
+
+            <div>
+              <div class="config-group-label"><span class="config-step">3</span> Пакет материалов</div>
+              <div class="option-grid" id="complexityGroup">
+                <button type="button" class="opt-card active" data-mult="1" data-label="Стандарт"><span class="opt-check">✓</span><span class="opt-title">Стандарт</span><span class="opt-sub">оптимальный бюджет</span></button>
+                <button type="button" class="opt-card" data-mult="1.2" data-label="Премиум плёнка"><span class="opt-check">✓</span><span class="opt-title">Премиум плёнка</span><span class="opt-sub">максимальная защита</span></button>
+                <button type="button" class="opt-card" data-mult="0.92" data-label="Комплекс со скидкой"><span class="opt-check">✓</span><span class="opt-title">Комплекс</span><span class="opt-sub">выгода на 2+ услуги</span></button>
+              </div>
+            </div>
+          </div>
+
+          <aside class="estimate-card">
+            <div class="estimate-label">Предварительная смета</div>
+            <div class="estimate-price" id="estimateRange">5&nbsp;500 – 7&nbsp;000&nbsp;₽</div>
+            <div class="estimate-days" id="estimateDays">Примерный срок: 1 дн.</div>
+            <div class="estimate-rows">
+              <div class="estimate-row"><span>Автомобиль</span><strong id="sumClass">Седан / Хэтчбек</strong></div>
+              <div class="estimate-row"><span>Услуги</span><strong id="sumServices">Тонировка задней полусферы</strong></div>
+              <div class="estimate-row"><span>Пакет</span><strong id="sumComp">Стандарт</strong></div>
+            </div>
+            <div class="estimate-actions">
+              <a href="#" id="sendWaBtn" target="_blank" rel="noopener" class="btn btn-wa">Отправить расчёт в WhatsApp</a>
+              <a href="https://t.me/+79670900880" target="_blank" rel="noopener" class="btn btn-light">Написать в Telegram</a>
+              <button type="button" id="copyBtn" class="btn btn-light">Скопировать смету</button>
+            </div>
+            <p class="estimate-note">Укажите марку и удобное время — ответим быстро и забронируем бокс до 22:00.</p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-pearl" id="advantages">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-eyebrow">О студии</span>
+          <h2 class="section-title">Чистая работа и проверенные материалы</h2>
+          <p class="section-desc">Выполняем заказы аккуратно и в срок — поэтому клиенты возвращаются и рекомендуют нас знакомым.</p>
+        </div>
+        <div class="gallery-grid">
+          <figure class="gallery-item">
+            <div class="gallery-frame"><img src="./assets/work.jpg" alt="Инспекция лака под светом в G.S. Detailing" /></div>
+            <figcaption class="gallery-caption"><strong>Проверка покрытия под светом</strong><span>Контроль качества</span></figcaption>
+          </figure>
+          <figure class="gallery-item">
+            <div class="gallery-frame"><img src="./assets/detail-light.jpg" alt="Глянцевый блеск кузова после полировки и керамики" /></div>
+            <figcaption class="gallery-caption"><strong>Ровный глянец без голограмм</strong><span>Полировка / керамика</span></figcaption>
+          </figure>
+        </div>
+        <div class="features-grid">
+          <div class="feature-card"><span class="feature-num">01 · Качество</span><h3>Плёнки без выгорания и пузырей</h3><p>Работаем в чистом закрытом боксе с тщательной подготовкой стёкол и кузова перед оклейкой.</p></div>
+          <div class="feature-card"><span class="feature-num">02 · График</span><h3>Приём автомобилей до 22:00</h3><p>Не нужно отпрашиваться с работы — удобно оставить машину вечером или на выходные.</p></div>
+          <div class="feature-card"><span class="feature-num">03 · Доверие</span><h3>5.0 на Яндекс Картах и Авито</h3><p>Десятки реальных отзывов с фотографиями готовых автомобилей и прозрачной стоимостью.</p></div>
+          <div class="feature-card"><span class="feature-num">04 · Комплекс</span><h3>Тонировка + защита за один визит</h3><p>Совмещаем тонировку, оклейку, антихром, полировку и химчистку в одном боксе на Готвальда, 6В.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-ivory">
+      <div class="container">
+        <div class="reviews-layout">
+          <div class="score-panel">
+            <div class="score-value">5.0</div>
+            <div class="score-stars" aria-label="5 из 5 звёзд">★★★★★</div>
+            <div class="score-title">Высший балл</div>
+            <div class="score-meta">Яндекс Карты и 40+ отзывов Авито</div>
+          </div>
+          <div class="quotes-stack">
+            <div class="quote-card"><blockquote>«Сделали тонировку и антихром аккуратно и в оговорённое время — никаких заломов, выглядит как с завода.»</blockquote><div class="quote-source">Обобщение отзывов · Яндекс Карты и Авито</div></div>
+            <div class="quote-card"><blockquote>«Отличное соотношение цены и качества, подробно объяснили отличия плёнок и не навязывали лишнего.»</blockquote><div class="quote-source">Обобщение отзывов · Яндекс Карты и Авито</div></div>
+            <div class="quote-card"><blockquote>«Очень удобно, что принимают до 22:00 — после работы спокойно приехал и забрал готовый автомобиль.»</blockquote><div class="quote-source">Обобщение отзывов · Яндекс Карты и Авито</div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-pearl" id="contacts">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-eyebrow">Контакты</span>
+          <h2 class="section-title">Записаться в G.S. Detailing</h2>
+          <p class="section-desc">Предварительная запись по телефону, WhatsApp или Telegram.</p>
+        </div>
+        <div class="contacts-grid">
+          <div class="contact-panel">
+            <div class="contact-row"><div class="contact-key">Адрес</div><div class="contact-val">г. Подольск, ул. Клемента Готвальда, д.&nbsp;6В<div class="contact-sub">4 этаж, бокс 20</div></div></div>
+            <div class="contact-row"><div class="contact-key">Телефон</div><div class="contact-val tabular"><a href="tel:+79670900880">+7 (967) 090-08-80</a><div class="contact-sub">Звонки, WhatsApp и Telegram</div></div></div>
+            <div class="contact-row"><div class="contact-key">График</div><div class="contact-val">По записи до 22:00<div class="contact-sub">Свободные окна уточняйте в чате</div></div></div>
+          </div>
+          <div class="location-panel">
+            <div>
+              <div class="location-eyebrow">Маршрут</div>
+              <h3 class="location-title">Подольск, ул. Клемента Готвальда, д.&nbsp;6В</h3>
+              <p class="location-desc">4 этаж, бокс 20. На рабочем сайте здесь встраивается интерактивная карта с маршрутом в Навигатор и живыми отзывами.</p>
+            </div>
+            <div class="location-actions">
+              <a href="https://yandex.ru/maps/?text=%D0%9F%D0%BE%D0%B4%D0%BE%D0%BB%D1%8C%D1%81%D0%BA%20%D0%9A%D0%BB%D0%B5%D0%BC%D0%B5%D0%BD%D1%82%D0%B0%20%D0%93%D0%BE%D1%82%D0%B2%D0%B0%D0%BB%D1%8C%D0%B4%D0%B0%206%D0%92%20G.S.%20Detailing" target="_blank" rel="noopener" class="btn btn-dark">Открыть на Картах</a>
+              <button type="button" id="copyAddrBtn" class="btn btn-light">Скопировать адрес</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>© G.S. Detailing · Подольск</span>
+      <span>Демонстрационная версия · наполнение фото и прайсом при запуске</span>
+    </div>
+  </footer>
+
+  <nav class="mobile-bar" aria-label="Быстрые действия">
+    <a href="tel:+79670900880" class="btn btn-light">Позвонить</a>
+    <a href="https://wa.me/79670900880" target="_blank" rel="noopener" class="btn btn-wa">WhatsApp</a>
+    <a href="#calculator" class="btn btn-dark">Расчёт</a>
+  </nav>
+  <div class="toast" id="toast" role="status" aria-live="polite">Скопировано</div>
+
+  <script>
+    (function () {
+      const demoStrip = document.getElementById('demoStrip');
+      const closeDemo = document.getElementById('closeDemo');
+      if (demoStrip && closeDemo) closeDemo.addEventListener('click', () => demoStrip.style.display = 'none');
+      const toast = document.getElementById('toast');
+      let toastTimer;
+      function showToast(msg) { toast.textContent = msg; toast.classList.add('show'); clearTimeout(toastTimer); toastTimer = setTimeout(() => toast.classList.remove('show'), 2400); }
+
+      const state = { classLabel: 'Седан / Хэтчбек', classMult: 1, compLabel: 'Стандарт', compMult: 1 };
+      const classBtns = document.querySelectorAll('#classGroup .opt-card');
+      const serviceBtns = document.querySelectorAll('#serviceGroup .opt-card');
+      const ledgerBtns = document.querySelectorAll('#priceLedger .price-toggle');
+      const compBtns = document.querySelectorAll('#complexityGroup .opt-card');
+      const estimateRangeEl = document.getElementById('estimateRange');
+      const estimateDaysEl = document.getElementById('estimateDays');
+      const sumClassEl = document.getElementById('sumClass');
+      const sumServicesEl = document.getElementById('sumServices');
+      const sumCompEl = document.getElementById('sumComp');
+      const sendWaBtn = document.getElementById('sendWaBtn');
+      const copyBtn = document.getElementById('copyBtn');
+      const copyAddrBtn = document.getElementById('copyAddrBtn');
+
+      const round500 = n => Math.round(n / 500) * 500;
+      const fmtNum = n => n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, '\u00A0');
+      function syncLedger() {
+        const ids = new Set(Array.from(serviceBtns).filter(b => b.classList.contains('active')).map(b => b.dataset.id));
+        ledgerBtns.forEach(btn => { const on = ids.has(btn.dataset.service); btn.classList.toggle('active', on); btn.textContent = on ? 'В расчёте ✓' : 'Добавить'; });
+      }
+      function summaryText() {
+        const names = Array.from(serviceBtns).filter(b => b.classList.contains('active')).map(b => b.dataset.label).join(', ');
+        return `Здравствуйте! Интересует запись в «G.S. Detailing» (Подольск).\nАвто: ${state.classLabel}\nУслуги: ${names}\nПакет: ${state.compLabel}\nОриентир по сайту: ${estimateRangeEl.textContent}`;
+      }
+      function recalc() {
+        let sel = Array.from(serviceBtns).filter(b => b.classList.contains('active'));
+        if (!sel.length) { serviceBtns[0].classList.add('active'); sel = [serviceBtns[0]]; }
+        const sum = sel.reduce((a, el) => a + Number(el.dataset.price), 0);
+        const days = sel.reduce((a, el) => Math.max(a, Number(el.dataset.days)), 1);
+        const low = round500(sum * state.classMult * state.compMult);
+        const high = round500(low * 1.25);
+        estimateRangeEl.textContent = `${fmtNum(low)} – ${fmtNum(high)}\u00A0₽`;
+        estimateDaysEl.textContent = days === 1 ? 'Примерный срок: 1 дн. (в день обращения)' : `Примерный срок: ${days}–${days + 1} дн.`;
+        sumClassEl.textContent = state.classLabel;
+        sumServicesEl.textContent = sel.map(b => b.dataset.label).join(', ');
+        sumCompEl.textContent = state.compLabel;
+        sendWaBtn.href = `https://wa.me/79670900880?text=${encodeURIComponent(summaryText())}`;
+        syncLedger();
+      }
+      classBtns.forEach(btn => btn.addEventListener('click', () => { classBtns.forEach(b => b.classList.remove('active')); btn.classList.add('active'); state.classLabel = btn.dataset.label; state.classMult = Number(btn.dataset.mult); recalc(); }));
+      serviceBtns.forEach(btn => btn.addEventListener('click', () => { btn.classList.toggle('active'); if (!Array.from(serviceBtns).some(b => b.classList.contains('active'))) btn.classList.add('active'); recalc(); }));
+      ledgerBtns.forEach(btn => btn.addEventListener('click', () => { const t = Array.from(serviceBtns).find(b => b.dataset.id === btn.dataset.service); if (!t) return; t.classList.toggle('active'); if (!Array.from(serviceBtns).some(b => b.classList.contains('active'))) { t.classList.add('active'); showToast('Должна остаться минимум одна услуга'); } else { showToast(t.classList.contains('active') ? 'Добавлено в расчёт ниже' : 'Убрано из расчёта'); } recalc(); }));
+      compBtns.forEach(btn => btn.addEventListener('click', () => { compBtns.forEach(b => b.classList.remove('active')); btn.classList.add('active'); state.compLabel = btn.dataset.label; state.compMult = Number(btn.dataset.mult); recalc(); }));
+      copyBtn.addEventListener('click', async () => { try { await navigator.clipboard.writeText(summaryText()); showToast('Смета скопирована'); } catch { showToast('Не удалось скопировать'); } });
+      copyAddrBtn.addEventListener('click', async () => { try { await navigator.clipboard.writeText('г. Подольск, ул. Клемента Готвальда, д. 6В, 4 эт., бокс 20'); showToast('Адрес скопирован'); } catch { showToast('Подольск, Клемента Готвальда, 6В'); } });
+      recalc();
+    })();
+  </script>
+</body>
+</html>
