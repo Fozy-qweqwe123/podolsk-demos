@@ -4,68 +4,119 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Детейл гараж — Полировка, керамика и химчистка в Подольске</title>
-  <meta name="description" content="Детейлинг-студия Детейл гараж в Подольске (Тепличная ул., вл. 5): полировка кузова, удаление царапин, керамика, химчистка салона, антидождь." />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='6' fill='%231E1B18'/%3E%3Crect x='5' y='5' width='54' height='54' rx='4' fill='none' stroke='%238F5B3C' stroke-width='2'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23FAF8F4' font-family='Georgia,serif' font-weight='600' font-size='25'%3E%D0%94%D0%93%3C/text%3E%3C/svg%3E" />
+  <meta name="description" content="Детейлинг-студия Детейл гараж в Подольске (Тепличная ул., вл. 5, р-н ст. Силикатная): полировка кузова, удаление царапин, керамика, химчистка салона, антидождь." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2311161D'/%3E%3Crect x='3' y='3' width='58' height='58' rx='11' fill='none' stroke='%230284C7' stroke-width='2.5'/%3E%3Cpath d='M16 49H48' stroke='%230284C7' stroke-width='2.5' stroke-linecap='round'/%3E%3Ctext x='50%25' y='46%25' dominant-baseline='middle' text-anchor='middle' fill='%23FFFFFF' font-family='Arial,Helvetica,sans-serif' font-weight='700' font-size='23' letter-spacing='-1'%3E%D0%94%D0%93%3C/text%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --paper: #FAF8F4;
-      --sand: #EFECE4;
-      --sand-deep: #E5E0D5;
-      --espresso: #1E1B18;
-      --espresso-soft: #2E2924;
-      --bronze: #8F5B3C;
-      --bronze-soft: rgba(143, 91, 60, 0.11);
-      --ink: #1E1B18;
-      --ink-secondary: #564E46;
-      --ink-muted: #7C7268;
-      --rule: rgba(30, 27, 24, 0.14);
-      --rule-strong: rgba(30, 27, 24, 0.28);
-      --wa: #1B5E3C;
-      --wa-hover: #14492E;
-      --radius: 2px;
-      --font-serif: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+      --white: #FFFFFF;
+      --ice: #EEF2F6;
+      --ice-soft: #F5F8FB;
+      --ice-hover: #E4EBF2;
+      --carbon: #11161D;
+      --carbon-soft: #1C2430;
+      --cerulean: #0284C7;
+      --cerulean-hover: #0369A1;
+      --cerulean-soft: rgba(2, 132, 199, 0.09);
+      --cerulean-line: rgba(2, 132, 199, 0.28);
+      --ink: #11161D;
+      --ink-secondary: #475569;
+      --ink-muted: #64748B;
+      --line: rgba(17, 22, 29, 0.10);
+      --line-strong: rgba(17, 22, 29, 0.18);
+      --wa: #15803D;
+      --wa-hover: #166534;
+      --radius-xs: 6px;
+      --radius-sm: 10px;
+      --radius-md: 14px;
+      --radius-lg: 18px;
+      --shadow-sm: 0 2px 10px rgba(17, 22, 29, 0.04);
+      --shadow-md: 0 12px 32px rgba(17, 22, 29, 0.07);
+      --shadow-card: 0 18px 42px rgba(17, 22, 29, 0.09);
+      --font-display: 'Golos Text', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
       --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
       --container: 1240px;
     }
 
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
     html {
       scroll-behavior: smooth;
-      background: var(--paper);
+      background: var(--white);
       color: var(--ink);
       font-family: var(--font-body);
       -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
       overflow-x: clip;
     }
-    body { background: var(--paper); color: var(--ink); line-height: 1.6; overflow-x: clip; }
+
+    body {
+      background: var(--white);
+      color: var(--ink);
+      line-height: 1.58;
+      overflow-x: clip;
+    }
+
     a { color: inherit; text-decoration: none; }
     button { font: inherit; color: inherit; cursor: pointer; border: none; background: none; }
     img { max-width: 100%; display: block; }
-    .tabular { font-variant-numeric: tabular-nums; }
-    .container { width: 100%; max-width: var(--container); margin: 0 auto; padding: 0 28px; }
 
-    /* Top demo strip */
-    .demo-strip {
-      background: var(--espresso);
-      color: rgba(250, 248, 244, 0.86);
-      font-size: 12px;
-      letter-spacing: 0.01em;
+    .tabular { font-variant-numeric: tabular-nums; }
+
+    .container {
+      width: 100%;
+      max-width: var(--container);
+      margin: 0 auto;
+      padding: 0 28px;
     }
+
+    /* Top removable demo strip */
+    .demo-strip {
+      background: var(--carbon);
+      color: rgba(255, 255, 255, 0.86);
+      font-size: 12px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
     .demo-strip-inner {
       display: flex;
       align-items: center;
       justify-content: center;
       gap: 14px;
-      min-height: 36px;
+      min-height: 38px;
       padding-top: 6px;
       padding-bottom: 6px;
       position: relative;
       text-align: center;
     }
-    .demo-strip strong { color: #FAF8F4; font-weight: 600; }
+
+    .demo-strip-text {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .demo-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--cerulean);
+      flex-shrink: 0;
+    }
+
+    .demo-strip strong {
+      color: #FFFFFF;
+      font-weight: 600;
+    }
+
     .demo-dismiss {
       position: absolute;
       right: 28px;
@@ -73,128 +124,273 @@
       transform: translateY(-50%);
       font-size: 11.5px;
       font-weight: 500;
-      color: rgba(250, 248, 244, 0.78);
+      color: rgba(255, 255, 255, 0.82);
       padding: 3px 10px;
-      border: 1px solid rgba(250, 248, 244, 0.25);
-      border-radius: var(--radius);
-      transition: 0.16s ease;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      border-radius: var(--radius-xs);
+      transition: background 0.16s ease, color 0.16s ease, border-color 0.16s ease;
     }
-    .demo-dismiss:hover { background: rgba(250, 248, 244, 0.12); color: #FAF8F4; }
 
-    /* Editorial Header */
+    .demo-dismiss:hover {
+      background: rgba(255, 255, 255, 0.12);
+      border-color: rgba(255, 255, 255, 0.42);
+      color: #FFFFFF;
+    }
+
+    /* Automotive Header */
     .header {
       position: sticky;
       top: 0;
       z-index: 50;
-      background: rgba(250, 248, 244, 0.92);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border-bottom: 1px solid var(--rule);
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--line);
     }
+
     .header-inner {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      height: 76px;
-      gap: 24px;
+      height: 74px;
+      gap: 20px;
     }
-    .brand { display: flex; align-items: baseline; gap: 10px; flex-shrink: 0; min-width: 0; }
-    .brand-name {
-      font-family: var(--font-serif);
-      font-size: 27px;
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      flex-shrink: 0;
+      min-width: 0;
+    }
+
+    .brand-badge {
+      width: 40px;
+      height: 40px;
+      border-radius: var(--radius-sm);
+      background: linear-gradient(145deg, #1C2430 0%, #11161D 100%);
+      border: 1px solid rgba(2, 132, 199, 0.45);
+      box-shadow: inset 0 -2px 0 var(--cerulean), 0 4px 12px rgba(17, 22, 29, 0.14);
+      display: grid;
+      place-items: center;
+      font-family: var(--font-display);
+      font-size: 14px;
       font-weight: 700;
       letter-spacing: -0.02em;
-      color: var(--espresso);
-      line-height: 1;
+      color: #FFFFFF;
+      flex-shrink: 0;
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      line-height: 1.15;
+    }
+
+    .brand-name {
+      font-family: var(--font-display);
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--carbon);
       white-space: nowrap;
     }
+
     .brand-sub {
-      font-size: 11.5px;
+      font-size: 11px;
       font-weight: 500;
-      letter-spacing: 0.12em;
+      letter-spacing: 0.06em;
       text-transform: uppercase;
-      color: var(--bronze);
+      color: var(--ink-muted);
+      margin-top: 1px;
       white-space: nowrap;
     }
-    .nav { display: flex; align-items: center; gap: 32px; }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+
     .nav a {
-      font-size: 12.5px;
+      font-size: 13.5px;
       font-weight: 500;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
       color: var(--ink-secondary);
       transition: color 0.16s ease;
+      white-space: nowrap;
     }
-    .nav a:hover { color: var(--bronze); }
-    .header-right { display: flex; align-items: center; gap: 20px; flex-shrink: 0; }
-    .header-phone { font-size: 13.5px; font-weight: 600; color: var(--espresso); font-variant-numeric: tabular-nums; white-space: nowrap; }
 
-    /* Sharp Editorial Buttons */
+    .nav a:hover {
+      color: var(--cerulean);
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-shrink: 0;
+    }
+
+    .header-phone {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--carbon);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      transition: color 0.16s ease;
+    }
+
+    .header-phone:hover {
+      color: var(--cerulean);
+    }
+
+    .cta-mobile { display: none; }
+    .cta-desktop { display: inline; }
+
+    /* Buttons */
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 8px;
-      padding: 13px 24px;
-      border-radius: var(--radius);
-      font-size: 13px;
+      padding: 13px 22px;
+      border-radius: var(--radius-sm);
+      font-family: var(--font-display);
+      font-size: 13.5px;
       font-weight: 600;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      transition: background 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+      letter-spacing: -0.005em;
+      transition: background 0.16s ease, color 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease, transform 0.12s ease;
       white-space: nowrap;
     }
-    .btn-dark { background: var(--espresso); color: var(--paper); border: 1px solid var(--espresso); }
-    .btn-dark:hover { background: var(--bronze); border-color: var(--bronze); }
-    .btn-outline { background: transparent; color: var(--espresso); border: 1px solid var(--rule-strong); }
-    .btn-outline:hover { background: var(--espresso); color: var(--paper); border-color: var(--espresso); }
-    .btn-wa { background: var(--wa); color: #FFFFFF; border: 1px solid var(--wa); }
-    .btn-wa:hover { background: var(--wa-hover); border-color: var(--wa-hover); }
-    .btn-sm { padding: 10px 18px; font-size: 12px; }
 
-    /* Editorial Magazine Masthead Hero */
-    .hero { padding: 44px 0 72px; background: var(--paper); }
-    .masthead-meta {
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn-primary {
+      background: var(--cerulean);
+      color: #FFFFFF;
+      border: 1px solid var(--cerulean);
+      box-shadow: 0 6px 18px rgba(2, 132, 199, 0.22);
+    }
+
+    .btn-primary:hover {
+      background: var(--cerulean-hover);
+      border-color: var(--cerulean-hover);
+      box-shadow: 0 8px 22px rgba(2, 132, 199, 0.28);
+    }
+
+    .btn-carbon {
+      background: var(--carbon);
+      color: #FFFFFF;
+      border: 1px solid var(--carbon);
+    }
+
+    .btn-carbon:hover {
+      background: var(--carbon-soft);
+      border-color: var(--carbon-soft);
+    }
+
+    .btn-outline {
+      background: var(--white);
+      color: var(--carbon);
+      border: 1px solid var(--line-strong);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--cerulean);
+      color: var(--cerulean);
+      background: var(--cerulean-soft);
+    }
+
+    .btn-outline-dark {
+      background: rgba(255, 255, 255, 0.08);
+      color: #FFFFFF;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+    }
+
+    .btn-outline-dark:hover {
+      background: rgba(255, 255, 255, 0.16);
+      border-color: rgba(255, 255, 255, 0.42);
+    }
+
+    .btn-wa {
+      background: var(--wa);
+      color: #FFFFFF;
+      border: 1px solid var(--wa);
+    }
+
+    .btn-wa:hover {
+      background: var(--wa-hover);
+      border-color: var(--wa-hover);
+    }
+
+    .btn-sm {
+      padding: 10px 18px;
+      font-size: 13px;
+    }
+
+    /* Panoramic Automotive Masthead Hero */
+    .hero {
+      padding: 36px 0 72px;
+      background: var(--white);
+    }
+
+    .masthead-bar {
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 16px;
-      padding-bottom: 14px;
+      padding-bottom: 16px;
       margin-bottom: 34px;
-      border-bottom: 1px solid var(--rule);
-      font-size: 11.5px;
+      border-bottom: 1px solid var(--line);
+      font-size: 12.5px;
       font-weight: 500;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
       color: var(--ink-muted);
     }
-    .masthead-meta strong { color: var(--bronze); font-weight: 600; }
+
+    .masthead-loc {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .masthead-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: var(--ice);
+      color: var(--carbon);
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .masthead-pill-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--cerulean);
+      box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.18);
+    }
+
     .hero-masthead {
       display: grid;
-      grid-template-columns: minmax(0, 1.38fr) minmax(0, 0.62fr);
-      gap: 48px;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.7fr);
+      gap: 44px;
       align-items: end;
-      margin-bottom: 38px;
+      margin-bottom: 36px;
     }
-    .hero h1 {
-      font-family: var(--font-serif);
-      font-size: clamp(42px, 5.8vw, 80px);
-      font-weight: 600;
-      line-height: 0.96;
-      letter-spacing: -0.025em;
-      color: var(--espresso);
+
+    .hero-title-wrap {
+      min-width: 0;
     }
-    .hero h1 em {
-      font-style: italic;
-      font-weight: 500;
-      color: var(--bronze);
-    }
-    .hero-side {
-      border-left: 1px solid var(--rule);
-      padding-left: 32px;
-      padding-bottom: 6px;
-    }
-    .rating-inline {
+
+    .hero-eyebrow {
       display: inline-flex;
       align-items: center;
       gap: 8px;
@@ -202,215 +398,498 @@
       font-weight: 600;
       letter-spacing: 0.08em;
       text-transform: uppercase;
-      color: var(--bronze);
+      color: var(--cerulean);
       margin-bottom: 14px;
     }
+
+    .hero h1 {
+      font-family: var(--font-display);
+      font-size: clamp(36px, 4.9vw, 62px);
+      font-weight: 700;
+      line-height: 1.04;
+      letter-spacing: -0.03em;
+      color: var(--carbon);
+      margin-bottom: 16px;
+    }
+
+    .hero h1 .accent {
+      color: var(--cerulean);
+    }
+
     .hero-lead {
-      font-size: 15px;
+      font-size: 16px;
       line-height: 1.62;
       color: var(--ink-secondary);
-      margin-bottom: 22px;
+      max-width: 580px;
     }
-    .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; }
 
-    /* 21:9 Panoramic Hero Frame */
+    .hero-side-card {
+      background: var(--ice);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 24px 24px 22px;
+      min-width: 0;
+    }
+
+    .rating-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 16px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .rating-score {
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+      font-family: var(--font-display);
+      font-size: 32px;
+      font-weight: 700;
+      line-height: 1;
+      color: var(--carbon);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .rating-star {
+      color: var(--cerulean);
+      font-size: 22px;
+      line-height: 1;
+    }
+
+    .rating-meta {
+      text-align: right;
+      font-size: 12.5px;
+      color: var(--ink-secondary);
+      line-height: 1.35;
+    }
+
+    .rating-meta strong {
+      display: block;
+      color: var(--carbon);
+      font-weight: 600;
+    }
+
+    .hero-actions {
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+      gap: 10px;
+    }
+
+    .hero-actions .btn {
+      width: 100%;
+      padding: 12px 14px;
+    }
+
+    /* Sleek 21:9 Panoramic Showcase */
     .panorama-frame {
       width: 100%;
       aspect-ratio: 21 / 9;
+      border-radius: var(--radius-lg);
       overflow: hidden;
-      background: var(--sand);
-      border: 1px solid var(--rule);
+      background: var(--ice);
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow-md);
     }
+
     .panorama-frame img {
       width: 100%;
       height: 100%;
       object-fit: cover;
-      object-position: 50% 60%;
+      object-position: 50% 58%;
     }
+
     .panorama-caption {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 20px;
-      padding-top: 16px;
-      border-top: 1px solid var(--rule);
-      margin-top: 16px;
+      gap: 24px;
+      padding: 18px 4px 0;
+      margin-top: 18px;
+      border-top: 1px solid var(--line);
     }
+
     .cap-k {
       font-size: 11px;
       font-weight: 600;
-      letter-spacing: 0.12em;
+      letter-spacing: 0.09em;
       text-transform: uppercase;
-      color: var(--bronze);
-      margin-bottom: 3px;
+      color: var(--cerulean);
+      margin-bottom: 4px;
     }
-    .cap-v { font-size: 14px; font-weight: 500; color: var(--espresso); }
 
-    /* Editorial Sections */
-    .section { padding: 92px 0; }
-    .section-paper { background: var(--paper); border-top: 1px solid var(--rule); }
-    .section-sand { background: var(--sand); border-top: 1px solid var(--rule); }
-    .chapter-label {
+    .cap-v {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--carbon);
+    }
+
+    /* Common Section Styles */
+    .section {
+      padding: 88px 0;
+    }
+
+    .section-white {
+      background: var(--white);
+      border-top: 1px solid var(--line);
+    }
+
+    .section-ice {
+      background: var(--ice);
+      border-top: 1px solid var(--line);
+    }
+
+    .section-kicker {
       display: inline-flex;
       align-items: center;
-      gap: 10px;
-      font-size: 11.5px;
+      gap: 8px;
+      font-size: 12px;
       font-weight: 600;
-      letter-spacing: 0.14em;
+      letter-spacing: 0.09em;
       text-transform: uppercase;
-      color: var(--bronze);
+      color: var(--cerulean);
+      margin-bottom: 12px;
+    }
+
+    .section-kicker::before {
+      content: "";
+      width: 18px;
+      height: 2px;
+      border-radius: 2px;
+      background: var(--cerulean);
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(30px, 3.6vw, 44px);
+      font-weight: 700;
+      line-height: 1.08;
+      letter-spacing: -0.025em;
+      color: var(--carbon);
       margin-bottom: 14px;
     }
-    .chapter-label::after {
-      content: "";
-      width: 28px;
-      height: 1px;
-      background: var(--bronze);
-    }
-    .editorial-title {
-      font-family: var(--font-serif);
-      font-size: clamp(34px, 4.1vw, 56px);
-      font-weight: 600;
-      line-height: 1.02;
-      letter-spacing: -0.02em;
-      color: var(--espresso);
-      margin-bottom: 16px;
-    }
-    .editorial-title em { font-style: italic; font-weight: 500; color: var(--bronze); }
-    .editorial-desc { font-size: 15px; line-height: 1.65; color: var(--ink-secondary); }
 
-    /* Sticky Left-Header + Scrolling Right Ledger */
+    .section-desc {
+      font-size: 15.5px;
+      line-height: 1.62;
+      color: var(--ink-secondary);
+    }
+
+    /* Sticky Left Summary + Right Technical Service Ledger */
     .ledger-split {
       display: grid;
       grid-template-columns: minmax(0, 0.72fr) minmax(0, 1.28fr);
       gap: 56px;
       align-items: start;
     }
-    .ledger-sticky { position: sticky; top: 108px; }
-    .ledger-sticky .editorial-desc { margin-bottom: 28px; }
-    .ledger-note {
+
+    .ledger-sticky {
+      position: sticky;
+      top: 102px;
+      min-width: 0;
+    }
+
+    .ledger-sticky .section-desc {
+      margin-bottom: 24px;
+    }
+
+    .ledger-summary-box {
+      background: var(--ice-soft);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+
+    .lsb-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    .lsb-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-secondary);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .lsb-badge {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--cerulean);
+      background: var(--cerulean-soft);
+      border: 1px solid var(--cerulean-line);
+      padding: 3px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .lsb-price {
+      font-family: var(--font-display);
+      font-size: 26px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--carbon);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      line-height: 1.15;
+      margin-bottom: 4px;
+    }
+
+    .lsb-sub {
       font-size: 13px;
       color: var(--ink-muted);
-      line-height: 1.55;
-      padding-top: 18px;
-      border-top: 1px solid var(--rule);
-      margin-top: 24px;
+      margin-bottom: 16px;
     }
-    .ledger-list { border-top: 2px solid var(--espresso); }
+
+    .lsb-btn {
+      width: 100%;
+    }
+
+    .ledger-note {
+      font-size: 12.5px;
+      color: var(--ink-muted);
+      line-height: 1.55;
+    }
+
+    .ledger-list {
+      border-top: 2px solid var(--carbon);
+      min-width: 0;
+    }
+
     .ledger-row {
       display: grid;
-      grid-template-columns: 42px minmax(0, 1fr) auto;
-      gap: 20px;
-      padding: 28px 0;
-      border-bottom: 1px solid var(--rule);
+      grid-template-columns: 44px minmax(0, 1fr) auto;
+      gap: 18px;
+      padding: 24px 14px 24px 12px;
+      border-bottom: 1px solid var(--line);
       align-items: start;
+      transition: background 0.16s ease, box-shadow 0.16s ease;
     }
+
+    .ledger-row:hover {
+      background: var(--ice-soft);
+    }
+
+    .ledger-row.is-selected {
+      background: rgba(2, 132, 199, 0.045);
+      box-shadow: inset 3px 0 0 var(--cerulean);
+    }
+
     .ledger-num {
-      font-family: var(--font-serif);
-      font-size: 20px;
-      font-style: italic;
-      color: var(--bronze);
-      line-height: 1.15;
+      width: 34px;
+      height: 34px;
+      border-radius: var(--radius-xs);
+      background: var(--ice);
+      color: var(--ink-secondary);
+      font-family: var(--font-display);
+      font-size: 13px;
+      font-weight: 700;
+      display: grid;
+      place-items: center;
+      font-variant-numeric: tabular-nums;
+      transition: background 0.16s ease, color 0.16s ease;
     }
+
+    .ledger-row.is-selected .ledger-num {
+      background: var(--cerulean);
+      color: #FFFFFF;
+    }
+
+    .ledger-body {
+      min-width: 0;
+    }
+
     .ledger-name {
-      font-family: var(--font-serif);
-      font-size: 26px;
-      font-weight: 600;
-      line-height: 1.12;
-      color: var(--espresso);
-      margin-bottom: 7px;
+      font-family: var(--font-display);
+      font-size: 20px;
+      font-weight: 700;
+      line-height: 1.2;
+      letter-spacing: -0.015em;
+      color: var(--carbon);
+      margin-bottom: 6px;
     }
-    .ledger-scope { font-size: 14px; color: var(--ink-secondary); line-height: 1.55; max-width: 480px; }
+
+    .ledger-scope {
+      font-size: 14px;
+      color: var(--ink-secondary);
+      line-height: 1.55;
+      max-width: 480px;
+    }
+
+    .ledger-meta {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 8px;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--ink-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
     .ledger-side {
       display: flex;
       flex-direction: column;
       align-items: flex-end;
-      gap: 12px;
+      gap: 10px;
       flex-shrink: 0;
     }
+
     .ledger-price {
-      font-family: var(--font-serif);
-      font-size: 24px;
-      font-weight: 600;
-      color: var(--espresso);
+      font-family: var(--font-display);
+      font-size: 19px;
+      font-weight: 700;
+      color: var(--carbon);
       font-variant-numeric: tabular-nums;
       white-space: nowrap;
-      line-height: 1.1;
-    }
-    .ledger-toggle {
-      padding: 7px 14px;
-      border-radius: var(--radius);
-      border: 1px solid var(--rule-strong);
-      font-size: 11.5px;
-      font-weight: 600;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--espresso);
-      background: transparent;
-      white-space: nowrap;
-      transition: 0.16s ease;
-    }
-    .ledger-toggle:hover { border-color: var(--espresso); background: var(--sand); }
-    .ledger-toggle.active {
-      background: var(--espresso);
-      border-color: var(--espresso);
-      color: var(--paper);
+      line-height: 1.2;
     }
 
-    /* Warm Sandstone Interactive Configurator */
-    .config-layout {
-      display: grid;
-      grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.85fr);
-      gap: 44px;
-      align-items: start;
-      margin-top: 40px;
-    }
-    .config-groups { display: flex; flex-direction: column; gap: 32px; }
-    .cfg-group-head {
-      display: flex;
-      align-items: baseline;
-      gap: 12px;
-      padding-bottom: 10px;
-      margin-bottom: 14px;
-      border-bottom: 1px solid var(--rule);
-    }
-    .cfg-roman {
-      font-family: var(--font-serif);
-      font-size: 20px;
-      font-style: italic;
-      color: var(--bronze);
-    }
-    .cfg-label {
+    .ledger-toggle {
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--line-strong);
       font-size: 12px;
       font-weight: 600;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--espresso);
+      color: var(--carbon);
+      background: var(--white);
+      white-space: nowrap;
+      transition: background 0.16s ease, border-color 0.16s ease, color 0.16s ease;
     }
-    .opt-grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
-    .opt-grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+
+    .ledger-toggle:hover {
+      border-color: var(--cerulean);
+      color: var(--cerulean);
+      background: var(--cerulean-soft);
+    }
+
+    .ledger-toggle.active {
+      background: var(--cerulean);
+      border-color: var(--cerulean);
+      color: #FFFFFF;
+    }
+
+    /* Cool Ice-Silver Interactive Configurator */
+    .config-head {
+      max-width: 680px;
+    }
+
+    .config-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.26fr) minmax(0, 0.84fr);
+      gap: 36px;
+      align-items: start;
+      margin-top: 38px;
+    }
+
+    .config-groups {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      min-width: 0;
+    }
+
+    .cfg-panel {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 24px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .cfg-group-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .cfg-head-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .cfg-step {
+      display: inline-grid;
+      place-items: center;
+      width: 26px;
+      height: 26px;
+      border-radius: var(--radius-xs);
+      background: var(--ice);
+      color: var(--cerulean);
+      font-family: var(--font-display);
+      font-size: 12px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      flex-shrink: 0;
+    }
+
+    .cfg-label {
+      font-family: var(--font-display);
+      font-size: 15.5px;
+      font-weight: 700;
+      color: var(--carbon);
+    }
+
+    .cfg-hint {
+      font-size: 12px;
+      color: var(--ink-muted);
+      white-space: nowrap;
+    }
+
+    .opt-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .opt-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
     .opt-card {
       position: relative;
       text-align: left;
-      padding: 16px 18px;
-      border-radius: var(--radius);
-      background: var(--paper);
-      border: 1px solid var(--rule);
-      transition: 0.16s ease;
+      padding: 15px 16px;
+      border-radius: var(--radius-sm);
+      background: var(--ice-soft);
+      border: 1px solid var(--line);
+      transition: background 0.16s ease, border-color 0.16s ease, color 0.16s ease, box-shadow 0.16s ease;
       min-width: 0;
     }
-    .opt-card:hover { border-color: var(--espresso); }
-    .opt-card.active {
-      background: var(--espresso);
-      border-color: var(--espresso);
-      color: var(--paper);
+
+    .opt-card:hover {
+      border-color: var(--cerulean);
+      background: var(--white);
     }
+
+    .opt-card.active {
+      background: var(--carbon);
+      border-color: var(--carbon);
+      color: #FFFFFF;
+      box-shadow: 0 8px 20px rgba(17, 22, 29, 0.16);
+    }
+
     .opt-title {
       display: block;
+      font-family: var(--font-display);
       font-size: 14px;
       font-weight: 600;
       line-height: 1.3;
-      padding-right: 20px;
+      padding-right: 24px;
     }
+
     .opt-sub {
       display: block;
       font-size: 12px;
@@ -418,228 +897,382 @@
       margin-top: 4px;
       font-variant-numeric: tabular-nums;
     }
-    .opt-card.active .opt-sub { color: rgba(250, 248, 244, 0.72); }
+
+    .opt-card.active .opt-sub {
+      color: #93C5FD;
+    }
+
     .opt-check {
       position: absolute;
-      top: 15px;
-      right: 14px;
-      width: 16px;
-      height: 16px;
-      border: 1px solid var(--rule-strong);
-      border-radius: var(--radius);
+      top: 14px;
+      right: 13px;
+      width: 18px;
+      height: 18px;
+      border-radius: 5px;
+      border: 1px solid var(--line-strong);
+      background: var(--white);
       display: grid;
       place-items: center;
-      font-size: 10px;
+      font-size: 11px;
+      font-weight: 700;
       color: transparent;
+      transition: background 0.16s ease, border-color 0.16s ease, color 0.16s ease;
     }
+
     .opt-card.active .opt-check {
-      background: var(--bronze);
-      border-color: var(--bronze);
+      background: var(--cerulean);
+      border-color: var(--cerulean);
       color: #FFFFFF;
     }
 
-    /* Specification Estimate Sheet */
+    /* Crisp White Estimate Card */
     .spec-sheet {
-      background: var(--paper);
-      border: 1px solid var(--espresso);
-      padding: 36px 32px;
+      background: var(--white);
+      border: 1px solid #CBD5E1;
+      border-top: 3px solid var(--cerulean);
+      border-radius: var(--radius-md);
+      padding: 28px 26px;
+      box-shadow: var(--shadow-card);
       position: sticky;
-      top: 104px;
+      top: 100px;
+      min-width: 0;
     }
+
     .spec-top {
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 10px;
       padding-bottom: 14px;
-      margin-bottom: 20px;
-      border-bottom: 1px solid var(--rule);
+      margin-bottom: 18px;
+      border-bottom: 1px solid var(--line);
     }
+
     .spec-k {
-      font-size: 11px;
+      font-size: 11.5px;
       font-weight: 600;
-      letter-spacing: 0.14em;
+      letter-spacing: 0.08em;
       text-transform: uppercase;
-      color: var(--bronze);
-    }
-    .spec-no {
-      font-family: var(--font-serif);
-      font-style: italic;
-      font-size: 16px;
       color: var(--ink-muted);
     }
-    .estimate-price {
-      font-family: var(--font-serif);
-      font-size: clamp(29px, 2.8vw, 39px);
+
+    .spec-count {
+      font-size: 12px;
       font-weight: 600;
-      letter-spacing: -0.02em;
-      color: var(--espresso);
+      color: var(--cerulean);
+      background: var(--cerulean-soft);
+      padding: 3px 10px;
+      border-radius: 999px;
       font-variant-numeric: tabular-nums;
       white-space: nowrap;
-      line-height: 1.1;
-      margin-bottom: 6px;
     }
-    .estimate-days { font-size: 13.5px; color: var(--ink-secondary); margin-bottom: 22px; }
+
+    .estimate-price {
+      font-family: var(--font-display);
+      font-size: clamp(28px, 2.7vw, 36px);
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      color: var(--carbon);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      line-height: 1.12;
+      margin-bottom: 8px;
+    }
+
+    .estimate-days {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ink-secondary);
+      background: var(--ice);
+      padding: 5px 11px;
+      border-radius: var(--radius-xs);
+      margin-bottom: 20px;
+      font-variant-numeric: tabular-nums;
+    }
+
     .spec-rows {
-      border-top: 1px solid var(--rule);
-      border-bottom: 1px solid var(--rule);
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
       padding: 16px 0;
       margin-bottom: 22px;
       display: flex;
       flex-direction: column;
-      gap: 11px;
+      gap: 12px;
     }
-    .spec-row { display: flex; justify-content: space-between; gap: 16px; font-size: 13.5px; }
-    .spec-row span { color: var(--ink-muted); flex-shrink: 0; }
-    .spec-row strong { font-weight: 600; color: var(--espresso); text-align: right; }
-    .spec-actions { display: flex; flex-direction: column; gap: 10px; }
-    .spec-actions .btn { width: 100%; }
-    .spec-note { font-size: 12.5px; color: var(--ink-muted); line-height: 1.5; margin-top: 14px; text-align: center; }
 
-    /* 2-Photo Gallery */
-    .editorial-head {
+    .spec-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 16px;
+      font-size: 13.5px;
+    }
+
+    .spec-row span {
+      color: var(--ink-muted);
+      flex-shrink: 0;
+    }
+
+    .spec-row strong {
+      font-weight: 600;
+      color: var(--carbon);
+      text-align: right;
+      min-width: 0;
+      overflow-wrap: anywhere;
+    }
+
+    .spec-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .spec-actions .btn {
+      width: 100%;
+    }
+
+    .spec-note {
+      font-size: 12.5px;
+      color: var(--ink-muted);
+      line-height: 1.5;
+      margin-top: 14px;
+      text-align: center;
+    }
+
+    /* Gallery & 4 Detailing Standards */
+    .section-head-split {
       display: grid;
       grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
       gap: 36px;
       align-items: end;
-      margin-bottom: 42px;
+      margin-bottom: 40px;
     }
+
     .gallery-grid {
       display: grid;
-      grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
-      gap: 28px;
-      margin-bottom: 52px;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px;
+      margin-bottom: 44px;
     }
-    .gallery-item { margin: 0; }
+
+    .gallery-item {
+      margin: 0;
+      min-width: 0;
+    }
+
     .gallery-frame {
+      border-radius: var(--radius-md);
       overflow: hidden;
-      background: var(--sand);
-      border: 1px solid var(--rule);
+      background: var(--ice);
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow-sm);
     }
-    .gallery-frame img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+
+    .gallery-frame img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+    }
+
     .gallery-caption {
       display: flex;
       justify-content: space-between;
       align-items: baseline;
       gap: 12px;
-      padding: 12px 0 0;
-      border-top: 1px solid var(--rule);
-      margin-top: 12px;
+      padding: 13px 2px 0;
     }
+
     .gallery-caption strong {
-      font-family: var(--font-serif);
-      font-size: 20px;
-      font-weight: 600;
-      color: var(--espresso);
+      font-family: var(--font-display);
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--carbon);
     }
+
     .gallery-caption span {
       font-size: 11.5px;
       font-weight: 600;
-      letter-spacing: 0.1em;
+      letter-spacing: 0.08em;
       text-transform: uppercase;
-      color: var(--bronze);
+      color: var(--cerulean);
       white-space: nowrap;
     }
 
-    /* Roman Numeral Standards */
     .standards-grid {
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 24px;
-      border-top: 2px solid var(--espresso);
-      padding-top: 28px;
+      gap: 18px;
     }
+
+    .standard-item {
+      background: var(--ice-soft);
+      border: 1px solid var(--line);
+      border-top: 2px solid var(--carbon);
+      border-radius: var(--radius-sm);
+      padding: 22px 20px;
+      min-width: 0;
+      transition: border-top-color 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .standard-item:hover {
+      border-top-color: var(--cerulean);
+      box-shadow: var(--shadow-sm);
+    }
+
     .standard-num {
-      font-family: var(--font-serif);
-      font-size: 22px;
-      font-style: italic;
-      color: var(--bronze);
+      font-family: var(--font-display);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--cerulean);
+      letter-spacing: 0.04em;
       display: block;
       margin-bottom: 10px;
+      font-variant-numeric: tabular-nums;
     }
+
     .standard-item h3 {
-      font-family: var(--font-serif);
-      font-size: 22px;
-      font-weight: 600;
-      color: var(--espresso);
-      line-height: 1.2;
+      font-family: var(--font-display);
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--carbon);
+      line-height: 1.28;
       margin-bottom: 8px;
     }
-    .standard-item p { font-size: 14px; color: var(--ink-secondary); line-height: 1.58; }
+
+    .standard-item p {
+      font-size: 13.5px;
+      color: var(--ink-secondary);
+      line-height: 1.56;
+    }
 
     /* Contacts */
     .contacts-grid {
       display: grid;
-      grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
-      gap: 32px;
+      grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+      gap: 28px;
       align-items: stretch;
-      margin-top: 38px;
+      margin-top: 36px;
     }
-    .contact-ledger { border-top: 2px solid var(--espresso); min-width: 0; }
+
+    .contact-card {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 8px 28px;
+      box-shadow: var(--shadow-sm);
+      min-width: 0;
+    }
+
     .contact-row {
       display: grid;
-      grid-template-columns: 130px minmax(0, 1fr);
+      grid-template-columns: 128px minmax(0, 1fr);
       gap: 20px;
-      padding: 24px 0;
-      border-bottom: 1px solid var(--rule);
+      padding: 22px 0;
+      border-bottom: 1px solid var(--line);
       align-items: start;
     }
+
+    .contact-row:last-child {
+      border-bottom: none;
+    }
+
     .contact-k {
       font-size: 11.5px;
       font-weight: 600;
-      letter-spacing: 0.12em;
+      letter-spacing: 0.08em;
       text-transform: uppercase;
-      color: var(--bronze);
-      padding-top: 4px;
+      color: var(--cerulean);
+      padding-top: 3px;
     }
+
     .contact-v {
       min-width: 0;
+      font-family: var(--font-display);
       font-size: 16.5px;
-      font-weight: 500;
-      color: var(--espresso);
-      line-height: 1.45;
+      font-weight: 600;
+      color: var(--carbon);
+      line-height: 1.4;
       overflow-wrap: anywhere;
     }
-    .contact-sub { font-size: 13.5px; color: var(--ink-secondary); margin-top: 4px; }
+
+    .contact-v a:hover {
+      color: var(--cerulean);
+    }
+
+    .contact-sub {
+      font-family: var(--font-body);
+      font-size: 13.5px;
+      font-weight: 400;
+      color: var(--ink-secondary);
+      margin-top: 3px;
+    }
+
     .location-plate {
-      background: var(--paper);
-      border: 1px solid var(--rule-strong);
-      padding: 36px;
+      background: radial-gradient(120% 100% at 100% 0%, rgba(2, 132, 199, 0.24) 0%, rgba(17, 22, 29, 0) 60%), var(--carbon);
+      color: #FFFFFF;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: var(--radius-md);
+      padding: 34px 32px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 24px;
+      gap: 26px;
+      box-shadow: var(--shadow-md);
       min-width: 0;
     }
+
     .plate-k {
-      font-size: 11px;
+      font-size: 11.5px;
       font-weight: 600;
-      letter-spacing: 0.14em;
+      letter-spacing: 0.09em;
       text-transform: uppercase;
-      color: var(--bronze);
+      color: #38BDF8;
       margin-bottom: 10px;
     }
+
     .location-plate h3 {
-      font-family: var(--font-serif);
-      font-size: 32px;
-      font-weight: 600;
-      line-height: 1.1;
-      color: var(--espresso);
+      font-family: var(--font-display);
+      font-size: 28px;
+      font-weight: 700;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      color: #FFFFFF;
       margin-bottom: 12px;
     }
-    .location-plate p { font-size: 14.5px; color: var(--ink-secondary); line-height: 1.6; }
-    .plate-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+
+    .location-plate p {
+      font-size: 14.5px;
+      color: rgba(255, 255, 255, 0.78);
+      line-height: 1.6;
+    }
+
+    .plate-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
 
     /* Footer */
     .footer {
-      background: var(--paper);
-      border-top: 1px solid var(--rule);
-      padding: 30px 0;
-      font-size: 12.5px;
+      background: var(--white);
+      border-top: 1px solid var(--line);
+      padding: 28px 0;
+      font-size: 13px;
       color: var(--ink-muted);
     }
-    .footer-inner { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
 
-    /* Mobile Bar & Toast */
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    /* Frosted Sticky Mobile Bottom Bar */
     .mobile-bar {
       display: none;
       position: fixed;
@@ -650,80 +1283,231 @@
       max-width: 100vw;
       box-sizing: border-box;
       z-index: 60;
-      background: rgba(250, 248, 244, 0.94);
+      background: rgba(255, 255, 255, 0.92);
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
-      border-top: 1px solid var(--rule);
+      border-top: 1px solid var(--line);
+      box-shadow: 0 -8px 24px rgba(17, 22, 29, 0.08);
       padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
       grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.05fr);
       gap: 8px;
     }
-    .mobile-bar .btn { padding: 11px 6px; font-size: 12px; letter-spacing: 0.04em; min-width: 0; }
+
+    .mobile-bar .btn {
+      padding: 11px 6px;
+      font-size: 12.5px;
+      min-width: 0;
+    }
+
+    /* Toast */
     .toast {
       position: fixed;
       bottom: 28px;
       left: 50%;
       transform: translateX(-50%) translateY(14px);
-      background: var(--espresso);
-      color: var(--paper);
-      padding: 12px 22px;
-      border-radius: var(--radius);
+      background: var(--carbon);
+      color: #FFFFFF;
+      padding: 11px 20px;
+      border-radius: 999px;
+      border: 1px solid rgba(56, 189, 248, 0.35);
       font-size: 13px;
       font-weight: 500;
-      box-shadow: 0 14px 32px rgba(30, 27, 24, 0.28);
+      box-shadow: 0 14px 32px rgba(17, 22, 29, 0.28);
       opacity: 0;
       visibility: hidden;
       pointer-events: none;
-      transition: 0.2s ease;
+      transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s ease;
       z-index: 90;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      white-space: nowrap;
     }
-    .toast.show { opacity: 1; visibility: visible; transform: translateX(-50%) translateY(0); }
+
+    .toast::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #38BDF8;
+      flex-shrink: 0;
+    }
+
+    .toast.show {
+      opacity: 1;
+      visibility: visible;
+      transform: translateX(-50%) translateY(0);
+    }
 
     @media (max-width: 1040px) {
       .nav { display: none; }
-      .hero-masthead, .editorial-head, .ledger-split, .config-layout, .gallery-grid, .contacts-grid {
+      .hero-masthead,
+      .section-head-split,
+      .ledger-split,
+      .config-layout,
+      .gallery-grid,
+      .contacts-grid {
         grid-template-columns: 1fr;
         gap: 28px;
       }
-      .hero-side { border-left: none; padding-left: 0; border-top: 1px solid var(--rule); padding-top: 20px; }
-      .ledger-sticky, .spec-sheet { position: static; }
-      .standards-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .ledger-sticky,
+      .spec-sheet {
+        position: static;
+      }
+      .standards-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
     }
+
     @media (max-width: 767px) {
-      body { padding-bottom: 74px; }
-      .container { padding: 0 18px; }
-      .demo-strip-inner { justify-content: space-between; text-align: left; font-size: 11.5px; padding-right: 18px; }
-      .demo-dismiss { position: static; transform: none; flex-shrink: 0; }
-      .header-inner { height: 64px; gap: 10px; }
-      .header-phone, .brand-sub { display: none; }
-      .brand-name { font-size: 24px; }
-      .hero { padding: 26px 0 48px; }
-      .masthead-meta { flex-direction: column; align-items: flex-start; gap: 4px; margin-bottom: 22px; }
-      .hero-actions .btn { width: 100%; }
-      .panorama-frame { aspect-ratio: 16 / 10; }
-      .panorama-caption { grid-template-columns: 1fr; gap: 12px; }
-      .section { padding: 58px 0; }
-      .ledger-row { grid-template-columns: 1fr; gap: 12px; padding: 22px 0; }
-      .ledger-num { display: none; }
-      .ledger-name { font-size: 23px; }
-      .ledger-side { flex-direction: row; justify-content: space-between; align-items: center; width: 100%; }
-      .opt-grid-3, .opt-grid-2 { grid-template-columns: 1fr; }
-      .spec-sheet { padding: 24px 20px; }
-      .estimate-price { font-size: clamp(26px, 7.2vw, 34px); }
-      .gallery-caption { flex-direction: column; gap: 2px; }
-      .standards-grid { grid-template-columns: 1fr; gap: 20px; }
-      .contact-row { grid-template-columns: 1fr; gap: 6px; padding: 18px 0; }
-      .location-plate { padding: 24px 20px; }
-      .plate-actions .btn { width: 100%; }
-      .mobile-bar { display: grid; }
-      .toast { bottom: 84px; max-width: calc(100vw - 32px); text-align: center; }
+      body { padding-bottom: 76px; }
+      .container { padding: 0 16px; }
+      .demo-strip-inner {
+        justify-content: space-between;
+        text-align: left;
+        font-size: 11.5px;
+        gap: 10px;
+      }
+      .demo-strip-text {
+        justify-content: flex-start;
+      }
+      .demo-dismiss {
+        position: static;
+        transform: none;
+        flex-shrink: 0;
+      }
+      .header-inner {
+        height: 64px;
+        gap: 10px;
+      }
+      .brand {
+        gap: 9px;
+      }
+      .brand-badge {
+        width: 34px;
+        height: 34px;
+        font-size: 12.5px;
+        border-radius: 8px;
+      }
+      .brand-name {
+        font-size: 16px;
+      }
+      .brand-sub,
+      .header-phone {
+        display: none;
+      }
+      .cta-desktop { display: none; }
+      .cta-mobile { display: inline; }
+      .header-right .btn-sm {
+        padding: 9px 14px;
+        font-size: 12.5px;
+      }
+      .hero {
+        padding: 22px 0 48px;
+      }
+      .masthead-bar {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+        margin-bottom: 22px;
+      }
+      .hero-masthead {
+        gap: 22px;
+        margin-bottom: 24px;
+      }
+      .hero-side-card {
+        padding: 20px 18px;
+      }
+      .hero-actions {
+        grid-template-columns: 1fr;
+      }
+      .panorama-frame {
+        aspect-ratio: 16 / 10;
+        border-radius: var(--radius-md);
+      }
+      .panorama-caption {
+        grid-template-columns: 1fr;
+        gap: 14px;
+      }
+      .section {
+        padding: 58px 0;
+      }
+      .ledger-row {
+        grid-template-columns: 1fr;
+        gap: 12px;
+        padding: 20px 12px;
+      }
+      .ledger-num {
+        display: none;
+      }
+      .ledger-name {
+        font-size: 18px;
+      }
+      .ledger-side {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+        width: 100%;
+      }
+      .cfg-panel {
+        padding: 18px 16px;
+      }
+      .cfg-group-head {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 4px;
+      }
+      .opt-grid-3,
+      .opt-grid-2 {
+        grid-template-columns: 1fr;
+      }
+      .spec-sheet {
+        padding: 22px 18px;
+      }
+      .estimate-price {
+        font-size: clamp(24px, 7.2vw, 32px);
+      }
+      .gallery-caption {
+        flex-direction: column;
+        gap: 2px;
+      }
+      .standards-grid {
+        grid-template-columns: 1fr;
+        gap: 14px;
+      }
+      .contact-card {
+        padding: 4px 20px;
+      }
+      .contact-row {
+        grid-template-columns: 1fr;
+        gap: 5px;
+        padding: 18px 0;
+      }
+      .location-plate {
+        padding: 24px 20px;
+      }
+      .plate-actions .btn {
+        width: 100%;
+      }
+      .mobile-bar {
+        display: grid;
+      }
+      .toast {
+        bottom: 84px;
+        max-width: calc(100vw - 28px);
+        white-space: normal;
+        text-align: center;
+      }
     }
   </style>
 </head>
 <body>
   <div class="demo-strip" id="demoStrip">
     <div class="container demo-strip-inner">
-      <span>Демо-концепт сайта для <strong>«Детейл гараж»</strong> (Подольск) · Запуск под ключ за 2 дня</span>
+      <span class="demo-strip-text">
+        <span class="demo-dot" aria-hidden="true"></span>
+        <span>Демо-концепт сайта для <strong>«Детейл гараж»</strong> (Подольск) · Запуск под ключ за 2 дня</span>
+      </span>
       <button type="button" class="demo-dismiss" id="closeDemo">Скрыть</button>
     </div>
   </div>
@@ -731,18 +1515,24 @@
   <header class="header">
     <div class="container header-inner">
       <a href="#top" class="brand">
-        <span class="brand-name">Детейл гараж</span>
-        <span class="brand-sub">Подольск</span>
+        <span class="brand-badge" aria-hidden="true">ДГ</span>
+        <span class="brand-text">
+          <span class="brand-name">Детейл гараж</span>
+          <span class="brand-sub">Подольск</span>
+        </span>
       </a>
       <nav class="nav" aria-label="Навигация">
-        <a href="#services">Прайс</a>
-        <a href="#calculator">Расчёт</a>
-        <a href="#approach">Подход</a>
+        <a href="#services">Услуги</a>
+        <a href="#calculator">Калькулятор</a>
+        <a href="#approach">Стандарты</a>
         <a href="#contacts">Контакты</a>
       </nav>
       <div class="header-right">
         <a href="tel:+79801223096" class="header-phone">+7 (980) 122-30-96</a>
-        <a href="#calculator" class="btn btn-dark btn-sm">Расчёт</a>
+        <a href="#calculator" class="btn btn-primary btn-sm">
+          <span class="cta-desktop">Записаться</span>
+          <span class="cta-mobile">Расчёт</span>
+        </a>
       </div>
     </div>
   </header>
@@ -750,21 +1540,37 @@
   <main id="top">
     <section class="hero">
       <div class="container">
-        <div class="masthead-meta">
-          <span>Детейлинг-мастерская · Подольск · ст.&nbsp;Силикатная</span>
-          <span><strong>5.0 ★</strong> · 40+ оценок · «Хорошее место»</span>
+        <div class="masthead-bar">
+          <span class="masthead-loc">Детейлинг-лаборатория · Подольск, Тепличная ул., вл.&nbsp;5 · р-н ст.&nbsp;Силикатная</span>
+          <span class="masthead-pill">
+            <span class="masthead-pill-dot" aria-hidden="true"></span>
+            5.0 ★ · «Хорошее место»
+          </span>
         </div>
 
         <div class="hero-masthead">
-          <h1>Полировка, керамика и&nbsp;химчистка <em>в&nbsp;Подольске</em></h1>
-          <div class="hero-side">
-            <div class="rating-inline">★ Рейтинг 5.0 на Яндекс Картах</div>
+          <div class="hero-title-wrap">
+            <span class="hero-eyebrow">Полировка · Керамика · Химчистка</span>
+            <h1>Кристальный блеск и&nbsp;защита кузова <span class="accent">в&nbsp;Подольске</span></h1>
             <p class="hero-lead">
-              Бережное восстановление блеска, удаление царапин, защита керамикой и&nbsp;химчистка салона с&nbsp;разбором и&nbsp;без — район станции Силикатная.
+              Бережное восстановление лака, удаление царапин, гидрофобная керамика и&nbsp;химчистка салона с&nbsp;разбором и&nbsp;без&nbsp;— район станции Силикатная.
             </p>
+          </div>
+
+          <div class="hero-side-card">
+            <div class="rating-row">
+              <div class="rating-score">
+                <span class="rating-star" aria-hidden="true">★</span>
+                <span>5.0</span>
+              </div>
+              <div class="rating-meta">
+                <strong>40+ оценок · «Хорошее место»</strong>
+                <span>Награда Яндекс Карт</span>
+              </div>
+            </div>
             <div class="hero-actions">
-              <a href="#calculator" class="btn btn-dark">Рассчитать</a>
-              <a href="https://wa.me/79801223096?text=Здравствуйте!%20Хочу%20рассчитать%20услуги%20в%20Детейл%20гараж." target="_blank" rel="noopener" class="btn btn-outline">WhatsApp</a>
+              <a href="#calculator" class="btn btn-primary">Рассчитать</a>
+              <a href="https://wa.me/79801223096?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D1%80%D0%B0%D1%81%D1%81%D1%87%D0%B8%D1%82%D0%B0%D1%82%D1%8C%20%D1%83%D1%81%D0%BB%D1%83%D0%B3%D0%B8%20%D0%B2%20%D0%94%D0%B5%D1%82%D0%B5%D0%B9%D0%BB%20%D0%B3%D0%B0%D1%80%D0%B0%D0%B6." target="_blank" rel="noopener" class="btn btn-outline">WhatsApp</a>
             </div>
           </div>
         </div>
@@ -774,97 +1580,118 @@
         </div>
         <div class="panorama-caption">
           <div>
-            <div class="cap-k">Адрес мастерской</div>
-            <div class="cap-v">Тепличная ул., вл.&nbsp;5 · район ст.&nbsp;Силикатная</div>
+            <div class="cap-k">Адрес студии</div>
+            <div class="cap-v">Тепличная ул., вл.&nbsp;5 · р-н ст.&nbsp;Силикатная</div>
           </div>
           <div>
             <div class="cap-k">Репутация</div>
-            <div class="cap-v">5.0 ★ · Награда «Хорошее место»</div>
+            <div class="cap-v">5.0 ★ · 40+ оценок · «Хорошее место»</div>
           </div>
           <div>
-            <div class="cap-k">Консультация</div>
-            <div class="cap-v">Расчёт по фото и модели в WhatsApp / Telegram</div>
+            <div class="cap-k">Быстрый расчёт</div>
+            <div class="cap-v">Оценка по фото и модели в WhatsApp / Telegram</div>
           </div>
         </div>
       </div>
     </section>
 
-    <section class="section section-paper" id="services">
+    <section class="section section-white" id="services">
       <div class="container">
         <div class="ledger-split">
           <div class="ledger-sticky">
-            <span class="chapter-label">Глава I</span>
-            <h2 class="editorial-title">Услуги и&nbsp;базовые <em>цены</em></h2>
-            <p class="editorial-desc">
-              Отметьте нужные позиции в&nbsp;прайсе справа — они мгновенно соберутся в&nbsp;смету в&nbsp;конфигураторе ниже.
+            <span class="section-kicker">01 · Прайс-лист</span>
+            <h2 class="section-title">Услуги и&nbsp;базовые цены</h2>
+            <p class="section-desc">
+              Отметьте нужные позиции справа&nbsp;— они сразу синхронизируются с&nbsp;калькулятором и&nbsp;итоговой сметой.
             </p>
-            <a href="#calculator" class="btn btn-outline btn-sm">Перейти к расчёту ↓</a>
+
+            <div class="ledger-summary-box">
+              <div class="lsb-top">
+                <span class="lsb-label">В расчёте сейчас</span>
+                <span class="lsb-badge" id="ledgerCount">1 услуга</span>
+              </div>
+              <div class="lsb-price" id="ledgerRange">12&nbsp;000 – 14&nbsp;500&nbsp;₽</div>
+              <div class="lsb-sub" id="ledgerSub">Седан / Хэтчбек · Стандарт</div>
+              <a href="#calculator" class="btn btn-carbon btn-sm lsb-btn">Перейти к калькулятору ↓</a>
+            </div>
+
             <p class="ledger-note">
               Цены указаны ориентировочно для демонстрационного концепта. Точную смету фиксируем до&nbsp;начала работ после осмотра или расчёта по&nbsp;фото.
             </p>
           </div>
 
           <div class="ledger-list" id="priceLedger">
-            <div class="ledger-row">
+            <div class="ledger-row is-selected" data-row="polish_light">
               <div class="ledger-num">01</div>
-              <div>
+              <div class="ledger-body">
                 <div class="ledger-name">Лёгкая / освежающая полировка</div>
                 <div class="ledger-scope">Возвращение глубины цвета и&nbsp;зеркального блеска без лишнего снятия лака</div>
+                <div class="ledger-meta">Срок: ~1 дн.</div>
               </div>
               <div class="ledger-side">
                 <span class="ledger-price">от 12&nbsp;000&nbsp;₽</span>
                 <button type="button" class="ledger-toggle active" data-service="polish_light">В расчёте ✓</button>
               </div>
             </div>
-            <div class="ledger-row">
+
+            <div class="ledger-row" data-row="polish_full">
               <div class="ledger-num">02</div>
-              <div>
+              <div class="ledger-body">
                 <div class="ledger-name">Восстановительная полировка кузова</div>
                 <div class="ledger-scope">Устранение паутинки, голограмм и&nbsp;мелких эксплуатационных царапин</div>
+                <div class="ledger-meta">Срок: 2–3 дн.</div>
               </div>
               <div class="ledger-side">
                 <span class="ledger-price">от 18&nbsp;000&nbsp;₽</span>
                 <button type="button" class="ledger-toggle" data-service="polish_full">Добавить</button>
               </div>
             </div>
-            <div class="ledger-row">
+
+            <div class="ledger-row" data-row="ceramic">
               <div class="ledger-num">03</div>
-              <div>
+              <div class="ledger-body">
                 <div class="ledger-name">Керамика и гидрофобные составы</div>
                 <div class="ledger-scope">Стойкая защита от&nbsp;реагентов, грязи и&nbsp;насыщенный влажный блеск</div>
+                <div class="ledger-meta">Срок: 2–3 дн.</div>
               </div>
               <div class="ledger-side">
                 <span class="ledger-price">от 20&nbsp;000&nbsp;₽</span>
                 <button type="button" class="ledger-toggle" data-service="ceramic">Добавить</button>
               </div>
             </div>
-            <div class="ledger-row">
+
+            <div class="ledger-row" data-row="interior">
               <div class="ledger-num">04</div>
-              <div>
+              <div class="ledger-body">
                 <div class="ledger-name">Комплексная химчистка салона</div>
                 <div class="ledger-scope">Деликатная чистка с&nbsp;разбором или без, обработка пластика и&nbsp;кожи</div>
+                <div class="ledger-meta">Срок: ~1 дн.</div>
               </div>
               <div class="ledger-side">
                 <span class="ledger-price">от 11&nbsp;000&nbsp;₽</span>
                 <button type="button" class="ledger-toggle" data-service="interior">Добавить</button>
               </div>
             </div>
-            <div class="ledger-row">
+
+            <div class="ledger-row" data-row="scratch">
               <div class="ledger-num">05</div>
-              <div>
+              <div class="ledger-body">
                 <div class="ledger-name">Локальное удаление царапин</div>
                 <div class="ledger-scope">Точечная полировка повреждённых элементов без перекраса</div>
+                <div class="ledger-meta">Срок: ~1 дн.</div>
               </div>
               <div class="ledger-side">
                 <span class="ledger-price">от 3&nbsp;500&nbsp;₽</span>
                 <button type="button" class="ledger-toggle" data-service="scratch">Добавить</button>
               </div>
             </div>
-            <div class="ledger-row">
+
+            <div class="ledger-row" data-row="antidogd">
               <div class="ledger-num">06</div>
-              <div>
+              <div class="ledger-body">
                 <div class="ledger-name">Покрытие «антидождь» на стёкла</div>
                 <div class="ledger-scope">Улучшает видимость в&nbsp;дождь и&nbsp;облегчает очистку льда зимой</div>
+                <div class="ledger-meta">Срок: ~1 дн.</div>
               </div>
               <div class="ledger-side">
                 <span class="ledger-price">от 3&nbsp;000&nbsp;₽</span>
@@ -876,18 +1703,25 @@
       </div>
     </section>
 
-    <section class="section section-sand" id="calculator">
+    <section class="section section-ice" id="calculator">
       <div class="container">
-        <span class="chapter-label">Глава II</span>
-        <h2 class="editorial-title">Предварительный <em>расчёт</em></h2>
-        <p class="editorial-desc">Выберите параметры автомобиля, услуги и&nbsp;состояние — затем отправьте готовую спецификацию в&nbsp;WhatsApp или Telegram.</p>
+        <div class="config-head">
+          <span class="section-kicker">02 · Конфигуратор</span>
+          <h2 class="section-title">Предварительный расчёт</h2>
+          <p class="section-desc">
+            Выберите класс автомобиля, нужные работы и&nbsp;состояние&nbsp;— затем отправьте готовую заявку в&nbsp;WhatsApp или Telegram.
+          </p>
+        </div>
 
         <div class="config-layout">
           <div class="config-groups">
-            <div>
+            <div class="cfg-panel">
               <div class="cfg-group-head">
-                <span class="cfg-roman">I.</span>
-                <span class="cfg-label">Класс автомобиля</span>
+                <span class="cfg-head-left">
+                  <span class="cfg-step">01</span>
+                  <span class="cfg-label">Класс автомобиля</span>
+                </span>
+                <span class="cfg-hint">Влияет на площадь работ</span>
               </div>
               <div class="opt-grid-3" id="group1">
                 <button type="button" class="opt-card active" data-mult="1" data-phone="79801223096" data-label="Седан / Хэтчбек">
@@ -908,10 +1742,13 @@
               </div>
             </div>
 
-            <div>
+            <div class="cfg-panel">
               <div class="cfg-group-head">
-                <span class="cfg-roman">II.</span>
-                <span class="cfg-label">Нужные работы (можно несколько)</span>
+                <span class="cfg-head-left">
+                  <span class="cfg-step">02</span>
+                  <span class="cfg-label">Нужные работы</span>
+                </span>
+                <span class="cfg-hint">Можно выбрать несколько</span>
               </div>
               <div class="opt-grid-2" id="serviceGroup">
                 <button type="button" class="opt-card active" data-id="polish_light" data-price="12000" data-days="1" data-label="Лёгкая полировка">
@@ -947,10 +1784,13 @@
               </div>
             </div>
 
-            <div>
+            <div class="cfg-panel">
               <div class="cfg-group-head">
-                <span class="cfg-roman">III.</span>
-                <span class="cfg-label">Состояние ЛКП / салона</span>
+                <span class="cfg-head-left">
+                  <span class="cfg-step">03</span>
+                  <span class="cfg-label">Состояние ЛКП / салона</span>
+                </span>
+                <span class="cfg-hint">Определяет глубину подготовки</span>
               </div>
               <div class="opt-grid-3" id="group3">
                 <button type="button" class="opt-card active" data-mult="1" data-label="Стандарт">
@@ -972,68 +1812,83 @@
             </div>
           </div>
 
-          <aside class="spec-sheet">
+          <aside class="spec-sheet" aria-live="polite">
             <div class="spec-top">
               <span class="spec-k">Ориентир бюджета</span>
-              <span class="spec-no">Детейл гараж</span>
+              <span class="spec-count" id="specCount">1 услуга</span>
             </div>
             <div class="estimate-price" id="estimateRange">12&nbsp;000 – 14&nbsp;500&nbsp;₽</div>
             <div class="estimate-days" id="estimateDays">Примерный срок: 1 дн.</div>
+
             <div class="spec-rows">
               <div class="spec-row"><span>Автомобиль</span><strong id="sum1">Седан / Хэтчбек</strong></div>
               <div class="spec-row"><span>Выбрано</span><strong id="sumServices">Лёгкая полировка</strong></div>
               <div class="spec-row"><span>Состояние</span><strong id="sum3">Стандарт</strong></div>
             </div>
+
             <div class="spec-actions">
-              <a href="#" id="sendWaBtn" target="_blank" rel="noopener" class="btn btn-wa">Отправить расчёт в WhatsApp</a>
-              <a href="https://t.me/+79801223096" id="sendTgBtn" target="_blank" rel="noopener" class="btn btn-dark">Написать в Telegram</a>
+              <a href="https://wa.me/79801223096" id="sendWaBtn" target="_blank" rel="noopener" class="btn btn-wa">Отправить расчёт в WhatsApp</a>
+              <a href="https://t.me/+79801223096" id="sendTgBtn" target="_blank" rel="noopener" class="btn btn-carbon">Написать в Telegram</a>
               <button type="button" id="copyBtn" class="btn btn-outline">Скопировать смету</button>
             </div>
-            <p class="spec-note">Уточните детали в&nbsp;чате — назовём точную стоимость и&nbsp;ближайшие свободные даты.</p>
+
+            <p class="spec-note">Уточните детали в&nbsp;чате&nbsp;— назовём точную стоимость и&nbsp;ближайшие свободные даты.</p>
           </aside>
         </div>
       </div>
     </section>
 
-    <section class="section section-paper" id="approach">
+    <section class="section section-white" id="approach">
       <div class="container">
-        <div class="editorial-head">
+        <div class="section-head-split">
           <div>
-            <span class="chapter-label">Глава III</span>
-            <h2 class="editorial-title">Аккуратная работа и&nbsp;<em>честный результат</em></h2>
+            <span class="section-kicker">03 · Подход и качество</span>
+            <h2 class="section-title">Аккуратная работа и&nbsp;честный результат</h2>
           </div>
-          <p class="editorial-desc">Фокус на&nbsp;качестве подготовки поверхности и&nbsp;стойкости покрытий — без спешки и&nbsp;лишних навязываний.</p>
+          <p class="section-desc">
+            Фокус на&nbsp;качестве подготовки поверхности и&nbsp;стойкости покрытий&nbsp;— без спешки и&nbsp;лишних навязываний.
+          </p>
         </div>
 
         <div class="gallery-grid">
           <figure class="gallery-item">
-            <div class="gallery-frame"><img src="./assets/work.jpg" alt="Проверка лака под светом в Детейл гараж" /></div>
-            <figcaption class="gallery-caption"><strong>Инспекция поверхности</strong><span>Контроль света</span></figcaption>
+            <div class="gallery-frame">
+              <img src="./assets/work.jpg" alt="Проверка лака под светом в Детейл гараж" />
+            </div>
+            <figcaption class="gallery-caption">
+              <strong>Инспекция поверхности</strong>
+              <span>Контроль света</span>
+            </figcaption>
           </figure>
           <figure class="gallery-item">
-            <div class="gallery-frame"><img src="./assets/detail.jpg" alt="Зеркальный блеск после полировки" /></div>
-            <figcaption class="gallery-caption"><strong>Финишный результат</strong><span>После полировки</span></figcaption>
+            <div class="gallery-frame">
+              <img src="./assets/detail.jpg" alt="Зеркальный блеск после полировки" />
+            </div>
+            <figcaption class="gallery-caption">
+              <strong>Финишный результат</strong>
+              <span>После полировки</span>
+            </figcaption>
           </figure>
         </div>
 
         <div class="standards-grid">
           <div class="standard-item">
-            <span class="standard-num">I.</span>
+            <span class="standard-num">01</span>
             <h3>5.0 и&nbsp;награда «Хорошее место»</h3>
             <p>Десятки живых отзывов клиентов из&nbsp;Подольска и&nbsp;района Силикатной.</p>
           </div>
           <div class="standard-item">
-            <span class="standard-num">II.</span>
+            <span class="standard-num">02</span>
             <h3>Подбор паст под ваш лак</h3>
             <p>Работаем аккуратно с&nbsp;мягким и&nbsp;твёрдым ЛКП, сохраняя ресурс покрытия.</p>
           </div>
           <div class="standard-item">
-            <span class="standard-num">III.</span>
+            <span class="standard-num">03</span>
             <h3>Цена согласуется заранее</h3>
-            <p>Обсуждаем фронт работ по&nbsp;фото или при осмотре — без скрытых доплат.</p>
+            <p>Обсуждаем фронт работ по&nbsp;фото или при осмотре&nbsp;— без скрытых доплат.</p>
           </div>
           <div class="standard-item">
-            <span class="standard-num">IV.</span>
+            <span class="standard-num">04</span>
             <h3>Удобный заезд на&nbsp;Тепличной</h3>
             <p>Тепличная ул., вл.&nbsp;5 рядом со&nbsp;станцией Силикатная.</p>
           </div>
@@ -1041,25 +1896,34 @@
       </div>
     </section>
 
-    <section class="section section-sand" id="contacts">
+    <section class="section section-ice" id="contacts">
       <div class="container">
-        <span class="chapter-label">Глава IV</span>
-        <h2 class="editorial-title">Запись и&nbsp;<em>консультация</em></h2>
-        <p class="editorial-desc">Свяжитесь удобным способом — ответим на&nbsp;вопросы и&nbsp;согласуем время визита.</p>
+        <span class="section-kicker">04 · Контакты</span>
+        <h2 class="section-title">Запись и&nbsp;консультация</h2>
+        <p class="section-desc">Свяжитесь удобным способом&nbsp;— ответим на&nbsp;вопросы и&nbsp;согласуем время визита.</p>
 
         <div class="contacts-grid">
-          <div class="contact-ledger">
+          <div class="contact-card">
             <div class="contact-row">
               <div class="contact-k">Адрес</div>
-              <div class="contact-v">г. Подольск, Тепличная ул., вл.&nbsp;5<div class="contact-sub">Район станции Силикатная</div></div>
+              <div class="contact-v">
+                г.&nbsp;Подольск, Тепличная ул., вл.&nbsp;5
+                <div class="contact-sub">Район станции Силикатная</div>
+              </div>
             </div>
             <div class="contact-row">
               <div class="contact-k">Телефон</div>
-              <div class="contact-v tabular"><a href="tel:+79801223096">+7 (980) 122-30-96</a><div class="contact-sub">WhatsApp / Telegram</div></div>
+              <div class="contact-v tabular">
+                <a href="tel:+79801223096">+7 (980) 122-30-96</a>
+                <div class="contact-sub">WhatsApp / Telegram</div>
+              </div>
             </div>
             <div class="contact-row">
               <div class="contact-k">График</div>
-              <div class="contact-v">По предварительной записи<div class="contact-sub">Уточняйте свободные окна по телефону</div></div>
+              <div class="contact-v">
+                По предварительной записи
+                <div class="contact-sub">Уточняйте свободные окна по телефону</div>
+              </div>
             </div>
           </div>
 
@@ -1070,8 +1934,8 @@
               <p>На рабочем сайте здесь размещается интерактивная карта с&nbsp;маршрутом и&nbsp;живыми отзывами с&nbsp;Яндекс Карт.</p>
             </div>
             <div class="plate-actions">
-              <a href="https://yandex.ru/maps/?text=%D0%9F%D0%BE%D0%B4%D0%BE%D0%BB%D1%8C%D1%81%D0%BA%20%D0%A2%D0%B5%D0%BF%D0%BB%D0%B8%D1%87%D0%BD%D0%B0%D1%8F%205%20%D0%94%D0%B5%D1%82%D0%B5%D0%B9%D0%BB%20%D0%B3%D0%B0%D1%80%D0%B0%D0%B6" target="_blank" rel="noopener" class="btn btn-dark">Открыть на Картах</a>
-              <button type="button" id="copyAddrBtn" class="btn btn-outline">Скопировать адрес</button>
+              <a href="https://yandex.ru/maps/?text=%D0%9F%D0%BE%D0%B4%D0%BE%D0%BB%D1%8C%D1%81%D0%BA%20%D0%A2%D0%B5%D0%BF%D0%BB%D0%B8%D1%87%D0%BD%D0%B0%D1%8F%205%20%D0%94%D0%B5%D1%82%D0%B5%D0%B9%D0%BB%20%D0%B3%D0%B0%D1%80%D0%B0%D0%B6" target="_blank" rel="noopener" class="btn btn-primary">Открыть на Картах</a>
+              <button type="button" id="copyAddrBtn" class="btn btn-outline-dark">Скопировать адрес</button>
             </div>
           </div>
         </div>
@@ -1089,8 +1953,9 @@
   <nav class="mobile-bar" aria-label="Быстрые действия">
     <a href="tel:+79801223096" class="btn btn-outline">Позвонить</a>
     <a href="https://wa.me/79801223096" target="_blank" rel="noopener" class="btn btn-wa">WhatsApp</a>
-    <a href="#calculator" class="btn btn-dark">Расчёт</a>
+    <a href="#calculator" class="btn btn-primary">Расчёт</a>
   </nav>
+
   <div class="toast" id="toast" role="status" aria-live="polite">Скопировано</div>
 
   <script>
@@ -1106,26 +1971,46 @@
         waIntro: 'Здравствуйте! Интересует расчёт услуг в «Детейл гараж» (Подольск).',
         unitLabel: 'Примерный срок'
       };
+
       const demoStrip = document.getElementById('demoStrip');
       const closeDemo = document.getElementById('closeDemo');
-      if (demoStrip && closeDemo) closeDemo.addEventListener('click', () => demoStrip.style.display = 'none');
-
-      const toast = document.getElementById('toast');
-      let tt;
-      function showToast(m) {
-        toast.textContent = m;
-        toast.classList.add('show');
-        clearTimeout(tt);
-        tt = setTimeout(() => toast.classList.remove('show'), 2200);
+      if (demoStrip && closeDemo) {
+        closeDemo.addEventListener('click', () => {
+          demoStrip.style.display = 'none';
+        });
       }
 
-      const st = { g1Label: CFG.g1Init, g1Mult: CFG.g1Mult, g3Label: CFG.g3Init, g3Mult: CFG.g3Mult, phone: CFG.defaultPhone };
+      const toast = document.getElementById('toast');
+      let toastTimer;
+      function showToast(text) {
+        toast.textContent = text;
+        toast.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toast.classList.remove('show');
+        }, 2200);
+      }
+
+      const st = {
+        g1Label: CFG.g1Init,
+        g1Mult: CFG.g1Mult,
+        g3Label: CFG.g3Init,
+        g3Mult: CFG.g3Mult,
+        phone: CFG.defaultPhone
+      };
+
       const g1Btns = document.querySelectorAll('#group1 .opt-card');
       const sBtns = document.querySelectorAll('#serviceGroup .opt-card');
       const lBtns = document.querySelectorAll('#priceLedger .ledger-toggle');
+      const lRows = document.querySelectorAll('#priceLedger .ledger-row');
       const g3Btns = document.querySelectorAll('#group3 .opt-card');
+
       const eRange = document.getElementById('estimateRange');
       const eDays = document.getElementById('estimateDays');
+      const specCount = document.getElementById('specCount');
+      const ledgerCount = document.getElementById('ledgerCount');
+      const ledgerRange = document.getElementById('ledgerRange');
+      const ledgerSub = document.getElementById('ledgerSub');
       const sum1 = document.getElementById('sum1');
       const sumS = document.getElementById('sumServices');
       const sum3 = document.getElementById('sum3');
@@ -1135,34 +2020,66 @@
       const r500 = n => Math.round(n / 500) * 500;
       const fmt = n => n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, '\u00A0');
 
+      function pluralService(count) {
+        const mod10 = count % 10;
+        const mod100 = count % 100;
+        if (mod10 === 1 && mod100 !== 11) return `${count} услуга`;
+        if (mod10 >= 2 && mod10 <= 4 && (mod100 < 10 || mod100 >= 20)) return `${count} услуги`;
+        return `${count} услуг`;
+      }
+
       function syncLedger() {
-        const ids = new Set(Array.from(sBtns).filter(b => b.classList.contains('active')).map(b => b.dataset.id));
+        const ids = new Set(
+          Array.from(sBtns)
+            .filter(b => b.classList.contains('active'))
+            .map(b => b.dataset.id)
+        );
         lBtns.forEach(b => {
           const on = ids.has(b.dataset.service);
           b.classList.toggle('active', on);
           b.textContent = on ? 'В расчёте ✓' : 'Добавить';
         });
+        lRows.forEach(row => {
+          row.classList.toggle('is-selected', ids.has(row.dataset.row));
+        });
       }
 
-      function msg() {
-        const names = Array.from(sBtns).filter(b => b.classList.contains('active')).map(b => b.dataset.label).join(', ');
-        return `${CFG.waIntro}\n${st.g1Label}\nВыбрано: ${names}\nОпция: ${st.g3Label}\nОриентир по сайту: ${eRange.textContent}`;
+      function buildMessage() {
+        const names = Array.from(sBtns)
+          .filter(b => b.classList.contains('active'))
+          .map(b => b.dataset.label)
+          .join(', ');
+        return `${CFG.waIntro}\n${st.g1Label}\nВыбрано: ${names}\nСостояние: ${st.g3Label}\nОриентир по сайту: ${eRange.textContent}`;
       }
 
       function calc() {
         let sel = Array.from(sBtns).filter(b => b.classList.contains('active'));
-        if (!sel.length) { sBtns[0].classList.add('active'); sel = [sBtns[0]]; }
-        const base = sel.reduce((a, b) => a + Number(b.dataset.price), 0);
-        const days = sel.reduce((a, b) => Math.max(a, Number(b.dataset.days)), 1);
+        if (!sel.length) {
+          sBtns[0].classList.add('active');
+          sel = [sBtns[0]];
+        }
+
+        const base = sel.reduce((sum, b) => sum + Number(b.dataset.price), 0);
+        const days = sel.reduce((max, b) => Math.max(max, Number(b.dataset.days)), 1);
         const low = r500(base * st.g1Mult * st.g3Mult);
         const high = r500(low * 1.22);
-        eRange.textContent = `${fmt(low)} – ${fmt(high)}\u00A0₽`;
-        eDays.textContent = `${CFG.unitLabel}: ${days === 1 ? '1 дн.' : days + '–' + (days + 1) + ' дн.'}`;
+        const rangeText = `${fmt(low)}\u00A0–\u00A0${fmt(high)}\u00A0₽`;
+        const countLabel = pluralService(sel.length);
+
+        eRange.textContent = rangeText;
+        eDays.textContent = `${CFG.unitLabel}: ${days === 1 ? '1 дн.' : `${days}–${days + 1} дн.`}`;
+        specCount.textContent = countLabel;
+        ledgerCount.textContent = countLabel;
+        ledgerRange.textContent = rangeText;
+        ledgerSub.textContent = `${st.g1Label} · ${st.g3Label}`;
+
         sum1.textContent = st.g1Label;
         sumS.textContent = sel.map(b => b.dataset.label).join(', ');
         sum3.textContent = st.g3Label;
-        waBtn.href = `https://wa.me/${st.phone}?text=${encodeURIComponent(msg())}`;
+
+        waBtn.href = `https://wa.me/${st.phone}?text=${encodeURIComponent(buildMessage())}`;
         tgBtn.href = `https://t.me/+${st.phone}`;
+
         syncLedger();
       }
 
@@ -1177,19 +2094,22 @@
 
       sBtns.forEach(b => b.addEventListener('click', () => {
         b.classList.toggle('active');
-        if (!Array.from(sBtns).some(x => x.classList.contains('active'))) b.classList.add('active');
+        if (!Array.from(sBtns).some(x => x.classList.contains('active'))) {
+          b.classList.add('active');
+          showToast('Должна остаться минимум одна услуга');
+        }
         calc();
       }));
 
       lBtns.forEach(b => b.addEventListener('click', () => {
-        const t = Array.from(sBtns).find(x => x.dataset.id === b.dataset.service);
-        if (!t) return;
-        t.classList.toggle('active');
+        const target = Array.from(sBtns).find(x => x.dataset.id === b.dataset.service);
+        if (!target) return;
+        target.classList.toggle('active');
         if (!Array.from(sBtns).some(x => x.classList.contains('active'))) {
-          t.classList.add('active');
+          target.classList.add('active');
           showToast('Должна остаться минимум одна услуга');
         } else {
-          showToast(t.classList.contains('active') ? 'Добавлено в расчёт ниже' : 'Убрано из расчёта');
+          showToast(target.classList.contains('active') ? 'Добавлено в расчёт' : 'Убрано из расчёта');
         }
         calc();
       }));
@@ -1203,13 +2123,21 @@
       }));
 
       document.getElementById('copyBtn').addEventListener('click', async () => {
-        try { await navigator.clipboard.writeText(msg()); showToast('Смета скопирована'); }
-        catch { showToast('Не удалось скопировать'); }
+        try {
+          await navigator.clipboard.writeText(buildMessage());
+          showToast('Смета скопирована');
+        } catch {
+          showToast('Не удалось скопировать');
+        }
       });
 
       document.getElementById('copyAddrBtn').addEventListener('click', async () => {
-        try { await navigator.clipboard.writeText(CFG.copyAddr); showToast('Адрес скопирован'); }
-        catch { showToast(CFG.copyAddr); }
+        try {
+          await navigator.clipboard.writeText(CFG.copyAddr);
+          showToast('Адрес скопирован');
+        } catch {
+          showToast(CFG.copyAddr);
+        }
       });
 
       calc();
