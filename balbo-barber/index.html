@@ -1,0 +1,2184 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Бальбо 2.0 — Барбершоп в Подольске и Климовске | Онлайн-запись YCLIENTS</title>
+  <meta name="description" content="Барбершоп «Бальбо 2.0»: 2 филиала — Подольск, ул. Кирова, 62А (оф. 307) и мкр. Климовск, ул. Советская, 16. Рейтинг 5.0 (~114 оценок на Яндекс Картах). Мужская стрижка 1 300–1 500 ₽, борода 800–1 100 ₽, комплекс 1 800–2 400 ₽. Ежедневно 10:00–21:00." />
+  <meta name="theme-color" content="#181C22" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23181C22'/%3E%3Ccircle cx='46' cy='18' r='8' fill='%232563EB'/%3E%3Ctext x='18' y='44' font-family='Arial,sans-serif' font-size='32' font-weight='800' fill='%23F1F3F6'%3EB%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #F1F3F6;
+      --surface: #FFFFFF;
+      --surface-soft: #E8ECF2;
+      --graphite: #181C22;
+      --graphite-2: #222731;
+      --graphite-line: rgba(255, 255, 255, 0.12);
+      --text: #14181F;
+      --muted: #5A6475;
+      --line: rgba(20, 24, 31, 0.09);
+      --cobalt: #2563EB;
+      --cobalt-dark: #1D4ED8;
+      --cobalt-soft: #EFF6FF;
+      --cobalt-ring: rgba(37, 99, 235, 0.24);
+      --radius-md: 16px;
+      --radius-lg: 20px;
+      --radius-xl: 24px;
+      --font-sans: 'Onest', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --container: 1220px;
+      --shadow-soft: 0 10px 30px rgba(24, 28, 34, 0.06);
+      --shadow-card: 0 4px 18px rgba(24, 28, 34, 0.045);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      overflow-x: clip;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      scroll-behavior: smooth;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+      height: auto;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .price-nowrap {
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--container);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Demo top strip */
+    .demo-strip {
+      background: var(--graphite);
+      color: #F1F3F6;
+      font-size: 12.5px;
+      line-height: 1.35;
+      position: relative;
+      z-index: 60;
+    }
+
+    .demo-strip.is-hidden {
+      display: none;
+    }
+
+    .demo-strip-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 9px 24px;
+      max-width: var(--container);
+      margin: 0 auto;
+    }
+
+    .demo-strip-text {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      flex-wrap: wrap;
+    }
+
+    .demo-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--cobalt);
+      flex-shrink: 0;
+    }
+
+    .demo-close {
+      background: rgba(255, 255, 255, 0.08);
+      color: #F1F3F6;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 999px;
+      padding: 4px 12px;
+      font-size: 11.5px;
+      font-weight: 600;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: background 0.18s ease, border-color 0.18s ease;
+    }
+
+    .demo-close:hover {
+      background: var(--cobalt);
+      border-color: var(--cobalt);
+    }
+
+    /* Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(241, 243, 246, 0.88);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      height: 70px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-mark {
+      width: 36px;
+      height: 36px;
+      border-radius: 12px;
+      background: var(--graphite);
+      color: #FFFFFF;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      position: relative;
+    }
+
+    .brand-mark svg {
+      width: 22px;
+      height: 22px;
+      display: block;
+    }
+
+    .brand-title {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 19px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--text);
+      white-space: nowrap;
+    }
+
+    .brand-ver {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--cobalt);
+      color: #FFFFFF;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+    }
+
+    .brand-sep {
+      width: 1px;
+      height: 18px;
+      background: rgba(20, 24, 31, 0.16);
+      flex-shrink: 0;
+    }
+
+    .brand-city {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .nav-links a {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--muted);
+      transition: color 0.15s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+
+    .header-phone {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text);
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .header-phone:hover {
+      color: var(--cobalt);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 22px;
+      border-radius: 999px;
+      border: 1.5px solid transparent;
+      font-size: 14.5px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+      transition: transform 0.14s ease, background 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn-cobalt {
+      background: var(--cobalt);
+      color: #FFFFFF;
+      box-shadow: 0 8px 20px rgba(37, 99, 235, 0.25);
+    }
+
+    .btn-cobalt:hover {
+      background: var(--cobalt-dark);
+      box-shadow: 0 10px 24px rgba(37, 99, 235, 0.34);
+    }
+
+    .btn-slate {
+      background: var(--surface-soft);
+      color: var(--text);
+      border-color: transparent;
+    }
+
+    .btn-slate:hover {
+      background: #DCE2EC;
+    }
+
+    .btn-graphite {
+      background: var(--graphite);
+      color: #FFFFFF;
+    }
+
+    .btn-graphite:hover {
+      background: #272D38;
+    }
+
+    .btn-ghost-dark {
+      background: rgba(255, 255, 255, 0.08);
+      color: #FFFFFF;
+      border-color: rgba(255, 255, 255, 0.16);
+    }
+
+    .btn-ghost-dark:hover {
+      background: rgba(255, 255, 255, 0.14);
+      border-color: rgba(255, 255, 255, 0.3);
+    }
+
+    .header-cta {
+      padding: 10px 18px;
+      font-size: 13.5px;
+    }
+
+    .cta-short {
+      display: none;
+    }
+
+    /* Hero Bento Section */
+    .hero {
+      padding: 28px 0 36px;
+    }
+
+    .hero-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+
+    .branch-pill-switcher {
+      display: inline-flex;
+      padding: 5px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow-card);
+      gap: 4px;
+      max-width: 100%;
+    }
+
+    .bps-btn {
+      appearance: none;
+      background: transparent;
+      border: 0;
+      border-radius: 999px;
+      padding: 9px 16px;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--muted);
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      white-space: nowrap;
+      transition: background 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .bps-btn:hover {
+      color: var(--text);
+    }
+
+    .bps-btn.is-active {
+      background: var(--graphite);
+      color: #FFFFFF;
+      box-shadow: 0 4px 12px rgba(24, 28, 34, 0.18);
+    }
+
+    .bps-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: rgba(90, 100, 117, 0.35);
+      flex-shrink: 0;
+    }
+
+    .bps-btn.is-active .bps-dot {
+      background: #60A5FA;
+    }
+
+    .rating-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 16px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--text);
+      box-shadow: var(--shadow-card);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .star-blue {
+      color: var(--cobalt);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+      gap: 18px;
+      align-items: stretch;
+    }
+
+    .hero-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-xl);
+      padding: 36px;
+      box-shadow: var(--shadow-soft);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 24px;
+      min-width: 0;
+    }
+
+    .hero-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      width: fit-content;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--cobalt-soft);
+      color: var(--cobalt);
+      font-size: 12.5px;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+    }
+
+    .hero-title {
+      margin: 14px 0 0;
+      font-size: clamp(36px, 4.8vw, 58px);
+      font-weight: 800;
+      line-height: 1.04;
+      letter-spacing: -0.03em;
+      color: var(--text);
+    }
+
+    .hero-title .cobalt-word {
+      color: var(--cobalt);
+    }
+
+    .hero-lead {
+      margin: 16px 0 0;
+      font-size: 16.5px;
+      line-height: 1.6;
+      color: var(--muted);
+      max-width: 500px;
+    }
+
+    .hero-live-branch {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 14px 16px;
+      border-radius: var(--radius-md);
+      background: var(--bg);
+      border: 1px solid var(--line);
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .hero-live-branch.flash {
+      background: var(--cobalt-soft);
+      border-color: var(--cobalt);
+    }
+
+    .hlb-label {
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--cobalt);
+      margin-bottom: 2px;
+    }
+
+    .hlb-addr {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.3;
+    }
+
+    .hlb-hours {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--muted);
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+      padding: 6px 11px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+    }
+
+    .hero-ctas {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    /* Hero media card — caption strictly BELOW image */
+    .hero-media-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-xl);
+      padding: 14px;
+      box-shadow: var(--shadow-soft);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin: 0;
+      min-width: 0;
+    }
+
+    .hero-media-frame {
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      background: var(--graphite);
+      flex: 1;
+    }
+
+    .hero-media-frame img {
+      width: 100%;
+      height: 100%;
+      min-height: 280px;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+      object-position: center 45%;
+    }
+
+    .media-caption {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 2px 6px 4px;
+      font-size: 12.5px;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    .media-caption-tag {
+      font-weight: 700;
+      color: var(--text);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    /* Metric strip */
+    .hero-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-top: 16px;
+    }
+
+    .metric-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 18px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .metric-label {
+      font-size: 13.5px;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .metric-value {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--text);
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Sections */
+    .section {
+      padding: 56px 0;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 20px;
+      margin-bottom: 26px;
+      flex-wrap: wrap;
+    }
+
+    .section-eyebrow {
+      font-size: 12.5px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--cobalt);
+      margin-bottom: 6px;
+    }
+
+    .section-title {
+      margin: 0;
+      font-size: clamp(28px, 3.6vw, 42px);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.08;
+      color: var(--text);
+    }
+
+    .section-sub {
+      margin: 0;
+      font-size: 15px;
+      color: var(--muted);
+      max-width: 420px;
+      line-height: 1.55;
+    }
+
+    /* Services bento grid */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .svc-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+      box-shadow: var(--shadow-card);
+      transition: transform 0.16s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    }
+
+    .svc-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--cobalt-ring);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .svc-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .svc-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 13px;
+      background: var(--cobalt-soft);
+      color: var(--cobalt);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .svc-icon svg {
+      width: 20px;
+      height: 20px;
+    }
+
+    .svc-price-pill {
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--bg);
+      color: var(--text);
+      font-size: 14px;
+      font-weight: 700;
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .svc-price-pill.is-primary {
+      background: var(--cobalt-soft);
+      color: var(--cobalt);
+    }
+
+    .svc-name {
+      margin: 14px 0 6px;
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text);
+    }
+
+    .svc-desc {
+      margin: 0;
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .svc-action {
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 13.5px;
+      font-weight: 600;
+      transition: background 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+    }
+
+    .svc-action:hover {
+      background: var(--cobalt);
+      border-color: var(--cobalt);
+      color: #FFFFFF;
+    }
+
+    /* Studio standards bento split */
+    .studio-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+      gap: 18px;
+      align-items: stretch;
+    }
+
+    .studio-photo-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-xl);
+      padding: 14px;
+      box-shadow: var(--shadow-soft);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin: 0;
+    }
+
+    .studio-photo-frame {
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      background: var(--surface-soft);
+      flex: 1;
+    }
+
+    .studio-photo-frame img {
+      width: 100%;
+      height: 100%;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+      object-position: center;
+    }
+
+    .studio-dark-card {
+      background: var(--graphite);
+      color: #F1F3F6;
+      border-radius: var(--radius-xl);
+      padding: 34px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 24px;
+      box-shadow: 0 18px 42px rgba(24, 28, 34, 0.16);
+    }
+
+    .studio-dark-title {
+      margin: 8px 0 12px;
+      font-size: clamp(26px, 3vw, 36px);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      line-height: 1.1;
+      color: #FFFFFF;
+    }
+
+    .studio-dark-text {
+      margin: 0;
+      font-size: 15.5px;
+      color: rgba(241, 243, 246, 0.78);
+      line-height: 1.6;
+    }
+
+    .studio-points {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .sp-item {
+      padding: 14px 16px;
+      border-radius: var(--radius-md);
+      background: var(--graphite-2);
+      border: 1px solid var(--graphite-line);
+    }
+
+    .sp-val {
+      font-size: 18px;
+      font-weight: 800;
+      color: #FFFFFF;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.015em;
+    }
+
+    .sp-lbl {
+      font-size: 12.5px;
+      color: rgba(241, 243, 246, 0.68);
+      margin-top: 3px;
+    }
+
+    /* Dark-Graphite Interactive Calculator */
+    .calc-module {
+      background:
+        radial-gradient(620px 320px at 92% 8%, rgba(37, 99, 235, 0.22), transparent 60%),
+        var(--graphite);
+      color: #F1F3F6;
+      border-radius: var(--radius-xl);
+      padding: 36px;
+      box-shadow: 0 24px 60px rgba(24, 28, 34, 0.22);
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: 32px;
+      align-items: start;
+    }
+
+    .calc-controls {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      min-width: 0;
+    }
+
+    .calc-group-title {
+      font-size: 12.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #93C5FD;
+      margin-bottom: 10px;
+    }
+
+    .calc-branch-row {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .cb-opt {
+      padding: 13px 16px;
+      border-radius: var(--radius-md);
+      background: var(--graphite-2);
+      border: 1.5px solid var(--graphite-line);
+      color: #F1F3F6;
+      text-align: left;
+      transition: border-color 0.16s ease, background 0.16s ease;
+    }
+
+    .cb-opt:hover {
+      border-color: rgba(255, 255, 255, 0.28);
+    }
+
+    .cb-opt.is-active {
+      background: rgba(37, 99, 235, 0.16);
+      border-color: var(--cobalt);
+    }
+
+    .cb-opt-city {
+      font-size: 12px;
+      font-weight: 600;
+      color: #93C5FD;
+      margin-bottom: 2px;
+    }
+
+    .cb-opt-addr {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: #FFFFFF;
+    }
+
+    .calc-service-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+
+    .cs-btn {
+      padding: 14px 16px;
+      border-radius: var(--radius-md);
+      background: var(--graphite-2);
+      border: 1.5px solid var(--graphite-line);
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      text-align: left;
+      transition: border-color 0.16s ease, background 0.16s ease;
+    }
+
+    .cs-btn:hover {
+      border-color: rgba(255, 255, 255, 0.28);
+    }
+
+    .cs-btn.is-selected {
+      background: rgba(37, 99, 235, 0.18);
+      border-color: var(--cobalt);
+    }
+
+    .cs-name {
+      font-size: 15px;
+      font-weight: 600;
+    }
+
+    .cs-price {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: #93C5FD;
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .calc-extras {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .extra-pill {
+      padding: 10px 15px;
+      border-radius: 999px;
+      background: var(--graphite-2);
+      border: 1.5px solid var(--graphite-line);
+      color: rgba(241, 243, 246, 0.88);
+      font-size: 13.5px;
+      font-weight: 600;
+      transition: border-color 0.16s ease, background 0.16s ease, color 0.16s ease;
+    }
+
+    .extra-pill:hover {
+      border-color: rgba(255, 255, 255, 0.3);
+    }
+
+    .extra-pill.is-selected {
+      background: var(--cobalt);
+      border-color: var(--cobalt);
+      color: #FFFFFF;
+    }
+
+    .extra-note {
+      font-size: 12px;
+      color: rgba(241, 243, 246, 0.62);
+      margin-top: 8px;
+      line-height: 1.45;
+    }
+
+    .time-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .t-pill {
+      padding: 9px 14px;
+      border-radius: 999px;
+      background: var(--graphite-2);
+      border: 1px solid var(--graphite-line);
+      color: rgba(241, 243, 246, 0.86);
+      font-size: 13px;
+      font-weight: 600;
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .t-pill.is-active {
+      background: #FFFFFF;
+      color: var(--graphite);
+      border-color: #FFFFFF;
+    }
+
+    /* Summary panel */
+    .calc-summary {
+      background: var(--graphite-2);
+      border: 1px solid var(--graphite-line);
+      border-radius: var(--radius-lg);
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .sum-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: rgba(37, 99, 235, 0.18);
+      color: #93C5FD;
+      font-size: 12px;
+      font-weight: 700;
+      width: fit-content;
+    }
+
+    .sum-branch-card {
+      padding: 13px 15px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--graphite-line);
+    }
+
+    .sum-branch-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: #FFFFFF;
+    }
+
+    .sum-branch-sub {
+      font-size: 12.5px;
+      color: rgba(241, 243, 246, 0.68);
+      margin-top: 2px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .sum-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      padding-top: 12px;
+      border-top: 1px solid var(--graphite-line);
+      font-size: 14px;
+    }
+
+    .sum-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      color: rgba(241, 243, 246, 0.85);
+    }
+
+    .sum-row strong {
+      color: #FFFFFF;
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .sum-total-wrap {
+      padding-top: 14px;
+      border-top: 1px solid var(--graphite-line);
+    }
+
+    .sum-total-caption {
+      font-size: 12px;
+      color: rgba(241, 243, 246, 0.65);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .sum-total-amount {
+      margin-top: 4px;
+      font-size: 36px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: #FFFFFF;
+      line-height: 1.08;
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .sum-disclaimer {
+      margin-top: 6px;
+      font-size: 12.5px;
+      color: rgba(241, 243, 246, 0.66);
+      line-height: 1.45;
+    }
+
+    .sum-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .sum-actions .btn {
+      width: 100%;
+    }
+
+    .sum-row-btns {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    /* Branches section */
+    .branches-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+    }
+
+    .branch-card {
+      background: var(--surface);
+      border: 1.5px solid var(--line);
+      border-radius: var(--radius-xl);
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+      box-shadow: var(--shadow-card);
+      cursor: pointer;
+      transition: transform 0.16s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .branch-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .branch-card.is-active {
+      border-color: var(--cobalt);
+      box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.1), var(--shadow-soft);
+    }
+
+    .bc-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .bc-city-pill {
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: var(--bg);
+      color: var(--text);
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+
+    .branch-card.is-active .bc-city-pill {
+      background: var(--cobalt-soft);
+      color: var(--cobalt);
+    }
+
+    .bc-status {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .branch-card.is-active .bc-status {
+      color: var(--cobalt);
+    }
+
+    .bc-address {
+      margin: 0;
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      color: var(--text);
+      line-height: 1.15;
+    }
+
+    .bc-meta-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 14px;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .bc-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding-top: 16px;
+      border-top: 1px solid var(--line);
+    }
+
+    .link-inline {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .vk-text {
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      text-decoration-thickness: 1.5px;
+    }
+
+    .link-inline:hover .vk-text {
+      color: var(--cobalt);
+    }
+
+    /* Footer */
+    .site-footer {
+      padding: 26px 0 36px;
+      border-top: 1px solid var(--line);
+    }
+
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+
+    .footer-links {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 24px;
+      transform: translate(-50%, 16px);
+      background: var(--graphite);
+      color: #FFFFFF;
+      border: 1px solid rgba(96, 165, 250, 0.5);
+      padding: 12px 20px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 120;
+      box-shadow: 0 14px 32px rgba(24, 28, 34, 0.28);
+      max-width: calc(100vw - 32px);
+      text-align: center;
+    }
+
+    .toast.is-visible {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+
+    /* Mobile bottom bar — hidden on desktop */
+    .mobile-bar {
+      display: none;
+    }
+
+    @media (max-width: 1024px) {
+      .hero-grid,
+      .studio-grid,
+      .calc-module,
+      .branches-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .services-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .hero-metrics {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 900px) {
+      .nav-links,
+      .header-phone {
+        display: none;
+      }
+    }
+
+    @media (max-width: 767px) {
+      body {
+        padding-bottom: 76px;
+      }
+
+      .container {
+        padding: 0 16px;
+      }
+
+      .demo-strip-inner {
+        padding: 8px 16px;
+      }
+
+      .header-inner {
+        height: 62px;
+      }
+
+      .brand-sep,
+      .brand-city {
+        display: none;
+      }
+
+      .cta-full {
+        display: none;
+      }
+
+      .cta-short {
+        display: inline;
+      }
+
+      .hero {
+        padding: 18px 0 28px;
+      }
+
+      .branch-pill-switcher {
+        width: 100%;
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .bps-btn {
+        justify-content: center;
+        padding: 9px 10px;
+        font-size: 12.5px;
+      }
+
+      .rating-pill {
+        width: 100%;
+        justify-content: center;
+        font-size: 12.5px;
+      }
+
+      .hero-card {
+        padding: 24px 20px;
+      }
+
+      .hero-live-branch {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+      }
+
+      .media-caption {
+        flex-direction: column;
+        gap: 3px;
+      }
+
+      .section {
+        padding: 40px 0;
+      }
+
+      .services-grid,
+      .calc-branch-row,
+      .studio-points,
+      .sum-row-btns {
+        grid-template-columns: 1fr;
+      }
+
+      .studio-dark-card {
+        padding: 24px 20px;
+      }
+
+      .calc-module {
+        padding: 22px 16px;
+        border-radius: 20px;
+      }
+
+      .calc-summary {
+        padding: 20px 16px;
+      }
+
+      .sum-total-amount {
+        font-size: 30px;
+      }
+
+      .branch-card {
+        padding: 22px 18px;
+      }
+
+      .bc-address {
+        font-size: 22px;
+      }
+
+      .toast {
+        bottom: 84px;
+      }
+
+      .mobile-bar {
+        display: flex;
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 90;
+        background: rgba(24, 28, 34, 0.96);
+        backdrop-filter: blur(12px);
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+        padding: 8px 12px calc(8px + env(safe-area-inset-bottom));
+        gap: 8px;
+      }
+
+      .mobile-bar a {
+        flex: 1;
+        min-height: 44px;
+        border-radius: 999px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 13.5px;
+        font-weight: 700;
+        color: #FFFFFF;
+        background: rgba(255, 255, 255, 0.08);
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        white-space: nowrap;
+      }
+
+      .mobile-bar a.mb-primary {
+        background: var(--cobalt);
+        border-color: var(--cobalt);
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Removable demo banner -->
+  <div class="demo-strip" id="demoStrip" role="region" aria-label="Уведомление о концепте">
+    <div class="demo-strip-inner">
+      <div class="demo-strip-text">
+        <span class="demo-dot" aria-hidden="true"></span>
+        <span>Концепт сайта для «Бальбо 2.0» · При запуске подставим ваши реальные фото и прайс</span>
+      </div>
+      <button type="button" class="demo-close" id="demoCloseBtn" aria-label="Убрать плашку">Убрать плашку</button>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="Барбершоп Бальбо 2.0">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none">
+            <path d="M6 5h6.5a4 4 0 0 1 0 8H6V5Z" stroke="#FFFFFF" stroke-width="2.2" stroke-linejoin="round"/>
+            <path d="M6 13h7.5a3.5 3.5 0 0 1 0 7H6v-7Z" stroke="#FFFFFF" stroke-width="2.2" stroke-linejoin="round"/>
+            <circle cx="19" cy="6" r="2.5" fill="#2563EB"/>
+          </svg>
+        </span>
+        <span class="brand-title">Бальбо <span class="brand-ver">2.0</span></span>
+        <span class="brand-sep" aria-hidden="true"></span>
+        <span class="brand-city">Подольск · Климовск</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Навигация">
+        <a href="#services">Услуги</a>
+        <a href="#studio">Студия</a>
+        <a href="#calculator">Калькулятор</a>
+        <a href="#branches">Филиалы</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="tel:+79362307666" class="header-phone">+7 (936) 230-76-66</a>
+        <a href="https://n909815.yclients.com" target="_blank" rel="noopener" class="btn btn-cobalt header-cta">
+          <span class="cta-full">Записаться в YCLIENTS</span>
+          <span class="cta-short">Запись</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-topbar">
+          <!-- LIVE 2-branch switcher -->
+          <div class="branch-pill-switcher" role="tablist" aria-label="Выбор филиала Бальбо 2.0">
+            <button type="button" class="bps-btn is-active" role="tab" aria-selected="true" data-branch-select="podolsk">
+              <span class="bps-dot" aria-hidden="true"></span>
+              Подольск · Кирова, 62А
+            </button>
+            <button type="button" class="bps-btn" role="tab" aria-selected="false" data-branch-select="klimovsk">
+              <span class="bps-dot" aria-hidden="true"></span>
+              Климовск · Советская, 16
+            </button>
+          </div>
+
+          <div class="rating-pill">
+            <span class="star-blue" aria-hidden="true">★</span>
+            <span>5.0 · ~114 оценок на Яндекс Картах</span>
+          </div>
+        </div>
+
+        <div class="hero-grid">
+          <div class="hero-card">
+            <div>
+              <div class="hero-kicker">Мужская студия · 2 филиала</div>
+              <h1 class="hero-title">
+                Бальбо <span class="cobalt-word">2.0</span> —<br />
+                чистая форма<br />
+                каждый день
+              </h1>
+              <p class="hero-lead">
+                Современный барбершоп в Подольске и Климовске с быстрой онлайн-записью в YCLIENTS, понятными ценами и ежедневным графиком с 10:00 до 21:00.
+              </p>
+            </div>
+
+            <div class="hero-live-branch" id="heroLiveBranch">
+              <div>
+                <div class="hlb-label">Выбранный филиал</div>
+                <div class="hlb-addr" data-branch-address>Подольск, ул. Кирова, 62А (оф. 307)</div>
+              </div>
+              <div class="hlb-hours">Ежедневно 10:00–21:00</div>
+            </div>
+
+            <div class="hero-ctas">
+              <a href="https://n909815.yclients.com" target="_blank" rel="noopener" class="btn btn-cobalt">Записаться в YCLIENTS</a>
+              <a href="#calculator" class="btn btn-slate">Рассчитать стоимость</a>
+            </div>
+          </div>
+
+          <figure class="hero-media-card">
+            <div class="hero-media-frame">
+              <img src="./assets/hero.jpg" alt="Концепт современного интерьера барбершопа Бальбо 2.0" width="1408" height="768" loading="eager" />
+            </div>
+            <figcaption class="media-caption">
+              <span class="media-caption-tag">Концепт-интерьер</span>
+              <span>При запуске подставим живые фото студии (<span data-branch-short>Кирова, 62А</span>).</span>
+            </figcaption>
+          </figure>
+        </div>
+
+        <div class="hero-metrics">
+          <div class="metric-card">
+            <span class="metric-label">Мужская стрижка</span>
+            <span class="metric-value price-nowrap">1&nbsp;300–1&nbsp;500&nbsp;₽</span>
+          </div>
+          <div class="metric-card">
+            <span class="metric-label">Комплекс (стрижка + борода)</span>
+            <span class="metric-value price-nowrap">1&nbsp;800–2&nbsp;400&nbsp;₽</span>
+          </div>
+          <div class="metric-card">
+            <span class="metric-label">Работаем без выходных</span>
+            <span class="metric-value tabular">10:00–21:00</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services Bento Grid -->
+    <section class="section" id="services">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-eyebrow">Услуги и прайс</div>
+            <h2 class="section-title">Понятная сетка услуг</h2>
+          </div>
+          <p class="section-sub">
+            Выбирайте услугу, чтобы добавить её в ориентировочный расчёт, или переходите напрямую к свободному времени в YCLIENTS.
+          </p>
+        </div>
+
+        <div class="services-grid">
+          <article class="svc-card">
+            <div>
+              <div class="svc-top">
+                <div class="svc-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><line x1="20" y1="4" x2="8.12" y2="15.88"/><line x1="14.47" y1="14.48" x2="20" y2="20"/><line x1="8.12" y1="8.12" x2="12" y2="12"/>
+                  </svg>
+                </div>
+                <span class="svc-price-pill is-primary price-nowrap">1&nbsp;300–1&nbsp;500&nbsp;₽</span>
+              </div>
+              <h3 class="svc-name">Мужская стрижка</h3>
+              <p class="svc-desc">Индивидуальный подбор формы, аккуратные переходы и чистая окантовка.</p>
+            </div>
+            <button type="button" class="svc-action" data-pick-service="haircut">Выбрать в калькуляторе</button>
+          </article>
+
+          <article class="svc-card">
+            <div>
+              <div class="svc-top">
+                <div class="svc-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M5 10c0-3 3-5 7-5s7 2 7 5c0 4-3 9-7 9s-7-5-7-9Z"/><path d="M9 11h6"/>
+                  </svg>
+                </div>
+                <span class="svc-price-pill price-nowrap">800–1&nbsp;100&nbsp;₽</span>
+              </div>
+              <h3 class="svc-name">Оформление бороды</h3>
+              <p class="svc-desc">Моделирование геометрии и ровные линии под тип лица.</p>
+            </div>
+            <button type="button" class="svc-action" data-pick-service="beard">Выбрать в калькуляторе</button>
+          </article>
+
+          <article class="svc-card">
+            <div>
+              <div class="svc-top">
+                <div class="svc-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="4" width="18" height="16" rx="3"/><path d="m8 12 2.5 2.5L16 9"/>
+                  </svg>
+                </div>
+                <span class="svc-price-pill is-primary price-nowrap">1&nbsp;800–2&nbsp;400&nbsp;₽</span>
+              </div>
+              <h3 class="svc-name">Комплекс</h3>
+              <p class="svc-desc">Стрижка и оформление бороды за один визит в выбранном филиале.</p>
+            </div>
+            <button type="button" class="svc-action" data-pick-service="combo">Выбрать в калькуляторе</button>
+          </article>
+
+          <article class="svc-card">
+            <div>
+              <div class="svc-top">
+                <div class="svc-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="9" cy="7" r="3"/><path d="M3 20v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2"/><circle cx="17" cy="10" r="2.2"/><path d="M21 20v-1.5a3 3 0 0 0-2.5-2.95"/>
+                  </svg>
+                </div>
+                <span class="svc-price-pill">в YCLIENTS</span>
+              </div>
+              <h3 class="svc-name">Отец + сын</h3>
+              <p class="svc-desc">Совместный визит. Актуальную стоимость и слот уточняйте в YCLIENTS.</p>
+            </div>
+            <button type="button" class="svc-action" data-pick-extra="father-son">Добавить как опцию</button>
+          </article>
+
+          <article class="svc-card">
+            <div>
+              <div class="svc-top">
+                <div class="svc-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/>
+                  </svg>
+                </div>
+                <span class="svc-price-pill">в YCLIENTS</span>
+              </div>
+              <h3 class="svc-name">Камуфляж</h3>
+              <p class="svc-desc">Деликатная тонировка седины. Цена зависит от зоны — уточняется при записи.</p>
+            </div>
+            <button type="button" class="svc-action" data-pick-extra="camouflage">Добавить как опцию</button>
+          </article>
+
+          <article class="svc-card">
+            <div>
+              <div class="svc-top">
+                <div class="svc-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M4 12c2-4 5-4 7 0s5 4 7 0"/><path d="M4 17c2-4 5-4 7 0s5 4 7 0"/><path d="M4 7c2-4 5-4 7 0s5 4 7 0"/>
+                  </svg>
+                </div>
+                <span class="svc-price-pill">в YCLIENTS</span>
+              </div>
+              <h3 class="svc-name">Завивка</h3>
+              <p class="svc-desc">Текстура и объём для мужских стрижек. Детали и стоимость — в YCLIENTS.</p>
+            </div>
+            <button type="button" class="svc-action" data-pick-extra="perm">Добавить как опцию</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Studio Standards Bento -->
+    <section class="section" id="studio" style="padding-top:12px;">
+      <div class="container studio-grid">
+        <figure class="studio-photo-card">
+          <div class="studio-photo-frame">
+            <img src="./assets/detail.jpg" alt="Инструменты барбера в минималистичной раскладке" width="1408" height="768" loading="lazy" />
+          </div>
+          <figcaption class="media-caption">
+            <span class="media-caption-tag">Концепт-кадр</span>
+            <span>Инструменты ухода. При запуске заменим на реальные фото мастеров и рабочих мест «Бальбо 2.0».</span>
+          </figcaption>
+        </figure>
+
+        <div class="studio-dark-card">
+          <div>
+            <div class="section-eyebrow" style="color:#93C5FD;">Формат 2.0</div>
+            <h2 class="studio-dark-title">Два адреса, единый стандарт записи</h2>
+            <p class="studio-dark-text">
+              В «Бальбо 2.0» можно за пару секунд выбрать удобный филиал — в Подольске на Кирова, 62А (оф. 307) или в Климовске на Советской, 16 — и сразу забронировать окно в YCLIENTS или написать в WhatsApp.
+            </p>
+          </div>
+
+          <div class="studio-points">
+            <div class="sp-item">
+              <div class="sp-val">★ 5.0</div>
+              <div class="sp-lbl">~114 оценок на Яндекс Картах</div>
+            </div>
+            <div class="sp-item">
+              <div class="sp-val">2 филиала</div>
+              <div class="sp-lbl">Подольск и Климовск</div>
+            </div>
+            <div class="sp-item">
+              <div class="sp-val">10:00–21:00</div>
+              <div class="sp-lbl">ежедневно без выходных</div>
+            </div>
+            <div class="sp-item">
+              <div class="sp-val">YCLIENTS</div>
+              <div class="sp-lbl">прямая онлайн-запись 24/7</div>
+            </div>
+          </div>
+
+          <div style="display:flex;flex-wrap:wrap;gap:12px;">
+            <a href="https://n909815.yclients.com" target="_blank" rel="noopener" class="btn btn-cobalt">Открыть YCLIENTS</a>
+            <a href="tel:+79362307666" class="btn btn-ghost-dark">+7 (936) 230-76-66</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sleek Dark-Graphite Interactive Calculator -->
+    <section class="section" id="calculator" style="padding-top:16px;">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-eyebrow">Интерактивный расчёт</div>
+            <h2 class="section-title">Калькулятор визита</h2>
+          </div>
+          <p class="section-sub">
+            Соберите ориентировочный расчёт по филиалу, услуге и дополнительным опциям. Текст заявки подставится в WhatsApp автоматически.
+          </p>
+        </div>
+
+        <div class="calc-module">
+          <div class="calc-controls">
+            <div>
+              <div class="calc-group-title">1. Филиал</div>
+              <div class="calc-branch-row">
+                <button type="button" class="cb-opt is-active" data-branch-select="podolsk">
+                  <div class="cb-opt-city">Подольск</div>
+                  <div class="cb-opt-addr">ул. Кирова, 62А (оф. 307)</div>
+                </button>
+                <button type="button" class="cb-opt" data-branch-select="klimovsk">
+                  <div class="cb-opt-city">мкр. Климовск</div>
+                  <div class="cb-opt-addr">ул. Советская, 16</div>
+                </button>
+              </div>
+            </div>
+
+            <div>
+              <div class="calc-group-title">2. Основная услуга</div>
+              <div class="calc-service-grid" id="mainServices">
+                <button type="button" class="cs-btn is-selected" data-service="haircut">
+                  <span class="cs-name">Мужская стрижка</span>
+                  <span class="cs-price price-nowrap">1&nbsp;300–1&nbsp;500&nbsp;₽</span>
+                </button>
+                <button type="button" class="cs-btn" data-service="beard">
+                  <span class="cs-name">Оформление бороды</span>
+                  <span class="cs-price price-nowrap">800–1&nbsp;100&nbsp;₽</span>
+                </button>
+                <button type="button" class="cs-btn" data-service="combo">
+                  <span class="cs-name">Комплекс (стрижка + борода)</span>
+                  <span class="cs-price price-nowrap">1&nbsp;800–2&nbsp;400&nbsp;₽</span>
+                </button>
+              </div>
+            </div>
+
+            <div>
+              <div class="calc-group-title">3. Дополнительные опции</div>
+              <div class="calc-extras" id="extraPills">
+                <button type="button" class="extra-pill" data-extra="father-son">Отец + сын</button>
+                <button type="button" class="extra-pill" data-extra="camouflage">Камуфляж</button>
+                <button type="button" class="extra-pill" data-extra="perm">Завивка</button>
+              </div>
+              <div class="extra-note">Стоимость опций «Отец + сын», «Камуфляж» и «Завивка» не фиксируется здесь — уточняется в YCLIENTS или у мастера.</div>
+            </div>
+
+            <div>
+              <div class="calc-group-title">4. Удобное время (10:00–21:00)</div>
+              <div class="time-pills" id="timePills">
+                <button type="button" class="t-pill is-active" data-time="Сегодня">Сегодня</button>
+                <button type="button" class="t-pill" data-time="Завтра">Завтра</button>
+                <button type="button" class="t-pill" data-time="Утро 10:00–13:00">Утро 10–13</button>
+                <button type="button" class="t-pill" data-time="День 13:00–18:00">День 13–18</button>
+                <button type="button" class="t-pill" data-time="Вечер 18:00–21:00">Вечер 18–21</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="calc-summary">
+            <div class="sum-pill">Ориентировочный расчёт</div>
+
+            <div class="sum-branch-card">
+              <div class="sum-branch-title" data-branch-address>Подольск, ул. Кирова, 62А (оф. 307)</div>
+              <div class="sum-branch-sub">Ежедневно 10:00–21:00 · +7 (936) 230-76-66</div>
+            </div>
+
+            <div class="sum-list" id="summaryList"></div>
+
+            <div class="sum-total-wrap">
+              <div class="sum-total-caption">Ориентировочный расчёт</div>
+              <div class="sum-total-amount price-nowrap" id="sumTotal">1&nbsp;300–1&nbsp;500&nbsp;₽</div>
+              <div class="sum-disclaimer" id="sumDisclaimer">Точная сумма зависит от мастера и сложности работы — подтвердится в YCLIENTS.</div>
+            </div>
+
+            <div class="sum-actions">
+              <a href="https://n909815.yclients.com" target="_blank" rel="noopener" class="btn btn-cobalt">Записаться в YCLIENTS</a>
+              <a href="https://wa.me/79362307666" target="_blank" rel="noopener" class="btn btn-ghost-dark" id="waBtn">Написать в WhatsApp</a>
+              <div class="sum-row-btns">
+                <a href="https://t.me/+79362307666" target="_blank" rel="noopener" class="btn btn-ghost-dark" id="tgBtn">Telegram</a>
+                <button type="button" class="btn btn-ghost-dark" id="copyBtn">Скопировать</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Branches & Contacts -->
+    <section class="section" id="branches" style="padding-top:16px;">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-eyebrow">Контакты и адреса</div>
+            <h2 class="section-title">2 филиала — выберите удобный</h2>
+          </div>
+          <p class="section-sub">
+            Нажмите на карточку, чтобы синхронизировать выбранный филиал во всём интерфейсе и в сообщении WhatsApp.
+          </p>
+        </div>
+
+        <div class="branches-grid">
+          <article class="branch-card is-active" data-branch-select="podolsk" tabindex="0" role="button" aria-pressed="true">
+            <div>
+              <div class="bc-head">
+                <span class="bc-city-pill">Подольск</span>
+                <span class="bc-status">Выбран</span>
+              </div>
+              <h3 class="bc-address" style="margin-top:14px;">ул. Кирова, 62А (оф. 307)</h3>
+            </div>
+            <div class="bc-meta-list">
+              <span>★ 5.0 (~114 оценок, Яндекс Карты)</span>
+              <span>Ежедневно 10:00–21:00</span>
+              <span>Телефон: <strong style="color:var(--text);">+7 (936) 230-76-66</strong></span>
+            </div>
+            <div class="bc-foot">
+              <a href="https://yandex.ru/maps/?text=%D0%9F%D0%BE%D0%B4%D0%BE%D0%BB%D1%8C%D1%81%D0%BA,%20%D1%83%D0%BB.%20%D0%9A%D0%B8%D1%80%D0%BE%D0%B2%D0%B0,%2062%D0%90" target="_blank" rel="noopener" class="link-inline" onclick="event.stopPropagation();">
+                <span class="vk-text">Яндекс Карты</span>
+                <span aria-hidden="true">↗</span>
+              </a>
+              <a href="https://n909815.yclients.com" target="_blank" rel="noopener" class="link-inline" onclick="event.stopPropagation();">
+                <span class="vk-text">Онлайн-запись YCLIENTS</span>
+                <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </article>
+
+          <article class="branch-card" data-branch-select="klimovsk" tabindex="0" role="button" aria-pressed="false">
+            <div>
+              <div class="bc-head">
+                <span class="bc-city-pill">мкр. Климовск</span>
+                <span class="bc-status">Выбрать</span>
+              </div>
+              <h3 class="bc-address" style="margin-top:14px;">ул. Советская, 16</h3>
+            </div>
+            <div class="bc-meta-list">
+              <span>★ 5.0 (~114 оценок, Яндекс Карты)</span>
+              <span>Ежедневно 10:00–21:00</span>
+              <span>Телефон: <strong style="color:var(--text);">+7 (936) 230-76-66</strong></span>
+            </div>
+            <div class="bc-foot">
+              <a href="https://yandex.ru/maps/?text=%D0%9A%D0%BB%D0%B8%D0%BC%D0%BE%D0%B2%D1%81%D0%BA,%20%D1%83%D0%BB.%20%D0%A1%D0%BE%D0%B2%D0%B5%D1%82%D1%81%D0%BA%D0%B0%D1%8F,%2016" target="_blank" rel="noopener" class="link-inline" onclick="event.stopPropagation();">
+                <span class="vk-text">Яндекс Карты</span>
+                <span aria-hidden="true">↗</span>
+              </a>
+              <a href="https://n909815.yclients.com" target="_blank" rel="noopener" class="link-inline" onclick="event.stopPropagation();">
+                <span class="vk-text">Онлайн-запись YCLIENTS</span>
+                <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div><strong>Бальбо 2.0</strong> · Подольск и Климовск · Ежедневно 10:00–21:00 · Концепт-лендинг</div>
+      <div class="footer-links">
+        <a href="tel:+79362307666" class="link-inline"><span class="vk-text">+7 (936) 230-76-66</span></a>
+        <a href="https://t.me/+79362307666" target="_blank" rel="noopener" class="link-inline"><span class="vk-text">Telegram</span><span aria-hidden="true">↗</span></a>
+        <a href="https://n909815.yclients.com" target="_blank" rel="noopener" class="link-inline"><span class="vk-text">YCLIENTS</span><span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Fixed mobile bar -->
+  <nav class="mobile-bar" aria-label="Быстрая запись">
+    <a href="tel:+79362307666">Звонок</a>
+    <a href="https://n909815.yclients.com" target="_blank" rel="noopener" class="mb-primary">YCLIENTS</a>
+    <a href="https://wa.me/79362307666" target="_blank" rel="noopener" id="mobileWaBtn">WhatsApp</a>
+  </nav>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      const BRANCHES = {
+        podolsk: {
+          key: 'podolsk',
+          short: 'Кирова, 62А',
+          address: 'Подольск, ул. Кирова, 62А (оф. 307)'
+        },
+        klimovsk: {
+          key: 'klimovsk',
+          short: 'Советская, 16',
+          address: 'мкр. Климовск, ул. Советская, 16'
+        }
+      };
+
+      const SERVICES = {
+        haircut: { name: 'Мужская стрижка', min: 1300, max: 1500 },
+        beard: { name: 'Оформление бороды', min: 800, max: 1100 },
+        combo: { name: 'Комплекс (стрижка + борода)', min: 1800, max: 2400 }
+      };
+
+      const EXTRAS = {
+        'father-son': 'Отец + сын',
+        camouflage: 'Камуфляж',
+        perm: 'Завивка'
+      };
+
+      const PHONE_DIGITS = '79362307666';
+
+      const state = {
+        branch: 'podolsk',
+        service: 'haircut',
+        extras: new Set(),
+        time: 'Сегодня'
+      };
+
+      function fmtNum(n) {
+        return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '\u00A0');
+      }
+
+      function fmtRange(min, max) {
+        return fmtNum(min) + '–' + fmtNum(max) + '\u00A0₽';
+      }
+
+      let toastTimer = null;
+      function showToast(msg) {
+        const el = document.getElementById('toast');
+        if (!el) return;
+        el.textContent = msg;
+        el.classList.add('is-visible');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.remove('is-visible'), 2400);
+      }
+
+      // Demo strip close
+      const demoStrip = document.getElementById('demoStrip');
+      const demoCloseBtn = document.getElementById('demoCloseBtn');
+      if (demoCloseBtn && demoStrip) {
+        demoCloseBtn.addEventListener('click', () => demoStrip.classList.add('is-hidden'));
+      }
+
+      function buildMessage() {
+        const br = BRANCHES[state.branch];
+        const svc = SERVICES[state.service];
+        const extrasArr = Array.from(state.extras).map((k) => EXTRAS[k]);
+        const lines = [
+          'Здравствуйте! Хочу записаться в «Бальбо 2.0».',
+          'Филиал: ' + br.address,
+          'Услуга: ' + svc.name + ' (' + fmtRange(svc.min, svc.max) + ')'
+        ];
+        if (extrasArr.length) {
+          lines.push('Доп. опции (уточнить цену): ' + extrasArr.join(', '));
+        }
+        lines.push('Время: ' + state.time);
+        lines.push('Ориентировочный расчёт по базе: ' + fmtRange(svc.min, svc.max) + (extrasArr.length ? ' + опции' : ''));
+        return lines.join('\n');
+      }
+
+      function syncBranch(flash) {
+        const br = BRANCHES[state.branch];
+
+        document.querySelectorAll('[data-branch-select]').forEach((el) => {
+          const match = el.getAttribute('data-branch-select') === state.branch;
+          el.classList.toggle('is-active', match);
+          if (el.getAttribute('role') === 'tab') {
+            el.setAttribute('aria-selected', match ? 'true' : 'false');
+          }
+          if (el.classList.contains('branch-card')) {
+            el.setAttribute('aria-pressed', match ? 'true' : 'false');
+            const st = el.querySelector('.bc-status');
+            if (st) st.textContent = match ? 'Выбран' : 'Выбрать';
+          }
+        });
+
+        document.querySelectorAll('[data-branch-address]').forEach((el) => {
+          el.textContent = br.address;
+        });
+        document.querySelectorAll('[data-branch-short]').forEach((el) => {
+          el.textContent = br.short;
+        });
+
+        if (flash) {
+          const box = document.getElementById('heroLiveBranch');
+          if (box) {
+            box.classList.remove('flash');
+            void box.offsetWidth;
+            box.classList.add('flash');
+            setTimeout(() => box.classList.remove('flash'), 380);
+          }
+        }
+      }
+
+      function syncCalc() {
+        const svc = SERVICES[state.service];
+        const extrasArr = Array.from(state.extras);
+
+        document.querySelectorAll('#mainServices .cs-btn').forEach((btn) => {
+          btn.classList.toggle('is-selected', btn.getAttribute('data-service') === state.service);
+        });
+
+        document.querySelectorAll('#extraPills .extra-pill').forEach((pill) => {
+          pill.classList.toggle('is-selected', state.extras.has(pill.getAttribute('data-extra')));
+        });
+
+        document.querySelectorAll('#timePills .t-pill').forEach((pill) => {
+          pill.classList.toggle('is-active', pill.getAttribute('data-time') === state.time);
+        });
+
+        const list = document.getElementById('summaryList');
+        if (list) {
+          list.innerHTML = '';
+
+          const baseRow = document.createElement('div');
+          baseRow.className = 'sum-row';
+          baseRow.innerHTML = '<span>' + svc.name + '</span><strong>' + fmtRange(svc.min, svc.max) + '</strong>';
+          list.appendChild(baseRow);
+
+          extrasArr.forEach((k) => {
+            const row = document.createElement('div');
+            row.className = 'sum-row';
+            row.innerHTML = '<span>+ ' + EXTRAS[k] + '</span><strong>по запросу</strong>';
+            list.appendChild(row);
+          });
+
+          const tRow = document.createElement('div');
+          tRow.className = 'sum-row';
+          tRow.innerHTML = '<span>Время</span><strong>' + state.time + '</strong>';
+          list.appendChild(tRow);
+        }
+
+        const totalEl = document.getElementById('sumTotal');
+        if (totalEl) totalEl.textContent = fmtRange(svc.min, svc.max);
+
+        const discEl = document.getElementById('sumDisclaimer');
+        if (discEl) {
+          discEl.textContent = extrasArr.length
+            ? 'Дополнительные опции рассчитываются отдельно в YCLIENTS или при подтверждении записи.'
+            : 'Точная сумма зависит от мастера и сложности работы — подтвердится в YCLIENTS.';
+        }
+
+        const waUrl = 'https://wa.me/' + PHONE_DIGITS + '?text=' + encodeURIComponent(buildMessage());
+        const waBtn = document.getElementById('waBtn');
+        const mobileWaBtn = document.getElementById('mobileWaBtn');
+        if (waBtn) waBtn.href = waUrl;
+        if (mobileWaBtn) mobileWaBtn.href = waUrl;
+
+        const tgBtn = document.getElementById('tgBtn');
+        if (tgBtn) tgBtn.href = 'https://t.me/+79362307666';
+      }
+
+      // Bind branch controls
+      document.querySelectorAll('[data-branch-select]').forEach((el) => {
+        const select = () => {
+          const next = el.getAttribute('data-branch-select');
+          if (!BRANCHES[next]) return;
+          const changed = state.branch !== next;
+          state.branch = next;
+          syncBranch(changed);
+          syncCalc();
+          if (changed) showToast('Выбран филиал: ' + BRANCHES[next].short);
+        };
+        el.addEventListener('click', select);
+        if (el.getAttribute('role') === 'button') {
+          el.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              select();
+            }
+          });
+        }
+      });
+
+      // Bind service radio buttons
+      document.querySelectorAll('#mainServices .cs-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.service = btn.getAttribute('data-service');
+          syncCalc();
+        });
+      });
+
+      // Bind quick pick from service cards
+      document.querySelectorAll('[data-pick-service]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const k = btn.getAttribute('data-pick-service');
+          if (!SERVICES[k]) return;
+          state.service = k;
+          syncCalc();
+          document.getElementById('calculator').scrollIntoView({ behavior: 'smooth', block: 'start' });
+          showToast('Выбрано: ' + SERVICES[k].name);
+        });
+      });
+
+      document.querySelectorAll('[data-pick-extra]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const k = btn.getAttribute('data-pick-extra');
+          if (!EXTRAS[k]) return;
+          state.extras.add(k);
+          syncCalc();
+          document.getElementById('calculator').scrollIntoView({ behavior: 'smooth', block: 'start' });
+          showToast('Добавлена опция: ' + EXTRAS[k]);
+        });
+      });
+
+      // Bind extra pills
+      document.querySelectorAll('#extraPills .extra-pill').forEach((pill) => {
+        pill.addEventListener('click', () => {
+          const k = pill.getAttribute('data-extra');
+          if (state.extras.has(k)) state.extras.delete(k);
+          else state.extras.add(k);
+          syncCalc();
+        });
+      });
+
+      // Bind time pills
+      document.querySelectorAll('#timePills .t-pill').forEach((pill) => {
+        pill.addEventListener('click', () => {
+          state.time = pill.getAttribute('data-time');
+          syncCalc();
+        });
+      });
+
+      // Copy button
+      const copyBtn = document.getElementById('copyBtn');
+      if (copyBtn) {
+        copyBtn.addEventListener('click', async () => {
+          const text = buildMessage();
+          try {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              await navigator.clipboard.writeText(text);
+            } else {
+              const ta = document.createElement('textarea');
+              ta.value = text;
+              ta.style.position = 'fixed';
+              ta.style.opacity = '0';
+              document.body.appendChild(ta);
+              ta.select();
+              document.execCommand('copy');
+              ta.remove();
+            }
+            showToast('Заявка скопирована в буфер обмена');
+          } catch (e) {
+            showToast('Не удалось скопировать автоматически');
+          }
+        });
+      }
+
+      syncBranch(false);
+      syncCalc();
+    })();
+  </script>
+</body>
+</html>

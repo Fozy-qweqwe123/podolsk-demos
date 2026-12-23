@@ -1,0 +1,1314 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Triple Six Ink — Тату-студия 24/7 в Подольске</title>
+  <meta name="description" content="Тату-студия Triple Six Ink в Подольске (пр-т Ленина, 101). Работаем 24/7 по предварительной записи. ★ 5.0 на Яндекс Картах, 96 оценок, 85 отзывов, «Хорошее место». Коррекция от 1 500 ₽." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%2309090B'/%3E%3Crect x='4' y='4' width='56' height='56' fill='none' stroke='%23E11D48' stroke-width='4'/%3E%3Ctext x='32' y='41' font-family='Arial,sans-serif' font-weight='900' font-size='22' text-anchor='middle' fill='%23FFFFFF'%3E666%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #09090B;
+      --zinc: #141417;
+      --zinc-2: #1B1B20;
+      --ink: #FFFFFF;
+      --muted: #A1A1AA;
+      --faint: #71717A;
+      --line: rgba(255, 255, 255, 0.16);
+      --line-hard: rgba(255, 255, 255, 0.34);
+      --crimson: #E11D48;
+      --crimson-hot: #F43F5E;
+      --font-stamp: 'Bebas Neue', 'Oswald', sans-serif;
+      --font-head: 'Oswald', sans-serif;
+      --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      overflow-x: clip;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-body);
+      font-size: 15px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      font-variant-numeric: tabular-nums;
+      scroll-behavior: smooth;
+    }
+
+    img { display: block; max-width: 100%; height: auto; }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; color: inherit; cursor: pointer; }
+    .nowrap { white-space: nowrap; }
+
+    .container {
+      width: 100%;
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Demo strip */
+    .demo-strip {
+      background: var(--crimson);
+      color: #FFFFFF;
+      padding: 8px 16px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      text-align: center;
+      border-bottom: 2px solid #09090B;
+    }
+    .demo-strip.is-hidden { display: none; }
+    .demo-strip-close {
+      background: #09090B;
+      color: #FFFFFF;
+      border: 0;
+      padding: 4px 12px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      transition: background 0.15s ease;
+    }
+    .demo-strip-close:hover { background: #27272A; }
+
+    /* Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(9, 9, 11, 0.94);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border-bottom: 2px solid var(--ink);
+    }
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 68px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+    .brand-name {
+      font-family: var(--font-stamp);
+      font-size: 28px;
+      letter-spacing: 0.06em;
+      line-height: 1;
+      white-space: nowrap;
+    }
+    .badge-247 {
+      background: var(--crimson);
+      color: #FFFFFF;
+      font-family: var(--font-stamp);
+      font-size: 17px;
+      letter-spacing: 0.06em;
+      padding: 4px 9px 2px;
+      line-height: 1;
+      white-space: nowrap;
+    }
+    .brand-sep { color: var(--faint); font-weight: 700; }
+    .brand-city {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-shrink: 0;
+    }
+    .header-phone {
+      font-family: var(--font-head);
+      font-size: 17px;
+      letter-spacing: 0.04em;
+      white-space: nowrap;
+    }
+    .header-phone:hover { color: var(--crimson-hot); }
+
+    .btn-poster {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: var(--crimson);
+      color: #FFFFFF;
+      border: 2px solid var(--crimson);
+      border-radius: 0;
+      padding: 13px 26px;
+      font-family: var(--font-head);
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+      white-space: nowrap;
+    }
+    .btn-poster:hover {
+      background: var(--ink);
+      color: var(--bg);
+      border-color: var(--ink);
+    }
+
+    .btn-wire {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: transparent;
+      color: var(--ink);
+      border: 2px solid var(--ink);
+      border-radius: 0;
+      padding: 13px 24px;
+      font-family: var(--font-head);
+      font-size: 16px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      transition: background 0.15s ease, color 0.15s ease;
+      white-space: nowrap;
+    }
+    .btn-wire:hover {
+      background: var(--ink);
+      color: var(--bg);
+    }
+
+    .header-cta {
+      padding: 9px 18px;
+      font-size: 14px;
+    }
+    .header-cta .cta-short { display: none; }
+
+    /* Poster Hero */
+    .hero {
+      padding: 46px 0 0;
+      border-bottom: 2px solid var(--line);
+    }
+    .hero-top {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 32px;
+      align-items: end;
+      padding-bottom: 32px;
+      border-bottom: 1px solid var(--line);
+    }
+    .hero-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--crimson-hot);
+      margin-bottom: 14px;
+    }
+    .hero-kicker::before {
+      content: "";
+      width: 24px;
+      height: 2px;
+      background: var(--crimson);
+      display: inline-block;
+    }
+    .hero h1 {
+      font-family: var(--font-head);
+      font-size: clamp(44px, 7.6vw, 104px);
+      line-height: 0.94;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: -0.01em;
+      margin: 0;
+    }
+    .hero h1 .accent { color: var(--crimson); }
+
+    .hero-stamp-box {
+      border: 2px solid var(--ink);
+      padding: 18px 22px;
+      min-width: 210px;
+      background: var(--zinc);
+      text-align: left;
+    }
+    .hero-stamp-num {
+      font-family: var(--font-stamp);
+      font-size: 56px;
+      line-height: 0.9;
+      color: var(--crimson);
+    }
+    .hero-stamp-text {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--ink);
+      margin-top: 6px;
+    }
+    .hero-stamp-sub {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .hero-meta-bar {
+      display: grid;
+      grid-template-columns: 1.1fr auto;
+      gap: 24px;
+      align-items: center;
+      padding: 24px 0 32px;
+    }
+    .hero-lead {
+      margin: 0;
+      font-size: 16px;
+      color: var(--muted);
+      max-width: 600px;
+    }
+    .hero-lead strong { color: var(--ink); }
+    .hero-cta-row {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    /* Full-width brutalist figure — caption strictly BELOW image */
+    .poster-figure {
+      margin: 0;
+    }
+    .poster-img-box {
+      border: 2px solid var(--line-hard);
+      background: var(--zinc);
+      overflow: hidden;
+    }
+    .poster-img-box img {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+    }
+    .poster-img-box--detail img {
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+      filter: grayscale(0.45) contrast(1.1);
+    }
+    .poster-caption {
+      margin-top: 10px;
+      padding-bottom: 18px;
+      font-size: 12px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--faint);
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    /* Ribbon Bar */
+    .facts-strip {
+      background: var(--zinc);
+      border-top: 2px solid var(--ink);
+      border-bottom: 2px solid var(--ink);
+    }
+    .facts-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+    }
+    .fact-cell {
+      padding: 22px 20px;
+      border-right: 1px solid var(--line);
+    }
+    .fact-cell:last-child { border-right: 0; }
+    .fact-big {
+      font-family: var(--font-stamp);
+      font-size: 38px;
+      line-height: 1;
+      color: var(--ink);
+    }
+    .fact-big span { color: var(--crimson); }
+    .fact-label {
+      margin-top: 4px;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: var(--muted);
+    }
+
+    /* Sections */
+    .section {
+      padding: 72px 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .section-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+      margin-bottom: 36px;
+      padding-bottom: 20px;
+      border-bottom: 2px solid var(--line-hard);
+    }
+    .section-index {
+      font-family: var(--font-stamp);
+      font-size: 20px;
+      letter-spacing: 0.1em;
+      color: var(--crimson);
+      display: block;
+      margin-bottom: 4px;
+    }
+    .section-title {
+      font-family: var(--font-head);
+      font-size: clamp(32px, 4.4vw, 56px);
+      line-height: 0.98;
+      text-transform: uppercase;
+      font-weight: 700;
+      margin: 0;
+    }
+    .section-note {
+      margin: 0;
+      max-width: 400px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    /* Brutalist Services Matrix */
+    .services-matrix {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      border-top: 2px solid var(--ink);
+      border-left: 2px solid var(--ink);
+    }
+    .srv-cell {
+      background: var(--zinc);
+      border-right: 2px solid var(--ink);
+      border-bottom: 2px solid var(--ink);
+      padding: 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transition: background 0.15s ease;
+    }
+    .srv-cell:hover { background: var(--zinc-2); }
+    .srv-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+    }
+    .srv-num {
+      font-family: var(--font-stamp);
+      font-size: 26px;
+      color: var(--crimson);
+      letter-spacing: 0.06em;
+    }
+    .srv-price {
+      font-family: var(--font-head);
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--ink);
+      white-space: nowrap;
+    }
+    .srv-cell h3 {
+      font-family: var(--font-head);
+      font-size: 26px;
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+      margin: 0;
+    }
+    .srv-cell p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    /* Interactive 24/7 Configurator */
+    .calc-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 0;
+      border: 2px solid var(--ink);
+      background: var(--zinc);
+    }
+    .calc-left {
+      padding: 32px;
+      border-right: 2px solid var(--ink);
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+    .step-label {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-head);
+      font-size: 15px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink);
+      margin-bottom: 12px;
+    }
+    .step-label span {
+      background: var(--crimson);
+      color: #FFFFFF;
+      font-family: var(--font-stamp);
+      font-size: 15px;
+      padding: 2px 8px 0;
+      line-height: 1.2;
+    }
+
+    .shift-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+    .chip-btn {
+      background: var(--bg);
+      border: 2px solid var(--line-hard);
+      padding: 14px 12px;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+    .chip-btn:hover { border-color: var(--ink); }
+    .chip-btn.is-active {
+      border-color: var(--crimson);
+      background: rgba(225, 29, 72, 0.14);
+    }
+    .chip-title {
+      font-family: var(--font-head);
+      font-size: 16px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--ink);
+    }
+    .chip-sub {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .task-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .size-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .size-btn {
+      flex: 1;
+      min-width: 120px;
+      background: var(--bg);
+      border: 2px solid var(--line-hard);
+      padding: 12px 14px;
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      transition: all 0.15s ease;
+    }
+    .size-btn:hover { border-color: var(--ink); }
+    .size-btn.is-active {
+      background: var(--ink);
+      color: var(--bg);
+      border-color: var(--ink);
+    }
+
+    /* Night live banner inside calculator */
+    .shift-status {
+      padding: 12px 14px;
+      border-left: 4px solid var(--crimson);
+      background: var(--bg);
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .shift-status strong { color: var(--ink); }
+
+    /* Right output */
+    .calc-right {
+      padding: 32px;
+      background: #0D0D10;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 24px;
+    }
+    .out-kicker {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--crimson-hot);
+      margin-bottom: 8px;
+    }
+    .out-price {
+      font-family: var(--font-stamp);
+      font-size: clamp(42px, 4.4vw, 58px);
+      line-height: 0.96;
+      color: var(--ink);
+      margin: 0 0 8px;
+    }
+    .out-note {
+      font-size: 13px;
+      color: var(--muted);
+      margin: 0;
+    }
+    .out-specs {
+      margin: 20px 0 0;
+      padding: 16px 0;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 13px;
+    }
+    .out-spec {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .out-spec span:first-child { color: var(--faint); text-transform: uppercase; letter-spacing: 0.06em; font-size: 11px; }
+    .out-spec span:last-child { color: var(--ink); font-weight: 700; text-align: right; }
+
+    .out-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .out-actions .btn-poster,
+    .out-actions .btn-wire {
+      width: 100%;
+    }
+    .out-sub {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .btn-flat {
+      background: var(--zinc);
+      border: 1px solid var(--line-hard);
+      color: var(--ink);
+      padding: 11px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      text-align: center;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+    .btn-flat:hover {
+      background: var(--zinc-2);
+      border-color: var(--ink);
+    }
+
+    /* Detail Showcase */
+    .detail-split {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 36px;
+      align-items: center;
+    }
+    .manifest-block {
+      border-left: 4px solid var(--crimson);
+      padding-left: 24px;
+    }
+    .manifest-block h3 {
+      font-family: var(--font-head);
+      font-size: 32px;
+      text-transform: uppercase;
+      line-height: 1.05;
+      margin: 0 0 14px;
+    }
+    .manifest-block p {
+      margin: 0 0 16px;
+      color: var(--muted);
+      font-size: 15px;
+    }
+    .manifest-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 14px;
+      font-weight: 600;
+    }
+    .manifest-list li::before {
+      content: "— ";
+      color: var(--crimson);
+    }
+
+    /* Contacts */
+    .contacts-poster {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      border: 2px solid var(--ink);
+    }
+    .contact-col {
+      padding: 36px;
+      background: var(--zinc);
+    }
+    .contact-col:first-child {
+      background: #0D0D10;
+      border-right: 2px solid var(--ink);
+    }
+    .big-phone {
+      font-family: var(--font-stamp);
+      font-size: clamp(34px, 4.2vw, 52px);
+      line-height: 1;
+      letter-spacing: 0.03em;
+      display: inline-block;
+      margin: 10px 0 18px;
+      white-space: nowrap;
+    }
+    .big-phone:hover { color: var(--crimson-hot); }
+    .contact-item {
+      padding: 14px 0;
+      border-top: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      font-size: 14px;
+      flex-wrap: wrap;
+    }
+    .contact-item span:first-child {
+      color: var(--faint);
+      text-transform: uppercase;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+    }
+    .contact-item span:last-child { color: var(--ink); font-weight: 600; }
+    .vk-row {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-top: 22px;
+    }
+    .vk-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      background: transparent;
+      border: 0;
+      padding: 0;
+      color: var(--ink);
+    }
+    .vk-link .vk-text {
+      text-decoration: underline;
+      text-underline-offset: 4px;
+      text-decoration-color: var(--crimson);
+      text-decoration-thickness: 2px;
+    }
+    .vk-link:hover .vk-text { color: var(--crimson-hot); }
+
+    /* Footer */
+    .site-footer {
+      padding: 28px 0 36px;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--faint);
+    }
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 84px;
+      transform: translateX(-50%) translateY(18px);
+      background: var(--bg);
+      color: var(--ink);
+      border: 2px solid var(--crimson);
+      padding: 10px 18px;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 90;
+      white-space: nowrap;
+      max-width: calc(100vw - 32px);
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .toast.is-show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Mobile Bar */
+    .mobile-bar {
+      display: none;
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 70;
+      background: #09090B;
+      border-top: 2px solid var(--ink);
+      padding: 10px 14px calc(10px + env(safe-area-inset-bottom, 0px));
+      gap: 10px;
+    }
+    .mobile-bar a {
+      flex: 1;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-head);
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+    .mb-call {
+      background: var(--zinc);
+      border: 2px solid var(--ink);
+      color: var(--ink);
+    }
+    .mb-wa {
+      background: var(--crimson);
+      border: 2px solid var(--crimson);
+      color: #FFFFFF;
+    }
+
+    @media (max-width: 960px) {
+      .hero-top,
+      .hero-meta-bar,
+      .calc-grid,
+      .detail-split,
+      .contacts-poster {
+        grid-template-columns: 1fr;
+      }
+      .calc-left { border-right: 0; border-bottom: 2px solid var(--ink); }
+      .contact-col:first-child { border-right: 0; border-bottom: 2px solid var(--ink); }
+      .facts-grid { grid-template-columns: repeat(2, 1fr); }
+      .fact-cell:nth-child(2) { border-right: 0; }
+      .fact-cell:nth-child(1), .fact-cell:nth-child(2) { border-bottom: 1px solid var(--line); }
+      .header-phone { display: none; }
+    }
+
+    @media (max-width: 767px) {
+      body { padding-bottom: 78px; }
+      .container { padding: 0 16px; }
+      .brand-sep, .brand-city { display: none; }
+      .brand-name { font-size: 24px; }
+      .header-cta .cta-full { display: none; }
+      .header-cta .cta-short { display: inline; }
+      .header-cta { padding: 8px 14px; font-size: 13px; }
+      .hero { padding-top: 28px; }
+      .services-matrix,
+      .shift-grid,
+      .task-grid { grid-template-columns: 1fr; }
+      .calc-left, .calc-right, .srv-cell, .contact-col { padding: 22px; }
+      .section { padding: 50px 0; }
+      .mobile-bar { display: flex; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="demo-strip" id="demoStrip">
+    <span>Концепт сайта для «Triple Six Ink» · При запуске подставим ваши реальные фото и прайс</span>
+    <button type="button" class="demo-strip-close" id="demoStripClose">Убрать плашку</button>
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand">
+        <span class="brand-name">TRIPLE SIX INK</span>
+        <span class="badge-247">24/7</span>
+        <span class="brand-sep">/</span>
+        <span class="brand-city">Подольск</span>
+      </a>
+      <div class="header-right">
+        <a href="tel:+79252905513" class="header-phone">+7 (925) 290-55-13</a>
+        <a href="#calc" class="btn-poster header-cta">
+          <span class="cta-full">Запись 24/7</span>
+          <span class="cta-short">Запись</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-top">
+          <div>
+            <div class="hero-kicker">Тату-студия · пр-т Ленина, 101</div>
+            <h1>ТАТУ БЕЗ<br /><span class="accent">ГРАФИКА.</span> 24/7</h1>
+          </div>
+          <div class="hero-stamp-box">
+            <div class="hero-stamp-num">5.0 ★</div>
+            <div class="hero-stamp-text">Яндекс Карты · «Хорошее место»</div>
+            <div class="hero-stamp-sub">96 оценок · 85 отзывов</div>
+          </div>
+        </div>
+
+        <div class="hero-meta-bar">
+          <p class="hero-lead">
+            <strong>Днём, вечером или ночью</strong> — по предварительной записи. Художественные татуировки, разработка эскизов, перекрытие и коррекция от <span class="nowrap"><strong>1&nbsp;500&nbsp;₽</strong></span>.
+          </p>
+          <div class="hero-cta-row">
+            <a href="#calc" class="btn-poster">Выбрать время и задачу</a>
+            <a href="https://wa.me/79252905513" target="_blank" rel="noopener" class="btn-wire" data-live-wa>WhatsApp</a>
+          </div>
+        </div>
+
+        <figure class="poster-figure">
+          <div class="poster-img-box">
+            <img src="./assets/hero.jpg" alt="Индустриальный зал тату-студии Triple Six Ink с направленным светом и столом мастера" width="1280" height="720" />
+          </div>
+          <figcaption class="poster-caption">
+            <span>Triple Six Ink · Стерильное рабочее место и приватная атмосфера</span>
+            <span>Подольск, пр-т Ленина, 101</span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Facts Ribbon -->
+    <div class="facts-strip">
+      <div class="container facts-grid">
+        <div class="fact-cell">
+          <div class="fact-big">24<span>/</span>7</div>
+          <div class="fact-label">По предварительной записи</div>
+        </div>
+        <div class="fact-cell">
+          <div class="fact-big"><span>★</span> 5.0</div>
+          <div class="fact-label">Яндекс Карты</div>
+        </div>
+        <div class="fact-cell">
+          <div class="fact-big">96 <span>/</span> 85</div>
+          <div class="fact-label">Оценок и отзывов</div>
+        </div>
+        <div class="fact-cell">
+          <div class="fact-big">от 1&nbsp;500<span>&nbsp;₽</span></div>
+          <div class="fact-label">Коррекция и старт работ</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Services Matrix -->
+    <section class="section" id="services">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-index">01 / НАПРАВЛЕНИЯ</span>
+            <h2 class="section-title">ЧТО МЫ ДЕЛАЕМ</h2>
+          </div>
+          <p class="section-note">Без лишнего пафоса — работаем с новыми проектами, перекрытиями и восстановлением старых работ.</p>
+        </div>
+
+        <div class="services-matrix">
+          <article class="srv-cell">
+            <div class="srv-top">
+              <span class="srv-num">01</span>
+              <span class="srv-price">по эскизу</span>
+            </div>
+            <h3>Татуировки</h3>
+            <p>Аккуратная графика, надписи и крупные проекты — индивидуальный подход к расположению и размеру.</p>
+          </article>
+          <article class="srv-cell">
+            <div class="srv-top">
+              <span class="srv-num">02</span>
+              <span class="srv-price">индивидуально</span>
+            </div>
+            <h3>Разработка эскизов</h3>
+            <p>Поможем собрать идею с нуля, адаптируем референс под анатомию тела и стиль будущей работы.</p>
+          </article>
+          <article class="srv-cell">
+            <div class="srv-top">
+              <span class="srv-num">03</span>
+              <span class="srv-price">по оценке фото</span>
+            </div>
+            <h3>Перекрытие (cover-up)</h3>
+            <p>Разберём старую татуировку по фото, честно скажем, нужно ли осветление, и предложим рабочие варианты.</p>
+          </article>
+          <article class="srv-cell">
+            <div class="srv-top">
+              <span class="srv-num">04</span>
+              <span class="srv-price">от 1&nbsp;500&nbsp;₽</span>
+            </div>
+            <h3>Коррекция</h3>
+            <p>Обновление контура, плотности цвета и выцветших участков. Старт — от <span class="nowrap">1&nbsp;500&nbsp;₽</span>.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 24/7 Session Configurator -->
+    <section class="section" id="calc">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-index">02 / ЗАПИСЬ 24/7</span>
+            <h2 class="section-title">ПОДБЕРИТЕ СЕАНС</h2>
+          </div>
+          <p class="section-note">Укажите удобное время суток, задачу и масштаб — мы соберём готовое сообщение для WhatsApp или Telegram.</p>
+        </div>
+
+        <div class="calc-grid">
+          <div class="calc-left">
+            <div>
+              <div class="step-label"><span>01</span> Когда удобно прийти</div>
+              <div class="shift-grid" id="shiftOptions">
+                <button type="button" class="chip-btn is-active" data-shift="Днём (09:00–17:00)">
+                  <span class="chip-title">Днём</span>
+                  <span class="chip-sub">09:00–17:00</span>
+                </button>
+                <button type="button" class="chip-btn" data-shift="Вечер (17:00–23:00)">
+                  <span class="chip-title">Вечер</span>
+                  <span class="chip-sub">17:00–23:00</span>
+                </button>
+                <button type="button" class="chip-btn" data-shift="Ночной сеанс 24/7 (23:00–09:00)">
+                  <span class="chip-title">Ночь 24/7</span>
+                  <span class="chip-sub">23:00–09:00</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="shift-status" id="shiftStatus">
+              <strong>Дневной сеанс:</strong> стандартная запись по предварительному согласованию времени.
+            </div>
+
+            <div>
+              <div class="step-label"><span>02</span> Что планируете</div>
+              <div class="task-grid" id="taskOptions">
+                <button type="button" class="chip-btn is-active" data-task="correction">
+                  <span class="chip-title">Коррекция</span>
+                  <span class="chip-sub">от 1&nbsp;500&nbsp;₽</span>
+                </button>
+                <button type="button" class="chip-btn" data-task="tattoo">
+                  <span class="chip-title">Новая татуировка</span>
+                  <span class="chip-sub">по размеру и сложности</span>
+                </button>
+                <button type="button" class="chip-btn" data-task="sketch">
+                  <span class="chip-title">Разработка эскиза</span>
+                  <span class="chip-sub">под вашу идею</span>
+                </button>
+                <button type="button" class="chip-btn" data-task="coverup">
+                  <span class="chip-title">Перекрытие</span>
+                  <span class="chip-sub">оценка по фото</span>
+                </button>
+              </div>
+            </div>
+
+            <div>
+              <div class="step-label"><span>03</span> Примерный масштаб</div>
+              <div class="size-row" id="sizeOptions">
+                <button type="button" class="size-btn is-active" data-size="До 5 см">До 5 см</button>
+                <button type="button" class="size-btn" data-size="5–15 см">5–15 см</button>
+                <button type="button" class="size-btn" data-size="15+ см / крупный проект">15+ см</button>
+              </div>
+            </div>
+          </div>
+
+          <aside class="calc-right" aria-live="polite">
+            <div>
+              <div class="out-kicker">Ориентировочный расчёт</div>
+              <div class="out-price" id="outPrice">от 1&nbsp;500&nbsp;₽</div>
+              <p class="out-note" id="outNote">Точную стоимость мастер подтвердит после обсуждения задачи и фото/эскиза.</p>
+
+              <div class="out-specs">
+                <div class="out-spec">
+                  <span>Время</span>
+                  <span id="specShift">Днём (09:00–17:00)</span>
+                </div>
+                <div class="out-spec">
+                  <span>Задача</span>
+                  <span id="specTask">Коррекция</span>
+                </div>
+                <div class="out-spec">
+                  <span>Масштаб</span>
+                  <span id="specSize">До 5 см</span>
+                </div>
+                <div class="out-spec">
+                  <span>Номер студии</span>
+                  <span class="nowrap">+7 (925) 290-55-13</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="out-actions">
+              <a href="https://wa.me/79252905513" target="_blank" rel="noopener" class="btn-poster" id="waCta">Записаться в WhatsApp</a>
+              <a href="https://t.me/+79252905513" target="_blank" rel="noopener" class="btn-wire" id="tgCta">Написать в Telegram</a>
+              <div class="out-sub">
+                <button type="button" class="btn-flat" id="copyBtn">Скопировать</button>
+                <a href="tel:+79252905513" class="btn-flat">Позвонить</a>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Work Detail -->
+    <section class="section">
+      <div class="container detail-split">
+        <figure class="poster-figure">
+          <div class="poster-img-box poster-img-box--detail">
+            <img src="./assets/detail.jpg" alt="Крупный план нанесения тонкой контурной татуировки мастером" width="1280" height="800" />
+          </div>
+          <figcaption class="poster-caption">
+            <span>Точный контур и спокойная работа на каждом этапе</span>
+            <span>Triple Six Ink</span>
+          </figcaption>
+        </figure>
+
+        <div class="manifest-block">
+          <h3>РАБОТАЕМ ПОД ВАШ РИТМ</h3>
+          <p>Не все успевают на сеанс в будни с 10 до 19. В Triple Six Ink можно записаться на вечер или ночь — по договорённости с мастером.</p>
+          <ul class="manifest-list">
+            <li>Приватный формат без очереди и лишних людей</li>
+            <li>Честная оценка перекрытий по фото до визита</li>
+            <li>96 оценок и 85 отзывов · рейтинг 5.0 на Яндекс Картах</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contacts -->
+    <section class="section" id="contacts">
+      <div class="container">
+        <div class="contacts-poster">
+          <div class="contact-col">
+            <span class="section-index">03 / ПРЯМАЯ СВЯЗЬ</span>
+            <a href="tel:+79252905513" class="big-phone">+7 (925) 290-55-13</a>
+            <div class="contact-item">
+              <span>Адрес</span>
+              <span>Подольск, пр-т Ленина, 101</span>
+            </div>
+            <div class="contact-item">
+              <span>График</span>
+              <span>24/7 по предварительной записи</span>
+            </div>
+            <div class="vk-row">
+              <a href="https://wa.me/79252905513" target="_blank" rel="noopener" class="vk-link" data-live-wa>
+                <span class="vk-text">WhatsApp</span>
+              </a>
+              <a href="https://t.me/+79252905513" target="_blank" rel="noopener" class="vk-link">
+                <span class="vk-text">Telegram (+79252905513)</span>
+              </a>
+              <button type="button" class="vk-link" id="vkInfoBtn">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.785 16.241s.288-.032.436-.194c.136-.148.132-.427.132-.427s-.02-1.304.587-1.496c.598-.188 1.366 1.259 2.181 1.815.616.42 1.084.328 1.084.328l2.178-.03s1.139-.07.599-.964c-.044-.073-.315-.661-1.622-1.869-1.367-1.264-1.184-1.059.463-3.246.999-1.329 1.4-2.14 1.275-2.487-.119-.33-.855-.243-.855-.243l-2.45.015s-.182-.025-.316.056c-.132.079-.216.263-.216.263s-.388 1.031-.905 1.908c-1.09 1.852-1.526 1.95-1.704 1.835-.415-.268-.311-1.077-.311-1.651 0-1.795.272-2.544-.529-2.737-.266-.064-.462-.106-1.142-.113-.873-.009-1.611.003-2.029.208-.278.136-.492.44-.362.458.162.022.528.099.722.363.251.341.242 1.106.242 1.106s.144 2.111-.336 2.373c-.33.18-.782-.187-1.753-1.865-.497-.86-.873-1.81-.873-1.81s-.072-.177-.202-.272c-.157-.115-.377-.152-.377-.152l-2.328.015s-.349.01-.477.162c-.114.135-.009.413-.009.413s1.823 4.264 3.887 6.413c1.894 1.971 4.045 1.841 4.045 1.841h.975z"/></svg>
+                <span class="vk-text">VK (уточнить по номеру)</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="contact-col">
+            <span class="section-index">РЕЙТИНГ СТУДИИ</span>
+            <div class="hero-stamp-num" style="margin:10px 0 6px;">5.0 / 5.0</div>
+            <p style="color:var(--muted);margin:0 0 18px;font-size:15px;">
+              Награда <strong style="color:var(--ink);">«Хорошее место»</strong> на Яндекс Картах. 96&nbsp;оценок и 85&nbsp;отзывов от реальных клиентов.
+            </p>
+            <div class="contact-item">
+              <span>Старт коррекции</span>
+              <span class="nowrap">от 1&nbsp;500&nbsp;₽</span>
+            </div>
+            <div class="contact-item">
+              <span>Запись</span>
+              <span>Обязательно предварительно</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>© Triple Six Ink · Подольск</span>
+      <span>пр-т Ленина, 101 · 24/7 по записи</span>
+    </div>
+  </footer>
+
+  <div class="mobile-bar" role="region" aria-label="Быстрые действия">
+    <a href="tel:+79252905513" class="mb-call">Позвонить</a>
+    <a href="https://wa.me/79252905513" target="_blank" rel="noopener" class="mb-wa" data-live-wa>WhatsApp 24/7</a>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      const PHONE_RAW = '79252905513';
+      const PHONE_FMT = '+7 (925) 290-55-13';
+
+      const TASKS = {
+        correction: {
+          title: 'Коррекция',
+          price: 'от 1\u00A0500\u00A0₽',
+          note: 'Ориентировочный расчёт. Финальная сумма зависит от площади и объёма коррекции.'
+        },
+        tattoo: {
+          title: 'Новая татуировка',
+          price: 'от 1\u00A0500\u00A0₽',
+          note: 'Ориентировочный расчёт. Пришлите идею или референс — мастер оценит точный бюджет и время.'
+        },
+        sketch: {
+          title: 'Разработка эскиза',
+          price: 'по задаче',
+          note: 'Стоимость эскиза обсуждается отдельно и зависит от детализации и стиля.'
+        },
+        coverup: {
+          title: 'Перекрытие (cover-up)',
+          price: 'по оценке фото',
+          note: 'Сделайте чёткое фото старой татуировки — подскажем варианты перекрытия и ориентир по цене.'
+        }
+      };
+
+      const SHIFT_NOTES = {
+        'Днём (09:00–17:00)': '<strong>Дневной сеанс:</strong> стандартная запись по предварительному согласованию времени.',
+        'Вечер (17:00–23:00)': '<strong>Вечерний сеанс:</strong> удобно после работы — согласуем точное окно в WhatsApp.',
+        'Ночной сеанс 24/7 (23:00–09:00)': '<strong>Ночной сеанс 24/7:</strong> работаем ночью строго по предварительной договорённости с мастером.'
+      };
+
+      const state = {
+        shift: 'Днём (09:00–17:00)',
+        task: 'correction',
+        size: 'До 5 см'
+      };
+
+      const $ = (s) => document.querySelector(s);
+      const $$ = (s) => Array.from(document.querySelectorAll(s));
+
+      $('#demoStripClose').addEventListener('click', () => {
+        $('#demoStrip').classList.add('is-hidden');
+      });
+
+      let toastTimer = null;
+      function showToast(msg) {
+        const el = $('#toast');
+        el.textContent = msg;
+        el.classList.add('is-show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.remove('is-show'), 2600);
+      }
+
+      function buildMessage() {
+        const t = TASKS[state.task];
+        return `Здравствуйте! Хочу записаться в Triple Six Ink. Время: ${state.shift}. Задача: ${t.title}. Масштаб: ${state.size}. Подскажите, пожалуйста, свободные окна и ориентир по стоимости.`;
+      }
+
+      function updateUI() {
+        const t = TASKS[state.task];
+        const msg = buildMessage();
+        const waUrl = `https://wa.me/${PHONE_RAW}?text=${encodeURIComponent(msg)}`;
+
+        $('#outPrice').textContent = t.price;
+        $('#outNote').textContent = t.note;
+        $('#specShift').textContent = state.shift;
+        $('#specTask').textContent = t.title;
+        $('#specSize').textContent = state.size;
+        $('#shiftStatus').innerHTML = SHIFT_NOTES[state.shift];
+        $('#waCta').href = waUrl;
+        $$('[data-live-wa]').forEach(a => { a.href = waUrl; });
+      }
+
+      $$('#shiftOptions .chip-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          $$('#shiftOptions .chip-btn').forEach(b => b.classList.remove('is-active'));
+          btn.classList.add('is-active');
+          state.shift = btn.dataset.shift;
+          updateUI();
+        });
+      });
+
+      $$('#taskOptions .chip-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          $$('#taskOptions .chip-btn').forEach(b => b.classList.remove('is-active'));
+          btn.classList.add('is-active');
+          state.task = btn.dataset.task;
+          updateUI();
+        });
+      });
+
+      $$('#sizeOptions .size-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          $$('#sizeOptions .size-btn').forEach(b => b.classList.remove('is-active'));
+          btn.classList.add('is-active');
+          state.size = btn.dataset.size;
+          updateUI();
+        });
+      });
+
+      function copyText(text, successMsg) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(
+            () => showToast(successMsg),
+            () => showToast('Не удалось скопировать')
+          );
+        } else {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          ta.remove();
+          showToast(successMsg);
+        }
+      }
+
+      $('#copyBtn').addEventListener('click', () => {
+        copyText(`${buildMessage()} (${PHONE_FMT})`, 'Заявка скопирована');
+      });
+
+      $('#tgCta').addEventListener('click', () => {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(buildMessage()).catch(() => {});
+        }
+        showToast('Открываем Telegram — текст заявки в буфере');
+      });
+
+      $('#vkInfoBtn').addEventListener('click', () => {
+        copyText(PHONE_FMT, 'Номер скопирован — уточните VK в сообщении');
+      });
+
+      updateUI();
+    })();
+  </script>
+</body>
+</html>

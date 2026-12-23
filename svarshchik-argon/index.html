@@ -1,0 +1,1176 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Сварщик аргон — Аргонодуговая сварка TIG в Подольске</title>
+  <meta name="description" content="Сварщик аргон в Подольске (Гаражный пр., 18, мкр. Красная Горка). Аргонодуговая сварка TIG: алюминий, нержавейка, латунь, титан. Полуавтомат, электроды, трубы, металлоконструкции. ★ 5.0." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%2310151C'/%3E%3Cpath d='M32 10 L38 30 L50 28 L38 38 L42 54 L30 42 L16 46 L26 34 L18 22 L30 26 Z' fill='%230EA5E9'/%3E%3Ccircle cx='32' cy='34' r='6' fill='%23F59E0B'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #F3F5F8;
+      --white: #FFFFFF;
+      --steel-border: #D5DCE6;
+      --steel-strong: #B6C2D2;
+      --gunmetal: #10151C;
+      --gunmetal-2: #18202B;
+      --text: #10151C;
+      --muted: #475569;
+      --faint: #64748B;
+      --argon: #0EA5E9;
+      --argon-dark: #0284C7;
+      --amber: #F59E0B;
+      --amber-dark: #B45309;
+      --radius: 14px;
+      --font-display: 'Montserrat', sans-serif;
+      --font-body: 'Golos Text', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      overflow-x: clip;
+      background-color: var(--bg);
+      background-image:
+        linear-gradient(to right, rgba(16, 21, 28, 0.035) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(16, 21, 28, 0.035) 1px, transparent 1px);
+      background-size: 36px 36px;
+      color: var(--text);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      font-variant-numeric: tabular-nums;
+      scroll-behavior: smooth;
+    }
+
+    img { display: block; max-width: 100%; height: auto; }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; color: inherit; cursor: pointer; }
+    .nowrap { white-space: nowrap; }
+
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Demo strip */
+    .demo-strip {
+      background: var(--gunmetal);
+      color: #E2E8F0;
+      border-bottom: 2px solid var(--argon);
+      font-size: 13px;
+      padding: 8px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      text-align: center;
+    }
+    .demo-strip.is-hidden { display: none; }
+    .demo-strip-close {
+      background: rgba(14, 165, 233, 0.16);
+      border: 1px solid rgba(14, 165, 233, 0.55);
+      color: #FFFFFF;
+      padding: 4px 12px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      transition: background 0.15s ease;
+    }
+    .demo-strip-close:hover { background: var(--argon); color: var(--gunmetal); }
+
+    /* Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--steel-border);
+    }
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 70px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+    .brand-mark {
+      width: 32px;
+      height: 32px;
+      flex-shrink: 0;
+    }
+    .brand-name {
+      font-family: var(--font-display);
+      font-size: 19px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      text-transform: uppercase;
+      line-height: 1;
+      white-space: nowrap;
+      color: var(--gunmetal);
+    }
+    .brand-sep { color: var(--steel-strong); font-weight: 700; }
+    .brand-city {
+      font-size: 13px;
+      color: var(--muted);
+      font-weight: 500;
+      white-space: nowrap;
+    }
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-shrink: 0;
+    }
+    .header-hours {
+      font-size: 13px;
+      color: var(--faint);
+      font-weight: 500;
+      white-space: nowrap;
+    }
+    .header-phone {
+      font-family: var(--font-display);
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--gunmetal);
+      white-space: nowrap;
+    }
+    .header-phone:hover { color: var(--argon-dark); }
+
+    .btn-argon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: var(--argon);
+      color: var(--gunmetal);
+      border: 0;
+      border-radius: 10px;
+      padding: 13px 22px;
+      font-family: var(--font-display);
+      font-size: 14px;
+      font-weight: 700;
+      box-shadow: 0 8px 24px rgba(14, 165, 233, 0.25);
+      transition: transform 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
+      white-space: nowrap;
+    }
+    .btn-argon:hover {
+      background: #38BDF8;
+      transform: translateY(-1px);
+      box-shadow: 0 12px 28px rgba(14, 165, 233, 0.35);
+    }
+
+    .btn-gunmetal {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: var(--gunmetal);
+      color: #FFFFFF;
+      border: 1px solid var(--gunmetal);
+      border-radius: 10px;
+      padding: 12px 20px;
+      font-family: var(--font-display);
+      font-size: 14px;
+      font-weight: 700;
+      transition: background 0.15s ease, border-color 0.15s ease;
+      white-space: nowrap;
+    }
+    .btn-gunmetal:hover { background: var(--gunmetal-2); border-color: var(--argon); }
+
+    .btn-outline-light {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.06);
+      color: #FFFFFF;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      border-radius: 10px;
+      padding: 12px 20px;
+      font-family: var(--font-display);
+      font-size: 14px;
+      font-weight: 600;
+      transition: border-color 0.15s ease, background 0.15s ease;
+      white-space: nowrap;
+    }
+    .btn-outline-light:hover {
+      border-color: var(--argon);
+      background: rgba(14, 165, 233, 0.14);
+    }
+
+    .header-cta {
+      padding: 10px 16px;
+      font-size: 13px;
+    }
+    .header-cta .cta-short { display: none; }
+
+    /* Hero Gunmetal Panel */
+    .hero-wrap {
+      padding: 28px 0 40px;
+    }
+    .hero-panel {
+      background: var(--gunmetal);
+      background-image:
+        radial-gradient(circle at 82% 24%, rgba(14, 165, 233, 0.22) 0%, transparent 45%),
+        linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+      background-size: 100% 100%, 40px 40px, 40px 40px;
+      border-radius: 22px;
+      padding: 48px;
+      color: #FFFFFF;
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
+      gap: 44px;
+      align-items: center;
+      box-shadow: 0 24px 60px rgba(16, 21, 28, 0.22);
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #E2E8F0;
+      background: rgba(14, 165, 233, 0.14);
+      border: 1px solid rgba(14, 165, 233, 0.4);
+      padding: 6px 13px;
+      border-radius: 999px;
+      margin-bottom: 20px;
+    }
+    .hero-badge .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--amber);
+      flex-shrink: 0;
+    }
+    .hero-panel h1 {
+      font-family: var(--font-display);
+      font-size: clamp(30px, 4vw, 48px);
+      line-height: 1.08;
+      font-weight: 800;
+      margin: 0 0 18px;
+      letter-spacing: -0.02em;
+    }
+    .hero-panel h1 .cyan { color: var(--argon); }
+    .hero-lead {
+      font-size: 16px;
+      color: #CBD5E1;
+      margin: 0 0 28px;
+      max-width: 520px;
+    }
+    .hero-actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 26px;
+    }
+    .hero-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px 24px;
+      padding-top: 20px;
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+      font-size: 13px;
+      color: #CBD5E1;
+    }
+    .hero-stats strong { color: #FFFFFF; }
+    .hero-stats .star { color: var(--amber); font-weight: 700; }
+
+    /* Media figure — caption strictly BELOW image */
+    .tech-figure {
+      margin: 0;
+    }
+    .tech-frame {
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid rgba(14, 165, 233, 0.35);
+      background: #0A0E13;
+    }
+    .tech-frame--light {
+      border: 1px solid var(--steel-strong);
+      background: var(--white);
+      padding: 8px;
+      box-shadow: 0 12px 32px rgba(16, 21, 28, 0.08);
+    }
+    .tech-frame img {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+    }
+    .tech-frame--light img {
+      border-radius: 8px;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+    }
+    .tech-caption {
+      margin-top: 10px;
+      font-size: 12px;
+      color: #94A3B8;
+      line-height: 1.45;
+    }
+    .tech-caption--light {
+      color: var(--faint);
+    }
+
+    /* Sections */
+    .section {
+      padding: 64px 0;
+    }
+    .section-head {
+      margin-bottom: 34px;
+      max-width: 720px;
+    }
+    .section-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-display);
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--argon-dark);
+      margin-bottom: 8px;
+    }
+    .section-kicker::before {
+      content: "";
+      width: 16px;
+      height: 3px;
+      background: var(--amber);
+      display: inline-block;
+    }
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(26px, 3.4vw, 38px);
+      line-height: 1.12;
+      font-weight: 800;
+      margin: 0 0 10px;
+      color: var(--gunmetal);
+      letter-spacing: -0.02em;
+    }
+    .section-sub {
+      margin: 0;
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    /* Macro Weld Seam Band */
+    .seam-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 32px;
+      align-items: center;
+    }
+    .metal-tags {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-top: 22px;
+    }
+    .metal-chip {
+      background: var(--white);
+      border: 1px solid var(--steel-border);
+      border-left: 4px solid var(--argon);
+      border-radius: 10px;
+      padding: 14px 16px;
+    }
+    .metal-chip strong {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 15px;
+      color: var(--gunmetal);
+      margin-bottom: 2px;
+    }
+    .metal-chip span {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    /* Technical Card with subtle blueprint corner ticks */
+    .tick-card {
+      position: relative;
+      background: var(--white);
+      border: 1px solid var(--steel-border);
+      border-radius: var(--radius);
+      padding: 28px;
+      box-shadow: 0 8px 24px rgba(16, 21, 28, 0.04);
+    }
+    .tick-card::before,
+    .tick-card::after {
+      content: "";
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      pointer-events: none;
+    }
+    .tick-card::before {
+      top: -1px;
+      left: -1px;
+      border-top: 2px solid var(--argon);
+      border-left: 2px solid var(--argon);
+      border-top-left-radius: var(--radius);
+    }
+    .tick-card::after {
+      bottom: -1px;
+      right: -1px;
+      border-bottom: 2px solid var(--amber);
+      border-right: 2px solid var(--amber);
+      border-bottom-right-radius: var(--radius);
+    }
+
+    /* Calculator */
+    .calc-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 24px;
+      align-items: start;
+    }
+    .field-group { margin-bottom: 24px; }
+    .field-group:last-child { margin-bottom: 0; }
+    .field-label {
+      font-family: var(--font-display);
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--gunmetal);
+      margin-bottom: 10px;
+      display: block;
+    }
+    .seg-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+    .seg-grid--3 { grid-template-columns: repeat(3, 1fr); }
+
+    .opt-tile {
+      background: var(--bg);
+      border: 1px solid var(--steel-border);
+      border-radius: 10px;
+      padding: 14px 15px;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      transition: all 0.15s ease;
+    }
+    .opt-tile:hover { border-color: var(--argon); }
+    .opt-tile.is-active {
+      background: rgba(14, 165, 233, 0.1);
+      border-color: var(--argon-dark);
+      box-shadow: inset 0 0 0 1px var(--argon-dark);
+    }
+    .opt-name {
+      font-family: var(--font-display);
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--gunmetal);
+    }
+    .opt-desc {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* Gunmetal Summary Panel */
+    .summary-panel {
+      background: var(--gunmetal);
+      color: #FFFFFF;
+      border-radius: 16px;
+      padding: 30px;
+      border-top: 4px solid var(--argon);
+      position: sticky;
+      top: 94px;
+      box-shadow: 0 20px 48px rgba(16, 21, 28, 0.18);
+    }
+    .sum-kicker {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--amber);
+      margin-bottom: 8px;
+    }
+    .sum-headline {
+      font-family: var(--font-display);
+      font-size: 24px;
+      line-height: 1.2;
+      font-weight: 800;
+      margin: 0 0 10px;
+    }
+    .sum-note {
+      font-size: 13px;
+      color: #CBD5E1;
+      margin: 0 0 20px;
+    }
+    .sum-specs {
+      padding: 16px 0;
+      margin-bottom: 18px;
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 14px;
+    }
+    .sum-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .sum-row span:first-child { color: #94A3B8; }
+    .sum-row span:last-child { font-weight: 600; color: #FFFFFF; text-align: right; }
+
+    .photo-tip {
+      background: rgba(245, 158, 11, 0.12);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 12px;
+      color: #FDE68A;
+      margin-bottom: 20px;
+      line-height: 1.45;
+    }
+
+    .sum-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .sum-actions .btn-argon { width: 100%; }
+    .sum-sub {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .btn-dark-ghost {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 10px;
+      color: #E2E8F0;
+      padding: 10px 12px;
+      font-size: 13px;
+      font-weight: 600;
+      text-align: center;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+    .btn-dark-ghost:hover {
+      background: rgba(255, 255, 255, 0.12);
+      border-color: var(--argon);
+    }
+
+    /* Services 4 cards */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+    .srv-num {
+      font-family: var(--font-display);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      color: var(--argon-dark);
+      background: rgba(14, 165, 233, 0.12);
+      padding: 4px 10px;
+      border-radius: 6px;
+      display: inline-block;
+      margin-bottom: 12px;
+    }
+    .tick-card h3 {
+      font-family: var(--font-display);
+      font-size: 20px;
+      font-weight: 700;
+      margin: 0 0 8px;
+      color: var(--gunmetal);
+    }
+    .tick-card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    /* Contacts */
+    .contacts-grid {
+      display: grid;
+      grid-template-columns: 0.85fr 1.15fr;
+      gap: 24px;
+    }
+    .rating-big {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+    .rating-val {
+      font-family: var(--font-display);
+      font-size: 56px;
+      font-weight: 800;
+      line-height: 1;
+      color: var(--gunmetal);
+    }
+    .rating-stars { color: var(--amber); font-size: 22px; letter-spacing: 2px; }
+    .source-badges {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 16px;
+    }
+    .source-pill {
+      font-size: 12px;
+      font-weight: 600;
+      background: var(--bg);
+      border: 1px solid var(--steel-border);
+      color: var(--gunmetal);
+      padding: 5px 12px;
+      border-radius: 999px;
+    }
+    .info-row {
+      display: grid;
+      grid-template-columns: 140px 1fr;
+      gap: 14px;
+      padding: 15px 0;
+      border-bottom: 1px solid var(--steel-border);
+      font-size: 15px;
+    }
+    .info-row:first-child { padding-top: 0; }
+    .info-row:last-child { border-bottom: 0; padding-bottom: 0; }
+    .info-k { font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--faint); font-weight: 600; padding-top: 3px; }
+    .info-v { font-weight: 600; color: var(--gunmetal); }
+    .vk-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--gunmetal);
+      background: transparent;
+      border: 0;
+      padding: 0;
+    }
+    .vk-link .vk-text {
+      text-decoration: underline;
+      text-underline-offset: 4px;
+      text-decoration-color: var(--argon);
+    }
+    .vk-link:hover .vk-text { color: var(--argon-dark); }
+
+    /* Footer */
+    .site-footer {
+      background: var(--white);
+      border-top: 1px solid var(--steel-border);
+      padding: 28px 0 36px;
+      font-size: 13px;
+      color: var(--faint);
+    }
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 84px;
+      transform: translateX(-50%) translateY(18px);
+      background: var(--gunmetal);
+      color: #FFFFFF;
+      border: 1px solid var(--argon);
+      border-radius: 10px;
+      padding: 11px 18px;
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: 0 12px 32px rgba(16, 21, 28, 0.35);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 90;
+      white-space: nowrap;
+      max-width: calc(100vw - 32px);
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .toast.is-show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Mobile Bar */
+    .mobile-bar {
+      display: none;
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 70;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-top: 1px solid var(--steel-strong);
+      padding: 10px 14px calc(10px + env(safe-area-inset-bottom, 0px));
+      gap: 10px;
+    }
+    .mobile-bar a {
+      flex: 1;
+      min-height: 44px;
+      border-radius: 10px;
+      font-family: var(--font-display);
+      font-size: 13px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      white-space: nowrap;
+    }
+    .mb-call {
+      background: var(--bg);
+      border: 1px solid var(--steel-strong);
+      color: var(--gunmetal);
+    }
+    .mb-wa {
+      background: var(--argon);
+      color: var(--gunmetal);
+    }
+
+    @media (max-width: 960px) {
+      .hero-panel,
+      .seam-grid,
+      .calc-grid,
+      .contacts-grid {
+        grid-template-columns: 1fr;
+      }
+      .hero-panel { padding: 32px; gap: 28px; }
+      .summary-panel { position: static; }
+      .header-hours, .header-phone { display: none; }
+    }
+
+    @media (max-width: 767px) {
+      body { padding-bottom: 78px; }
+      .container { padding: 0 16px; }
+      .brand-sep, .brand-city { display: none; }
+      .brand-name { font-size: 16px; }
+      .header-cta .cta-full { display: none; }
+      .header-cta .cta-short { display: inline; }
+      .hero-wrap { padding: 18px 0 28px; }
+      .hero-panel { padding: 24px 20px; border-radius: 16px; }
+      .seg-grid,
+      .seg-grid--3,
+      .metal-tags,
+      .services-grid { grid-template-columns: 1fr; }
+      .info-row { grid-template-columns: 1fr; gap: 4px; }
+      .tick-card, .summary-panel { padding: 22px; }
+      .section { padding: 44px 0; }
+      .mobile-bar { display: flex; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="demo-strip" id="demoStrip">
+    <span>Концепт сайта для «Сварщик аргон» · При запуске подставим ваши реальные фото и прайс</span>
+    <button type="button" class="demo-strip-close" id="demoStripClose">Убрать плашку</button>
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand">
+        <svg class="brand-mark" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <rect width="64" height="64" rx="12" fill="#10151C" />
+          <path d="M32 10 L38 29 L50 26 L38 37 L42 54 L30 42 L16 46 L26 34 L18 22 L29 26 Z" fill="#0EA5E9" />
+          <circle cx="32" cy="34" r="5.5" fill="#F59E0B" />
+        </svg>
+        <span class="brand-name">Сварщик аргон</span>
+        <span class="brand-sep">|</span>
+        <span class="brand-city">Подольск</span>
+      </a>
+
+      <div class="header-right">
+        <span class="header-hours">Ежедневно 09:00–21:00</span>
+        <a href="tel:+79854589086" class="header-phone">+7 (985) 458-90-86</a>
+        <a href="#calc" class="btn-argon header-cta">
+          <span class="cta-full">Расчёт по фото</span>
+          <span class="cta-short">Расчёт</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero-wrap">
+      <div class="container">
+        <div class="hero-panel">
+          <div>
+            <div class="hero-badge">
+              <span class="dot" aria-hidden="true"></span>
+              Гаражный пр., 18 · мкр. Красная Горка
+            </div>
+            <h1>Аргонодуговая сварка <span class="cyan">TIG</span> в Подольске</h1>
+            <p class="hero-lead">
+              Варим алюминий, нержавейку, латунь и титан. Работаем полуавтоматом и электродами, свариваем трубы отопления и водоснабжения, изготавливаем и монтируем металлоконструкции.
+            </p>
+            <div class="hero-actions">
+              <a href="https://wa.me/79854589086" target="_blank" rel="noopener" class="btn-argon" data-live-wa>Отправить фото детали в WhatsApp</a>
+              <a href="#calc" class="btn-outline-light">Подобрать металл и режим</a>
+            </div>
+            <div class="hero-stats">
+              <span><span class="star">★ 5.0</span> Яндекс Карты и 2ГИС</span>
+              <span><strong>~50–60</strong> оценок</span>
+              <span><strong>09:00–21:00</strong> ежедневно</span>
+            </div>
+          </div>
+
+          <figure class="tech-figure">
+            <div class="tech-frame">
+              <img src="./assets/hero.jpg" alt="Сварщик выполняет точную TIG-сварку алюминиевого патрубка в среде аргона" width="1280" height="800" />
+            </div>
+            <figcaption class="tech-caption">
+              TIG-сварка алюминиевого патрубка на сварочном столе. Точный расчёт — по фото вашей детали.
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Macro Weld Showcase -->
+    <section class="section">
+      <div class="container seam-grid">
+        <figure class="tech-figure">
+          <div class="tech-frame tech-frame--light">
+            <img src="./assets/detail.jpg" alt="Макро-фото ровного аргонового шва TIG на алюминиевой трубе" width="1280" height="720" />
+          </div>
+          <figcaption class="tech-caption tech-caption--light">
+            Макро-съёмка аргонового шва на алюминии: равномерная геометрия и чистая зона сплавления.
+          </figcaption>
+        </figure>
+
+        <div>
+          <div class="section-kicker">Металлы и задачи</div>
+          <h2 class="section-title">Чистый шов под задачу, а не «как получится»</h2>
+          <p class="section-sub">Подбираем метод, присадку и режим под конкретный сплав, толщину стенки и условия нагрузки.</p>
+
+          <div class="metal-tags">
+            <div class="metal-chip">
+              <strong>Алюминий</strong>
+              <span>Патрубки, корпуса, элементы и узлы</span>
+            </div>
+            <div class="metal-chip">
+              <strong>Нержавейка</strong>
+              <span>Трубы, баки, детали и конструкции</span>
+            </div>
+            <div class="metal-chip">
+              <strong>Латунь и титан</strong>
+              <span>Тонкостенные и ответственные детали</span>
+            </div>
+            <div class="metal-chip">
+              <strong>Трубы и каркасы</strong>
+              <span>Отопление, вода, монтаж конструкций</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Metal & Mode Calculator -->
+    <section class="section" id="calc">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-kicker">Конфигуратор заявки</div>
+          <h2 class="section-title">Параметры работы и оценка по фото</h2>
+          <p class="section-sub">Отметьте металл, способ сварки и формат. Мы сформируем готовый текст — останется прикрепить фото детали в WhatsApp.</p>
+        </div>
+
+        <div class="calc-grid">
+          <div class="tick-card">
+            <div class="field-group">
+              <span class="field-label">1. Металл / изделие</span>
+              <div class="seg-grid" id="metalOptions">
+                <button type="button" class="opt-tile is-active" data-metal="Алюминий">
+                  <span class="opt-name">Алюминий</span>
+                  <span class="opt-desc">Литые и тонкостенные детали</span>
+                </button>
+                <button type="button" class="opt-tile" data-metal="Нержавейка">
+                  <span class="opt-name">Нержавейка</span>
+                  <span class="opt-desc">Трубы, ёмкости, узлы</span>
+                </button>
+                <button type="button" class="opt-tile" data-metal="Титан и латунь">
+                  <span class="opt-name">Титан и латунь</span>
+                  <span class="opt-desc">Ответственные сплавы</span>
+                </button>
+                <button type="button" class="opt-tile" data-metal="Трубы и металлоконструкции">
+                  <span class="opt-name">Трубы и конструкции</span>
+                  <span class="opt-desc">Отопление, вода, каркасы</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="field-group">
+              <span class="field-label">2. Метод сварки</span>
+              <div class="seg-grid seg-grid--3" id="methodOptions">
+                <button type="button" class="opt-tile is-active" data-method="Аргон TIG">
+                  <span class="opt-name">Аргон TIG</span>
+                  <span class="opt-desc">Точный шов</span>
+                </button>
+                <button type="button" class="opt-tile" data-method="Полуавтомат MIG">
+                  <span class="opt-name">Полуавтомат MIG</span>
+                  <span class="opt-desc">Сталь и каркасы</span>
+                </button>
+                <button type="button" class="opt-tile" data-method="Электроды">
+                  <span class="opt-name">Электроды</span>
+                  <span class="opt-desc">Монтаж и трубы</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="field-group">
+              <span class="field-label">3. Формат выполнения</span>
+              <div class="seg-grid" id="formatOptions">
+                <button type="button" class="opt-tile is-active" data-format="В мастерской (Гаражный пр., 18)">
+                  <span class="opt-name">В мастерской</span>
+                  <span class="opt-desc">Гаражный пр., 18, Красная Горка</span>
+                </button>
+                <button type="button" class="opt-tile" data-format="Выезд по Подольску">
+                  <span class="opt-name">Выезд по Подольску</span>
+                  <span class="opt-desc">По согласованию адреса и задачи</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <aside class="summary-panel" aria-live="polite">
+            <div class="sum-kicker">Ориентировочный расчёт</div>
+            <h3 class="sum-headline">Точная цена — после осмотра фото детали</h3>
+            <p class="sum-note">Мы не ставим фиктивные тарифы: стоимость зависит от сплава, длины шва, толщины металла и необходимости зачистки или выезда.</p>
+
+            <div class="sum-specs">
+              <div class="sum-row"><span>Металл / узел</span><span id="sumMetal">Алюминий</span></div>
+              <div class="sum-row"><span>Метод</span><span id="sumMethod">Аргон TIG</span></div>
+              <div class="sum-row"><span>Формат</span><span id="sumFormat">В мастерской (Гаражный пр., 18)</span></div>
+              <div class="sum-row"><span>Телефон</span><span class="nowrap">+7 (985) 458-90-86</span></div>
+            </div>
+
+            <div class="photo-tip">
+              Что сфотографировать: общий вид детали, крупный план трещины/места сварки и линейку или монету рядом для понимания масштаба.
+            </div>
+
+            <div class="sum-actions">
+              <a href="https://wa.me/79854589086" target="_blank" rel="noopener" class="btn-argon" id="waCta">Отправить фото детали в WhatsApp</a>
+              <div class="sum-sub">
+                <button type="button" class="btn-dark-ghost" id="copyBtn">Скопировать текст</button>
+                <a href="tel:+79854589086" class="btn-dark-ghost">Позвонить</a>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services -->
+    <section class="section" id="services">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-kicker">Услуги мастерской</div>
+          <h2 class="section-title">Полный спектр сварочных работ</h2>
+        </div>
+
+        <div class="services-grid">
+          <article class="tick-card">
+            <span class="srv-num">01 · TIG</span>
+            <h3>Аргонодуговая сварка TIG</h3>
+            <p>Работаем с алюминием, нержавеющей сталью, латунью и титаном. Аккуратная геометрия шва и подбор присадочного материала.</p>
+          </article>
+          <article class="tick-card">
+            <span class="srv-num">02 · MIG / MMA</span>
+            <h3>Полуавтомат и электроды</h3>
+            <p>Надёжное соединение конструкционных сталей, ремонт массивных деталей, усиление и восстановление узлов.</p>
+          </article>
+          <article class="tick-card">
+            <span class="srv-num">03 · ТРУБЫ</span>
+            <h3>Трубы отопления и водоснабжения</h3>
+            <p>Сварка, врезка и замена участков металлических труб. Работаем аккуратно и по согласованному графику.</p>
+          </article>
+          <article class="tick-card">
+            <span class="srv-num">04 · МОНТАЖ</span>
+            <h3>Изготовление и монтаж металлоконструкций</h3>
+            <p>Сварка каркасов, опор, нестандартных элементов и конструкций по вашим размерам или чертежу.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contacts -->
+    <section class="section" id="contacts">
+      <div class="container">
+        <div class="contacts-grid">
+          <div class="tick-card">
+            <div class="section-kicker">Оценки клиентов</div>
+            <div class="rating-big">
+              <span class="rating-val">5.0</span>
+              <span class="rating-stars" aria-label="5 из 5 звёзд">★★★★★</span>
+            </div>
+            <p style="margin:0;color:var(--muted);font-size:15px;">
+              Около 50–60 оценок в открытых карточках мастерской. Без придуманных отзывов — рейтинг подтверждён на картах.
+            </p>
+            <div class="source-badges">
+              <span class="source-pill">Яндекс Карты</span>
+              <span class="source-pill">2ГИС</span>
+            </div>
+          </div>
+
+          <div class="tick-card">
+            <div class="info-row">
+              <div class="info-k">Адрес</div>
+              <div class="info-v">Подольск, Гаражный&nbsp;пр., 18 (мкр. Красная Горка)</div>
+            </div>
+            <div class="info-row">
+              <div class="info-k">График</div>
+              <div class="info-v">Ежедневно 09:00–21:00</div>
+            </div>
+            <div class="info-row">
+              <div class="info-k">Телефон</div>
+              <div class="info-v"><a href="tel:+79854589086" class="nowrap">+7 (985) 458-90-86</a></div>
+            </div>
+            <div class="info-row">
+              <div class="info-k">Связь</div>
+              <div class="info-v" style="display:flex;gap:18px;flex-wrap:wrap;">
+                <a href="https://wa.me/79854589086" target="_blank" rel="noopener" class="vk-link" data-live-wa>
+                  <span class="vk-text">WhatsApp</span>
+                </a>
+                <button type="button" class="vk-link" id="vkInfoBtn">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.785 16.241s.288-.032.436-.194c.136-.148.132-.427.132-.427s-.02-1.304.587-1.496c.598-.188 1.366 1.259 2.181 1.815.616.42 1.084.328 1.084.328l2.178-.03s1.139-.07.599-.964c-.044-.073-.315-.661-1.622-1.869-1.367-1.264-1.184-1.059.463-3.246.999-1.329 1.4-2.14 1.275-2.487-.119-.33-.855-.243-.855-.243l-2.45.015s-.182-.025-.316.056c-.132.079-.216.263-.216.263s-.388 1.031-.905 1.908c-1.09 1.852-1.526 1.95-1.704 1.835-.415-.268-.311-1.077-.311-1.651 0-1.795.272-2.544-.529-2.737-.266-.064-.462-.106-1.142-.113-.873-.009-1.611.003-2.029.208-.278.136-.492.44-.362.458.162.022.528.099.722.363.251.341.242 1.106.242 1.106s.144 2.111-.336 2.373c-.33.18-.782-.187-1.753-1.865-.497-.86-.873-1.81-.873-1.81s-.072-.177-.202-.272c-.157-.115-.377-.152-.377-.152l-2.328.015s-.349.01-.477.162c-.114.135-.009.413-.009.413s1.823 4.264 3.887 6.413c1.894 1.971 4.045 1.841 4.045 1.841h.975z"/></svg>
+                  <span class="vk-text">VK (уточнить по номеру)</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>© «Сварщик аргон» · Подольск</span>
+      <span>Гаражный пр., 18 (мкр. Красная Горка) · 09:00–21:00</span>
+    </div>
+  </footer>
+
+  <div class="mobile-bar" role="region" aria-label="Быстрые действия">
+    <a href="tel:+79854589086" class="mb-call">Позвонить</a>
+    <a href="https://wa.me/79854589086" target="_blank" rel="noopener" class="mb-wa" data-live-wa>Фото в WhatsApp</a>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      const PHONE_RAW = '79854589086';
+      const PHONE_FMT = '+7 (985) 458-90-86';
+
+      const state = {
+        metal: 'Алюминий',
+        method: 'Аргон TIG',
+        format: 'В мастерской (Гаражный пр., 18)'
+      };
+
+      const $ = (s) => document.querySelector(s);
+      const $$ = (s) => Array.from(document.querySelectorAll(s));
+
+      $('#demoStripClose').addEventListener('click', () => {
+        $('#demoStrip').classList.add('is-hidden');
+      });
+
+      let toastTimer = null;
+      function showToast(msg) {
+        const el = $('#toast');
+        el.textContent = msg;
+        el.classList.add('is-show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.remove('is-show'), 2600);
+      }
+
+      function buildMessage() {
+        return `Здравствуйте! Нужна сварка (${state.metal}). Метод: ${state.method}. Формат: ${state.format}. Сейчас отправлю фото детали для точной оценки стоимости.`;
+      }
+
+      function updateUI() {
+        const msg = buildMessage();
+        const waUrl = `https://wa.me/${PHONE_RAW}?text=${encodeURIComponent(msg)}`;
+        $('#sumMetal').textContent = state.metal;
+        $('#sumMethod').textContent = state.method;
+        $('#sumFormat').textContent = state.format;
+        $('#waCta').href = waUrl;
+        $$('[data-live-wa]').forEach(a => { a.href = waUrl; });
+      }
+
+      function bindGroup(selector, key, attr) {
+        $$(selector).forEach(btn => {
+          btn.addEventListener('click', () => {
+            $$(selector).forEach(b => b.classList.remove('is-active'));
+            btn.classList.add('is-active');
+            state[key] = btn.getAttribute(attr);
+            updateUI();
+          });
+        });
+      }
+
+      bindGroup('#metalOptions .opt-tile', 'metal', 'data-metal');
+      bindGroup('#methodOptions .opt-tile', 'method', 'data-method');
+      bindGroup('#formatOptions .opt-tile', 'format', 'data-format');
+
+      function copyText(text, successMsg) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(
+            () => showToast(successMsg),
+            () => showToast('Не удалось скопировать')
+          );
+        } else {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          ta.remove();
+          showToast(successMsg);
+        }
+      }
+
+      $('#copyBtn').addEventListener('click', () => {
+        copyText(`${buildMessage()} (${PHONE_FMT})`, 'Текст заявки скопирован');
+      });
+
+      $('#vkInfoBtn').addEventListener('click', () => {
+        copyText(PHONE_FMT, 'Номер скопирован — уточните VK в сообщении');
+      });
+
+      updateUI();
+    })();
+  </script>
+</body>
+</html>

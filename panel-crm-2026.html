@@ -4,8 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="robots" content="noindex, nofollow" />
-  <title>Панель отправки в 1 клик — Подольск (10 лидов)</title>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23141619'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23ffffff' font-family='Arial,sans-serif' font-weight='600' font-size='24'%3E10%3C/text%3E%3C/svg%3E" />
+  <title>Панель отправки в 1 клик — Подольск (20 лидов)</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23141619'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23ffffff' font-family='Arial,sans-serif' font-weight='600' font-size='24'%3E20%3C/text%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -57,7 +57,7 @@
 
     /* Filters */
     .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; align-items: center; }
-    .filter-btn { padding: 8px 16px; border-radius: 999px; font-size: 13px; font-weight: 600; background: var(--surface); border: 1px solid var(--line-strong); color: var(--ink-secondary); transition: 0.15s ease; }
+    .filter-btn { padding: 8px 14px; border-radius: 999px; font-size: 12.5px; font-weight: 600; background: var(--surface); border: 1px solid var(--line-strong); color: var(--ink-secondary); transition: 0.15s ease; }
     .filter-btn:hover { border-color: var(--ink); color: var(--ink); }
     .filter-btn.active { background: var(--ink); border-color: var(--ink); color: #fff; }
     .reset-btn { margin-left: auto; font-size: 12.5px; color: var(--ink-muted); font-weight: 500; padding: 6px 10px; border-radius: 8px; }
@@ -72,8 +72,9 @@
     .card.is-lost { opacity: 0.62; }
 
     .card-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; margin-bottom: 10px; }
-    .card-title-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .card-title-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
     .card-idx { font-size: 12px; font-weight: 700; color: var(--accent); background: var(--accent-soft); padding: 3px 9px; border-radius: 999px; font-variant-numeric: tabular-nums; }
+    .card-batch { font-size: 11px; font-weight: 600; color: var(--ink-muted); background: var(--ivory); padding: 3px 8px; border-radius: 999px; }
     .card-name { font-size: 19px; font-weight: 700; letter-spacing: -0.02em; }
     .card-niche { font-size: 13px; color: var(--ink-secondary); margin-bottom: 6px; }
     .card-meta { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 13px; color: var(--ink-secondary); margin-bottom: 14px; font-variant-numeric: tabular-nums; }
@@ -125,7 +126,7 @@
     .cheat summary::-webkit-details-marker { display: none; }
     .cheat summary::after { content: "▾"; color: var(--ink-muted); font-size: 16px; transition: transform 0.2s ease; }
     .cheat[open] summary::after { transform: rotate(180deg); }
-    .cheat-body { padding: 0 22px 22px; display: flex; flex-direction: column; gap: 12px; border-top: 1px solid var(--line); padding-top: 16px; }
+    .cheat-body { padding: 16px 22px 22px; display: flex; flex-direction: column; gap: 12px; border-top: 1px solid var(--line); }
     .script-item { background: #faf9f6; border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; }
     .script-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 6px; }
     .script-head strong { font-size: 14px; }
@@ -148,24 +149,30 @@
 <body>
   <div class="wrap">
     <div class="top-bar">
-      <span class="eyebrow">Личный пульт · Подольск</span>
+      <span class="eyebrow">Личный пульт · Подольск · 20 лидов</span>
       <h1>Отправка демо в 1 клик</h1>
       <p class="subtitle">
-        Нажми «Открыть в WhatsApp» — откроется чат с нужным номером и готовым текстом. Тебе остаётся только нажать «Отправить» и отметить статус (сохраняется прямо в браузере).
+        Нажми «Открыть в WhatsApp» — откроется чат с нужным номером и готовым текстом. Тебе остаётся только нажать «Отправить» и отметить статус (сохраняется прямо в браузере, прогресс партии 1 не сбрасывается).
       </p>
 
       <div class="stats">
-        <div class="stat-box"><div class="stat-num" id="statTotal">10</div><div class="stat-lbl">Всего лидов</div></div>
+        <div class="stat-box"><div class="stat-num" id="statTotal">20</div><div class="stat-lbl">Всего лидов</div></div>
         <div class="stat-box"><div class="stat-num" id="statSent">0</div><div class="stat-lbl">Отправлено</div></div>
         <div class="stat-box"><div class="stat-num" id="statReplied">0</div><div class="stat-lbl">Ответили</div></div>
         <div class="stat-box"><div class="stat-num" id="statWon">0</div><div class="stat-lbl">Сделки</div></div>
       </div>
 
       <div class="filters" id="filterBar">
-        <button type="button" class="filter-btn active" data-filter="all">Все (10)</button>
+        <button type="button" class="filter-btn active" data-filter="batch2">Партия 2 (10)</button>
+        <button type="button" class="filter-btn" data-filter="all">Все (20)</button>
+        <button type="button" class="filter-btn" data-filter="batch1">Партия 1 (10)</button>
         <button type="button" class="filter-btn" data-filter="new">Новые</button>
         <button type="button" class="filter-btn" data-filter="sent">Отправлено</button>
         <button type="button" class="filter-btn" data-filter="replied">Ответили</button>
+        <button type="button" class="filter-btn" data-filter="barber">Барбершопы (5)</button>
+        <button type="button" class="filter-btn" data-filter="grooming">Груминг (2)</button>
+        <button type="button" class="filter-btn" data-filter="tattoo">Тату (2)</button>
+        <button type="button" class="filter-btn" data-filter="trade">Сварка (1)</button>
         <button type="button" class="filter-btn" data-filter="auto">Авто (7)</button>
         <button type="button" class="filter-btn" data-filter="furniture">Мебель (3)</button>
         <button type="button" class="reset-btn" id="resetBtn">Сбросить прогресс</button>
@@ -199,6 +206,7 @@
       const LEADS = [
         {
           id: 'autoremzona',
+          batch: 1,
           idx: 1,
           name: 'АвтоРемЗона',
           cat: 'auto',
@@ -214,6 +222,7 @@
         },
         {
           id: 'chikibaboni',
+          batch: 1,
           idx: 2,
           name: 'Chikibaboni detailing',
           cat: 'auto',
@@ -228,6 +237,7 @@
         },
         {
           id: 'gs-detailing',
+          batch: 1,
           idx: 3,
           name: 'G.S. Detailing',
           cat: 'auto',
@@ -242,6 +252,7 @@
         },
         {
           id: 'detail-garazh',
+          batch: 1,
           idx: 4,
           name: 'Детейл гараж',
           cat: 'auto',
@@ -256,6 +267,7 @@
         },
         {
           id: 'detailing-box',
+          batch: 1,
           idx: 5,
           name: 'Детейлинг Бокс (Detailing Box)',
           cat: 'auto',
@@ -271,6 +283,7 @@
         },
         {
           id: 'blestyasche',
+          batch: 1,
           idx: 6,
           name: 'Блестяще',
           cat: 'auto',
@@ -285,6 +298,7 @@
         },
         {
           id: 'avto-garazh',
+          batch: 1,
           idx: 7,
           name: 'Авто Гараж',
           cat: 'auto',
@@ -299,6 +313,7 @@
         },
         {
           id: 'karamel-mebel',
+          batch: 1,
           idx: 8,
           name: 'Мебель «Карамель»',
           cat: 'furniture',
@@ -313,6 +328,7 @@
         },
         {
           id: 'mebel-tseh-11',
+          batch: 1,
           idx: 9,
           name: 'Мебельный цех 11',
           cat: 'furniture',
@@ -327,6 +343,7 @@
         },
         {
           id: 'pudovkin-mebel',
+          batch: 1,
           idx: 10,
           name: 'Пудовкин мебель',
           cat: 'furniture',
@@ -338,17 +355,178 @@
           vk: '',
           demo: BASE_URL + 'pudovkin-mebel/',
           message: `Добрый день, Иван! Нашёл мастерскую «Пудовкин мебель» в Подольске — крутая ниша (массив дерева, жалюзийные фасады), но сейчас вместо сайта только шаблонная визитка clients.site.\n\nСделал светлый минималистичный концепт сайта под уровень столярной мастерской с выбором породы дерева:\n${BASE_URL}pudovkin-mebel/\n\nГляньте с телефона — если зайдёт, заменю фото на ваши изделия и запущу под ключ за 2–3 дня.`
+        },
+        {
+          id: 'po-kayfu',
+          batch: 2,
+          idx: 11,
+          name: 'По кайфу',
+          cat: 'barber',
+          niche: 'Независимый барбершоп (первый визит от 890 ₽, массажное кресло)',
+          rating: '5.0 (380+ оценок, «Хорошее место»)',
+          address: 'Подольск, Революционный пр-т, 58 (1 эт.)',
+          phone: '79263102305',
+          phoneDisplay: '+7 (926) 310-23-05',
+          vk: '',
+          demo: BASE_URL + 'po-kayfu/',
+          message: `Добрый день! Я из Подольска, увидел ваш барбершоп «По кайфу» на Революционном — 5.0 и больше 380 оценок, очень круто! Заметил, что вместо своего сайта сейчас шаблон clients.site.\n\nСобрал концепт именно под ваш стиль — с акцентом на «комнату кайфа», акцией 1-го визита от 890 ₽ и конструктором записи:\n${BASE_URL}po-kayfu/\n\nУдобно открыть с телефона. Если зайдёт — подставлю ваши фото, подключу запись и запущу на вашем домене за 2 дня.`
+        },
+        {
+          id: 'dva-druga',
+          batch: 2,
+          idx: 12,
+          name: 'Два друга',
+          cat: 'barber',
+          niche: 'Независимый барбершоп (стрижки от 990 ₽, детские, борода)',
+          rating: '5.0 (~190 оценок, «Хорошее место»)',
+          address: 'Щербинка, ул. 40 лет Октября, 3А (1 эт.)',
+          phone: '79096328530',
+          phoneDisplay: '+7 (909) 632-85-30',
+          vk: 'https://vk.com/club234971275',
+          demo: BASE_URL + 'dva-druga/',
+          message: `Добрый день! Работаю рядом в Подольске, увидел «Два друга» в Щербинке — отличный рейтинг 5.0 и почти 190 оценок! Заметил, что сейчас у вас только шаблон clients.site и группа ВК.\n\nСобрал светлый клубный концепт сайта под вас — с прайсом, конструктором «Отец + сын» и записью в 1 клик:\n${BASE_URL}dva-druga/\n\nПосмотрите с телефона. Если понравится — подставлю ваши реальные фото и запущу под ключ за 2 дня.`
+        },
+        {
+          id: 'katana-barber',
+          batch: 2,
+          idx: 13,
+          name: 'Катана',
+          cat: 'barber',
+          niche: 'Барбершоп (3 филиала: Кирова 40, Щеглова 2/49, Ватутина 49)',
+          rating: '5.0 (130+ оценок на Кирова; 4.4 на Щеглова)',
+          address: 'Подольск, ул. Кирова, 40 / Щеглова, 2/49 / Ватутина, 49',
+          phone: '79999252626',
+          phoneDisplay: '+7 (999) 925-26-26',
+          vk: 'https://vk.ru/katana_barber',
+          tg: 'https://t.me/Katana_Barber',
+          demo: BASE_URL + 'katana-barber/',
+          message: `Добрый день! Я из Подольска, видел вашу «Катану» — 3 точки в городе и отличный рейтинг на Кирова (5.0 / 130+ оценок), но пока нет единого сайта с выбором филиала.\n\nСобрал концепт в японском минимализме с живым переключателем всех 3 точек (Кирова / Щеглова / Ватутина), прайсом и PS-зоной:\n${BASE_URL}katana-barber/\n\nГляньте с телефона — если идея зайдёт, подключу ваш YCLIENTS, подставлю реальные фото и запущу за 2 дня.`
+        },
+        {
+          id: 'balbo-barber',
+          batch: 2,
+          idx: 14,
+          name: 'Бальбо 2.0',
+          cat: 'barber',
+          niche: 'Барбершоп (Подольск + Климовск, YCLIENTS)',
+          rating: '5.0 (~114 оценок, Яндекс Карты)',
+          address: 'Кирова, 62А (оф. 307) и Климовск, Советская, 16',
+          phone: '79362307666',
+          phoneDisplay: '+7 (936) 230-76-66',
+          vk: '',
+          extraUrl: 'https://n909815.yclients.com',
+          extraLabel: 'YCLIENTS ↗',
+          demo: BASE_URL + 'balbo-barber/',
+          message: `Добрый день! Я из Подольска, нашёл «Бальбо 2.0» — отличный рейтинг 5.0 (~114 оценок) и 2 точки (Подольск + Климовск), но в поиске пока только clients.site и ссылка YCLIENTS.\n\nНабросал современный концепт сайта под «2.0» с переключателем филиалов, калькулятором и прямой кнопкой в ваш YCLIENTS:\n${BASE_URL}balbo-barber/\n\nОткройте с телефона — если понравится, наполню вашими фото и запущу на своём домене за 2 дня.`
+        },
+        {
+          id: 'borodovoy-znak',
+          batch: 2,
+          idx: 15,
+          name: 'Бородовой знакъ',
+          cat: 'barber',
+          niche: 'Премиальный барбершоп (стрижки от 2 000 ₽, биозавивка от 10 000 ₽)',
+          rating: '5.0 (110+ оценок, Яндекс Карты)',
+          address: 'Подольск, ул. Карла Маркса, 25/130 (пр-т Ленина, 130/25)',
+          phone: '79250339993',
+          phoneDisplay: '+7 (925) 033-99-93',
+          vk: '',
+          demo: BASE_URL + 'borodovoy-znak/',
+          message: `Добрый день! Я из Подольска, обратил внимание на «Бородовой знакъ» — отличная репутация (5.0 / 110+ оценок) и солидный прайс (включая биозавивку), но в сети сейчас только шаблон clients.site.\n\nСобрал имиджевый концепт в стиле классического мужского клуба — с прайс-меню и конфигуратором услуг:\n${BASE_URL}borodovoy-znak/\n\nПосмотрите с телефона. Если зайдёт — подставлю ваши фото, подключу YCLIENTS и запущу под ключ за 2–3 дня.`
+        },
+        {
+          id: 'sherstevil',
+          batch: 2,
+          idx: 16,
+          name: 'Шерстевиль',
+          cat: 'grooming',
+          niche: 'Груминг-салон (йорк, мальтипу, экспресс-линька, кошки, SPA)',
+          rating: '5.0 (142 оценки, 106 отзывов, «Хорошее место»)',
+          address: 'Подольск, пр-т Ленина, 10 (ЖК «Московский»)',
+          phone: '79191010712',
+          phoneDisplay: '+7 (919) 101-07-12',
+          vk: 'https://vk.com/sherstevill',
+          demo: BASE_URL + 'sherstevil/',
+          message: `Добрый день! Я из Подольска, увидел ваш салон «Шерстевиль» на пр-те Ленина — 5.0 и больше 100 живых отзывов, очень круто! Заметил, что сейчас вместо своего сайта только clients.site.\n\nСобрал светлый скандинавский концепт сайта под вас — с калькулятором по породам, SPA и УЗ-чисткой:\n${BASE_URL}sherstevil/\n\nУдобнее открыть с телефона. Если понравится — загружу фото ваших питомцев, подключу DIKIDI и запущу за 2 дня.`
+        },
+        {
+          id: 'saharnaya-kostochka',
+          batch: 2,
+          idx: 17,
+          name: 'Сахарная косточка',
+          cat: 'grooming',
+          niche: 'Груминг-салон в мкр. Кузнечики (комплекс, SPA, вычес)',
+          rating: '5.0 (80+ оценок, «Хорошее место»)',
+          address: 'Подольск, мкр. Кузнечики, ул. Генерала Варенникова, 2',
+          phone: '79932488186',
+          phoneDisplay: '+7 (993) 248-81-86',
+          vk: '',
+          extraUrl: 'https://saharnaya-kostochka.onligo.ru',
+          extraLabel: 'Onligo ↗',
+          demo: BASE_URL + 'saharnaya-kostochka/',
+          message: `Добрый день! Я из Подольска, нашёл «Сахарную косточку» в Кузнечиках — отличный рейтинг 5.0 (80+ оценок), но на картах ссылка ведёт на технический поддомен onligo.ru.\n\nСделал тёплый бутиковый концепт сайта именно под вас — с конструктором ухода и прямой кнопкой в вашу онлайн-запись:\n${BASE_URL}saharnaya-kostochka/\n\nГляньте с телефона — если зайдёт, заменю фото на ваши реальные работы и запущу на вашем домене за 2 дня.`
+        },
+        {
+          id: 'zakat-tattoo',
+          batch: 2,
+          idx: 18,
+          name: 'Закат',
+          cat: 'tattoo',
+          niche: 'Тату-студия и пирсинг (400+ отзывов, 2 номера)',
+          rating: '5.0 (400+ отзывов, «Хорошее место»)',
+          address: 'Подольск, ул. Кирова, 19, БЦ «Премьер», оф. 309',
+          phone: '79998212133',
+          phoneDisplay: '+7 (999) 821-21-33',
+          altPhone: '+7 (901) 778-48-38 (пирсинг)',
+          vk: 'https://vk.com/tatu_podolsk',
+          tg: 'https://t.me/tatu_podolsk',
+          demo: BASE_URL + 'zakat-tattoo/',
+          message: `Добрый день! Я из Подольска, увидел студию «Закат» в БЦ «Премьер» — больше 400 отзывов 5.0, мощная репутация! Заметил, что отдельного сайта-портфолио нет, всё в ВК и TG.\n\nСобрал концепт в стиле тёмной арт-галереи с живым переключателем «Тату ↔ Пирсинг» (подставляет нужный номер) и формой расчёта эскиза:\n${BASE_URL}zakat-tattoo/\n\nПосмотрите с телефона — если зайдёт, поставлю реальные работы ваших мастеров и запущу за 2–3 дня.`
+        },
+        {
+          id: 'triple-six-ink',
+          batch: 2,
+          idx: 19,
+          name: 'Triple Six Ink',
+          cat: 'tattoo',
+          niche: 'Тату-студия 24/7 (эскизы, перекрытия, коррекция от 1 500 ₽)',
+          rating: '5.0 (96 оценок, 85 отзывов, «Хорошее место»)',
+          address: 'Подольск, пр-т Ленина, 101',
+          phone: '79252905513',
+          phoneDisplay: '+7 (925) 290-55-13',
+          vk: '',
+          demo: BASE_URL + 'triple-six-ink/',
+          message: `Добрый день! Я из Подольска, нашёл «Triple Six Ink» на пр-те Ленина — 5.0, 85 отзывов и классная фишка с записью 24/7, но пока вместо брендового сайта только шаблон clients.site.\n\nСобрал брутальный ч/б концепт с выбором дневного или ночного сеанса и быстрым расчётом эскиза:\n${BASE_URL}triple-six-ink/\n\nОткройте с телефона — если понравится, залью ваши работы и запущу под ключ за 2–3 дня.`
+        },
+        {
+          id: 'svarshchik-argon',
+          batch: 2,
+          idx: 20,
+          name: 'Сварщик аргон',
+          cat: 'trade',
+          niche: 'Аргонодуговая сварка TIG (алюминий, нержавейка, титан, латунь), трубы',
+          rating: '5.0 (~50–60 оценок, Яндекс / 2ГИС)',
+          address: 'Подольск, Гаражный пр., 18 (мкр. Красная Горка)',
+          phone: '79854589086',
+          phoneDisplay: '+7 (985) 458-90-86',
+          vk: '',
+          demo: BASE_URL + 'svarshchik-argon/',
+          message: `Добрый день! Я из Подольска, увидел ваш сервис «Сварщик аргон» на Гаражном проезде — отличный рейтинг 5.0 (~50–60 оценок), но пока только шаблон clients.site.\n\nСобрал чёткий инженерный концепт сайта — с выбором металла, метода сварки и кнопкой отправки фото детали сразу в WhatsApp:\n${BASE_URL}svarshchik-argon/\n\nПосмотрите с телефона. Если зайдёт — подставлю реальные фото ваших швов и запущу под ключ за 2 дня.`
         }
       ];
 
       const SCRIPTS = [
         {
           title: '«Сколько стоит?»',
-          text: 'Базовый запуск под ключ — 15 000 ₽ (первым 2–3 клиентам из Подольска делаю по цене кейса — 10 000 ₽).\nВ цену входит: замена демо-фото на ваши реальные работы, правка прайса и контактов, подключение заявок в ваш WhatsApp/Telegram и выкладка на ваш домен .ru. Без предоплаты до показа готового варианта.'
+          text: 'Базовый запуск под ключ — 15 000 ₽ (первым 2–3 клиентам из Подольска делаю по цене кейса — 10 000 ₽).\nВ цену входит: замена демо-фото на ваши реальные работы, правка прайса и контактов, подключение заявок в ваш WhatsApp/Telegram (или YCLIENTS/DIKIDI) и выкладка на ваш домен .ru. Без предоплаты до показа готового варианта.'
         },
         {
-          title: '«Нам клиенты и так с Карт / Авито идут»',
-          text: 'Это отлично — значит, у вас сильная репутация. Сайт нужен не вместо Карт, а чтобы не терять тех, кто уже зашёл вас проверить: человек сразу видит уровень подачи, примерный бюджет в калькуляторе и в один клик отправляет заявку вам в мессенджер, а не уходит сравнивать дальше.'
+          title: '«Нам клиенты и так с Карт / ВК / Авито идут»',
+          text: 'Это отлично — значит, у вас сильная репутация. Сайт нужен не вместо Карт, а чтобы не терять тех, кто уже зашёл вас проверить: человек сразу видит уровень подачи, примерный бюджет в калькуляторе и в один клик записывается к вам, а не уходит сравнивать дальше.'
+        },
+        {
+          title: '«Почему номер не местный?»',
+          text: 'Я сам из Подольска, это просто второй рабочий номер под проекты. Если удобно — можем вообще встретиться лично на 10 минут и всё спокойно обсудить.'
         },
         {
           title: '«Дорого / подумаем»',
@@ -366,7 +544,7 @@
       const getStatus = id => (store[id] && store[id].status) || 'new';
       const getMsg = lead => (store[lead.id] && typeof store[lead.id].message === 'string') ? store[lead.id].message : lead.message;
 
-      let activeFilter = 'all';
+      let activeFilter = 'batch2';
       const container = document.getElementById('leadsContainer');
       const toast = document.getElementById('toast');
       let toastTimer;
@@ -390,12 +568,12 @@
         const filtered = LEADS.filter(lead => {
           const st = getStatus(lead.id);
           if (activeFilter === 'all') return true;
+          if (activeFilter === 'batch2') return lead.batch === 2;
+          if (activeFilter === 'batch1') return lead.batch === 1;
           if (activeFilter === 'new') return st === 'new';
           if (activeFilter === 'sent') return st === 'sent' || st === 'followup';
           if (activeFilter === 'replied') return st === 'replied' || st === 'won';
-          if (activeFilter === 'auto') return lead.cat === 'auto';
-          if (activeFilter === 'furniture') return lead.cat === 'furniture';
-          return true;
+          return lead.cat === activeFilter;
         });
 
         filtered.forEach(lead => {
@@ -405,13 +583,14 @@
           card.className = 'card' + (st === 'sent' || st === 'followup' ? ' is-sent' : st === 'replied' ? ' is-replied' : st === 'won' ? ' is-won' : st === 'lost' ? ' is-lost' : '');
 
           const waHref = `https://wa.me/${lead.phone}?text=${encodeURIComponent(msg)}`;
-          const tgHref = `https://t.me/+${lead.phone}`;
+          const tgHref = lead.tg ? lead.tg : `https://t.me/+${lead.phone}`;
 
           card.innerHTML = `
             <div class="card-head">
               <div>
                 <div class="card-title-row">
                   <span class="card-idx">#${lead.idx}</span>
+                  <span class="card-batch">Партия ${lead.batch}</span>
                   <h2 class="card-name">${lead.name}</h2>
                 </div>
                 <div class="card-niche">${lead.niche}</div>
@@ -436,6 +615,7 @@
               <button type="button" class="btn btn-soft" data-copy="${lead.id}">Скопировать текст</button>
               <a class="btn btn-link" href="${lead.demo}" target="_blank" rel="noopener">Демо ↗</a>
               ${lead.vk ? `<a class="btn btn-link" href="${lead.vk}" target="_blank" rel="noopener">VK ↗</a>` : ''}
+              ${lead.extraUrl ? `<a class="btn btn-link" href="${lead.extraUrl}" target="_blank" rel="noopener">${lead.extraLabel}</a>` : ''}
             </div>
 
             <div class="status-row">

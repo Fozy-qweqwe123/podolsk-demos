@@ -1,0 +1,1953 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Сахарная косточка — груминг-салон в Подольске (Кузнечики)</title>
+  <meta name="description" content="Груминг-салон «Сахарная косточка» в Подольске, мкр. Кузнечики, ул. Генерала Варенникова, 2. Рейтинг 5.0 (80+ оценок), «Хорошее место». Онлайн-запись Onligo и бережный уход за собаками и кошками." />
+  <meta name="theme-color" content="#E06D53" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='22' fill='%2323192D'/%3E%3Cpath d='M18 28a5 5 0 1 1 6-8l2 2h12l2-2a5 5 0 1 1 6 8 5 5 0 0 1 0 8 5 5 0 1 1-6 8l-2-2H26l-2 2a5 5 0 1 1-6-8 5 5 0 0 1 0-8Z' fill='%23F5E6CA'/%3E%3Ccircle cx='32' cy='32' r='4' fill='%23E06D53'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #FFFBF8;
+      --surface: #FFFFFF;
+      --blush: #FDEFE8;
+      --butter: #F5E6CA;
+      --butter-soft: #FCF4E4;
+      --plum: #23192D;
+      --plum-soft: #362844;
+      --ink: #23192D;
+      --ink-soft: #564764;
+      --ink-muted: #766785;
+      --coral: #E06D53;
+      --coral-hover: #CC5A40;
+      --coral-soft: #FCE8E2;
+      --line: #F0E3DA;
+      --line-strong: #E4D1C4;
+      --radius-xl: 32px;
+      --radius-lg: 26px;
+      --radius-md: 18px;
+      --radius-pill: 999px;
+      --shadow-soft: 0 22px 54px -30px rgba(35, 25, 45, 0.25);
+      --shadow-card: 0 12px 32px -24px rgba(35, 25, 45, 0.22);
+      --font-display: 'Nunito', 'Golos Text', system-ui, -apple-system, sans-serif;
+      --font-body: 'Golos Text', system-ui, -apple-system, sans-serif;
+      --container: 1160px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      overflow-x: clip;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.6;
+      color: var(--ink);
+      background:
+        radial-gradient(640px 420px at 10% 4%, rgba(245, 230, 202, 0.55), transparent 65%),
+        radial-gradient(680px 460px at 94% 6%, rgba(224, 109, 83, 0.12), transparent 65%),
+        var(--bg);
+      overflow-x: clip;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+      height: auto;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    button, input {
+      font-family: inherit;
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .price {
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .container {
+      width: min(var(--container), calc(100% - 40px));
+      margin-inline: auto;
+    }
+
+    /* Demo Banner */
+    .demo-strip {
+      background: var(--plum);
+      color: #FFF7F2;
+      font-size: 13px;
+      line-height: 1.4;
+    }
+
+    .demo-strip[hidden] {
+      display: none;
+    }
+
+    .demo-strip-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 10px 0;
+    }
+
+    .demo-strip-text {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .demo-pill-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--butter);
+      flex: 0 0 auto;
+    }
+
+    .demo-close {
+      appearance: none;
+      border: 1px solid rgba(255, 247, 242, 0.3);
+      background: rgba(255, 255, 255, 0.1);
+      color: #FFF7F2;
+      border-radius: var(--radius-pill);
+      padding: 5px 14px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      flex: 0 0 auto;
+      transition: background 0.16s ease;
+    }
+
+    .demo-close:hover {
+      background: rgba(255, 255, 255, 0.2);
+    }
+
+    /* Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 251, 248, 0.9);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(240, 227, 218, 0.8);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      min-height: 76px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      text-decoration: none;
+      min-width: 0;
+    }
+
+    .brand-mark {
+      width: 40px;
+      height: 40px;
+      border-radius: 15px;
+      background: var(--plum);
+      display: grid;
+      place-items: center;
+      flex: 0 0 auto;
+      box-shadow: 0 8px 20px -12px rgba(35, 25, 45, 0.7);
+    }
+
+    .brand-name {
+      font-family: var(--font-display);
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--plum);
+      white-space: nowrap;
+    }
+
+    .brand-sep {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--coral);
+      flex: 0 0 auto;
+    }
+
+    .brand-city {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ink-muted);
+      white-space: nowrap;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink-soft);
+      white-space: nowrap;
+      transition: color 0.16s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--coral);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex: 0 0 auto;
+    }
+
+    .header-phone {
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--plum);
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .header-phone:hover {
+      color: var(--coral);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 14px 24px;
+      border-radius: var(--radius-pill);
+      border: 2px solid transparent;
+      font-family: var(--font-display);
+      font-size: 16px;
+      font-weight: 800;
+      line-height: 1.15;
+      text-decoration: none;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: transform 0.15s ease, background 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn-coral {
+      background: var(--coral);
+      color: #FFFFFF;
+      box-shadow: 0 12px 26px -14px rgba(224, 109, 83, 0.85);
+    }
+
+    .btn-coral:hover {
+      background: var(--coral-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-plum {
+      background: var(--plum);
+      color: #FFFBF8;
+      box-shadow: 0 12px 26px -14px rgba(35, 25, 45, 0.72);
+    }
+
+    .btn-plum:hover {
+      background: var(--plum-soft);
+    }
+
+    .btn-butter {
+      background: var(--butter);
+      color: var(--plum);
+    }
+
+    .btn-butter:hover {
+      background: #EED8B2;
+    }
+
+    .btn-outline {
+      background: var(--surface);
+      color: var(--plum);
+      border-color: var(--line-strong);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--coral);
+      color: var(--coral);
+    }
+
+    .btn-sm {
+      padding: 10px 18px;
+      font-size: 14px;
+    }
+
+    .cta-compact {
+      display: none;
+    }
+
+    /* Headings & Badges */
+    h1, h2, h3 {
+      margin: 0;
+      font-family: var(--font-display);
+      color: var(--plum);
+      letter-spacing: -0.025em;
+    }
+
+    h1 {
+      font-size: clamp(36px, 5vw, 60px);
+      line-height: 1.05;
+      font-weight: 900;
+    }
+
+    h2 {
+      font-size: clamp(28px, 3.6vw, 42px);
+      line-height: 1.1;
+      font-weight: 800;
+    }
+
+    h3 {
+      font-size: 21px;
+      line-height: 1.24;
+      font-weight: 800;
+    }
+
+    .badge-butter {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 16px;
+      border-radius: var(--radius-pill);
+      background: var(--butter);
+      color: var(--plum);
+      font-family: var(--font-display);
+      font-size: 13.5px;
+      font-weight: 800;
+    }
+
+    .badge-blush {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 14px;
+      border-radius: var(--radius-pill);
+      background: var(--blush);
+      color: #9A412D;
+      font-family: var(--font-display);
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .section {
+      padding: 74px 0;
+    }
+
+    .section-blush {
+      background: var(--blush);
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .section-head-center {
+      text-align: center;
+      max-width: 680px;
+      margin: 0 auto 42px;
+    }
+
+    .section-head-center p {
+      margin: 14px 0 0;
+      color: var(--ink-soft);
+      font-size: 16.5px;
+    }
+
+    /* Friendly Neighborhood Showcase Hero */
+    .hero {
+      padding: 24px 0 54px;
+    }
+
+    .hero-top {
+      text-align: center;
+      max-width: 820px;
+      margin: 0 auto 22px;
+    }
+
+    .hero-top h1 {
+      margin-top: 12px;
+      font-size: clamp(34px, 4.4vw, 54px);
+    }
+
+    .hero-highlight {
+      color: var(--coral);
+    }
+
+    .hero-lead {
+      max-width: 640px;
+      margin: 12px auto 20px;
+      font-size: 16.5px;
+      line-height: 1.56;
+      color: var(--ink-soft);
+    }
+
+    .hero-ctas {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .hero-meta-pills {
+      margin-top: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px 10px;
+    }
+
+    .meta-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 14px;
+      border-radius: var(--radius-pill);
+      background: var(--surface);
+      border: 1px solid var(--line);
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--ink-soft);
+    }
+
+    .hero-showcase {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-xl);
+      padding: 14px 14px 20px;
+      box-shadow: var(--shadow-soft);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-showcase-media {
+      border-radius: 24px;
+      overflow: hidden;
+      background: #F6ECE3;
+    }
+
+    .hero-showcase-media img {
+      width: 100%;
+      aspect-ratio: 16 / 8.2;
+      object-fit: cover;
+      object-position: 62% 35%;
+    }
+
+    .photo-caption {
+      margin-top: 14px;
+      padding: 0 10px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px 18px;
+      font-size: 13.5px;
+      color: var(--ink-muted);
+    }
+
+    .caption-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: var(--radius-pill);
+      background: var(--butter-soft);
+      color: var(--plum);
+      font-weight: 600;
+      font-size: 12.5px;
+      white-space: nowrap;
+    }
+
+    /* Bento Services Grid */
+    .bento-grid {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .bento-card {
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .bento-span-7 {
+      grid-column: span 7;
+    }
+
+    .bento-span-5 {
+      grid-column: span 5;
+    }
+
+    .bento-span-4 {
+      grid-column: span 4;
+    }
+
+    .bento-span-8 {
+      grid-column: span 8;
+    }
+
+    .bento-card p {
+      margin: 8px 0 0;
+      color: var(--ink-soft);
+      font-size: 15px;
+    }
+
+    .bento-card.bento-plum {
+      background: var(--plum);
+      color: #FFFBF8;
+      border-color: var(--plum);
+    }
+
+    .bento-card.bento-plum h3 {
+      color: #FFFFFF;
+    }
+
+    .bento-card.bento-plum p {
+      color: #E2D8EE;
+    }
+
+    .bento-card.bento-butter {
+      background: var(--butter-soft);
+      border-color: #EBD8B5;
+    }
+
+    .bento-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 17px;
+      background: var(--coral-soft);
+      color: var(--coral);
+      display: grid;
+      place-items: center;
+      flex: 0 0 auto;
+    }
+
+    .bento-plum .bento-icon {
+      background: rgba(245, 230, 202, 0.16);
+      color: var(--butter);
+    }
+
+    .bento-butter .bento-icon {
+      background: #FFFFFF;
+      color: var(--plum);
+    }
+
+    .bento-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .bento-tag {
+      padding: 6px 12px;
+      border-radius: var(--radius-pill);
+      background: var(--bg);
+      border: 1px solid var(--line);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--plum);
+    }
+
+    .bento-plum .bento-tag {
+      background: rgba(255, 255, 255, 0.1);
+      border-color: rgba(255, 255, 255, 0.16);
+      color: #FFF7EE;
+    }
+
+    /* Gentle Visit Flow */
+    .flow-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+      gap: 44px;
+      align-items: center;
+    }
+
+    .flow-steps {
+      display: grid;
+      gap: 14px;
+      margin-top: 26px;
+    }
+
+    .flow-step {
+      display: grid;
+      grid-template-columns: 48px minmax(0, 1fr);
+      gap: 16px;
+      align-items: start;
+      padding: 18px 20px;
+      border-radius: var(--radius-lg);
+      background: var(--surface);
+      border: 1px solid var(--line);
+    }
+
+    .flow-badge {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: var(--butter);
+      color: var(--plum);
+      font-family: var(--font-display);
+      font-size: 19px;
+      font-weight: 900;
+      display: grid;
+      place-items: center;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .flow-badge-coral {
+      background: var(--coral);
+      color: #FFFFFF;
+    }
+
+    .flow-step p {
+      margin: 5px 0 0;
+      font-size: 14.5px;
+      color: var(--ink-soft);
+    }
+
+    .flow-figure {
+      margin: 0;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-xl);
+      padding: 12px 12px 18px;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .flow-figure-media {
+      border-radius: 22px;
+      overflow: hidden;
+      background: #F4ECE4;
+    }
+
+    .flow-figure-media img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      object-position: 45% center;
+    }
+
+    /* Interactive Pet-Size & Care Constructor */
+    .ctor-wrap {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: 24px;
+      align-items: start;
+    }
+
+    .ctor-left {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-xl);
+      padding: 32px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .ctor-label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+      font-family: var(--font-display);
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--plum);
+    }
+
+    .ctor-hint {
+      font-family: var(--font-body);
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ink-muted);
+    }
+
+    .pet-pills {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+
+    .pet-pill {
+      appearance: none;
+      border: 2px solid var(--line);
+      background: var(--bg);
+      color: var(--plum);
+      border-radius: 22px;
+      padding: 16px 14px;
+      text-align: center;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      transition: border-color 0.16s ease, background 0.16s ease, transform 0.14s ease;
+    }
+
+    .pet-pill:hover {
+      border-color: #DABFAF;
+      background: #FFFFFF;
+    }
+
+    .pet-pill.is-active {
+      border-color: var(--coral);
+      background: var(--coral-soft);
+      transform: translateY(-1px);
+    }
+
+    .pet-pill-title {
+      font-family: var(--font-display);
+      font-size: 16px;
+      font-weight: 800;
+      line-height: 1.2;
+    }
+
+    .pet-pill-sub {
+      font-size: 12.5px;
+      color: var(--ink-muted);
+    }
+
+    .pack-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .pack-chip {
+      appearance: none;
+      border: 2px solid var(--line);
+      background: var(--surface);
+      color: var(--plum);
+      border-radius: 20px;
+      padding: 15px 16px;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      transition: border-color 0.16s ease, background 0.16s ease;
+    }
+
+    .pack-chip:hover {
+      border-color: #DABFAF;
+    }
+
+    .pack-chip.is-active {
+      border-color: var(--plum);
+      background: var(--butter-soft);
+    }
+
+    .pack-chip-name {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 15.5px;
+      font-weight: 800;
+      line-height: 1.2;
+    }
+
+    .pack-chip-desc {
+      display: block;
+      margin-top: 4px;
+      font-size: 12.5px;
+      line-height: 1.38;
+      color: var(--ink-muted);
+    }
+
+    .pack-chip-check {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: 2px solid var(--line-strong);
+      display: grid;
+      place-items: center;
+      flex: 0 0 auto;
+      font-size: 12px;
+      font-weight: 800;
+      color: transparent;
+      background: var(--surface);
+      transition: background 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+    }
+
+    .pack-chip.is-active .pack-chip-check {
+      background: var(--plum);
+      border-color: var(--plum);
+      color: #FFFFFF;
+    }
+
+    .breed-input-wrap {
+      display: grid;
+      gap: 6px;
+    }
+
+    .breed-input-wrap label {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--ink-soft);
+    }
+
+    .breed-input {
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: var(--radius-md);
+      border: 2px solid var(--line);
+      background: var(--bg);
+      color: var(--plum);
+      font-size: 15px;
+      outline: none;
+      transition: border-color 0.16s ease, background 0.16s ease;
+    }
+
+    .breed-input:focus {
+      border-color: var(--coral);
+      background: var(--surface);
+    }
+
+    .ctor-notice {
+      margin: 16px 0 0;
+      padding: 12px 15px;
+      border-radius: 16px;
+      background: var(--butter-soft);
+      border: 1px solid #EBD8B5;
+      font-size: 13.5px;
+      line-height: 1.48;
+      color: var(--plum);
+    }
+
+    /* Dark Plum Summary Card */
+    .ctor-summary {
+      background: var(--plum);
+      color: #FFFBF8;
+      border-radius: var(--radius-xl);
+      padding: 32px;
+      box-shadow: var(--shadow-soft);
+      position: sticky;
+      top: 98px;
+    }
+
+    .summary-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 13px;
+      border-radius: var(--radius-pill);
+      background: var(--butter);
+      color: var(--plum);
+      font-family: var(--font-display);
+      font-size: 12.5px;
+      font-weight: 800;
+      margin-bottom: 16px;
+    }
+
+    .ctor-summary h3 {
+      color: #FFFFFF;
+      font-size: 24px;
+    }
+
+    .summary-list {
+      list-style: none;
+      margin: 18px 0;
+      padding: 16px 0;
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+      display: grid;
+      gap: 10px;
+      font-size: 14.5px;
+    }
+
+    .summary-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      color: #E2D9EC;
+    }
+
+    .summary-row strong {
+      color: #FFFFFF;
+      font-weight: 600;
+    }
+
+    .summary-total {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 8px;
+    }
+
+    .summary-total-lbl {
+      font-size: 14px;
+      color: #CEC1DC;
+    }
+
+    .summary-total-val {
+      font-family: var(--font-display);
+      font-size: 32px;
+      font-weight: 900;
+      color: var(--butter);
+      line-height: 1.1;
+    }
+
+    .summary-sub {
+      margin: 0 0 22px;
+      font-size: 13px;
+      line-height: 1.5;
+      color: #C7B9D6;
+    }
+
+    .summary-btns {
+      display: grid;
+      gap: 10px;
+    }
+
+    .summary-btns .btn {
+      width: 100%;
+    }
+
+    .summary-pair {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .btn-plum-ghost {
+      background: rgba(255, 255, 255, 0.1);
+      color: #FFFBF8;
+      border-color: rgba(255, 255, 255, 0.22);
+      font-size: 14.5px;
+      padding: 12px 14px;
+    }
+
+    .btn-plum-ghost:hover {
+      background: rgba(255, 255, 255, 0.18);
+    }
+
+    .summary-note-bottom {
+      margin: 14px 0 0;
+      text-align: center;
+      font-size: 12.5px;
+      color: #C7B9D6;
+    }
+
+    /* Direct Booking + Neighborhood Trust */
+    .booking-band {
+      background: var(--plum);
+      color: #FFFBF8;
+      border-radius: var(--radius-xl);
+      padding: 44px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: 32px;
+      align-items: center;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .booking-band h2 {
+      color: #FFFFFF;
+      margin-top: 14px;
+    }
+
+    .booking-band p {
+      margin: 14px 0 24px;
+      color: #DFD5EA;
+      font-size: 16px;
+      max-width: 560px;
+    }
+
+    .booking-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .trust-box {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+    }
+
+    .trust-score {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      font-family: var(--font-display);
+      font-size: 48px;
+      font-weight: 900;
+      line-height: 1;
+      color: var(--butter);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .trust-stars {
+      font-size: 19px;
+      letter-spacing: 2px;
+      color: var(--coral);
+    }
+
+    .trust-facts {
+      list-style: none;
+      margin: 18px 0 0;
+      padding: 16px 0 0;
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+      display: grid;
+      gap: 8px;
+      font-size: 14.5px;
+      color: #EDE6F4;
+    }
+
+    /* Visit Card */
+    .visit-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+      margin-top: 34px;
+    }
+
+    .visit-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 26px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .visit-label {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--coral);
+      margin-bottom: 6px;
+    }
+
+    .visit-val {
+      font-family: var(--font-display);
+      font-size: 20px;
+      font-weight: 800;
+      line-height: 1.28;
+      color: var(--plum);
+      text-decoration: none;
+    }
+
+    .visit-val-phone {
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .visit-note {
+      margin-top: 6px;
+      font-size: 14px;
+      color: var(--ink-muted);
+    }
+
+    .inline-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      margin-top: 8px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 14.5px;
+      color: var(--coral);
+    }
+
+    .link-text {
+      text-decoration: underline;
+      text-underline-offset: 4px;
+      text-decoration-thickness: 1.5px;
+      text-decoration-color: rgba(224, 109, 83, 0.55);
+    }
+
+    .inline-link:hover .link-text {
+      color: var(--coral-hover);
+    }
+
+    /* Footer */
+    .site-footer {
+      background: var(--plum);
+      color: #D5C9E2;
+      padding: 36px 0 42px;
+      border-top-left-radius: 32px;
+      border-top-right-radius: 32px;
+      font-size: 14px;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px 26px;
+    }
+
+    .footer-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-display);
+      font-size: 18px;
+      font-weight: 800;
+      color: #FFFFFF;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px 22px;
+    }
+
+    .footer-links a {
+      text-decoration: none;
+      color: #EFE9F5;
+    }
+
+    .footer-links a:hover .link-text,
+    .footer-links a:hover {
+      color: var(--butter);
+    }
+
+    /* Fixed Mobile Bar */
+    .mobile-bar {
+      display: none;
+      position: fixed;
+      left: 12px;
+      right: 12px;
+      bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+      z-index: 60;
+      padding: 8px;
+      border-radius: var(--radius-pill);
+      background: rgba(35, 25, 45, 0.96);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      box-shadow: 0 20px 44px -16px rgba(35, 25, 45, 0.65);
+      gap: 8px;
+      align-items: center;
+    }
+
+    .mobile-bar a {
+      flex: 1 1 0;
+      min-width: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 10px;
+      border-radius: var(--radius-pill);
+      font-family: var(--font-display);
+      font-size: 14.5px;
+      font-weight: 800;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .mobile-bar-call {
+      background: rgba(255, 255, 255, 0.14);
+      color: #FFFFFF;
+    }
+
+    .mobile-bar-book {
+      background: var(--coral);
+      color: #FFFFFF;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 28px;
+      transform: translate(-50%, 20px);
+      background: var(--plum);
+      color: #FFFBF8;
+      padding: 12px 22px;
+      border-radius: var(--radius-pill);
+      font-size: 14px;
+      font-weight: 600;
+      box-shadow: 0 18px 36px -14px rgba(35, 25, 45, 0.55);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 80;
+      white-space: nowrap;
+    }
+
+    .toast.is-visible {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+
+    /* Responsive */
+    @media (max-width: 1024px) {
+      .nav-links {
+        display: none;
+      }
+      .bento-span-7,
+      .bento-span-5,
+      .bento-span-4,
+      .bento-span-8 {
+        grid-column: span 6;
+      }
+      .flow-grid,
+      .ctor-wrap,
+      .booking-band {
+        grid-template-columns: 1fr;
+      }
+      .ctor-summary {
+        position: static;
+      }
+      .visit-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 767px) {
+      body {
+        padding-bottom: 92px;
+      }
+      .container {
+        width: min(var(--container), calc(100% - 28px));
+      }
+      .demo-strip-inner {
+        padding: 9px 0;
+        font-size: 12px;
+        gap: 10px;
+      }
+      .demo-strip-text span:last-child {
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+      }
+      .demo-close {
+        padding: 5px 10px;
+        font-size: 11.5px;
+      }
+      .header-inner {
+        min-height: 66px;
+        gap: 10px;
+      }
+      .brand-sep,
+      .brand-city,
+      .header-phone,
+      .cta-full {
+        display: none;
+      }
+      .cta-compact {
+        display: inline;
+      }
+      .brand-name {
+        font-size: 17px;
+      }
+      .brand-mark {
+        width: 36px;
+        height: 36px;
+        border-radius: 13px;
+      }
+      .hero {
+        padding: 26px 0 36px;
+      }
+      .hero-top {
+        margin-bottom: 24px;
+      }
+      .hero-lead {
+        font-size: 15.5px;
+      }
+      .hero-ctas {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .hero-ctas .btn {
+        width: 100%;
+      }
+      .hero-showcase {
+        padding: 10px 10px 16px;
+        border-radius: 26px;
+      }
+      .hero-showcase-media {
+        border-radius: 18px;
+      }
+      .hero-showcase-media img {
+        aspect-ratio: 4 / 3;
+        object-position: 62% 35%;
+      }
+      .section {
+        padding: 52px 0;
+      }
+      .section-head-center {
+        margin-bottom: 28px;
+      }
+      .bento-span-7,
+      .bento-span-5,
+      .bento-span-4,
+      .bento-span-8 {
+        grid-column: span 12;
+      }
+      .bento-card,
+      .ctor-left,
+      .ctor-summary,
+      .booking-band {
+        padding: 22px;
+        border-radius: 24px;
+      }
+      .pet-pills {
+        grid-template-columns: 1fr;
+      }
+      .pet-pill {
+        flex-direction: row;
+        justify-content: space-between;
+        text-align: left;
+        padding: 14px 16px;
+      }
+      .pack-grid {
+        grid-template-columns: 1fr;
+      }
+      .summary-pair {
+        grid-template-columns: 1fr;
+      }
+      .summary-total-val {
+        font-size: 28px;
+      }
+      .booking-actions {
+        flex-direction: column;
+      }
+      .booking-actions .btn {
+        width: 100%;
+      }
+      .site-footer {
+        border-top-left-radius: 24px;
+        border-top-right-radius: 24px;
+      }
+      .mobile-bar {
+        display: flex;
+      }
+      .toast {
+        bottom: 88px;
+        max-width: calc(100% - 28px);
+        white-space: normal;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Removable demo banner -->
+  <div class="demo-strip" id="demoStrip">
+    <div class="container demo-strip-inner">
+      <div class="demo-strip-text">
+        <span class="demo-pill-dot" aria-hidden="true"></span>
+        <span>Концепт сайта для «Сахарная косточка» · При запуске подставим ваши реальные фото и прайс</span>
+      </div>
+      <button type="button" class="demo-close" id="dismissDemoStrip">Убрать плашку</button>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="Сахарная косточка — на главную">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 32 32" fill="none">
+            <path d="M8.5 13.5a3.2 3.2 0 1 1 3.8-5.1l1.2 1.2h5l1.2-1.2a3.2 3.2 0 1 1 3.8 5.1 3.2 3.2 0 0 1 0 5 3.2 3.2 0 1 1-3.8 5.1l-1.2-1.2h-5l-1.2 1.2a3.2 3.2 0 1 1-3.8-5.1 3.2 3.2 0 0 1 0-5Z" fill="#F5E6CA"/>
+            <circle cx="16" cy="16" r="2.6" fill="#E06D53"/>
+          </svg>
+        </span>
+        <span class="brand-name">Сахарная косточка</span>
+        <span class="brand-sep" aria-hidden="true"></span>
+        <span class="brand-city">Кузнечики · Подольск</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Навигация">
+        <a href="#services">Услуги</a>
+        <a href="#flow">Как проходит визит</a>
+        <a href="#constructor">Конструктор</a>
+        <a href="#contacts">Контакты</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="tel:+79932488186" class="header-phone">+7 (993) 248-81-86</a>
+        <a href="https://saharnaya-kostochka.onligo.ru" target="_blank" rel="noopener noreferrer" class="btn btn-coral btn-sm">
+          <span class="cta-full">Онлайн-запись</span>
+          <span class="cta-compact">Запись</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Neighborhood Showcase Banner -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-top">
+          <div class="badge-butter">
+            <span aria-hidden="true">★</span>
+            <span>5.0 · 80+ оценок · «Хорошее место»</span>
+          </div>
+          <h1>Добродушный груминг <span class="hero-highlight">прямо в Кузнечиках</span></h1>
+          <p class="hero-lead">
+            В «Сахарной косточке» на ул. Генерала Варенникова, 2 бережно ухаживаем за собаками и кошками: комплексные стрижки, аккуратный вычес колтунов, SPA-уход и гигиена без страха и спешки.
+          </p>
+          <div class="hero-ctas">
+            <a href="https://saharnaya-kostochka.onligo.ru" target="_blank" rel="noopener noreferrer" class="btn btn-coral">Записаться онлайн (Onligo)</a>
+            <a href="#constructor" class="btn btn-outline">Собрать пакет ухода</a>
+          </div>
+          <div class="hero-meta-pills">
+            <span class="meta-pill">ул. Генерала Варенникова, 2 (1 эт.)</span>
+            <span class="meta-pill">Ежедневно 10:00–20:00 по записи</span>
+            <span class="meta-pill">Запись Onligo и DIKIDI</span>
+          </div>
+        </div>
+
+        <figure class="hero-showcase" style="margin:0;">
+          <div class="hero-showcase-media">
+            <img src="./assets/hero.jpg" alt="Улыбающийся пушистый померанский шпиц на столе в светлом пастельном груминг-бутике" />
+          </div>
+          <figcaption class="photo-caption">
+            <span>Светлое пространство, куда питомцы заходят с хорошим настроением</span>
+            <span class="caption-chip">Иллюстрация концепта</span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Bento Services Grid -->
+    <section class="section section-blush" id="services">
+      <div class="container">
+        <div class="section-head-center">
+          <span class="badge-blush">Что делаем для хвостиков</span>
+          <h2 style="margin-top:14px;">Услуги на каждый сезон</h2>
+          <p>
+            Помогаем подобрать уход под размер питомца, тип шерсти и привычки. Точную стоимость всегда подскажем до визита по породе.
+          </p>
+        </div>
+
+        <div class="bento-grid">
+          <article class="bento-card bento-span-7">
+            <div>
+              <div class="bento-icon" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="6" cy="6" r="3"/>
+                  <circle cx="6" cy="18" r="3"/>
+                  <path d="M20 4 8.12 15.88M14.47 14.48 20 20M8.12 8.12 12 12"/>
+                </svg>
+              </div>
+              <h3 style="margin-top:16px;">Комплексный груминг собак и кошек</h3>
+              <p>Полный цикл ухода: купание мягкими составами, бережная сушка, аккуратная стрижка по породе или удобный домашний вариант, оформление мордочки и лап.</p>
+            </div>
+            <div class="bento-tags">
+              <span class="bento-tag">Мини-собаки</span>
+              <span class="bento-tag">Средние собаки</span>
+              <span class="bento-tag">Кошки</span>
+            </div>
+          </article>
+
+          <article class="bento-card bento-plum bento-span-5">
+            <div>
+              <div class="bento-icon" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 3l1.9 5.6L19.5 10l-5.6 1.9L12 17.5l-1.9-5.6L4.5 10l5.6-1.4L12 3z"/>
+                </svg>
+              </div>
+              <h3 style="margin-top:16px;">Вычес колтунов</h3>
+              <p>Терпеливо разбираем сложные участки с кондиционированием, чтобы сохранить красивую длину шерсти и не доставлять дискомфорта.</p>
+            </div>
+            <div class="bento-tags">
+              <span class="bento-tag">Без резких движений</span>
+              <span class="bento-tag">С уходом</span>
+            </div>
+          </article>
+
+          <article class="bento-card bento-butter bento-span-5">
+            <div>
+              <div class="bento-icon" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/>
+                </svg>
+              </div>
+              <h3 style="margin-top:16px;">SPA-уход</h3>
+              <p>Увлажняющие и питательные маски для кожи и шерсти, восстановление блеска, мягкость и приятный ненавязчивый аромат после прогулок.</p>
+            </div>
+          </article>
+
+          <article class="bento-card bento-span-7">
+            <div>
+              <div class="bento-icon" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+                </svg>
+              </div>
+              <h3 style="margin-top:16px;">Гигиена: когти и уши</h3>
+              <p>Отдельный быстрый визит, если нужно аккуратно подстричь когти, почистить уши и освежить гигиенические зоны между основными стрижками.</p>
+            </div>
+            <div class="bento-tags">
+              <span class="bento-tag">Быстрая запись</span>
+              <span class="bento-tag">Регулярный уход</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Gentle Visit Flow -->
+    <section class="section" id="flow">
+      <div class="container flow-grid">
+        <div>
+          <span class="badge-butter">Как проходит визит</span>
+          <h2 style="margin-top:14px;">Понятно и спокойно с первой минуты</h2>
+
+          <div class="flow-steps">
+            <div class="flow-step">
+              <div class="flow-badge">1</div>
+              <div>
+                <h3>Удобная запись без звонков</h3>
+                <p>Выберите свободное время прямо на Onligo (или напишите в мессенджер) — работаем ежедневно с 10:00 до 20:00 по записи.</p>
+              </div>
+            </div>
+
+            <div class="flow-step">
+              <div class="flow-badge flow-badge-coral">2</div>
+              <div>
+                <h3>Обсуждаем пожелания и прайс</h3>
+                <p>Перед началом смотрим состояние шерсти, согласуем форму стрижки и подтверждаем точную стоимость по породе.</p>
+              </div>
+            </div>
+
+            <div class="flow-step">
+              <div class="flow-badge">3</div>
+              <div>
+                <h3>Бережная процедура в ритме питомца</h3>
+                <p>Деликатное купание, расчёсывание и гигиена с паузами, если хвостику нужно немного отдохнуть.</p>
+              </div>
+            </div>
+
+            <div class="flow-step">
+              <div class="flow-badge">4</div>
+              <div>
+                <h3>Чистый и довольный питомец</h3>
+                <p>Рассказываем, как проще поддерживать шерсть дома до следующего визита в Кузнечиках.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <figure class="flow-figure">
+          <div class="flow-figure-media">
+            <img src="./assets/detail.jpg" alt="Мастер ласково расчёсывает небольшую собаку мягкой щёткой" />
+          </div>
+          <figcaption class="photo-caption">
+            <span>Терпение и мягкие инструменты помогают даже чувствительным питомцам</span>
+            <span class="caption-chip">Иллюстрация концепта</span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Interactive Pet-Size & Care Constructor -->
+    <section class="section section-blush" id="constructor">
+      <div class="container">
+        <div class="section-head-center">
+          <span class="badge-butter">Интерактивный подбор</span>
+          <h2 style="margin-top:14px;">Конструктор визита и ориентировочная оценка</h2>
+          <p>
+            Отметьте размер питомца и нужные услуги — конструктор соберёт заявку для WhatsApp/Telegram и покажет предварительный ориентир стоимости.
+          </p>
+        </div>
+
+        <div class="ctor-wrap">
+          <div class="ctor-left">
+            <div class="ctor-label">
+              <span>1. Кто придёт в гости?</span>
+              <span class="ctor-hint">Выберите тип питомца</span>
+            </div>
+
+            <div class="pet-pills" role="radiogroup" aria-label="Размер или тип питомца">
+              <button type="button" class="pet-pill is-active" data-pet="mini" data-label="Мини-собака" data-base="2200" role="radio" aria-checked="true">
+                <span class="pet-pill-title">Мини-собака</span>
+                <span class="pet-pill-sub">йорк, шпиц, мальтипу</span>
+              </button>
+              <button type="button" class="pet-pill" data-pet="medium" data-label="Средняя собака" data-base="2900" role="radio" aria-checked="false">
+                <span class="pet-pill-title">Средняя собака</span>
+                <span class="pet-pill-sub">корги, спаниель и др.</span>
+              </button>
+              <button type="button" class="pet-pill" data-pet="cat" data-label="Кошка" data-base="3200" role="radio" aria-checked="false">
+                <span class="pet-pill-title">Кошка</span>
+                <span class="pet-pill-sub">уход и вычес шерсти</span>
+              </button>
+            </div>
+
+            <div class="ctor-label">
+              <span>2. Что включим в уход?</span>
+              <span class="ctor-hint">Можно выбрать несколько</span>
+            </div>
+
+            <div class="pack-grid" id="packGrid">
+              <button type="button" class="pack-chip is-active" data-pack="complex" data-name="Комплекс" data-mode="base" aria-pressed="true">
+                <span>
+                  <span class="pack-chip-name">Комплекс</span>
+                  <span class="pack-chip-desc">Мытьё, сушка, стрижка и уход</span>
+                </span>
+                <span class="pack-chip-check" aria-hidden="true">✓</span>
+              </button>
+
+              <button type="button" class="pack-chip" data-pack="mats" data-name="Вычес колтунов" data-add="700" aria-pressed="false">
+                <span>
+                  <span class="pack-chip-name">Вычес колтунов</span>
+                  <span class="pack-chip-desc">Бережный разбор и смягчение</span>
+                </span>
+                <span class="pack-chip-check" aria-hidden="true">✓</span>
+              </button>
+
+              <button type="button" class="pack-chip" data-pack="spa" data-name="SPA-уход" data-add="600" aria-pressed="false">
+                <span>
+                  <span class="pack-chip-name">SPA-уход</span>
+                  <span class="pack-chip-desc">Увлажняющая маска для шерсти</span>
+                </span>
+                <span class="pack-chip-check" aria-hidden="true">✓</span>
+              </button>
+
+              <button type="button" class="pack-chip" data-pack="hygiene" data-name="Гигиена: когти и уши" data-add="500" aria-pressed="false">
+                <span>
+                  <span class="pack-chip-name">Гигиена: когти и уши</span>
+                  <span class="pack-chip-desc">Аккуратное оформление без суеты</span>
+                </span>
+                <span class="pack-chip-check" aria-hidden="true">✓</span>
+              </button>
+            </div>
+
+            <div class="breed-input-wrap">
+              <label for="breedInput">Порода и кличка питомца (необязательно)</label>
+              <input id="breedInput" type="text" class="breed-input" maxlength="80" placeholder="Например: Бублик, померанский шпиц" />
+            </div>
+
+            <p class="ctor-notice">
+              <strong>Ориентировочная оценка:</strong> суммы в конструкторе примерные — точный прайс уточним по породе, весу и состоянию шерсти перед записью или в салоне.
+            </p>
+          </div>
+
+          <aside class="ctor-summary" aria-live="polite">
+            <div class="summary-pill">Ориентировочная оценка</div>
+            <h3>Ваша подборка</h3>
+
+            <ul class="summary-list" id="summaryList"></ul>
+
+            <div class="summary-total">
+              <span class="summary-total-lbl">Ориентировочный расчёт</span>
+              <span class="summary-total-val price" id="summaryTotal">~&nbsp;2&nbsp;200&nbsp;₽</span>
+            </div>
+
+            <p class="summary-sub">
+              Это предварительный ориентир. Точный прайс уточним по породе и состоянию шерсти.
+            </p>
+
+            <div class="summary-btns">
+              <a href="https://saharnaya-kostochka.onligo.ru" target="_blank" rel="noopener noreferrer" class="btn btn-coral">Записаться на Onligo</a>
+              <a href="https://wa.me/79932488186" target="_blank" rel="noopener noreferrer" class="btn btn-butter" id="waBtn">Отправить в WhatsApp</a>
+              <div class="summary-pair">
+                <a href="https://t.me/+79932488186" target="_blank" rel="noopener noreferrer" class="btn btn-plum-ghost" id="tgBtn">Telegram</a>
+                <button type="button" class="btn btn-plum-ghost" id="copyBtn">Скопировать</button>
+              </div>
+            </div>
+
+            <p class="summary-note-bottom">
+              Запись работает через Onligo и DIKIDI · По записи 10:00–20:00
+            </p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Direct Booking + Trust Band & Contacts -->
+    <section class="section" id="contacts">
+      <div class="container">
+        <div class="booking-band">
+          <div>
+            <span class="badge-butter">Прямая онлайн-запись</span>
+            <h2>Свободные окошки всегда под рукой</h2>
+            <p>
+              Не обязательно ждать ответа в чате — выберите день, время и мастера в «Сахарной косточке» прямо на странице онлайн-записи Onligo. Также салон представлен в DIKIDI.
+            </p>
+            <div class="booking-actions">
+              <a href="https://saharnaya-kostochka.onligo.ru" target="_blank" rel="noopener noreferrer" class="btn btn-coral">Открыть онлайн-запись</a>
+              <a href="tel:+79932488186" class="btn btn-butter tabular">+7 (993) 248-81-86</a>
+            </div>
+          </div>
+
+          <div class="trust-box">
+            <div class="trust-score">
+              <span>5.0</span>
+              <span class="trust-stars" aria-label="5 звёзд">★★★★★</span>
+            </div>
+            <ul class="trust-facts">
+              <li>80+ оценок на Яндекс Картах</li>
+              <li>Награда «Хорошее место»</li>
+              <li>Настоящие отзывы владельцев — на Яндекс Картах</li>
+              <li>Кузнечики, ул. Генерала Варенникова, 2 (1 эт.)</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="visit-grid">
+          <div class="visit-card">
+            <div class="visit-label">Адрес в Кузнечиках</div>
+            <div class="visit-val">ул. Генерала Варенникова, 2</div>
+            <div class="visit-note">Подольск, мкр. Кузнечики, 1 этаж</div>
+          </div>
+
+          <div class="visit-card">
+            <div class="visit-label">График работы</div>
+            <div class="visit-val tabular">Ежедневно 10:00–20:00</div>
+            <div class="visit-note">Принимаем по предварительной записи</div>
+          </div>
+
+          <div class="visit-card">
+            <div class="visit-label">Запись и связь</div>
+            <a href="tel:+79932488186" class="visit-val visit-val-phone">+7 (993) 248-81-86</a>
+            <div>
+              <a href="https://saharnaya-kostochka.onligo.ru" target="_blank" rel="noopener noreferrer" class="inline-link">
+                <span class="link-text">saharnaya-kostochka.onligo.ru</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="brand-mark" style="width:32px;height:32px;border-radius:11px;background:rgba(245,230,202,0.16);" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 32 32" fill="none">
+            <path d="M8.5 13.5a3.2 3.2 0 1 1 3.8-5.1l1.2 1.2h5l1.2-1.2a3.2 3.2 0 1 1 3.8 5.1 3.2 3.2 0 0 1 0 5 3.2 3.2 0 1 1-3.8 5.1l-1.2-1.2h-5l-1.2 1.2a3.2 3.2 0 1 1-3.8-5.1 3.2 3.2 0 0 1 0-5Z" fill="#F5E6CA"/>
+          </svg>
+        </span>
+        <span>Сахарная косточка</span>
+      </div>
+      <div class="footer-links">
+        <span>мкр. Кузнечики, ул. Генерала Варенникова, 2</span>
+        <a href="tel:+79932488186" class="tabular">+7 (993) 248-81-86</a>
+        <a href="https://saharnaya-kostochka.onligo.ru" target="_blank" rel="noopener noreferrer"><span class="link-text">Онлайн-запись Onligo</span></a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Fixed mobile bar -->
+  <div class="mobile-bar" aria-label="Быстрые действия">
+    <a href="tel:+79932488186" class="mobile-bar-call">Позвонить</a>
+    <a href="https://saharnaya-kostochka.onligo.ru" target="_blank" rel="noopener noreferrer" class="mobile-bar-book">Запись онлайн</a>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite">Заявка скопирована</div>
+
+  <script>
+    (function () {
+      var PHONE = '79932488186';
+      var demoStrip = document.getElementById('demoStrip');
+      var dismissDemo = document.getElementById('dismissDemoStrip');
+      if (dismissDemo && demoStrip) {
+        dismissDemo.addEventListener('click', function () {
+          demoStrip.hidden = true;
+        });
+      }
+
+      var petButtons = Array.prototype.slice.call(document.querySelectorAll('.pet-pill'));
+      var packButtons = Array.prototype.slice.call(document.querySelectorAll('.pack-chip'));
+      var breedInput = document.getElementById('breedInput');
+      var summaryList = document.getElementById('summaryList');
+      var summaryTotal = document.getElementById('summaryTotal');
+      var waBtn = document.getElementById('waBtn');
+      var tgBtn = document.getElementById('tgBtn');
+      var copyBtn = document.getElementById('copyBtn');
+      var toast = document.getElementById('toast');
+      var toastTimer = null;
+
+      var state = {
+        petKey: 'mini',
+        petLabel: 'Мини-собака',
+        petBase: 2200
+      };
+
+      function formatRub(amount) {
+        return String(amount).replace(/\B(?=(\d{3})+(?!\d))/g, '\u00A0') + '\u00A0₽';
+      }
+
+      function showToast(msg) {
+        toast.textContent = msg;
+        toast.classList.add('is-visible');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          toast.classList.remove('is-visible');
+        }, 2300);
+      }
+
+      function escapeHtml(str) {
+        return str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+      }
+
+      function getSelectedPacks() {
+        return packButtons
+          .filter(function (btn) { return btn.classList.contains('is-active'); })
+          .map(function (btn) {
+            return {
+              key: btn.getAttribute('data-pack'),
+              name: btn.getAttribute('data-name'),
+              mode: btn.getAttribute('data-mode') || 'add',
+              add: Number(btn.getAttribute('data-add')) || 0
+            };
+          });
+      }
+
+      function buildMessage(packs, total) {
+        var packNames = packs.length
+          ? packs.map(function (p) { return p.name; }).join(', ')
+          : 'уточнить у мастера';
+        var lines = [
+          'Здравствуйте! Хочу записаться в «Сахарную косточку» (Кузнечики, ул. Генерала Варенникова, 2).',
+          'Питомец: ' + state.petLabel,
+          'Услуги: ' + packNames
+        ];
+        var breed = (breedInput.value || '').trim();
+        if (breed) {
+          lines.push('Порода / кличка: ' + breed);
+        }
+        if (total > 0) {
+          lines.push('Ориентировочный расчёт: ~ ' + formatRub(total) + ' (точный прайс уточним по породе).');
+        }
+        lines.push('Подскажите, пожалуйста, свободное время для записи.');
+        return lines.join('\n');
+      }
+
+      function render() {
+        var packs = getSelectedPacks();
+        var hasComplex = packs.some(function (p) { return p.mode === 'base'; });
+        var total = hasComplex ? state.petBase : 0;
+
+        var html = '<li class="summary-row"><span>Питомец</span><strong>' + escapeHtml(state.petLabel) + '</strong></li>';
+
+        if (packs.length === 0) {
+          html += '<li class="summary-row"><span>Услуги</span><strong>Выберите хотя бы одну</strong></li>';
+        } else {
+          packs.forEach(function (p) {
+            if (p.mode === 'base') {
+              html += '<li class="summary-row"><span>' + escapeHtml(p.name) + '</span><strong class="price">~&nbsp;' + formatRub(state.petBase) + '</strong></li>';
+            } else {
+              total += p.add;
+              html += '<li class="summary-row"><span>' + escapeHtml(p.name) + '</span><strong class="price">+&nbsp;' + formatRub(p.add) + '</strong></li>';
+            }
+          });
+        }
+
+        var breed = (breedInput.value || '').trim();
+        if (breed) {
+          html += '<li class="summary-row"><span>Порода / кличка</span><strong>' + escapeHtml(breed) + '</strong></li>';
+        }
+
+        summaryList.innerHTML = html;
+        summaryTotal.textContent = total > 0 ? '~\u00A0' + formatRub(total) : 'По запросу';
+
+        var msg = buildMessage(packs, total);
+        waBtn.setAttribute('href', 'https://wa.me/' + PHONE + '?text=' + encodeURIComponent(msg));
+        tgBtn.setAttribute('href', 'https://t.me/+' + PHONE);
+        return msg;
+      }
+
+      petButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          petButtons.forEach(function (b) {
+            var active = b === btn;
+            b.classList.toggle('is-active', active);
+            b.setAttribute('aria-checked', active ? 'true' : 'false');
+          });
+          state.petKey = btn.getAttribute('data-pet');
+          state.petLabel = btn.getAttribute('data-label');
+          state.petBase = Number(btn.getAttribute('data-base')) || 0;
+          render();
+        });
+      });
+
+      packButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var next = !btn.classList.contains('is-active');
+          btn.classList.toggle('is-active', next);
+          btn.setAttribute('aria-pressed', next ? 'true' : 'false');
+          render();
+        });
+      });
+
+      breedInput.addEventListener('input', render);
+
+      copyBtn.addEventListener('click', function () {
+        var text = render();
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(function () {
+            showToast('Заявка скопирована — можно вставить в чат');
+          }).catch(fallbackCopy);
+        } else {
+          fallbackCopy();
+        }
+        function fallbackCopy() {
+          var ta = document.createElement('textarea');
+          ta.value = text;
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          try {
+            document.execCommand('copy');
+            showToast('Заявка скопирована — можно вставить в чат');
+          } catch (err) {
+            showToast('Не удалось скопировать');
+          }
+          document.body.removeChild(ta);
+        }
+      });
+
+      render();
+    })();
+  </script>
+</body>
+</html>

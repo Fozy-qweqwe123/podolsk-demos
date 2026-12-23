@@ -1,0 +1,1631 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Закат — Тату-студия и пирсинг в Подольске</title>
+  <meta name="description" content="Тату-студия и пирсинг «Закат» в Подольске (ул. Кирова, 19, БЦ «Премьер»). ★ 5.0 на Яндекс Картах, 400+ отзывов, «Хорошее место». Тату от 4 000 ₽, перекрытие, пирсинг, средства ухода." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23E85D3F'/%3E%3Cstop offset='100%25' stop-color='%23F59E0B'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%230D0B10'/%3E%3Ccircle cx='32' cy='34' r='16' fill='url(%23g)'/%3E%3Crect x='10' y='38' width='44' height='16' fill='%230D0B10'/%3E%3Cline x1='12' y1='38' x2='52' y2='38' stroke='%23F5F2EC' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0D0B10;
+      --surface: #17131B;
+      --surface-2: #1E1924;
+      --surface-3: #26202D;
+      --text: #F5F2EC;
+      --muted: rgba(245, 242, 236, 0.68);
+      --faint: rgba(245, 242, 236, 0.45);
+      --line: rgba(245, 242, 236, 0.12);
+      --line-strong: rgba(245, 242, 236, 0.22);
+      --coral: #E85D3F;
+      --amber: #F59E0B;
+      --grad: linear-gradient(135deg, #E85D3F 0%, #F59E0B 100%);
+      --grad-soft: linear-gradient(135deg, rgba(232, 93, 63, 0.16) 0%, rgba(245, 158, 11, 0.14) 100%);
+      --radius: 20px;
+      --radius-sm: 12px;
+      --font-display: 'Playfair Display', Georgia, serif;
+      --font-body: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      overflow-x: clip;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      font-variant-numeric: tabular-nums;
+      scroll-behavior: smooth;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      top: -180px;
+      right: -120px;
+      width: 620px;
+      height: 620px;
+      background: radial-gradient(circle, rgba(232, 93, 63, 0.16) 0%, rgba(245, 158, 11, 0.06) 42%, transparent 70%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    body::after {
+      content: "";
+      position: fixed;
+      bottom: -220px;
+      left: -160px;
+      width: 560px;
+      height: 560px;
+      background: radial-gradient(circle, rgba(245, 158, 11, 0.09) 0%, rgba(232, 93, 63, 0.04) 45%, transparent 70%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    img { display: block; max-width: 100%; height: auto; }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; color: inherit; cursor: pointer; }
+    .nowrap { white-space: nowrap; }
+
+    .container {
+      width: 100%;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 24px;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Demo strip */
+    .demo-strip {
+      position: relative;
+      z-index: 60;
+      background: linear-gradient(90deg, #21161C 0%, #2B1A16 50%, #21161C 100%);
+      border-bottom: 1px solid rgba(245, 158, 11, 0.22);
+      color: var(--text);
+      font-size: 13px;
+      padding: 9px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      text-align: center;
+      flex-wrap: wrap;
+    }
+    .demo-strip.is-hidden { display: none; }
+    .demo-strip-text { color: rgba(245, 242, 236, 0.88); }
+    .demo-strip-close {
+      background: rgba(245, 242, 236, 0.08);
+      border: 1px solid rgba(245, 242, 236, 0.2);
+      color: var(--text);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+    .demo-strip-close:hover {
+      background: rgba(232, 93, 63, 0.22);
+      border-color: rgba(232, 93, 63, 0.55);
+    }
+
+    /* Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(13, 11, 16, 0.84);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--line);
+    }
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      min-height: 74px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+    .brand-mark {
+      width: 30px;
+      height: 30px;
+      flex-shrink: 0;
+    }
+    .brand-name {
+      font-family: var(--font-display);
+      font-size: 23px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      line-height: 1;
+      white-space: nowrap;
+    }
+    .brand-sep { color: var(--faint); font-size: 15px; }
+    .brand-city {
+      color: var(--muted);
+      font-size: 13px;
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+    }
+
+    .header-controls {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+
+    /* Mode Pill */
+    .mode-switch {
+      display: inline-flex;
+      background: var(--surface);
+      border: 1px solid var(--line-strong);
+      border-radius: 999px;
+      padding: 3px;
+      gap: 2px;
+    }
+    .mode-btn {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      transition: color 0.2s ease, background 0.25s ease;
+      white-space: nowrap;
+    }
+    .mode-btn.is-active {
+      background: var(--grad);
+      color: #0D0B10;
+    }
+    .mode-switch--compact .mode-btn {
+      padding: 5px 11px;
+      font-size: 12px;
+    }
+
+    .header-phone {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text);
+      white-space: nowrap;
+      padding: 6px 10px;
+      border-radius: 999px;
+      transition: color 0.2s ease;
+    }
+    .header-phone:hover { color: var(--amber); }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: var(--grad);
+      color: #0D0B10;
+      font-weight: 700;
+      font-size: 14px;
+      border: 0;
+      border-radius: 999px;
+      padding: 13px 24px;
+      box-shadow: 0 10px 30px rgba(232, 93, 63, 0.22);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+      white-space: nowrap;
+    }
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 14px 36px rgba(232, 93, 63, 0.34);
+      filter: brightness(1.04);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: rgba(245, 242, 236, 0.05);
+      color: var(--text);
+      font-weight: 600;
+      font-size: 14px;
+      border: 1px solid var(--line-strong);
+      border-radius: 999px;
+      padding: 12px 22px;
+      transition: border-color 0.2s ease, background 0.2s ease;
+      white-space: nowrap;
+    }
+    .btn-secondary:hover {
+      border-color: rgba(245, 158, 11, 0.55);
+      background: rgba(245, 158, 11, 0.08);
+    }
+
+    .header-cta {
+      padding: 10px 18px;
+      font-size: 13px;
+    }
+    .header-cta .cta-short { display: none; }
+
+    /* Hero */
+    .hero {
+      padding: 58px 0 72px;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 52px;
+      align-items: center;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--amber);
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: rgba(245, 158, 11, 0.09);
+      border: 1px solid rgba(245, 158, 11, 0.24);
+      margin-bottom: 22px;
+    }
+    .hero h1 {
+      font-family: var(--font-display);
+      font-size: clamp(40px, 5.2vw, 66px);
+      line-height: 1.06;
+      font-weight: 600;
+      margin: 0 0 22px;
+      letter-spacing: -0.015em;
+    }
+    .hero h1 em {
+      font-style: italic;
+      background: var(--grad);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      font-weight: 500;
+    }
+    .hero-lead {
+      font-size: 17px;
+      color: var(--muted);
+      margin: 0 0 28px;
+      max-width: 520px;
+    }
+
+    .hero-mode-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      margin-bottom: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .hero-mode-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .hero-mode-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.11em;
+      color: var(--faint);
+    }
+    .hero-mode-phone {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--text);
+      white-space: nowrap;
+    }
+
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 28px;
+    }
+
+    .trust-row {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+      padding-top: 22px;
+      border-top: 1px solid var(--line);
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .trust-star {
+      color: var(--amber);
+      font-weight: 700;
+      font-size: 14px;
+    }
+    .trust-dot {
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: var(--faint);
+    }
+
+    /* Gallery Figure — caption strictly BELOW image */
+    .gallery-figure {
+      margin: 0;
+    }
+    .gallery-frame {
+      border-radius: 160px 160px 24px 24px;
+      overflow: hidden;
+      border: 1px solid var(--line-strong);
+      background: var(--surface);
+      padding: 10px;
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.45);
+    }
+    .gallery-frame img {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+      border-radius: 150px 150px 16px 16px;
+    }
+    .gallery-frame--soft {
+      border-radius: 24px;
+    }
+    .gallery-frame--soft img {
+      border-radius: 16px;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+    }
+    .gallery-caption {
+      margin-top: 12px;
+      font-size: 13px;
+      color: var(--faint);
+      line-height: 1.45;
+      padding: 0 6px;
+    }
+
+    /* Sections */
+    .section {
+      padding: 76px 0;
+      border-top: 1px solid var(--line);
+    }
+    .section-head {
+      max-width: 680px;
+      margin-bottom: 42px;
+    }
+    .section-kicker {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--amber);
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(30px, 3.8vw, 46px);
+      line-height: 1.12;
+      font-weight: 600;
+      margin: 0 0 12px;
+    }
+    .section-title em {
+      font-style: italic;
+      color: var(--amber);
+      font-weight: 500;
+    }
+    .section-sub {
+      color: var(--muted);
+      margin: 0;
+      font-size: 16px;
+    }
+
+    /* Two Directions */
+    .directions-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+    .dir-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      transition: border-color 0.25s ease, transform 0.25s ease, background 0.25s ease;
+    }
+    .dir-card.is-selected {
+      border-color: rgba(232, 93, 63, 0.6);
+      background: linear-gradient(160deg, rgba(232, 93, 63, 0.09) 0%, #17131B 60%);
+    }
+    .dir-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .dir-index {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-size: 22px;
+      color: var(--amber);
+    }
+    .dir-badge {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: rgba(245, 242, 236, 0.06);
+      color: var(--muted);
+      border: 1px solid var(--line);
+    }
+    .dir-card.is-selected .dir-badge {
+      background: var(--grad-soft);
+      color: var(--amber);
+      border-color: rgba(245, 158, 11, 0.35);
+    }
+    .dir-card h3 {
+      font-family: var(--font-display);
+      font-size: 28px;
+      margin: 0;
+      font-weight: 600;
+    }
+    .dir-card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 15px;
+    }
+    .dir-card-footer {
+      margin-top: auto;
+      padding-top: 18px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .dir-phone {
+      font-weight: 700;
+      font-size: 16px;
+      white-space: nowrap;
+    }
+    .dir-switch-btn {
+      background: transparent;
+      border: 1px solid var(--line-strong);
+      color: var(--text);
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      transition: all 0.2s ease;
+    }
+    .dir-switch-btn:hover,
+    .dir-card.is-selected .dir-switch-btn {
+      background: var(--grad);
+      color: #0D0B10;
+      border-color: transparent;
+    }
+
+    /* Calculator */
+    .calc-shell {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 28px;
+      align-items: start;
+    }
+    .calc-panel {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      padding: 32px;
+    }
+    .calc-switch-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      padding-bottom: 24px;
+      margin-bottom: 24px;
+      border-bottom: 1px solid var(--line);
+    }
+    .calc-label {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--faint);
+      font-weight: 600;
+      margin-bottom: 12px;
+      display: block;
+    }
+    .option-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+    .opt-btn {
+      text-align: left;
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+    .opt-btn:hover { border-color: var(--line-strong); }
+    .opt-btn.is-active {
+      border-color: var(--coral);
+      background: linear-gradient(145deg, rgba(232, 93, 63, 0.15) 0%, rgba(245, 158, 11, 0.06) 100%);
+    }
+    .opt-title {
+      font-weight: 700;
+      font-size: 15px;
+      color: var(--text);
+    }
+    .opt-meta {
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .opt-price {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--amber);
+      margin-top: 2px;
+      white-space: nowrap;
+    }
+
+    /* Hours Slider */
+    .slider-box {
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 18px;
+      margin-bottom: 24px;
+    }
+    .slider-box.is-hidden { display: none; }
+    .slider-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+      gap: 10px;
+    }
+    .slider-value {
+      font-weight: 700;
+      color: var(--amber);
+      font-size: 15px;
+      white-space: nowrap;
+    }
+    input[type="range"] {
+      width: 100%;
+      accent-color: #E85D3F;
+      cursor: pointer;
+    }
+    .slider-scale {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--faint);
+      margin-top: 6px;
+    }
+
+    /* Extra toggles */
+    .check-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .check-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 9px 15px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--muted);
+      transition: all 0.2s ease;
+    }
+    .check-pill.is-active {
+      border-color: rgba(245, 158, 11, 0.55);
+      background: rgba(245, 158, 11, 0.12);
+      color: var(--text);
+    }
+
+    /* Summary Card */
+    .summary-card {
+      background: linear-gradient(170deg, #1E1721 0%, #141018 100%);
+      border: 1px solid rgba(232, 93, 63, 0.35);
+      border-radius: 24px;
+      padding: 30px;
+      position: sticky;
+      top: 98px;
+    }
+    .summary-tag {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.13em;
+      color: var(--amber);
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+    .summary-total {
+      font-family: var(--font-display);
+      font-size: clamp(28px, 3vw, 38px);
+      line-height: 1.15;
+      margin: 0 0 8px;
+      color: var(--text);
+    }
+    .summary-note {
+      font-size: 13px;
+      color: var(--muted);
+      margin: 0 0 20px;
+    }
+    .summary-list {
+      list-style: none;
+      padding: 16px 0;
+      margin: 0 0 20px;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 14px;
+    }
+    .summary-list li {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .summary-list span:first-child { color: var(--faint); }
+    .summary-list span:last-child { text-align: right; font-weight: 600; color: var(--text); }
+
+    .summary-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .summary-actions .btn-primary,
+    .summary-actions .btn-secondary {
+      width: 100%;
+    }
+    .summary-subactions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 12px;
+      border-radius: 999px;
+      background: rgba(245, 242, 236, 0.04);
+      border: 1px solid var(--line);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+      transition: all 0.2s ease;
+    }
+    .btn-ghost:hover {
+      color: var(--text);
+      border-color: var(--line-strong);
+      background: rgba(245, 242, 236, 0.08);
+    }
+
+    /* Process */
+    .process-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+      align-items: center;
+    }
+    .principles-list {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    .principle {
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--line);
+      display: grid;
+      grid-template-columns: 38px 1fr;
+      gap: 14px;
+      align-items: start;
+    }
+    .principle:last-child { border-bottom: 0; padding-bottom: 0; }
+    .principle-num {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-size: 22px;
+      color: var(--amber);
+      line-height: 1.2;
+    }
+    .principle h3 {
+      margin: 0 0 4px;
+      font-size: 17px;
+      font-weight: 700;
+    }
+    .principle p {
+      margin: 0;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    /* Editorial Price Table */
+    .price-table {
+      display: flex;
+      flex-direction: column;
+      border-top: 1px solid var(--line-strong);
+    }
+    .price-row {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr auto;
+      gap: 20px;
+      align-items: center;
+      padding: 22px 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .price-name {
+      font-family: var(--font-display);
+      font-size: 24px;
+      font-weight: 500;
+    }
+    .price-desc {
+      color: var(--muted);
+      font-size: 14px;
+    }
+    .price-val {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--amber);
+      white-space: nowrap;
+      text-align: right;
+    }
+
+    /* Rating & Contacts */
+    .contacts-grid {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 32px;
+      align-items: stretch;
+    }
+    .rating-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      padding: 36px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .rating-big {
+      display: flex;
+      align-items: baseline;
+      gap: 14px;
+    }
+    .rating-score {
+      font-family: var(--font-display);
+      font-size: 72px;
+      line-height: 1;
+      background: var(--grad);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      font-weight: 600;
+    }
+    .rating-stars {
+      color: var(--amber);
+      font-size: 20px;
+      letter-spacing: 2px;
+    }
+    .rating-meta {
+      font-size: 15px;
+      color: var(--muted);
+      margin-top: 8px;
+    }
+    .award-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 16px;
+      border-radius: 999px;
+      background: var(--grad-soft);
+      border: 1px solid rgba(245, 158, 11, 0.3);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 600;
+      width: fit-content;
+    }
+
+    .info-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      padding: 36px;
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+    .info-row {
+      display: grid;
+      grid-template-columns: 140px 1fr;
+      gap: 16px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--line);
+      font-size: 15px;
+    }
+    .info-row:last-child { border-bottom: 0; padding-bottom: 0; }
+    .info-key { color: var(--faint); font-size: 13px; text-transform: uppercase; letter-spacing: 0.08em; padding-top: 2px; }
+    .info-val { color: var(--text); font-weight: 500; }
+    .phone-pair {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .phone-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .phone-item a { font-weight: 700; white-space: nowrap; }
+    .phone-item a:hover { color: var(--amber); }
+    .phone-tag {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: var(--surface-3);
+      color: var(--muted);
+    }
+    .social-row {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+    .vk-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--text);
+      font-weight: 600;
+      font-size: 14px;
+    }
+    .vk-link .vk-text {
+      text-decoration: underline;
+      text-underline-offset: 4px;
+      text-decoration-color: rgba(245, 158, 11, 0.55);
+    }
+    .vk-link:hover .vk-text { color: var(--amber); }
+
+    /* Footer */
+    .site-footer {
+      border-top: 1px solid var(--line);
+      padding: 32px 0 40px;
+      font-size: 13px;
+      color: var(--faint);
+    }
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 84px;
+      transform: translateX(-50%) translateY(20px);
+      background: #231C28;
+      color: var(--text);
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      border-radius: 999px;
+      padding: 11px 20px;
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+      z-index: 90;
+      white-space: nowrap;
+      max-width: calc(100vw - 32px);
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .toast.is-show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Mobile bottom bar */
+    .mobile-bar {
+      display: none;
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 70;
+      background: rgba(13, 11, 16, 0.94);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-top: 1px solid var(--line-strong);
+      padding: 10px 14px calc(10px + env(safe-area-inset-bottom, 0px));
+      gap: 10px;
+      align-items: center;
+    }
+    .mobile-bar a, .mobile-bar button {
+      flex: 1;
+      min-height: 44px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      white-space: nowrap;
+    }
+    .mb-call {
+      background: var(--surface-2);
+      border: 1px solid var(--line-strong);
+      color: var(--text);
+    }
+    .mb-wa {
+      background: var(--grad);
+      border: 0;
+      color: #0D0B10;
+    }
+
+    /* Responsive */
+    @media (max-width: 960px) {
+      .hero-grid,
+      .calc-shell,
+      .process-grid,
+      .contacts-grid {
+        grid-template-columns: 1fr;
+      }
+      .summary-card { position: static; }
+      .header-phone { display: none; }
+      .price-row { grid-template-columns: 1fr auto; gap: 8px 16px; }
+      .price-desc { grid-column: 1 / -1; order: 3; }
+    }
+
+    @media (max-width: 767px) {
+      body { padding-bottom: 78px; }
+      .container { padding: 0 18px; }
+      .brand-sep, .brand-city { display: none; }
+      .header-inner { min-height: 64px; gap: 10px; }
+      .brand-name { font-size: 20px; }
+      .header-controls .mode-switch { display: none; }
+      .header-cta { padding: 9px 15px; }
+      .header-cta .cta-full { display: none; }
+      .header-cta .cta-short { display: inline; }
+      .hero { padding: 34px 0 52px; }
+      .gallery-frame { border-radius: 120px 120px 20px 20px; padding: 8px; }
+      .gallery-frame img { border-radius: 112px 112px 14px 14px; }
+      .directions-grid,
+      .option-grid { grid-template-columns: 1fr; }
+      .calc-panel, .summary-card, .rating-card, .info-card, .dir-card { padding: 22px; }
+      .info-row { grid-template-columns: 1fr; gap: 4px; }
+      .section { padding: 54px 0; }
+      .mobile-bar { display: flex; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="demo-strip" id="demoStrip">
+    <span class="demo-strip-text">Концепт сайта для «Закат» · При запуске подставим ваши реальные фото и прайс</span>
+    <button type="button" class="demo-strip-close" id="demoStripClose">Убрать плашку</button>
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="Закат">
+        <svg class="brand-mark" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="zLogoGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#E85D3F" />
+              <stop offset="100%" stop-color="#F59E0B" />
+            </linearGradient>
+          </defs>
+          <path d="M12 38C12 26.954 20.954 18 32 18C43.046 18 52 26.954 52 38H12Z" fill="url(#zLogoGrad)" />
+          <line x1="8" y1="43" x2="56" y2="43" stroke="#F5F2EC" stroke-width="2.5" stroke-linecap="round" />
+          <line x1="18" y1="50" x2="46" y2="50" stroke="#F5F2EC" stroke-opacity="0.45" stroke-width="2" stroke-linecap="round" />
+        </svg>
+        <span class="brand-name">Закат</span>
+        <span class="brand-sep">·</span>
+        <span class="brand-city">Подольск</span>
+      </a>
+
+      <div class="header-controls">
+        <div class="mode-switch mode-switch--compact" role="tablist" aria-label="Направление">
+          <button type="button" class="mode-btn is-active" data-mode="tattoo" role="tab" aria-selected="true">Тату</button>
+          <button type="button" class="mode-btn" data-mode="piercing" role="tab" aria-selected="false">Пирсинг</button>
+        </div>
+        <a href="tel:+79998212133" class="header-phone" data-live-phone-href>+7 (999) 821-21-33</a>
+        <a href="#calc" class="btn-primary header-cta">
+          <span class="cta-full">Записаться</span>
+          <span class="cta-short">Запись</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow">Галерея тату и пирсинга · Подольск</div>
+          <h1>Искусство на коже — <em>в&nbsp;тишине галереи</em></h1>
+          <p class="hero-lead">
+            Художественная татуировка, перекрытие старых работ, пирсинг и средства ухода. Два профильных направления и прямая связь с нужным мастером.
+          </p>
+
+          <div class="hero-mode-card">
+            <div class="hero-mode-meta">
+              <span class="hero-mode-label" id="heroModeLabel">Активное направление · Тату</span>
+              <a href="tel:+79998212133" class="hero-mode-phone" data-live-phone-href>+7 (999) 821-21-33</a>
+            </div>
+            <div class="mode-switch" role="tablist" aria-label="Переключить направление">
+              <button type="button" class="mode-btn is-active" data-mode="tattoo" role="tab" aria-selected="true">Тату</button>
+              <button type="button" class="mode-btn" data-mode="piercing" role="tab" aria-selected="false">Пирсинг</button>
+            </div>
+          </div>
+
+          <div class="hero-actions">
+            <a href="#calc" class="btn-primary">Рассчитать и записаться</a>
+            <a href="https://wa.me/79998212133" target="_blank" rel="noopener" class="btn-secondary" data-live-wa>Написать в WhatsApp</a>
+          </div>
+
+          <div class="trust-row">
+            <span><span class="trust-star">★ 5.0</span> на Яндекс Картах</span>
+            <span class="trust-dot" aria-hidden="true"></span>
+            <span>400+ отзывов</span>
+            <span class="trust-dot" aria-hidden="true"></span>
+            <span>«Хорошее место»</span>
+          </div>
+        </div>
+
+        <figure class="gallery-figure">
+          <div class="gallery-frame">
+            <img src="./assets/hero.jpg" alt="Интерьер тату-студии Закат в тёплом вечернем свете" width="1280" height="800" />
+          </div>
+          <figcaption class="gallery-caption">
+            Спокойный интерьер и естественный свет: БЦ «Премьер», ул.&nbsp;Кирова, 19, 3&nbsp;эт., оф.&nbsp;309.
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Two Directions -->
+    <section class="section" id="directions">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-kicker">Два направления — две прямые линии</div>
+          <h2 class="section-title">Выберите, что вам нужно <em>сейчас</em></h2>
+          <p class="section-sub">Переключатель мгновенно меняет активный номер студии в шапке, контактах и заявке WhatsApp.</p>
+        </div>
+
+        <div class="directions-grid">
+          <article class="dir-card is-selected" data-dir-card="tattoo">
+            <div class="dir-card-top">
+              <span class="dir-index">01</span>
+              <span class="dir-badge">Тату-мастер</span>
+            </div>
+            <h3>Татуировка и перекрытие</h3>
+            <p>Мини-тату от <span class="nowrap">4&nbsp;000&nbsp;₽</span>, средние и крупные проекты с почасовой оплатой <span class="nowrap">2&nbsp;400–4&nbsp;800&nbsp;₽/ч</span>, перекрытие старых работ и подбор ухода.</p>
+            <div class="dir-card-footer">
+              <a href="tel:+79998212133" class="dir-phone">+7 (999) 821-21-33</a>
+              <button type="button" class="dir-switch-btn" data-select-mode="tattoo" data-scroll-calc>Выбрать «Тату»</button>
+            </div>
+          </article>
+
+          <article class="dir-card" data-dir-card="piercing">
+            <div class="dir-card-top">
+              <span class="dir-index">02</span>
+              <span class="dir-badge">Мастер пирсинга</span>
+            </div>
+            <h3>Пирсинг и консультации</h3>
+            <p>Базовые и сложные проколы, подбор украшений, сопровождение заживления и профессиональные средства ухода.</p>
+            <div class="dir-card-footer">
+              <a href="tel:+79017784838" class="dir-phone">+7 (901) 778-48-38</a>
+              <button type="button" class="dir-switch-btn" data-select-mode="piercing" data-scroll-calc>Выбрать «Пирсинг»</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Live Calculator -->
+    <section class="section" id="calc">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-kicker">Онлайн-запись · ориентировочный расчёт</div>
+          <h2 class="section-title">Соберите заявку за <em>минуту</em></h2>
+          <p class="section-sub">Переключите «Тату» или «Пирсинг» — список услуг и номер для WhatsApp обновятся автоматически.</p>
+        </div>
+
+        <div class="calc-shell">
+          <div class="calc-panel">
+            <div class="calc-switch-row">
+              <div>
+                <span class="calc-label" style="margin-bottom:4px;">Направление студии</span>
+                <div id="calcPhoneBadge" style="font-size:14px;font-weight:700;color:var(--text);">
+                  Линия тату: <span class="nowrap">+7 (999) 821-21-33</span>
+                </div>
+              </div>
+              <div class="mode-switch" role="tablist" aria-label="Направление в калькуляторе">
+                <button type="button" class="mode-btn is-active" data-mode="tattoo" role="tab" aria-selected="true">Тату</button>
+                <button type="button" class="mode-btn" data-mode="piercing" role="tab" aria-selected="false">Пирсинг</button>
+              </div>
+            </div>
+
+            <span class="calc-label" id="calcOptionsTitle">Формат татуировки</span>
+            <div class="option-grid" id="calcOptions"></div>
+
+            <div class="slider-box is-hidden" id="hoursBox">
+              <div class="slider-top">
+                <span style="font-size:14px;font-weight:600;">Ожидаемая длительность сеанса</span>
+                <span class="slider-value" id="hoursDisplay">4 ч</span>
+              </div>
+              <input type="range" id="hoursSlider" min="2" max="8" step="1" value="4" aria-label="Количество часов" />
+              <div class="slider-scale">
+                <span>2 ч</span>
+                <span>4 ч</span>
+                <span>6 ч</span>
+                <span>8 ч</span>
+              </div>
+            </div>
+
+            <span class="calc-label">Дополнительно</span>
+            <div class="check-row" id="extraOptions">
+              <button type="button" class="check-pill" data-extra="Консультация по эскизу">+ Консультация</button>
+              <button type="button" class="check-pill" data-extra="Средства ухода">+ Средства ухода</button>
+            </div>
+          </div>
+
+          <aside class="summary-card" aria-live="polite">
+            <div class="summary-tag">Ориентировочный расчёт</div>
+            <div class="summary-total" id="summaryTotal">от 4&nbsp;000&nbsp;₽</div>
+            <p class="summary-note" id="summaryNote">Точную стоимость мастер подтверждает после обсуждения эскиза, размера и места нанесения.</p>
+
+            <ul class="summary-list">
+              <li><span>Направление</span><span id="sumMode">Тату</span></li>
+              <li><span>Выбрано</span><span id="sumService">Мини-тату</span></li>
+              <li><span>Телефон</span><span id="sumPhone" class="nowrap">+7 (999) 821-21-33</span></li>
+              <li><span>Дополнительно</span><span id="sumExtra">Не выбрано</span></li>
+            </ul>
+
+            <div class="summary-actions">
+              <a href="https://wa.me/79998212133" target="_blank" rel="noopener" class="btn-primary" id="waCta">Написать в WhatsApp</a>
+              <a href="https://t.me/tatu_podolsk" target="_blank" rel="noopener" class="btn-secondary" id="tgCta">Открыть Telegram</a>
+              <div class="summary-subactions">
+                <button type="button" class="btn-ghost" id="copyBtn">Скопировать текст</button>
+                <a href="tel:+79998212133" class="btn-ghost" data-live-phone-href>Позвонить</a>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Process Showcase -->
+    <section class="section">
+      <div class="container process-grid">
+        <figure class="gallery-figure">
+          <div class="gallery-frame gallery-frame--soft">
+            <img src="./assets/detail.jpg" alt="Работа тату-мастера над тонким геометрическим рисунком" width="1280" height="800" />
+          </div>
+          <figcaption class="gallery-caption">
+            Аккуратная работа одноразовыми расходниками: внимание к линии, композиции и спокойному заживлению.
+          </figcaption>
+        </figure>
+
+        <div>
+          <div class="section-head" style="margin-bottom:28px;">
+            <div class="section-kicker">Подход студии</div>
+            <h2 class="section-title">Спокойно, чисто, <em>по&nbsp;записи</em></h2>
+          </div>
+
+          <div class="principles-list">
+            <div class="principle">
+              <span class="principle-num">01</span>
+              <div>
+                <h3>Стерильность и расходники</h3>
+                <p>Одноразовые картриджи и барьерная защита на каждом сеансе — без компромиссов.</p>
+              </div>
+            </div>
+            <div class="principle">
+              <span class="principle-num">02</span>
+              <div>
+                <h3>Запись к профильному мастеру</h3>
+                <p>У тату и пирсинга свои прямые номера — вы сразу общаетесь со специалистом по своей задаче.</p>
+              </div>
+            </div>
+            <div class="principle">
+              <span class="principle-num">03</span>
+              <div>
+                <h3>Уход после процедуры</h3>
+                <p>Подробная памятка и средства ухода доступны прямо в студии после сеанса.</p>
+              </div>
+            </div>
+            <div class="principle">
+              <span class="principle-num">04</span>
+              <div>
+                <h3>Центр Подольска</h3>
+                <p>БЦ «Премьер» на ул. Кирова, 19 — удобный вход и работа ежедневно примерно с 10:00 до 20:00.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Prices -->
+    <section class="section" id="prices">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-kicker">Прозрачный ориентир</div>
+          <h2 class="section-title">Услуги и <em>стоимость</em></h2>
+          <p class="section-sub">Ориентировочные ставки студии. Итоговая сумма зависит от сложности, размера и места работы.</p>
+        </div>
+
+        <div class="price-table">
+          <div class="price-row">
+            <div class="price-name">Мини-татуировка</div>
+            <div class="price-desc">Небольшой деликатный рисунок, надпись или символ</div>
+            <div class="price-val">от 4&nbsp;000&nbsp;₽</div>
+          </div>
+          <div class="price-row">
+            <div class="price-name">Почасовой сеанс тату</div>
+            <div class="price-desc">Средние и крупные проекты, детализированная работа</div>
+            <div class="price-val">2&nbsp;400&nbsp;–&nbsp;4&nbsp;800&nbsp;₽/ч</div>
+          </div>
+          <div class="price-row">
+            <div class="price-name">Перекрытие</div>
+            <div class="price-desc">Обновление или перекрытие старой татуировки после осмотра фото</div>
+            <div class="price-val">по оценке эскиза</div>
+          </div>
+          <div class="price-row">
+            <div class="price-name">Пирсинг</div>
+            <div class="price-desc">Базовые и сложные проколы, консультация и подбор украшений</div>
+            <div class="price-val">+7 (901) 778-48-38</div>
+          </div>
+          <div class="price-row">
+            <div class="price-name">Средства ухода</div>
+            <div class="price-desc">Подбор ухода для комфортного заживления тату и проколов</div>
+            <div class="price-val">в наличии</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contacts -->
+    <section class="section" id="contacts">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-kicker">Репутация и контакты</div>
+          <h2 class="section-title">Как нас <em>найти</em></h2>
+        </div>
+
+        <div class="contacts-grid">
+          <div class="rating-card">
+            <div>
+              <div class="rating-big">
+                <span class="rating-score">5.0</span>
+                <span class="rating-stars" aria-label="5 из 5 звёзд">★★★★★</span>
+              </div>
+              <p class="rating-meta">Более 400 отзывов клиентов на Яндекс Картах. Настоящие оценки гостей студии — без накруток и вымышленных историй.</p>
+            </div>
+            <div class="award-pill">★ Награда «Хорошее место»</div>
+          </div>
+
+          <div class="info-card">
+            <div class="info-row">
+              <div class="info-key">Адрес</div>
+              <div class="info-val">Подольск, ул.&nbsp;Кирова, 19, БЦ «Премьер», 3&nbsp;эт., оф.&nbsp;309</div>
+            </div>
+            <div class="info-row">
+              <div class="info-key">График</div>
+              <div class="info-val">Ежедневно, примерно 10:00–20:00 (по предварительной записи)</div>
+            </div>
+            <div class="info-row">
+              <div class="info-key">Телефоны</div>
+              <div class="info-val phone-pair">
+                <div class="phone-item">
+                  <a href="tel:+79998212133">+7 (999) 821-21-33</a>
+                  <span class="phone-tag">Тату</span>
+                </div>
+                <div class="phone-item">
+                  <a href="tel:+79017784838">+7 (901) 778-48-38</a>
+                  <span class="phone-tag">Пирсинг</span>
+                </div>
+              </div>
+            </div>
+            <div class="info-row">
+              <div class="info-key">Соцсети</div>
+              <div class="info-val social-row">
+                <a href="https://vk.com/tatu_podolsk" target="_blank" rel="noopener" class="vk-link">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.785 16.241s.288-.032.436-.194c.136-.148.132-.427.132-.427s-.02-1.304.587-1.496c.598-.188 1.366 1.259 2.181 1.815.616.42 1.084.328 1.084.328l2.178-.03s1.139-.07.599-.964c-.044-.073-.315-.661-1.622-1.869-1.367-1.264-1.184-1.059.463-3.246.999-1.329 1.4-2.14 1.275-2.487-.119-.33-.855-.243-.855-.243l-2.45.015s-.182-.025-.316.056c-.132.079-.216.263-.216.263s-.388 1.031-.905 1.908c-1.09 1.852-1.526 1.95-1.704 1.835-.415-.268-.311-1.077-.311-1.651 0-1.795.272-2.544-.529-2.737-.266-.064-.462-.106-1.142-.113-.873-.009-1.611.003-2.029.208-.278.136-.492.44-.362.458.162.022.528.099.722.363.251.341.242 1.106.242 1.106s.144 2.111-.336 2.373c-.33.18-.782-.187-1.753-1.865-.497-.86-.873-1.81-.873-1.81s-.072-.177-.202-.272c-.157-.115-.377-.152-.377-.152l-2.328.015s-.349.01-.477.162c-.114.135-.009.413-.009.413s1.823 4.264 3.887 6.413c1.894 1.971 4.045 1.841 4.045 1.841h.975z"/></svg>
+                  <span class="vk-text">vk.com/tatu_podolsk</span>
+                </a>
+                <a href="https://t.me/tatu_podolsk" target="_blank" rel="noopener" class="vk-link">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.9 4.6c-.2-.2-.5-.2-.9-.1L3.3 11.4c-.7.3-.7 1.2 0 1.4l4.5 1.4 1.7 5.4c.2.6.9.7 1.3.3l2.4-2.3 4.6 3.4c.5.4 1.3.1 1.4-.6l3-14.6c.1-.5 0-.9-.3-1.2zm-4.1 3.7l-7.5 6.8-.3 3.1-1.3-4.1 9.1-5.8z"/></svg>
+                  <span class="vk-text">t.me/tatu_podolsk</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>© «Закат» · Тату-студия и пирсинг · Подольск</span>
+      <span>ул. Кирова, 19, БЦ «Премьер», 3 эт., оф. 309</span>
+    </div>
+  </footer>
+
+  <div class="mobile-bar" role="region" aria-label="Быстрые действия">
+    <a href="tel:+79998212133" class="mb-call" data-live-phone-href id="mbCallLabel">Позвонить</a>
+    <a href="https://wa.me/79998212133" target="_blank" rel="noopener" class="mb-wa" data-live-wa>WhatsApp</a>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      const MODES = {
+        tattoo: {
+          label: 'Тату',
+          lineTitle: 'Линия тату',
+          heroLabel: 'Активное направление · Тату',
+          phoneRaw: '79998212133',
+          phoneFmt: '+7 (999) 821-21-33',
+          optionsTitle: 'Формат татуировки',
+          options: [
+            { id: 'mini', title: 'Мини-тату', meta: 'Небольшой рисунок или надпись', priceLabel: 'от 4\u00A0000\u00A0₽', total: 'от 4\u00A0000\u00A0₽', note: 'Ориентировочный расчёт. Точная цена зависит от детализации и места нанесения.' },
+            { id: 'medium', title: 'Средний проект', meta: 'Около 3 часов работы', priceLabel: '7\u00A0200\u00A0–\u00A014\u00A0400\u00A0₽', total: '7\u00A0200\u00A0–\u00A014\u00A0400\u00A0₽', note: 'Ориентировочный расчёт по ставке 2\u00A0400–4\u00A0800\u00A0₽/ч. Точная оценка после согласования эскиза.' },
+            { id: 'large', title: 'Крупный / рукав', meta: 'Почасовой расчёт 2\u00A0400–4\u00A0800\u00A0₽/ч', priceLabel: 'по часам', hourly: true },
+            { id: 'coverup', title: 'Перекрытие', meta: 'Закрытие старой татуировки', priceLabel: 'по оценке эскиза', total: 'по оценке фото', note: 'Пришлите фото старой татуировки в WhatsApp — мастер оценит объём перекрытия и назовёт ориентир.' }
+          ]
+        },
+        piercing: {
+          label: 'Пирсинг',
+          lineTitle: 'Линия пирсинга',
+          heroLabel: 'Активное направление · Пирсинг',
+          phoneRaw: '79017784838',
+          phoneFmt: '+7 (901) 778-48-38',
+          optionsTitle: 'Формат услуги пирсинга',
+          options: [
+            { id: 'basic', title: 'Базовый прокол', meta: 'Запись к мастеру пирсинга', priceLabel: 'уточняется при записи', total: 'по прайсу мастера', note: 'Ориентировочный запрос. Мастер пирсинга подскажет стоимость прокола и доступных украшений.' },
+            { id: 'complex', title: 'Сложный прокол', meta: 'Подбор с учётом анатомии', priceLabel: 'после консультации', total: 'после осмотра', note: 'Для сложных проколов мастер сначала уточнит анатомию и подберёт подходящее украшение.' },
+            { id: 'care', title: 'Консультация и уход', meta: 'Осмотр, замена, средства ухода', priceLabel: 'прямая связь', total: 'по записи', note: 'Поможем с вопросами заживления и подберём средства ухода в студии.' }
+          ]
+        }
+      };
+
+      const state = {
+        mode: 'tattoo',
+        optionId: 'mini',
+        hours: 4,
+        extras: new Set()
+      };
+
+      const fmtNum = (n) => n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, '\u00A0');
+      const $ = (sel) => document.querySelector(sel);
+      const $$ = (sel) => Array.from(document.querySelectorAll(sel));
+
+      const demoStrip = $('#demoStrip');
+      $('#demoStripClose').addEventListener('click', () => {
+        demoStrip.classList.add('is-hidden');
+      });
+
+      let toastTimer = null;
+      function showToast(msg) {
+        const el = $('#toast');
+        el.textContent = msg;
+        el.classList.add('is-show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.remove('is-show'), 2600);
+      }
+
+      function buildMessage() {
+        const m = MODES[state.mode];
+        const opt = m.options.find(o => o.id === state.optionId) || m.options[0];
+        const parts = [
+          `Здравствуйте! Хочу записаться в студию «Закат» (${m.label}).`,
+          `Услуга: ${opt.title}` + (opt.hourly ? ` (${state.hours} ч)` : '') + '.'
+        ];
+        if (state.extras.size > 0) {
+          parts.push(`Дополнительно: ${Array.from(state.extras).join(', ')}.`);
+        }
+        parts.push('Подскажите, пожалуйста, свободные окна и точную стоимость.');
+        return parts.join(' ');
+      }
+
+      function renderOptions() {
+        const m = MODES[state.mode];
+        $('#calcOptionsTitle').textContent = m.optionsTitle;
+        const wrap = $('#calcOptions');
+        wrap.innerHTML = '';
+        m.options.forEach(opt => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'opt-btn' + (opt.id === state.optionId ? ' is-active' : '');
+          btn.innerHTML =
+            '<span class="opt-title">' + opt.title + '</span>' +
+            '<span class="opt-meta">' + opt.meta + '</span>' +
+            '<span class="opt-price">' + opt.priceLabel + '</span>';
+          btn.addEventListener('click', () => {
+            state.optionId = opt.id;
+            renderOptions();
+            updateUI();
+          });
+          wrap.appendChild(btn);
+        });
+      }
+
+      function updateUI() {
+        const m = MODES[state.mode];
+        const opt = m.options.find(o => o.id === state.optionId) || m.options[0];
+        const msg = buildMessage();
+        const waUrl = `https://wa.me/${m.phoneRaw}?text=${encodeURIComponent(msg)}`;
+        const telUrl = `tel:+${m.phoneRaw}`;
+
+        // Toggle active mode buttons across page
+        $$('.mode-btn').forEach(btn => {
+          const active = btn.dataset.mode === state.mode;
+          btn.classList.toggle('is-active', active);
+          btn.setAttribute('aria-selected', active ? 'true' : 'false');
+        });
+
+        // Direction cards highlight
+        $$('[data-dir-card]').forEach(card => {
+          card.classList.toggle('is-selected', card.dataset.dirCard === state.mode);
+        });
+
+        // Sync phone displays & hrefs
+        $$('[data-live-phone-href]').forEach(a => {
+          a.href = telUrl;
+          if (a.classList.contains('header-phone') || a.classList.contains('hero-mode-phone')) {
+            a.textContent = m.phoneFmt;
+          }
+        });
+        $('#mbCallLabel').textContent = state.mode === 'tattoo' ? 'Позвонить (тату)' : 'Позвонить (пирсинг)';
+
+        $$('[data-live-wa]').forEach(a => { a.href = waUrl; });
+        $('#heroModeLabel').textContent = m.heroLabel;
+        $('#calcPhoneBadge').innerHTML = `${m.lineTitle}: <span class="nowrap">${m.phoneFmt}</span>`;
+
+        // Hours slider visibility
+        $('#hoursBox').classList.toggle('is-hidden', !opt.hourly);
+        $('#hoursDisplay').textContent = `${state.hours} ч`;
+
+        // Summary values
+        if (opt.hourly) {
+          const min = state.hours * 2400;
+          const max = state.hours * 4800;
+          $('#summaryTotal').textContent = `${fmtNum(min)}\u00A0–\u00A0${fmtNum(max)}\u00A0₽`;
+          $('#summaryNote').textContent = `Ориентировочный расчёт за ${state.hours}\u00A0ч по ставке 2\u00A0400–4\u00A0800\u00A0₽/ч. Итоговая сумма зависит от сложности проекта.`;
+        } else {
+          $('#summaryTotal').textContent = opt.total;
+          $('#summaryNote').textContent = opt.note;
+        }
+
+        $('#sumMode').textContent = m.label;
+        $('#sumService').textContent = opt.hourly ? `${opt.title} (${state.hours} ч)` : opt.title;
+        $('#sumPhone').textContent = m.phoneFmt;
+        $('#sumExtra').textContent = state.extras.size ? Array.from(state.extras).join(', ') : 'Не выбрано';
+        $('#waCta').href = waUrl;
+      }
+
+      function setMode(mode) {
+        if (!MODES[mode] || state.mode === mode) return;
+        state.mode = mode;
+        state.optionId = MODES[mode].options[0].id;
+        renderOptions();
+        updateUI();
+        showToast(`Переключено на «${MODES[mode].label}» · ${MODES[mode].phoneFmt}`);
+      }
+
+      $$('.mode-btn').forEach(btn => {
+        btn.addEventListener('click', () => setMode(btn.dataset.mode));
+      });
+
+      $$('[data-select-mode]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          setMode(btn.dataset.selectMode);
+          if (btn.hasAttribute('data-scroll-calc')) {
+            document.getElementById('calc').scrollIntoView({ behavior: 'smooth' });
+          }
+        });
+      });
+
+      $('#hoursSlider').addEventListener('input', (e) => {
+        state.hours = Number(e.target.value);
+        updateUI();
+      });
+
+      $$('.check-pill').forEach(pill => {
+        pill.addEventListener('click', () => {
+          const val = pill.dataset.extra;
+          if (state.extras.has(val)) {
+            state.extras.delete(val);
+            pill.classList.remove('is-active');
+          } else {
+            state.extras.add(val);
+            pill.classList.add('is-active');
+          }
+          updateUI();
+        });
+      });
+
+      $('#copyBtn').addEventListener('click', () => {
+        const text = `${buildMessage()} (тел. ${MODES[state.mode].phoneFmt})`;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(
+            () => showToast('Текст заявки скопирован'),
+            () => showToast('Не удалось скопировать — отправьте в WhatsApp')
+          );
+        } else {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          ta.remove();
+          showToast('Текст заявки скопирован');
+        }
+      });
+
+      $('#tgCta').addEventListener('click', () => {
+        const text = buildMessage();
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).catch(() => {});
+        }
+        showToast('Открываем Telegram — текст заявки в буфере');
+      });
+
+      renderOptions();
+      updateUI();
+    })();
+  </script>
+</body>
+</html>

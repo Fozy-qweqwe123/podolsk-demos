@@ -1,0 +1,2051 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Шерстевиль — бережный груминг-салон в Подольске</title>
+  <meta name="description" content="Груминг-салон «Шерстевиль» в Подольске, ЖК «Московский», пр-т Ленина, 10. Рейтинг 5.0 на Яндекс Картах (142 оценки, 106 отзывов), «Хорошее место». Стрижки собак и кошек, экспресс-линька, SPA, УЗ-чистка зубов." />
+  <meta name="theme-color" content="#3A6B52" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%233A6B52'/%3E%3Cpath d='M32 14c-8 6-14 14-14 23 0 8 6.3 13 14 13s14-5 14-13c0-9-6-17-14-23z' fill='%23F5F7F3' opacity='0.95'/%3E%3Cpath d='M32 22v25M32 31l-6-5M32 37l7-5' stroke='%233A6B52' stroke-width='2.6' stroke-linecap='round' fill='none'/%3E%3Ccircle cx='48' cy='18' r='5' fill='%23D9825B'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Rubik:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #F5F7F3;
+      --bg-mist: #EDF2EB;
+      --surface: #FFFFFF;
+      --ink: #1F2D26;
+      --ink-soft: #4E6157;
+      --ink-muted: #6C7D74;
+      --primary: #3A6B52;
+      --primary-hover: #2E5641;
+      --primary-soft: #E5EFE8;
+      --accent: #D9825B;
+      --accent-hover: #C46F49;
+      --accent-soft: #FBEFE8;
+      --line: #DFE7DD;
+      --line-strong: #CBD6C9;
+      --radius-xl: 28px;
+      --radius-lg: 24px;
+      --radius-md: 16px;
+      --radius-sm: 12px;
+      --radius-pill: 999px;
+      --shadow-soft: 0 18px 46px -28px rgba(31, 45, 38, 0.24);
+      --shadow-card: 0 10px 30px -22px rgba(31, 45, 38, 0.2);
+      --font-display: 'Rubik', 'Inter', system-ui, -apple-system, sans-serif;
+      --font-body: 'Inter', system-ui, -apple-system, sans-serif;
+      --container: 1180px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      overflow-x: clip;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.62;
+      color: var(--ink);
+      background:
+        radial-gradient(900px 520px at 88% 0%, rgba(58, 107, 82, 0.06), transparent 60%),
+        radial-gradient(720px 420px at 8% 14%, rgba(217, 130, 91, 0.055), transparent 62%),
+        var(--bg);
+      overflow-x: clip;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+      height: auto;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    button, input {
+      font-family: inherit;
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .price {
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .container {
+      width: min(var(--container), calc(100% - 40px));
+      margin-inline: auto;
+    }
+
+    /* Demo banner */
+    .demo-strip {
+      background: #23382D;
+      color: #F1F5F0;
+      font-size: 13px;
+      line-height: 1.4;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .demo-strip[hidden] {
+      display: none;
+    }
+
+    .demo-strip-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 10px 0;
+    }
+
+    .demo-strip-text {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .demo-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+      flex: 0 0 auto;
+    }
+
+    .demo-close {
+      appearance: none;
+      border: 1px solid rgba(241, 245, 240, 0.28);
+      background: rgba(255, 255, 255, 0.08);
+      color: #F1F5F0;
+      border-radius: var(--radius-pill);
+      padding: 5px 13px;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      white-space: nowrap;
+      flex: 0 0 auto;
+      transition: background 0.18s ease, border-color 0.18s ease;
+    }
+
+    .demo-close:hover {
+      background: rgba(255, 255, 255, 0.16);
+      border-color: rgba(241, 245, 240, 0.5);
+    }
+
+    /* Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(245, 247, 243, 0.88);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(203, 214, 201, 0.55);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      min-height: 74px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      text-decoration: none;
+      min-width: 0;
+    }
+
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      border-radius: 13px;
+      background: var(--primary);
+      display: grid;
+      place-items: center;
+      flex: 0 0 auto;
+      box-shadow: 0 6px 18px -10px rgba(58, 107, 82, 0.65);
+    }
+
+    .brand-name {
+      font-family: var(--font-display);
+      font-size: 19px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      white-space: nowrap;
+    }
+
+    .brand-sep {
+      width: 1px;
+      height: 18px;
+      background: var(--line-strong);
+      flex: 0 0 auto;
+    }
+
+    .brand-city {
+      font-size: 13px;
+      color: var(--ink-muted);
+      white-space: nowrap;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 26px;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--ink-soft);
+      transition: color 0.18s ease;
+      white-space: nowrap;
+    }
+
+    .nav-links a:hover {
+      color: var(--primary);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex: 0 0 auto;
+    }
+
+    .header-phone {
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink);
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+      transition: color 0.18s ease;
+    }
+
+    .header-phone:hover {
+      color: var(--primary);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 22px;
+      border-radius: var(--radius-pill);
+      border: 1px solid transparent;
+      font-size: 15px;
+      font-weight: 600;
+      line-height: 1.2;
+      text-decoration: none;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: transform 0.16s ease, background 0.18s ease, border-color 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #FFFFFF;
+      box-shadow: 0 10px 24px -14px rgba(58, 107, 82, 0.72);
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+      box-shadow: 0 12px 26px -14px rgba(46, 86, 65, 0.8);
+    }
+
+    .btn-accent {
+      background: var(--accent);
+      color: #FFFFFF;
+      box-shadow: 0 10px 24px -14px rgba(217, 130, 91, 0.75);
+    }
+
+    .btn-accent:hover {
+      background: var(--accent-hover);
+    }
+
+    .btn-outline {
+      background: var(--surface);
+      color: var(--ink);
+      border-color: var(--line-strong);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+      background: #FAFDF9;
+    }
+
+    .btn-soft {
+      background: var(--primary-soft);
+      color: var(--primary);
+      border-color: transparent;
+    }
+
+    .btn-soft:hover {
+      background: #D8E7DD;
+    }
+
+    .btn-sm {
+      padding: 10px 18px;
+      font-size: 14px;
+    }
+
+    .cta-compact {
+      display: none;
+    }
+
+    /* Typography helpers */
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 14px;
+      border-radius: var(--radius-pill);
+      background: var(--surface);
+      border: 1px solid var(--line);
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ink-soft);
+      margin-bottom: 18px;
+    }
+
+    .eyebrow-leaf {
+      width: 8px;
+      height: 8px;
+      border-radius: 50% 0 50% 0;
+      background: var(--primary);
+      flex: 0 0 auto;
+    }
+
+    h1, h2, h3 {
+      margin: 0;
+      font-family: var(--font-display);
+      letter-spacing: -0.025em;
+      color: var(--ink);
+    }
+
+    h1 {
+      font-size: clamp(36px, 4.7vw, 58px);
+      line-height: 1.07;
+      font-weight: 600;
+    }
+
+    h2 {
+      font-size: clamp(28px, 3.4vw, 40px);
+      line-height: 1.13;
+      font-weight: 600;
+    }
+
+    h3 {
+      font-size: 20px;
+      line-height: 1.28;
+      font-weight: 600;
+    }
+
+    .section {
+      padding: 78px 0;
+    }
+
+    .section-mist {
+      background: var(--bg-mist);
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .section-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 24px;
+      margin-bottom: 38px;
+    }
+
+    .section-sub {
+      max-width: 560px;
+      margin: 12px 0 0;
+      color: var(--ink-soft);
+      font-size: 16px;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 44px 0 42px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.02fr) minmax(0, 1.08fr);
+      gap: 44px;
+      align-items: center;
+    }
+
+    .hero-copy {
+      max-width: 540px;
+    }
+
+    .hero-lead {
+      margin: 20px 0 28px;
+      font-size: 17px;
+      line-height: 1.65;
+      color: var(--ink-soft);
+    }
+
+    .hero-ctas {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .hero-meta {
+      margin-top: 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px 18px;
+      font-size: 14px;
+      color: var(--ink-muted);
+    }
+
+    .hero-rating-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--ink);
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .star-icon {
+      color: var(--accent);
+      font-size: 15px;
+      line-height: 1;
+    }
+
+    .media-figure {
+      margin: 0;
+    }
+
+    .media-frame {
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+      background: #E7EEE6;
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .media-frame img {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+      object-position: 66% center;
+    }
+
+    .media-frame-detail img {
+      aspect-ratio: 16 / 10;
+      object-position: 45% center;
+    }
+
+    .photo-caption {
+      margin-top: 12px;
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 13px;
+      line-height: 1.48;
+      color: var(--ink-muted);
+      padding-inline: 4px;
+    }
+
+    .caption-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--primary);
+      font-weight: 500;
+      white-space: nowrap;
+      flex: 0 0 auto;
+    }
+
+    /* Facts Ribbon */
+    .facts-wrap {
+      padding: 0 0 58px;
+    }
+
+    .facts-ribbon {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-card);
+      overflow: hidden;
+    }
+
+    .fact-item {
+      padding: 22px 24px;
+      border-right: 1px solid var(--line);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .fact-item:last-child {
+      border-right: 0;
+    }
+
+    .fact-value {
+      font-family: var(--font-display);
+      font-size: 24px;
+      font-weight: 600;
+      line-height: 1.2;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .fact-value-accent {
+      color: var(--primary);
+    }
+
+    .fact-label {
+      font-size: 13px;
+      line-height: 1.45;
+      color: var(--ink-muted);
+    }
+
+    /* Approach Split */
+    .approach-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+      gap: 50px;
+      align-items: center;
+    }
+
+    .principles {
+      margin-top: 28px;
+      display: grid;
+      gap: 16px;
+    }
+
+    .principle {
+      display: grid;
+      grid-template-columns: 44px minmax(0, 1fr);
+      gap: 16px;
+      align-items: start;
+      padding: 18px 20px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+    }
+
+    .principle-num {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-family: var(--font-display);
+      font-size: 16px;
+      font-weight: 600;
+      display: grid;
+      place-items: center;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .principle-num-warm {
+      background: var(--accent-soft);
+      color: #B45F3B;
+    }
+
+    .principle p {
+      margin: 5px 0 0;
+      font-size: 14px;
+      line-height: 1.55;
+      color: var(--ink-soft);
+    }
+
+    /* Menu Ledger (Services) */
+    .ledger {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+      box-shadow: var(--shadow-card);
+    }
+
+    .ledger-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1.4fr) auto auto;
+      align-items: center;
+      gap: 20px;
+      padding: 22px 28px;
+      border-bottom: 1px solid var(--line);
+      transition: background 0.16s ease;
+    }
+
+    .ledger-row:last-child {
+      border-bottom: 0;
+    }
+
+    .ledger-row:hover {
+      background: #F9FBF8;
+    }
+
+    .ledger-title {
+      font-family: var(--font-display);
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .ledger-desc {
+      font-size: 14px;
+      color: var(--ink-soft);
+    }
+
+    .ledger-price {
+      font-family: var(--font-display);
+      font-size: 19px;
+      font-weight: 600;
+      color: var(--primary);
+      text-align: right;
+    }
+
+    .ledger-note {
+      margin-top: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px 20px;
+      font-size: 14px;
+      color: var(--ink-muted);
+    }
+
+    .addon-chips {
+      margin-top: 22px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .addon-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 15px;
+      border-radius: var(--radius-pill);
+      background: var(--surface);
+      border: 1px solid var(--line);
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--ink-soft);
+    }
+
+    .addon-pill-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    /* Calculator */
+    .calc-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.18fr) minmax(0, 0.82fr);
+      gap: 28px;
+      align-items: start;
+    }
+
+    .calc-panel {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-xl);
+      padding: 30px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .calc-step-label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+      font-family: var(--font-display);
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .calc-step-hint {
+      font-family: var(--font-body);
+      font-size: 13px;
+      font-weight: 400;
+      color: var(--ink-muted);
+    }
+
+    .service-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 26px;
+    }
+
+    .service-opt {
+      appearance: none;
+      width: 100%;
+      text-align: left;
+      padding: 16px 18px;
+      border-radius: 18px;
+      border: 1.5px solid var(--line);
+      background: #FAFBF9;
+      color: var(--ink);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      transition: border-color 0.16s ease, background 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .service-opt:hover {
+      border-color: #B7C9BA;
+      background: #FFFFFF;
+    }
+
+    .service-opt.is-active {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+      box-shadow: inset 0 0 0 1px rgba(58, 107, 82, 0.16);
+    }
+
+    .service-opt-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      width: 100%;
+    }
+
+    .service-opt-name {
+      font-family: var(--font-display);
+      font-size: 16px;
+      font-weight: 600;
+      line-height: 1.25;
+      color: var(--ink);
+    }
+
+    .service-opt-price {
+      font-weight: 600;
+      font-size: 15px;
+      color: var(--primary);
+    }
+
+    .service-opt-meta {
+      font-size: 13px;
+      line-height: 1.4;
+      color: var(--ink-muted);
+    }
+
+    .addon-list {
+      display: grid;
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+
+    .addon-check {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 14px 16px;
+      border-radius: 16px;
+      border: 1.5px solid var(--line);
+      background: var(--surface);
+      cursor: pointer;
+      transition: border-color 0.16s ease, background 0.16s ease;
+    }
+
+    .addon-check:hover {
+      border-color: #B7C9BA;
+    }
+
+    .addon-check.is-checked {
+      border-color: var(--primary);
+      background: #F4F9F5;
+    }
+
+    .addon-check-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .addon-check input {
+      appearance: none;
+      width: 20px;
+      height: 20px;
+      border-radius: 6px;
+      border: 1.5px solid var(--line-strong);
+      background: var(--surface);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      flex: 0 0 auto;
+      margin: 0;
+      transition: background 0.14s ease, border-color 0.14s ease;
+    }
+
+    .addon-check input:checked {
+      background: var(--primary);
+      border-color: var(--primary);
+    }
+
+    .addon-check input:checked::after {
+      content: '';
+      width: 5px;
+      height: 9px;
+      border: solid #FFFFFF;
+      border-width: 0 2px 2px 0;
+      transform: rotate(45deg) translate(-0.5px, -0.5px);
+    }
+
+    .addon-check-title {
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--ink);
+    }
+
+    .addon-check-sub {
+      display: block;
+      font-size: 12px;
+      color: var(--ink-muted);
+    }
+
+    .addon-check-price {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink-soft);
+      flex: 0 0 auto;
+    }
+
+    .pet-input-wrap {
+      display: grid;
+      gap: 6px;
+    }
+
+    .pet-input-wrap label {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ink-soft);
+    }
+
+    .pet-input {
+      width: 100%;
+      padding: 12px 15px;
+      border-radius: 14px;
+      border: 1.5px solid var(--line);
+      background: #FAFBF9;
+      color: var(--ink);
+      font-size: 15px;
+      outline: none;
+      transition: border-color 0.16s ease, background 0.16s ease;
+    }
+
+    .pet-input:focus {
+      border-color: var(--primary);
+      background: var(--surface);
+    }
+
+    /* Summary Card */
+    .summary-card {
+      background: #23382D;
+      color: #F4F7F2;
+      border-radius: var(--radius-xl);
+      padding: 30px;
+      box-shadow: var(--shadow-soft);
+      position: sticky;
+      top: 96px;
+    }
+
+    .summary-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 12px;
+      border-radius: var(--radius-pill);
+      background: rgba(217, 130, 91, 0.2);
+      color: #F7C7AE;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      margin-bottom: 16px;
+    }
+
+    .summary-card h3 {
+      color: #FFFFFF;
+      font-size: 22px;
+    }
+
+    .summary-lines {
+      list-style: none;
+      margin: 20px 0;
+      padding: 0;
+      display: grid;
+      gap: 11px;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      padding-block: 18px;
+      font-size: 14px;
+    }
+
+    .summary-line {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 14px;
+      color: #DCE5DC;
+    }
+
+    .summary-line strong {
+      color: #FFFFFF;
+      font-weight: 600;
+    }
+
+    .summary-total-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 10px;
+    }
+
+    .summary-total-label {
+      font-size: 14px;
+      color: #CBD7CC;
+    }
+
+    .summary-total-value {
+      font-family: var(--font-display);
+      font-size: 32px;
+      font-weight: 600;
+      line-height: 1.1;
+      color: #FFFFFF;
+    }
+
+    .summary-disclaimer {
+      margin: 0 0 22px;
+      font-size: 13px;
+      line-height: 1.5;
+      color: #D2E0D2;
+    }
+
+    .summary-actions {
+      display: grid;
+      gap: 10px;
+    }
+
+    .btn-wa {
+      background: var(--accent);
+      color: #FFFFFF;
+      width: 100%;
+    }
+
+    .btn-wa:hover {
+      background: var(--accent-hover);
+    }
+
+    .summary-row-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .btn-ghost-dark {
+      background: rgba(255, 255, 255, 0.1);
+      color: #F4F7F2;
+      border-color: rgba(255, 255, 255, 0.18);
+      font-size: 14px;
+      padding: 12px 14px;
+    }
+
+    .btn-ghost-dark:hover {
+      background: rgba(255, 255, 255, 0.18);
+      border-color: rgba(255, 255, 255, 0.32);
+    }
+
+    .summary-dikidi {
+      margin: 16px 0 0;
+      font-size: 12.5px;
+      line-height: 1.5;
+      color: #D2E0D2;
+      text-align: center;
+    }
+
+    /* Trust / Rating Band */
+    .trust-card {
+      display: grid;
+      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+      gap: 36px;
+      align-items: center;
+      padding: 40px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-card);
+    }
+
+    .rating-monolith {
+      padding: 28px;
+      border-radius: var(--radius-lg);
+      background: var(--bg-mist);
+      border: 1px solid var(--line);
+      text-align: center;
+    }
+
+    .rating-score {
+      font-family: var(--font-display);
+      font-size: 56px;
+      font-weight: 600;
+      line-height: 1;
+      color: var(--primary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .rating-stars {
+      margin: 10px 0 8px;
+      font-size: 20px;
+      letter-spacing: 3px;
+      color: var(--accent);
+    }
+
+    .rating-source {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .rating-count {
+      margin-top: 4px;
+      font-size: 13px;
+      color: var(--ink-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .award-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 14px;
+      padding: 7px 14px;
+      border-radius: var(--radius-pill);
+      background: var(--surface);
+      border: 1px solid var(--line-strong);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .trust-links {
+      margin-top: 22px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px 24px;
+    }
+
+    .vk-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      text-decoration: none;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--primary);
+    }
+
+    .vk-link:hover .vk-text {
+      color: var(--primary-hover);
+      text-decoration-color: var(--primary-hover);
+    }
+
+    .vk-text {
+      text-decoration: underline;
+      text-underline-offset: 4px;
+      text-decoration-thickness: 1.5px;
+      text-decoration-color: rgba(58, 107, 82, 0.5);
+    }
+
+    /* Contacts */
+    .contacts-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .contact-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .contact-label {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ink-muted);
+    }
+
+    .contact-value {
+      font-family: var(--font-display);
+      font-size: 19px;
+      font-weight: 600;
+      line-height: 1.32;
+      color: var(--ink);
+      text-decoration: none;
+    }
+
+    .contact-value-phone {
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .contact-note {
+      font-size: 14px;
+      color: var(--ink-soft);
+      margin-top: 2px;
+    }
+
+    .contact-card .vk-link {
+      margin-top: 6px;
+      font-size: 14px;
+    }
+
+    /* Footer */
+    .site-footer {
+      padding: 36px 0 42px;
+      border-top: 1px solid var(--line);
+      background: var(--bg-mist);
+      color: var(--ink-muted);
+      font-size: 14px;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px 28px;
+    }
+
+    .footer-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-display);
+      font-weight: 600;
+      color: var(--ink);
+      font-size: 16px;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px 22px;
+      align-items: center;
+    }
+
+    .footer-links a {
+      text-decoration: none;
+      color: var(--ink-soft);
+    }
+
+    .footer-links a:hover {
+      color: var(--primary);
+    }
+
+    /* Mobile bottom bar */
+    .mobile-bar {
+      display: none;
+      position: fixed;
+      left: 12px;
+      right: 12px;
+      bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+      z-index: 60;
+      padding: 8px;
+      border-radius: var(--radius-pill);
+      background: rgba(35, 56, 45, 0.96);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      box-shadow: 0 18px 40px -16px rgba(31, 45, 38, 0.6);
+      gap: 8px;
+      align-items: center;
+    }
+
+    .mobile-bar a {
+      flex: 1 1 0;
+      min-width: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 10px;
+      border-radius: var(--radius-pill);
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .mobile-bar-call {
+      background: rgba(255, 255, 255, 0.12);
+      color: #FFFFFF;
+    }
+
+    .mobile-bar-wa {
+      background: var(--accent);
+      color: #FFFFFF;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 28px;
+      transform: translate(-50%, 20px);
+      background: #1F2D26;
+      color: #FFFFFF;
+      padding: 12px 20px;
+      border-radius: var(--radius-pill);
+      font-size: 14px;
+      font-weight: 500;
+      box-shadow: 0 16px 36px -14px rgba(0, 0, 0, 0.45);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 80;
+      white-space: nowrap;
+    }
+
+    .toast.is-visible {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+
+    /* Responsive */
+    @media (max-width: 1024px) {
+      .nav-links {
+        display: none;
+      }
+      .hero-grid,
+      .approach-grid,
+      .calc-grid,
+      .trust-card {
+        grid-template-columns: 1fr;
+      }
+      .hero-copy {
+        max-width: none;
+      }
+      .summary-card {
+        position: static;
+      }
+      .ledger-row {
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: 8px 18px;
+      }
+      .ledger-desc {
+        grid-column: 1 / -1;
+        order: 3;
+      }
+      .ledger-action {
+        display: none;
+      }
+      .contacts-grid {
+        grid-template-columns: 1fr;
+      }
+      .facts-ribbon {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .fact-item:nth-child(2) {
+        border-right: 0;
+      }
+      .fact-item:nth-child(1),
+      .fact-item:nth-child(2) {
+        border-bottom: 1px solid var(--line);
+      }
+    }
+
+    @media (max-width: 767px) {
+      body {
+        padding-bottom: 92px;
+      }
+      .container {
+        width: min(var(--container), calc(100% - 28px));
+      }
+      .demo-strip-inner {
+        padding: 9px 0;
+        font-size: 12px;
+        gap: 10px;
+      }
+      .demo-strip-text span:last-child {
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+      }
+      .demo-close {
+        padding: 5px 10px;
+        font-size: 11.5px;
+      }
+      .header-inner {
+        min-height: 64px;
+        gap: 12px;
+      }
+      .brand-sep,
+      .brand-city,
+      .header-phone,
+      .cta-full {
+        display: none;
+      }
+      .cta-compact {
+        display: inline;
+      }
+      .brand-name {
+        font-size: 17px;
+      }
+      .brand-mark {
+        width: 34px;
+        height: 34px;
+        border-radius: 11px;
+      }
+      .hero {
+        padding: 26px 0 28px;
+      }
+      .hero-grid {
+        gap: 26px;
+      }
+      .hero-lead {
+        font-size: 15.5px;
+        margin: 16px 0 22px;
+      }
+      .hero-ctas {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .hero-ctas .btn {
+        width: 100%;
+      }
+      .photo-caption {
+        flex-direction: column;
+        gap: 4px;
+      }
+      .facts-wrap {
+        padding-bottom: 36px;
+      }
+      .facts-ribbon {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .fact-item {
+        padding: 16px 15px;
+      }
+      .fact-value {
+        font-size: 20px;
+      }
+      .section {
+        padding: 52px 0;
+      }
+      .section-head {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 14px;
+        margin-bottom: 26px;
+      }
+      .ledger-row {
+        padding: 18px;
+        gap: 8px 12px;
+      }
+      .ledger-title {
+        font-size: 16.5px;
+      }
+      .ledger-price {
+        font-size: 17px;
+      }
+      .calc-panel,
+      .summary-card,
+      .trust-card {
+        padding: 22px;
+        border-radius: 22px;
+      }
+      .service-grid {
+        grid-template-columns: 1fr;
+      }
+      .summary-row-2 {
+        grid-template-columns: 1fr;
+      }
+      .summary-total-value {
+        font-size: 28px;
+      }
+      .rating-monolith {
+        padding: 22px 18px;
+      }
+      .mobile-bar {
+        display: flex;
+      }
+      .toast {
+        bottom: 88px;
+        max-width: calc(100% - 28px);
+        white-space: normal;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Removable demo banner -->
+  <div class="demo-strip" id="demoStrip">
+    <div class="container demo-strip-inner">
+      <div class="demo-strip-text">
+        <span class="demo-dot" aria-hidden="true"></span>
+        <span>Концепт сайта для «Шерстевиль» · При запуске подставим ваши реальные фото и прайс</span>
+      </div>
+      <button type="button" class="demo-close" id="dismissDemoStrip">Убрать плашку</button>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="Шерстевиль — на главную">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+            <path d="M12 3C7.8 6.4 5 10.6 5 15c0 4 3.1 6.5 7 6.5s7-2.5 7-6.5c0-4.4-2.8-8.6-7-12Z" fill="#F5F7F3"/>
+            <path d="M12 8.2v11.3M12 12.6l-3-2.4M12 15.6l3.2-2.4" stroke="#3A6B52" stroke-width="1.7" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span class="brand-name">Шерстевиль</span>
+        <span class="brand-sep" aria-hidden="true"></span>
+        <span class="brand-city">Подольск · ЖК «Московский»</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Навигация по сайту">
+        <a href="#approach">Подход</a>
+        <a href="#services">Прайс</a>
+        <a href="#calc">Калькулятор</a>
+        <a href="#reviews">Рейтинг</a>
+        <a href="#contacts">Контакты</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="tel:+79191010712" class="header-phone">+7 (919) 101-07-12</a>
+        <a href="#calc" class="btn btn-primary btn-sm">
+          <span class="cta-full">Рассчитать визит</span>
+          <span class="cta-compact">Расчёт</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="eyebrow">
+            <span class="eyebrow-leaf" aria-hidden="true"></span>
+            <span>Спокойный груминг в Красной Горке</span>
+          </div>
+          <h1>Бережный уход за шерстью, после которого питомец спокоен</h1>
+          <p class="hero-lead">
+            Камерный груминг-салон «Шерстевиль» на пр-те Ленина, 10: мягкие процедуры для собак и кошек, экспресс-линька, SPA-увлажнение и УЗ-чистка зубов без спешки и лишнего стресса.
+          </p>
+          <div class="hero-ctas">
+            <a href="#calc" class="btn btn-primary">Подобрать уход и расчёт</a>
+            <a href="https://wa.me/79191010712?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D0%B0%D1%82%D1%8C%20%D0%BF%D0%B8%D1%82%D0%BE%D0%BC%D1%86%D0%B0%20%D0%B2%20%C2%AB%D0%A8%D0%B5%D1%80%D1%81%D1%82%D0%B5%D0%B2%D0%B8%D0%BB%D1%8C%C2%BB." target="_blank" rel="noopener noreferrer" class="btn btn-outline">Написать в WhatsApp</a>
+          </div>
+          <div class="hero-meta">
+            <span class="hero-rating-chip">
+              <span class="star-icon" aria-hidden="true">★</span>
+              <span>5.0 на Яндекс Картах</span>
+            </span>
+            <span>Ежедневно 10:00–20:00</span>
+            <span>Онлайн-запись DIKIDI</span>
+          </div>
+        </div>
+
+        <figure class="media-figure">
+          <div class="media-frame">
+            <img src="./assets/hero.jpg" alt="Светлый спокойный груминг-салон в скандинавском стиле: ухоженная белая собачка на столе шалфейного оттенка среди растений" />
+          </div>
+          <figcaption class="photo-caption">
+            <span>Уютная атмосфера и бережное отношение к каждому питомцу</span>
+            <span class="caption-tag">Иллюстрация концепта</span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Verified Facts Ribbon -->
+    <section class="facts-wrap" aria-label="Факты о салоне">
+      <div class="container">
+        <div class="facts-ribbon">
+          <div class="fact-item">
+            <span class="fact-value fact-value-accent">★ 5.0</span>
+            <span class="fact-label">Рейтинг на Яндекс Картах</span>
+          </div>
+          <div class="fact-item">
+            <span class="fact-value">142 оценки</span>
+            <span class="fact-label">и 106 отзывов владельцев</span>
+          </div>
+          <div class="fact-item">
+            <span class="fact-value">Хорошее место</span>
+            <span class="fact-label">Награда Яндекс Карт</span>
+          </div>
+          <div class="fact-item">
+            <span class="fact-value">10:00–20:00</span>
+            <span class="fact-label">Ежедневно, пр-т Ленина, 10</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Approach -->
+    <section class="section section-mist" id="approach">
+      <div class="container approach-grid">
+        <figure class="media-figure">
+          <div class="media-frame media-frame-detail">
+            <img src="./assets/detail.jpg" alt="Мастер бережно расчёсывает светлую собачку деревянной щёткой на льняном полотне" />
+          </div>
+          <figcaption class="photo-caption">
+            <span>Спокойное знакомство и работа без резких движений</span>
+            <span class="caption-tag">Деликатный груминг</span>
+          </figcaption>
+        </figure>
+
+        <div>
+          <div class="eyebrow">
+            <span class="eyebrow-leaf" aria-hidden="true"></span>
+            <span>Наш подход к уходу</span>
+          </div>
+          <h2>Тихо, чисто и в темпе вашего питомца</h2>
+          <p class="section-sub">
+            Вместо конвейера — спокойная запись и внимание к самочувствию собаки или кошки. Объясняем, какой уход подойдёт по типу шерсти, и заранее согласуем ориентир по стоимости.
+          </p>
+
+          <div class="principles">
+            <div class="principle">
+              <div class="principle-num">01</div>
+              <div>
+                <h3>Знакомство без суеты</h3>
+                <p>Даём освоиться на столе, делаем паузы, если питомец волнуется или впервые на стрижке.</p>
+              </div>
+            </div>
+            <div class="principle">
+              <div class="principle-num principle-num-warm">02</div>
+              <div>
+                <h3>Уход с учётом типа шерсти</h3>
+                <p>Подбираем деликатные составы, SPA-увлажнение и аккуратную форму под породу и образ жизни.</p>
+              </div>
+            </div>
+            <div class="principle">
+              <div class="principle-num">03</div>
+              <div>
+                <h3>Удобная запись рядом с домом</h3>
+                <p>Работаем ежедневно в ЖК «Московский». Записаться можно через DIKIDI, по телефону или в мессенджере.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services Menu Ledger -->
+    <section class="section" id="services">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Основные услуги и ориентиры цен</h2>
+            <p class="section-sub">
+              Базовые направления салона «Шерстевиль». Нажмите «В расчёт», чтобы сразу добавить услугу в калькулятор и собрать заявку.
+            </p>
+          </div>
+          <a href="#calc" class="btn btn-soft btn-sm">Открыть калькулятор</a>
+        </div>
+
+        <div class="ledger">
+          <div class="ledger-row">
+            <div class="ledger-title">Йорк / мальтезе</div>
+            <div class="ledger-desc">Комплексный уход, мытьё, сушка, стрижка по породе или практичный вариант</div>
+            <div class="ledger-price"><span class="price">от 2&nbsp;400&nbsp;₽</span></div>
+            <div class="ledger-action">
+              <button type="button" class="btn btn-outline btn-sm" data-pick-service="york">В расчёт</button>
+            </div>
+          </div>
+          <div class="ledger-row">
+            <div class="ledger-title">Мальтипу</div>
+            <div class="ledger-desc">Бережное расчёсывание, увлажняющее мытьё и мягкая округлая стрижка</div>
+            <div class="ledger-price"><span class="price">от 2&nbsp;500&nbsp;₽</span></div>
+            <div class="ledger-action">
+              <button type="button" class="btn btn-outline btn-sm" data-pick-service="maltipoo">В расчёт</button>
+            </div>
+          </div>
+          <div class="ledger-row">
+            <div class="ledger-title">Экспресс-линька</div>
+            <div class="ledger-desc">Бережное вычёсывание подшёрстка с масками и выдувом — меньше шерсти дома</div>
+            <div class="ledger-price"><span class="price">от 2&nbsp;800&nbsp;₽</span></div>
+            <div class="ledger-action">
+              <button type="button" class="btn btn-outline btn-sm" data-pick-service="shedding">В расчёт</button>
+            </div>
+          </div>
+          <div class="ledger-row">
+            <div class="ledger-title">Комплекс для кошек</div>
+            <div class="ledger-desc">Аккуратный уход за кошачьей шерстью, вычес, купание и гигиена в спокойном темпе</div>
+            <div class="ledger-price"><span class="price">от 3&nbsp;700&nbsp;₽</span></div>
+            <div class="ledger-action">
+              <button type="button" class="btn btn-outline btn-sm" data-pick-service="cat">В расчёт</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="addon-chips" aria-label="Дополнительный уход">
+          <span class="addon-pill"><span class="addon-pill-dot" aria-hidden="true"></span>SPA-маска и увлажнение</span>
+          <span class="addon-pill"><span class="addon-pill-dot" aria-hidden="true"></span>УЗ-чистка зубов</span>
+          <span class="addon-pill"><span class="addon-pill-dot" aria-hidden="true"></span>Стрижка когтей и чистка ушей</span>
+        </div>
+
+        <div class="ledger-note">
+          <span>Итоговая стоимость зависит от породы, объёма шерсти и наличия колтунов — уточним до начала работы.</span>
+          <span>Запись доступна онлайн через DIKIDI</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Calculator -->
+    <section class="section section-mist" id="calc">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Калькулятор визита и SPA-дополнений</h2>
+            <p class="section-sub">
+              Выберите базовый комплекс и дополнительные процедуры — получите готовое сообщение для WhatsApp, Telegram или копирования.
+            </p>
+          </div>
+        </div>
+
+        <div class="calc-grid">
+          <div class="calc-panel">
+            <div class="calc-step-label">
+              <span>1. Базовый уход</span>
+              <span class="calc-step-hint">Выберите одно направление</span>
+            </div>
+
+            <div class="service-grid" role="radiogroup" aria-label="Выбор базовой услуги">
+              <button type="button" class="service-opt is-active" data-service="york" data-name="Йорк / мальтезе" data-price="2400" role="radio" aria-checked="true">
+                <div class="service-opt-top">
+                  <span class="service-opt-name">Йорк / мальтезе</span>
+                  <span class="service-opt-price price">2&nbsp;400&nbsp;₽</span>
+                </div>
+                <span class="service-opt-meta">Базовый комплекс для мини-пород</span>
+              </button>
+
+              <button type="button" class="service-opt" data-service="maltipoo" data-name="Мальтипу" data-price="2500" role="radio" aria-checked="false">
+                <div class="service-opt-top">
+                  <span class="service-opt-name">Мальтипу</span>
+                  <span class="service-opt-price price">2&nbsp;500&nbsp;₽</span>
+                </div>
+                <span class="service-opt-meta">Бережная укладка и форма</span>
+              </button>
+
+              <button type="button" class="service-opt" data-service="shedding" data-name="Экспресс-линька" data-price="2800" role="radio" aria-checked="false">
+                <div class="service-opt-top">
+                  <span class="service-opt-name">Экспресс-линька</span>
+                  <span class="service-opt-price price">2&nbsp;800&nbsp;₽</span>
+                </div>
+                <span class="service-opt-meta">Снятие подшёрстка и выдув</span>
+              </button>
+
+              <button type="button" class="service-opt" data-service="cat" data-name="Комплекс для кошек" data-price="3700" role="radio" aria-checked="false">
+                <div class="service-opt-top">
+                  <span class="service-opt-name">Комплекс для кошек</span>
+                  <span class="service-opt-price price">3&nbsp;700&nbsp;₽</span>
+                </div>
+                <span class="service-opt-meta">Спокойный уход без стресса</span>
+              </button>
+            </div>
+
+            <div class="calc-step-label">
+              <span>2. Дополнительный уход</span>
+              <span class="calc-step-hint">Можно отметить несколько</span>
+            </div>
+
+            <div class="addon-list">
+              <label class="addon-check" data-addon-wrap>
+                <span class="addon-check-left">
+                  <input type="checkbox" class="addon-input" value="spa" data-name="SPA-маска и увлажнение" data-price="600" />
+                  <span>
+                    <span class="addon-check-title">SPA-маска / увлажнение</span>
+                    <span class="addon-check-sub">Мягкость шерсти и питание кожи</span>
+                  </span>
+                </span>
+                <span class="addon-check-price price">+&nbsp;600&nbsp;₽</span>
+              </label>
+
+              <label class="addon-check" data-addon-wrap>
+                <span class="addon-check-left">
+                  <input type="checkbox" class="addon-input" value="teeth" data-name="УЗ-чистка зубов" data-price="1500" />
+                  <span>
+                    <span class="addon-check-title">УЗ-чистка зубов</span>
+                    <span class="addon-check-sub">Деликатный уход за эмалью</span>
+                  </span>
+                </span>
+                <span class="addon-check-price price">+&nbsp;1&nbsp;500&nbsp;₽</span>
+              </label>
+
+              <label class="addon-check" data-addon-wrap>
+                <span class="addon-check-left">
+                  <input type="checkbox" class="addon-input" value="hygiene" data-name="Стрижка когтей и чистка ушей" data-price="500" />
+                  <span>
+                    <span class="addon-check-title">Стрижка когтей и чистка ушей</span>
+                    <span class="addon-check-sub">Аккуратная базовая гигиена</span>
+                  </span>
+                </span>
+                <span class="addon-check-price price">+&nbsp;500&nbsp;₽</span>
+              </label>
+            </div>
+
+            <div class="pet-input-wrap">
+              <label for="petNote">Имя питомца или порода (необязательно)</label>
+              <input id="petNote" type="text" class="pet-input" maxlength="80" placeholder="Например: Персик, мальтипу 3 кг" />
+            </div>
+          </div>
+
+          <aside class="summary-card" aria-live="polite">
+            <div class="summary-badge">Ориентировочный расчёт</div>
+            <h3>Ваш визит в «Шерстевиль»</h3>
+
+            <ul class="summary-lines" id="summaryLines"></ul>
+
+            <div class="summary-total-row">
+              <span class="summary-total-label">Ориентировочно от</span>
+              <span class="summary-total-value price" id="summaryTotal">2&nbsp;400&nbsp;₽</span>
+            </div>
+
+            <p class="summary-disclaimer">
+              Это ориентировочный расчёт: доплаты за SPA, УЗ-чистку и гигиену указаны примерно. Точную стоимость мастер подтвердит перед началом процедуры по состоянию шерсти.
+            </p>
+
+            <div class="summary-actions">
+              <a href="https://wa.me/79191010712" target="_blank" rel="noopener noreferrer" class="btn btn-wa" id="waLink">Отправить в WhatsApp</a>
+              <div class="summary-row-2">
+                <a href="https://t.me/+79191010712" target="_blank" rel="noopener noreferrer" class="btn btn-ghost-dark" id="tgLink">Telegram</a>
+                <button type="button" class="btn btn-ghost-dark" id="copyBtn">Скопировать</button>
+              </div>
+            </div>
+
+            <p class="summary-dikidi">
+              Также в салоне работает онлайн-запись через DIKIDI — можно выбрать удобное окно в расписании.
+            </p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Verified Rating Band (no fake reviews) -->
+    <section class="section" id="reviews">
+      <div class="container">
+        <div class="trust-card">
+          <div class="rating-monolith">
+            <div class="rating-score">5.0</div>
+            <div class="rating-stars" aria-label="5 из 5 звёзд">★★★★★</div>
+            <div class="rating-source">Яндекс Карты</div>
+            <div class="rating-count">142 оценки · 106 отзывов</div>
+            <div class="award-pill">Награда «Хорошее место»</div>
+          </div>
+
+          <div>
+            <div class="eyebrow">
+              <span class="eyebrow-leaf" aria-hidden="true"></span>
+              <span>Проверенная репутация</span>
+            </div>
+            <h2>Высокий рейтинг от владельцев Подольска</h2>
+            <p class="section-sub">
+              На Яндекс Картах у салона «Шерстевиль» оценка 5.0 на основе 142 оценок и 106 живых отзывов. Мы не переписываем отзывы вручную — оригинальные истории клиентов и свежие фото работ можно посмотреть в сообществе салона.
+            </p>
+            <div class="trust-links">
+              <a href="https://vk.com/sherstevill" target="_blank" rel="noopener noreferrer" class="vk-link">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M12.78 16.5c-5.48 0-8.6-3.76-8.73-10h2.74c.09 4.58 2.11 6.52 3.71 6.92V6.5h2.58v3.95c1.58-.17 3.24-1.97 3.8-3.95h2.58c-.43 2.44-2.23 4.24-3.51 4.98 1.28.6 3.33 2.17 4.11 5.02h-2.84c-.61-1.9-2.13-3.37-4.14-3.57v3.57h-.3Z"/>
+                </svg>
+                <span class="vk-text">Перейти в группу ВКонтакте</span>
+              </a>
+              <a href="tel:+79191010712" class="btn btn-outline btn-sm">Позвонить администратору</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contacts -->
+    <section class="section section-mist" id="contacts">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Как нас найти</h2>
+            <p class="section-sub">
+              Подольск, район Красная Горка, ЖК «Московский» — удобно заглянуть на стрижку или гигиену рядом с домом.
+            </p>
+          </div>
+        </div>
+
+        <div class="contacts-grid">
+          <div class="contact-card">
+            <span class="contact-label">Адрес салона</span>
+            <span class="contact-value">Подольск, пр-т Ленина, 10</span>
+            <span class="contact-note">ЖК «Московский», Красная Горка</span>
+          </div>
+
+          <div class="contact-card">
+            <span class="contact-label">Режим работы</span>
+            <span class="contact-value tabular">Ежедневно 10:00–20:00</span>
+            <span class="contact-note">По предварительной записи (включая DIKIDI)</span>
+          </div>
+
+          <div class="contact-card">
+            <span class="contact-label">Телефон и соцсети</span>
+            <a href="tel:+79191010712" class="contact-value contact-value-phone">+7 (919) 101-07-12</a>
+            <a href="https://vk.com/sherstevill" target="_blank" rel="noopener noreferrer" class="vk-link">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12.78 16.5c-5.48 0-8.6-3.76-8.73-10h2.74c.09 4.58 2.11 6.52 3.71 6.92V6.5h2.58v3.95c1.58-.17 3.24-1.97 3.8-3.95h2.58c-.43 2.44-2.23 4.24-3.51 4.98 1.28.6 3.33 2.17 4.11 5.02h-2.84c-.61-1.9-2.13-3.37-4.14-3.57v3.57h-.3Z"/>
+              </svg>
+              <span class="vk-text">vk.com/sherstevill</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="brand-mark" style="width:30px;height:30px;border-radius:10px;" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+            <path d="M12 3C7.8 6.4 5 10.6 5 15c0 4 3.1 6.5 7 6.5s7-2.5 7-6.5c0-4.4-2.8-8.6-7-12Z" fill="#F5F7F3"/>
+          </svg>
+        </span>
+        <span>Шерстевиль</span>
+      </div>
+      <div class="footer-links">
+        <span>Подольск, пр-т Ленина, 10</span>
+        <a href="tel:+79191010712" class="tabular">+7 (919) 101-07-12</a>
+        <a href="https://vk.com/sherstevill" target="_blank" rel="noopener noreferrer" class="vk-link" style="font-size:14px;font-weight:500;">
+          <span class="vk-text">ВКонтакте</span>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Fixed mobile action bar -->
+  <div class="mobile-bar" aria-label="Быстрые действия">
+    <a href="tel:+79191010712" class="mobile-bar-call">Позвонить</a>
+    <a href="https://wa.me/79191010712" target="_blank" rel="noopener noreferrer" class="mobile-bar-wa" id="mobileWaLink">WhatsApp</a>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite">Расчёт скопирован</div>
+
+  <script>
+    (function () {
+      var PHONE = '79191010712';
+      var demoStrip = document.getElementById('demoStrip');
+      var dismissDemo = document.getElementById('dismissDemoStrip');
+      if (dismissDemo && demoStrip) {
+        dismissDemo.addEventListener('click', function () {
+          demoStrip.hidden = true;
+        });
+      }
+
+      var serviceButtons = Array.prototype.slice.call(document.querySelectorAll('.service-opt'));
+      var pickButtons = Array.prototype.slice.call(document.querySelectorAll('[data-pick-service]'));
+      var addonInputs = Array.prototype.slice.call(document.querySelectorAll('.addon-input'));
+      var petNote = document.getElementById('petNote');
+      var summaryLines = document.getElementById('summaryLines');
+      var summaryTotal = document.getElementById('summaryTotal');
+      var waLink = document.getElementById('waLink');
+      var mobileWaLink = document.getElementById('mobileWaLink');
+      var tgLink = document.getElementById('tgLink');
+      var copyBtn = document.getElementById('copyBtn');
+      var toast = document.getElementById('toast');
+      var toastTimer = null;
+
+      var state = {
+        serviceKey: 'york',
+        serviceName: 'Йорк / мальтезе',
+        servicePrice: 2400
+      };
+
+      function formatRub(amount) {
+        return String(amount).replace(/\B(?=(\d{3})+(?!\d))/g, '\u00A0') + '\u00A0₽';
+      }
+
+      function showToast(msg) {
+        toast.textContent = msg;
+        toast.classList.add('is-visible');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          toast.classList.remove('is-visible');
+        }, 2300);
+      }
+
+      function getSelectedAddons() {
+        return addonInputs
+          .filter(function (el) { return el.checked; })
+          .map(function (el) {
+            return {
+              name: el.getAttribute('data-name'),
+              price: Number(el.getAttribute('data-price')) || 0
+            };
+          });
+      }
+
+      function buildMessage(addons, total) {
+        var lines = [
+          'Здравствуйте! Хочу записаться в «Шерстевиль» (пр-т Ленина, 10).',
+          'Базовая услуга: ' + state.serviceName + ' (от ' + formatRub(state.servicePrice) + ')'
+        ];
+        if (addons.length) {
+          lines.push('Дополнительно: ' + addons.map(function (a) { return a.name; }).join(', '));
+        }
+        var note = (petNote.value || '').trim();
+        if (note) {
+          lines.push('Питомец: ' + note);
+        }
+        lines.push('Ориентировочный расчёт: от ' + formatRub(total) + '.');
+        lines.push('Подскажите, пожалуйста, ближайшие свободные окна.');
+        return lines.join('\n');
+      }
+
+      function render() {
+        var addons = getSelectedAddons();
+        var total = state.servicePrice;
+        var html = '<li class="summary-line"><span>' + state.serviceName + '</span><strong class="price">от ' + formatRub(state.servicePrice) + '</strong></li>';
+
+        addons.forEach(function (a) {
+          total += a.price;
+          html += '<li class="summary-line"><span>' + a.name + '</span><strong class="price">+&nbsp;' + formatRub(a.price) + '</strong></li>';
+        });
+
+        var note = (petNote.value || '').trim();
+        if (note) {
+          var safeNote = note.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+          html += '<li class="summary-line"><span>Питомец</span><strong>' + safeNote + '</strong></li>';
+        }
+
+        summaryLines.innerHTML = html;
+        summaryTotal.textContent = formatRub(total);
+
+        var message = buildMessage(addons, total);
+        var waHref = 'https://wa.me/' + PHONE + '?text=' + encodeURIComponent(message);
+        waLink.setAttribute('href', waHref);
+        if (mobileWaLink) mobileWaLink.setAttribute('href', waHref);
+        tgLink.setAttribute('href', 'https://t.me/+' + PHONE);
+
+        return message;
+      }
+
+      function selectService(key) {
+        serviceButtons.forEach(function (btn) {
+          var active = btn.getAttribute('data-service') === key;
+          btn.classList.toggle('is-active', active);
+          btn.setAttribute('aria-checked', active ? 'true' : 'false');
+          if (active) {
+            state.serviceKey = key;
+            state.serviceName = btn.getAttribute('data-name');
+            state.servicePrice = Number(btn.getAttribute('data-price')) || 0;
+          }
+        });
+        render();
+      }
+
+      serviceButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          selectService(btn.getAttribute('data-service'));
+        });
+      });
+
+      pickButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          selectService(btn.getAttribute('data-pick-service'));
+          var calcSection = document.getElementById('calc');
+          if (calcSection) calcSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+      });
+
+      addonInputs.forEach(function (input) {
+        input.addEventListener('change', function () {
+          var wrap = input.closest('[data-addon-wrap]');
+          if (wrap) wrap.classList.toggle('is-checked', input.checked);
+          render();
+        });
+      });
+
+      petNote.addEventListener('input', render);
+
+      copyBtn.addEventListener('click', function () {
+        var text = render();
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(function () {
+            showToast('Расчёт скопирован — можно вставить в чат');
+          }).catch(fallbackCopy);
+        } else {
+          fallbackCopy();
+        }
+        function fallbackCopy() {
+          var ta = document.createElement('textarea');
+          ta.value = text;
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          try {
+            document.execCommand('copy');
+            showToast('Расчёт скопирован — можно вставить в чат');
+          } catch (err) {
+            showToast('Не удалось скопировать');
+          }
+          document.body.removeChild(ta);
+        }
+      });
+
+      render();
+    })();
+  </script>
+</body>
+</html>

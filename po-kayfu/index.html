@@ -1,0 +1,1419 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>По кайфу — барбершоп в Подольске · от 890 ₽</title>
+  <meta name="description" content="Барбершоп «По кайфу» в Подольске, Революционный пр-т, 58 (1 эт.). Рейтинг 5.0 на Яндекс Картах (380+ оценок). Первый визит от 890 ₽. Комната кайфа с массажным креслом и кофе." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23161412'/%3E%3Crect x='4' y='4' width='56' height='56' rx='12' fill='none' stroke='%23C27832' stroke-width='2.5'/%3E%3Ctext x='32' y='42' text-anchor='middle' font-family='sans-serif' font-weight='800' font-size='26' fill='%23F5EFE6'%3E%D0%9F%D0%9A%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=Unbounded:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --espresso: #161412;
+      --espresso-soft: #211D19;
+      --espresso-card: #28231E;
+      --latte: #F5EFE6;
+      --latte-deep: #EBE1D2;
+      --white: #FFFFFF;
+      --copper: #C27832;
+      --copper-bright: #D98E45;
+      --copper-deep: #9A5B20;
+      --ink: #1B1714;
+      --ink-muted: #665B50;
+      --cream-muted: rgba(245, 239, 230, 0.72);
+      --line-dark: rgba(245, 239, 230, 0.14);
+      --line-light: rgba(27, 23, 20, 0.1);
+      --radius-lg: 24px;
+      --radius-md: 16px;
+      --radius-pill: 999px;
+      --shadow-warm: 0 18px 42px rgba(22, 20, 18, 0.08);
+      --shadow-copper: 0 12px 30px rgba(194, 120, 50, 0.28);
+      --font-display: "Unbounded", "Golos Text", system-ui, sans-serif;
+      --font-body: "Golos Text", system-ui, -apple-system, sans-serif;
+      --container: 1200px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      overflow-x: clip;
+      scroll-behavior: smooth;
+      background: var(--latte);
+      color: var(--ink);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    img { display: block; max-width: 100%; height: auto; }
+    a { color: inherit; }
+    button { font: inherit; cursor: pointer; }
+
+    .tabular { font-variant-numeric: tabular-nums; }
+    .price { white-space: nowrap; font-variant-numeric: tabular-nums; }
+
+    .container {
+      width: 100%;
+      max-width: var(--container);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Demo Banner */
+    .demo-strip {
+      background: #0F0D0C;
+      color: rgba(245, 239, 230, 0.88);
+      border-bottom: 1px solid rgba(194, 120, 50, 0.35);
+      font-size: 13px;
+      line-height: 1.4;
+      position: relative;
+      z-index: 60;
+    }
+    .demo-strip.is-hidden { display: none; }
+    .demo-strip__inner {
+      max-width: var(--container);
+      margin: 0 auto;
+      padding: 9px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      text-align: center;
+    }
+    .demo-strip__dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--copper-bright);
+      flex: 0 0 auto;
+    }
+    .demo-strip__dismiss {
+      background: transparent;
+      border: 1px solid rgba(245, 239, 230, 0.25);
+      color: var(--copper-bright);
+      border-radius: var(--radius-pill);
+      padding: 3px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      transition: background 0.2s, color 0.2s, border-color 0.2s;
+    }
+    .demo-strip__dismiss:hover {
+      background: var(--copper);
+      border-color: var(--copper);
+      color: #FFFFFF;
+    }
+
+    /* Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(22, 20, 18, 0.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line-dark);
+      color: var(--latte);
+    }
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 74px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      min-width: 0;
+      flex-shrink: 0;
+    }
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--copper), var(--copper-deep));
+      display: grid;
+      place-items: center;
+      flex: 0 0 auto;
+      box-shadow: 0 6px 18px rgba(194, 120, 50, 0.28);
+    }
+    .brand-name {
+      font-family: var(--font-display);
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+      color: #FFFFFF;
+    }
+    .brand-sep {
+      color: rgba(245, 239, 230, 0.35);
+      font-weight: 400;
+    }
+    .brand-city {
+      font-size: 13px;
+      color: var(--cream-muted);
+      white-space: nowrap;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 26px;
+    }
+    .nav-links a {
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 500;
+      color: rgba(245, 239, 230, 0.82);
+      transition: color 0.2s;
+      white-space: nowrap;
+    }
+    .nav-links a:hover { color: var(--copper-bright); }
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-shrink: 0;
+    }
+    .header-phone {
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--latte);
+      white-space: nowrap;
+    }
+    .header-phone:hover { color: var(--copper-bright); }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 24px;
+      border-radius: var(--radius-pill);
+      border: 1px solid transparent;
+      font-weight: 600;
+      font-size: 14px;
+      text-decoration: none;
+      transition: transform 0.18s ease, background 0.2s, border-color 0.2s, color 0.2s, box-shadow 0.2s;
+      white-space: nowrap;
+    }
+    .btn:active { transform: translateY(1px); }
+    .btn-copper {
+      background: linear-gradient(135deg, var(--copper-bright), var(--copper));
+      color: #FFFFFF;
+      box-shadow: var(--shadow-copper);
+    }
+    .btn-copper:hover {
+      background: linear-gradient(135deg, #E29B56, var(--copper-bright));
+      transform: translateY(-1px);
+    }
+    .btn-ghost-dark {
+      background: rgba(245, 239, 230, 0.08);
+      border-color: rgba(245, 239, 230, 0.24);
+      color: var(--latte);
+    }
+    .btn-ghost-dark:hover {
+      background: rgba(245, 239, 230, 0.14);
+      border-color: var(--copper-bright);
+    }
+    .btn-outline-light {
+      background: transparent;
+      border-color: rgba(27, 23, 20, 0.2);
+      color: var(--ink);
+    }
+    .btn-outline-light:hover {
+      border-color: var(--copper);
+      color: var(--copper-deep);
+    }
+    .btn-sm { padding: 10px 18px; font-size: 13px; }
+    .cta-label-short { display: none; }
+
+    /* Hero */
+    .hero-wrap {
+      background: var(--espresso);
+      color: var(--latte);
+      position: relative;
+    }
+    .hero {
+      position: relative;
+      min-height: 620px;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 62% center;
+    }
+    .hero-scrim {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(95deg, rgba(22, 20, 18, 0.94) 0%, rgba(22, 20, 18, 0.84) 44%, rgba(22, 20, 18, 0.42) 76%, rgba(22, 20, 18, 0.28) 100%),
+        linear-gradient(180deg, rgba(22, 20, 18, 0.22) 0%, rgba(22, 20, 18, 0) 40%, rgba(22, 20, 18, 0.65) 100%);
+    }
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      padding: 68px 0 72px;
+      max-width: 680px;
+    }
+    .hero-badges {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+    .badge-promo {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 16px;
+      border-radius: var(--radius-pill);
+      background: linear-gradient(135deg, var(--copper-bright), var(--copper-deep));
+      color: #FFFFFF;
+      font-size: 13px;
+      font-weight: 700;
+      box-shadow: var(--shadow-copper);
+    }
+    .badge-rating {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: var(--radius-pill);
+      background: rgba(22, 20, 18, 0.66);
+      border: 1px solid rgba(245, 239, 230, 0.22);
+      color: var(--latte);
+      font-size: 13px;
+      font-weight: 500;
+    }
+    .star { color: #F0B45A; }
+    .hero h1 {
+      font-family: var(--font-display);
+      font-size: clamp(32px, 5vw, 56px);
+      font-weight: 800;
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+      margin: 0 0 20px;
+      color: #FFFFFF;
+    }
+    .hero h1 span { color: var(--copper-bright); }
+    .hero-sub {
+      font-size: clamp(16px, 1.8vw, 19px);
+      line-height: 1.6;
+      color: rgba(245, 239, 230, 0.86);
+      margin: 0 0 32px;
+      max-width: 560px;
+    }
+    .hero-ctas {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 34px;
+    }
+    .hero-facts {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px 28px;
+      padding-top: 22px;
+      border-top: 1px solid rgba(245, 239, 230, 0.16);
+      font-size: 14px;
+      color: rgba(245, 239, 230, 0.82);
+    }
+    .hero-fact strong {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 15px;
+      font-weight: 600;
+      color: #FFFFFF;
+      margin-bottom: 2px;
+    }
+    .hero-caption-bar {
+      background: #110F0D;
+      border-top: 1px solid var(--line-dark);
+      color: rgba(245, 239, 230, 0.62);
+      font-size: 12.5px;
+      padding: 10px 0;
+    }
+    .hero-caption-bar__inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    /* Sections */
+    .section { padding: 84px 0; }
+    .section-latte { background: var(--latte); color: var(--ink); }
+    .section-espresso { background: var(--espresso); color: var(--latte); }
+    .section-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 24px;
+      margin-bottom: 40px;
+      flex-wrap: wrap;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--copper-deep);
+      margin-bottom: 12px;
+    }
+    .section-espresso .eyebrow { color: var(--copper-bright); }
+    .eyebrow::before {
+      content: "";
+      width: 22px;
+      height: 2px;
+      background: currentColor;
+      border-radius: 2px;
+    }
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(26px, 3.6vw, 40px);
+      font-weight: 700;
+      line-height: 1.15;
+      letter-spacing: -0.025em;
+      margin: 0;
+    }
+    .section-desc {
+      max-width: 440px;
+      margin: 0;
+      color: var(--ink-muted);
+      font-size: 15px;
+    }
+    .section-espresso .section-desc { color: var(--cream-muted); }
+
+    /* Services Bento Grid */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: 20px;
+    }
+    .svc-card {
+      grid-column: span 4;
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      box-shadow: var(--shadow-warm);
+      border: 1px solid var(--line-light);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+      min-width: 0;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+    .svc-card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(194, 120, 50, 0.45);
+      box-shadow: 0 24px 50px rgba(22, 20, 18, 0.11);
+    }
+    .svc-card--featured {
+      grid-column: span 6;
+      background: linear-gradient(145deg, #211C18 0%, #161412 100%);
+      color: var(--latte);
+      border-color: rgba(194, 120, 50, 0.48);
+    }
+    .svc-card--wide { grid-column: span 6; }
+    .svc-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 14px;
+    }
+    .svc-tag {
+      display: inline-block;
+      padding: 5px 11px;
+      border-radius: var(--radius-pill);
+      background: var(--latte);
+      color: var(--copper-deep);
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .svc-card--featured .svc-tag {
+      background: rgba(194, 120, 50, 0.22);
+      color: var(--copper-bright);
+    }
+    .svc-price {
+      font-family: var(--font-display);
+      font-size: clamp(20px, 2.2vw, 26px);
+      font-weight: 700;
+      color: var(--copper-deep);
+      line-height: 1.1;
+    }
+    .svc-card--featured .svc-price { color: var(--copper-bright); }
+    .svc-name {
+      font-family: var(--font-display);
+      font-size: 19px;
+      font-weight: 700;
+      margin: 14px 0 8px;
+      line-height: 1.25;
+    }
+    .svc-desc {
+      margin: 0;
+      color: var(--ink-muted);
+      font-size: 14.5px;
+    }
+    .svc-card--featured .svc-desc { color: var(--cream-muted); }
+    .svc-action {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: transparent;
+      border: 0;
+      padding: 0;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--copper-deep);
+      align-self: flex-start;
+    }
+    .svc-card--featured .svc-action { color: var(--copper-bright); }
+    .svc-action:hover { text-decoration: underline; }
+
+    /* Lounge Split — Комната кайфа */
+    .lounge-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+      gap: 48px;
+      align-items: center;
+    }
+    .media-figure {
+      margin: 0;
+      min-width: 0;
+    }
+    .media-frame {
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      border: 1px solid rgba(194, 120, 50, 0.3);
+      background: #0F0D0C;
+      aspect-ratio: 16 / 10;
+    }
+    .media-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 56% 32%;
+    }
+    .media-caption {
+      margin-top: 12px;
+      font-size: 13px;
+      color: var(--cream-muted);
+      line-height: 1.45;
+      padding: 0 4px;
+    }
+    .lounge-copy h2 {
+      font-family: var(--font-display);
+      font-size: clamp(26px, 3.4vw, 38px);
+      line-height: 1.15;
+      margin: 0 0 18px;
+      color: #FFFFFF;
+    }
+    .lounge-copy p {
+      color: rgba(245, 239, 230, 0.82);
+      margin: 0 0 26px;
+      font-size: 16px;
+    }
+    .perks-list {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-bottom: 30px;
+    }
+    .perk-tile {
+      background: var(--espresso-card);
+      border: 1px solid var(--line-dark);
+      border-radius: var(--radius-md);
+      padding: 18px;
+    }
+    .perk-tile strong {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 14px;
+      color: var(--copper-bright);
+      margin-bottom: 6px;
+    }
+    .perk-tile span {
+      font-size: 13.5px;
+      color: rgba(245, 239, 230, 0.78);
+    }
+
+    /* Interactive Visit Constructor */
+    .calc-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
+      gap: 24px;
+      align-items: start;
+    }
+    .calc-panel {
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      padding: 32px;
+      box-shadow: var(--shadow-warm);
+      border: 1px solid var(--line-light);
+      min-width: 0;
+    }
+    .calc-step-label {
+      font-family: var(--font-display);
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ink);
+      margin: 0 0 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .step-num {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: var(--espresso);
+      color: var(--copper-bright);
+      display: inline-grid;
+      place-items: center;
+      font-size: 12px;
+      font-weight: 700;
+      flex: 0 0 auto;
+    }
+    .choice-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+    .choice-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding: 16px 18px;
+      border-radius: var(--radius-md);
+      border: 1.5px solid var(--line-light);
+      background: #FCF9F4;
+      text-align: left;
+      transition: border-color 0.18s, background 0.18s, box-shadow 0.18s;
+      min-width: 0;
+    }
+    .choice-card:hover { border-color: rgba(194, 120, 50, 0.55); }
+    .choice-card.is-active {
+      border-color: var(--copper);
+      background: #FFF6EC;
+      box-shadow: 0 0 0 3px rgba(194, 120, 50, 0.15);
+    }
+    .choice-card__title {
+      font-weight: 700;
+      font-size: 15px;
+      color: var(--ink);
+    }
+    .choice-card__meta {
+      font-size: 12.5px;
+      color: var(--ink-muted);
+    }
+    .choice-card__price {
+      margin-top: 4px;
+      font-family: var(--font-display);
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--copper-deep);
+    }
+    .addon-list {
+      display: grid;
+      gap: 10px;
+    }
+    .addon-toggle {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 14px 16px;
+      border-radius: var(--radius-md);
+      border: 1.5px solid var(--line-light);
+      background: #FFFFFF;
+      text-align: left;
+      width: 100%;
+      transition: border-color 0.18s, background 0.18s;
+    }
+    .addon-toggle:hover { border-color: rgba(194, 120, 50, 0.45); }
+    .addon-toggle.is-active {
+      border-color: var(--copper);
+      background: #FFF6EC;
+    }
+    .addon-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+    .check-box {
+      width: 22px;
+      height: 22px;
+      border-radius: 7px;
+      border: 1.5px solid rgba(27, 23, 20, 0.25);
+      display: grid;
+      place-items: center;
+      flex: 0 0 auto;
+      background: #FFFFFF;
+      transition: background 0.18s, border-color 0.18s;
+    }
+    .addon-toggle.is-active .check-box {
+      background: var(--copper);
+      border-color: var(--copper);
+      color: #FFFFFF;
+    }
+    .addon-title {
+      display: block;
+      font-weight: 600;
+      font-size: 14.5px;
+      color: var(--ink);
+    }
+    .addon-sub {
+      display: block;
+      font-size: 12.5px;
+      color: var(--ink-muted);
+    }
+    .addon-price {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--copper-deep);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    /* Summary Card */
+    .summary-card {
+      background: var(--espresso);
+      color: var(--latte);
+      border-radius: var(--radius-lg);
+      padding: 30px;
+      border: 1px solid rgba(194, 120, 50, 0.4);
+      position: sticky;
+      top: 96px;
+      min-width: 0;
+    }
+    .summary-label {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--copper-bright);
+      margin-bottom: 10px;
+    }
+    .summary-total {
+      font-family: var(--font-display);
+      font-size: clamp(28px, 3vw, 36px);
+      font-weight: 800;
+      color: #FFFFFF;
+      line-height: 1.1;
+      margin: 0 0 6px;
+    }
+    .summary-note {
+      font-size: 12.5px;
+      color: var(--cream-muted);
+      margin: 0 0 20px;
+    }
+    .summary-items {
+      list-style: none;
+      margin: 0 0 22px;
+      padding: 16px 0;
+      border-top: 1px solid var(--line-dark);
+      border-bottom: 1px solid var(--line-dark);
+      display: grid;
+      gap: 10px;
+      font-size: 14px;
+    }
+    .summary-items li {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+    }
+    .summary-items span:first-child { color: rgba(245, 239, 230, 0.88); }
+    .summary-items span:last-child { color: var(--copper-bright); font-weight: 600; white-space: nowrap; }
+    .summary-buttons {
+      display: grid;
+      gap: 10px;
+    }
+    .summary-buttons .btn { width: 100%; }
+    .btn-wa {
+      background: #25A55F;
+      color: #FFFFFF;
+    }
+    .btn-wa:hover { background: #209354; }
+    .btn-tg {
+      background: #2481CC;
+      color: #FFFFFF;
+    }
+    .btn-tg:hover { background: #1E72B5; }
+    .btn-copy {
+      background: rgba(245, 239, 230, 0.08);
+      border-color: rgba(245, 239, 230, 0.24);
+      color: var(--latte);
+    }
+    .btn-copy:hover {
+      border-color: var(--copper-bright);
+      color: #FFFFFF;
+    }
+
+    /* Info Strip / Footer */
+    .trust-row {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+      margin-bottom: 42px;
+    }
+    .trust-tile {
+      background: var(--espresso-card);
+      border: 1px solid var(--line-dark);
+      border-radius: var(--radius-md);
+      padding: 22px;
+    }
+    .trust-tile__label {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--copper-bright);
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .trust-tile__value {
+      font-family: var(--font-display);
+      font-size: 17px;
+      font-weight: 700;
+      color: #FFFFFF;
+      margin-bottom: 4px;
+    }
+    .trust-tile__sub {
+      font-size: 13.5px;
+      color: var(--cream-muted);
+    }
+    .trust-tile a { text-decoration: none; }
+    .trust-tile a:hover { color: var(--copper-bright); }
+
+    .site-footer {
+      background: #110F0D;
+      color: var(--cream-muted);
+      padding: 28px 0 32px;
+      border-top: 1px solid var(--line-dark);
+      font-size: 13.5px;
+    }
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .vk-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 14px;
+      border-radius: var(--radius-pill);
+      background: rgba(245, 239, 230, 0.07);
+      border: 1px solid var(--line-dark);
+      color: var(--latte);
+      font-size: 13px;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 88px;
+      transform: translateX(-50%) translateY(16px);
+      background: var(--espresso);
+      color: #FFFFFF;
+      border: 1px solid var(--copper);
+      padding: 12px 20px;
+      border-radius: var(--radius-pill);
+      font-size: 14px;
+      font-weight: 600;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.35);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease, transform 0.22s ease;
+      z-index: 90;
+      white-space: nowrap;
+      max-width: calc(100vw - 32px);
+      text-align: center;
+    }
+    .toast.is-show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Mobile Bottom Bar */
+    .mobile-bar {
+      display: none;
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 70;
+      background: rgba(22, 20, 18, 0.96);
+      backdrop-filter: blur(12px);
+      border-top: 1px solid rgba(194, 120, 50, 0.4);
+      padding: 10px 12px calc(10px + env(safe-area-inset-bottom, 0px));
+      gap: 8px;
+    }
+    .mobile-bar a {
+      flex: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 11px 8px;
+      border-radius: var(--radius-pill);
+      font-size: 13px;
+      font-weight: 700;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .mb-call {
+      background: rgba(245, 239, 230, 0.12);
+      color: #FFFFFF;
+    }
+    .mb-wa {
+      background: #25A55F;
+      color: #FFFFFF;
+    }
+    .mb-calc {
+      background: var(--copper);
+      color: #FFFFFF;
+    }
+
+    /* Responsive */
+    @media (max-width: 1024px) {
+      .nav-links, .header-phone { display: none; }
+      .svc-card, .svc-card--featured, .svc-card--wide { grid-column: span 6; }
+      .lounge-grid, .calc-grid { grid-template-columns: 1fr; }
+      .summary-card { position: static; }
+      .trust-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 767px) {
+      body { padding-bottom: 74px; }
+      .container { padding: 0 16px; }
+      .demo-strip__inner { padding: 8px 14px; font-size: 12px; gap: 8px; }
+      .brand-sep, .brand-city { display: none; }
+      .brand-name { font-size: 15px; }
+      .header-inner { min-height: 64px; }
+      .cta-label-full { display: none; }
+      .cta-label-short { display: inline; }
+      .hero { min-height: 520px; }
+      .hero-content { padding: 44px 0 48px; }
+      .hero-scrim {
+        background: linear-gradient(180deg, rgba(22, 20, 18, 0.72) 0%, rgba(22, 20, 18, 0.86) 55%, rgba(22, 20, 18, 0.94) 100%);
+      }
+      .section { padding: 56px 0; }
+      .services-grid { grid-template-columns: 1fr; }
+      .svc-card, .svc-card--featured, .svc-card--wide { grid-column: span 1; padding: 22px; }
+      .perks-list, .choice-grid, .trust-row { grid-template-columns: 1fr; }
+      .calc-panel, .summary-card { padding: 22px; }
+      .mobile-bar { display: flex; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="demo-strip" id="demoStrip">
+    <div class="demo-strip__inner">
+      <span class="demo-strip__dot" aria-hidden="true"></span>
+      <span>Концепт сайта для «По кайфу» · При запуске подставим ваши реальные фото и прайс</span>
+      <button type="button" class="demo-strip__dismiss" id="dismissDemo">Убрать плашку</button>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="Барбершоп По кайфу — Подольск">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="6" cy="6" r="3"></circle>
+            <circle cx="6" cy="18" r="3"></circle>
+            <line x1="20" y1="4" x2="8.12" y2="15.88"></line>
+            <line x1="14.47" y1="14.48" x2="20" y2="20"></line>
+            <line x1="8.12" y1="8.12" x2="12" y2="12"></line>
+          </svg>
+        </span>
+        <span class="brand-name">По кайфу</span>
+        <span class="brand-sep" aria-hidden="true">·</span>
+        <span class="brand-city">Подольск</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Навигация">
+        <a href="#services">Услуги</a>
+        <a href="#lounge">Комната кайфа</a>
+        <a href="#constructor">Расчёт визита</a>
+        <a href="#contacts">Контакты</a>
+      </nav>
+
+      <div class="header-actions">
+        <a class="header-phone tabular" href="tel:+79263102305">+7 (926) 310-23-05</a>
+        <a class="btn btn-copper btn-sm" href="#constructor">
+          <span class="cta-label-full">Рассчитать визит</span>
+          <span class="cta-label-short">Запись</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <div class="hero-wrap">
+      <section class="hero" aria-label="Главный экран">
+        <img class="hero-bg" src="./assets/hero.jpg" alt="Интерьер барбершопа По кайфу — тёплое дерево, кожаные кресла и медный свет" />
+        <div class="hero-scrim" aria-hidden="true"></div>
+        <div class="container">
+          <div class="hero-content">
+            <div class="hero-badges">
+              <span class="badge-promo">Первый визит · от&nbsp;890&nbsp;₽</span>
+              <span class="badge-rating tabular"><span class="star" aria-hidden="true">★</span> 5.0 · 380+ оценок · Хорошее место</span>
+            </div>
+            <h1>Стрижём <span>по кайфу</span> — без спешки и лишнего шума</h1>
+            <p class="hero-sub">Тёплая атмосфера мужского лаунджа в Подольске: точная стрижка, борода, воск и камуфляж седины, а до или после — массажное кресло и кофе в «комнате кайфа».</p>
+            <div class="hero-ctas">
+              <a class="btn btn-copper" href="#constructor">Собрать свой визит</a>
+              <a class="btn btn-ghost-dark" href="https://wa.me/79263102305?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D0%B0%D1%82%D1%8C%D1%81%D1%8F%20%D0%B2%20%D0%B1%D0%B0%D1%80%D0%B1%D0%B5%D1%80%D1%88%D0%BE%D0%BF%20%C2%AB%D0%9F%D0%BE%20%D0%BA%D0%B0%D0%B9%D1%84%D1%83%C2%BB." target="_blank" rel="noopener noreferrer">Написать в WhatsApp</a>
+            </div>
+            <div class="hero-facts">
+              <div class="hero-fact">
+                <strong>Революционный пр-т, 58</strong>
+                Подольск, 1 этаж
+              </div>
+              <div class="hero-fact">
+                <strong class="tabular">10:00–21:00</strong>
+                Работаем ежедневно
+              </div>
+              <div class="hero-fact">
+                <strong>Яндекс Карты</strong>
+                Награда «Хорошее место»
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <div class="hero-caption-bar">
+        <div class="container hero-caption-bar__inner">
+          <span>Демонстрационное фото атмосферы лаундж-барбершопа — при запуске заменим на реальные кадры зала</span>
+          <span>Подольск · Революционный пр-т, 58</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Services -->
+    <section class="section section-latte" id="services">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">Прайс и услуги</div>
+            <h2 class="section-title">Честные цены<br />на каждый визит</h2>
+          </div>
+          <p class="section-desc">Выберите услугу, чтобы сразу добавить её в конструктор визита и отправить заявку мастеру в один клик.</p>
+        </div>
+
+        <div class="services-grid">
+          <article class="svc-card svc-card--featured">
+            <div>
+              <div class="svc-top">
+                <span class="svc-tag">Акция для новых гостей</span>
+                <span class="svc-price price">от&nbsp;890&nbsp;₽</span>
+              </div>
+              <h3 class="svc-name">Первый визит</h3>
+              <p class="svc-desc">Знакомство с барбершопом «По кайфу» и мастерами по специальной цене первого посещения. Актуальные условия акции подтверждаются при записи.</p>
+            </div>
+            <button type="button" class="svc-action" data-pick-base="first">Выбрать в расчёте →</button>
+          </article>
+
+          <article class="svc-card svc-card--wide">
+            <div>
+              <div class="svc-top">
+                <span class="svc-tag">Хит салона</span>
+                <span class="svc-price price">~2&nbsp;700&nbsp;₽</span>
+              </div>
+              <h3 class="svc-name">Комбо с бородой</h3>
+              <p class="svc-desc">Мужская стрижка и оформление бороды за один визит: чистая геометрия, ухоженный контур и единый образ.</p>
+            </div>
+            <button type="button" class="svc-action" data-pick-base="combo">Выбрать в расчёте →</button>
+          </article>
+
+          <article class="svc-card">
+            <div>
+              <div class="svc-top">
+                <span class="svc-tag">Классика</span>
+                <span class="svc-price price">от&nbsp;1&nbsp;500&nbsp;₽</span>
+              </div>
+              <h3 class="svc-name">Мужская стрижка</h3>
+              <p class="svc-desc">Подбор формы под тип лица и структуру волос, мытьё головы и лёгкая укладка.</p>
+            </div>
+            <button type="button" class="svc-action" data-pick-base="haircut">Выбрать в расчёте →</button>
+          </article>
+
+          <article class="svc-card">
+            <div>
+              <div class="svc-top">
+                <span class="svc-tag">Быстро и чётко</span>
+                <span class="svc-price price">1&nbsp;000&nbsp;₽</span>
+              </div>
+              <h3 class="svc-name">Стрижка машинкой</h3>
+              <p class="svc-desc">Ровная длина, аккуратная окантовка висков и затылка — практично и опрятно.</p>
+            </div>
+            <button type="button" class="svc-action" data-pick-base="clipper">Выбрать в расчёте →</button>
+          </article>
+
+          <article class="svc-card">
+            <div>
+              <div class="svc-top">
+                <span class="svc-tag">Детали ухода</span>
+                <span class="svc-price">По запросу</span>
+              </div>
+              <h3 class="svc-name">Воск и камуфляж</h3>
+              <p class="svc-desc">Удаление лишних волос воском и мягкий камуфляж седины без эффекта окрашивания.</p>
+            </div>
+            <button type="button" class="svc-action" data-pick-addon="wax">Добавить к визиту →</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Lounge Split -->
+    <section class="section section-espresso" id="lounge">
+      <div class="container lounge-grid">
+        <figure class="media-figure">
+          <div class="media-frame">
+            <img src="./assets/detail.jpg" alt="Точная работа барбера с контуром бороды и висков" />
+          </div>
+          <figcaption class="media-caption">Иллюстративное фото работы мастера — при запуске подставим живые кадры из зала «По кайфу».</figcaption>
+        </figure>
+
+        <div class="lounge-copy">
+          <div class="eyebrow">Фишка барбершопа</div>
+          <h2>«Комната кайфа» — время только для себя</h2>
+          <p>К нам приходят не просто подровнять виски на бегу. В «По кайфу» выдохнуть можно прямо между делами: устроиться в массажном кресле, выпить кофе и спокойно привести себя в порядок.</p>
+          <div class="perks-list">
+            <div class="perk-tile">
+              <strong>Массажное кресло</strong>
+              <span>Отдельная зона отдыха до или после стрижки</span>
+            </div>
+            <div class="perk-tile">
+              <strong>Свежий кофе</strong>
+              <span>Тёплый приём без официоза и суеты</span>
+            </div>
+            <div class="perk-tile">
+              <strong class="tabular">★ 5.0 на Картах</strong>
+              <span>380+ оценок и знак «Хорошее место»</span>
+            </div>
+            <div class="perk-tile">
+              <strong class="tabular">10:00–21:00</strong>
+              <span>Открыты ежедневно в центре Подольска</span>
+            </div>
+          </div>
+          <a class="btn btn-copper" href="#constructor">Включить массаж и кофе в визит</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Visit Constructor -->
+    <section class="section section-latte" id="constructor">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">Онлайн-калькулятор</div>
+            <h2 class="section-title">Конструктор визита</h2>
+          </div>
+          <p class="section-desc">Соберите нужные услуги — кнопка WhatsApp или «Скопировать» сразу подставит готовое сообщение для администратора.</p>
+        </div>
+
+        <div class="calc-grid">
+          <div class="calc-panel">
+            <h3 class="calc-step-label"><span class="step-num tabular">1</span> Выберите основную услугу</h3>
+            <div class="choice-grid" id="baseChoices">
+              <button type="button" class="choice-card is-active" data-id="first" data-label="Первый визит (акция)" data-price="890" data-prefix="от ">
+                <span class="choice-card__title">Первый визит</span>
+                <span class="choice-card__meta">Знакомство с барбершопом</span>
+                <span class="choice-card__price price">от&nbsp;890&nbsp;₽</span>
+              </button>
+              <button type="button" class="choice-card" data-id="haircut" data-label="Мужская стрижка" data-price="1500" data-prefix="от ">
+                <span class="choice-card__title">Стрижка</span>
+                <span class="choice-card__meta">Подбор формы и укладка</span>
+                <span class="choice-card__price price">от&nbsp;1&nbsp;500&nbsp;₽</span>
+              </button>
+              <button type="button" class="choice-card" data-id="clipper" data-label="Стрижка машинкой" data-price="1000" data-prefix="">
+                <span class="choice-card__title">Машинкой</span>
+                <span class="choice-card__meta">Ровная длина и контур</span>
+                <span class="choice-card__price price">1&nbsp;000&nbsp;₽</span>
+              </button>
+              <button type="button" class="choice-card" data-id="combo" data-label="Комбо с бородой" data-price="2700" data-prefix="~">
+                <span class="choice-card__title">Комбо с бородой</span>
+                <span class="choice-card__meta">Стрижка + оформление бороды</span>
+                <span class="choice-card__price price">~2&nbsp;700&nbsp;₽</span>
+              </button>
+            </div>
+
+            <h3 class="calc-step-label"><span class="step-num tabular">2</span> Добавьте опции к визиту</h3>
+            <div class="addon-list" id="addonChoices">
+              <button type="button" class="addon-toggle" data-id="wax" data-label="Воск" data-price="0" data-note="по прайсу">
+                <span class="addon-left">
+                  <span class="check-box" aria-hidden="true"></span>
+                  <span>
+                    <span class="addon-title">Воск</span>
+                    <span class="addon-sub">Чистая обработка деталей лица</span>
+                  </span>
+                </span>
+                <span class="addon-price">по прайсу</span>
+              </button>
+
+              <button type="button" class="addon-toggle" data-id="camo" data-label="Камуфляж седины" data-price="0" data-note="по прайсу">
+                <span class="addon-left">
+                  <span class="check-box" aria-hidden="true"></span>
+                  <span>
+                    <span class="addon-title">Камуфляж седины</span>
+                    <span class="addon-sub">Естественный оттенок без резкого контраста</span>
+                  </span>
+                </span>
+                <span class="addon-price">по прайсу</span>
+              </button>
+
+              <button type="button" class="addon-toggle is-active" data-id="lounge" data-label="Массаж и кофе («комната кайфа»)" data-price="0" data-note="комната кайфа">
+                <span class="addon-left">
+                  <span class="check-box" aria-hidden="true">✓</span>
+                  <span>
+                    <span class="addon-title">Массаж и кофе</span>
+                    <span class="addon-sub">Отдых в «комнате кайфа» во время визита</span>
+                  </span>
+                </span>
+                <span class="addon-price">хочу добавить</span>
+              </button>
+            </div>
+          </div>
+
+          <aside class="summary-card" aria-live="polite">
+            <div class="summary-label">Ориентировочный расчёт</div>
+            <p class="summary-total price" id="summaryTotal">от&nbsp;890&nbsp;₽</p>
+            <p class="summary-note" id="summaryDisclaimer">Итоговая стоимость — ориентировочный расчёт. Доп. услуги без фиксированной суммы в концепте подтверждаются мастером при записи.</p>
+            <ul class="summary-items" id="summaryList"></ul>
+            <div class="summary-buttons">
+              <a class="btn btn-wa" id="waLink" href="https://wa.me/79263102305" target="_blank" rel="noopener noreferrer">Отправить расчёт в WhatsApp</a>
+              <a class="btn btn-tg" id="tgLink" href="https://t.me/+79263102305" target="_blank" rel="noopener noreferrer">Написать в Telegram</a>
+              <button type="button" class="btn btn-copy" id="copyBtn">Скопировать состав визита</button>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contacts -->
+    <section class="section section-espresso" id="contacts">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">Где нас найти</div>
+            <h2 class="section-title">Ждём в Подольске<br />каждый день</h2>
+          </div>
+          <p class="section-desc">Заходите на Революционный проспект или напишите заранее, чтобы занять удобное время.</p>
+        </div>
+
+        <div class="trust-row">
+          <div class="trust-tile">
+            <div class="trust-tile__label">Адрес</div>
+            <div class="trust-tile__value">Революционный пр-т, 58</div>
+            <div class="trust-tile__sub">г. Подольск, 1 этаж</div>
+          </div>
+          <div class="trust-tile">
+            <div class="trust-tile__label">Телефон</div>
+            <div class="trust-tile__value tabular"><a href="tel:+79263102305">+7 (926) 310-23-05</a></div>
+            <div class="trust-tile__sub">Звонок, WhatsApp, Telegram</div>
+          </div>
+          <div class="trust-tile">
+            <div class="trust-tile__label">Режим работы</div>
+            <div class="trust-tile__value tabular">10:00–21:00</div>
+            <div class="trust-tile__sub">Ежедневно, без выходных</div>
+          </div>
+          <div class="trust-tile">
+            <div class="trust-tile__label">Рейтинг</div>
+            <div class="trust-tile__value tabular"><span class="star" aria-hidden="true">★</span> 5.0 · 380+</div>
+            <div class="trust-tile__sub">«Хорошее место» · Яндекс Карты</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>© Барбершоп «По кайфу», Подольск · Революционный пр-т, 58 (1 эт.)</span>
+      <span class="vk-pill">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.785 16.241s.288-.032.436-.194c.136-.148.132-.427.132-.427s-.02-1.304.587-1.496c.598-.19 1.368 1.26 2.184 1.816.616.42 1.084.328 1.084.328l2.178-.03s1.14-.07.6-.965c-.044-.073-.314-.661-1.618-1.87-1.366-1.265-1.183-1.06.462-3.25.999-1.332 1.399-2.145 1.274-2.493-.12-.332-.855-.244-.855-.244l-2.45.015s-.182-.025-.317.056c-.131.079-.216.263-.216.263s-.387 1.03-.904 1.908c-1.09 1.85-1.526 1.948-1.703 1.833-.414-.267-.31-1.075-.31-1.648 0-1.792.272-2.54-.528-2.733-.266-.064-.461-.107-1.14-.114-.872-.009-1.61.003-2.027.207-.278.136-.492.44-.362.457.162.022.528.098.722.362.25.341.242 1.107.242 1.107s.144 2.11-.336 2.371c-.33.18-.782-.187-1.752-1.865-.497-.859-.873-1.81-.873-1.81s-.072-.177-.202-.272c-.157-.115-.376-.151-.376-.151l-2.328.015s-.35.01-.478.162c-.114.135-.009.414-.009.414s1.82 4.258 3.882 6.404c1.89 1.968 4.036 1.838 4.036 1.838h.972z"/></svg>
+        <span class="vk-text">ВКонтакте: «По кайфу — барбершоп Подольск»</span>
+      </span>
+    </div>
+  </footer>
+
+  <div class="mobile-bar" role="region" aria-label="Быстрые действия">
+    <a class="mb-call" href="tel:+79263102305">Позвонить</a>
+    <a class="mb-wa" id="mbWaLink" href="https://wa.me/79263102305" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+    <a class="mb-calc" href="#constructor">Расчёт</a>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite">Скопировано</div>
+
+  <script>
+    (function () {
+      const PHONE_DIGITS = "79263102305";
+      const demoStrip = document.getElementById("demoStrip");
+      document.getElementById("dismissDemo").addEventListener("click", () => {
+        demoStrip.classList.add("is-hidden");
+      });
+
+      const baseButtons = Array.from(document.querySelectorAll("#baseChoices .choice-card"));
+      const addonButtons = Array.from(document.querySelectorAll("#addonChoices .addon-toggle"));
+      const summaryTotal = document.getElementById("summaryTotal");
+      const summaryList = document.getElementById("summaryList");
+      const waLink = document.getElementById("waLink");
+      const mbWaLink = document.getElementById("mbWaLink");
+      const tgLink = document.getElementById("tgLink");
+      const copyBtn = document.getElementById("copyBtn");
+      const toast = document.getElementById("toast");
+
+      let selectedBase = baseButtons[0];
+      let toastTimer = null;
+
+      function formatRub(num) {
+        return num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, "\u00A0") + "\u00A0₽";
+      }
+
+      function showToast(text) {
+        toast.textContent = text;
+        toast.classList.add("is-show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toast.classList.remove("is-show"), 2400);
+      }
+
+      function getSummaryData() {
+        const baseLabel = selectedBase.dataset.label;
+        const basePrice = Number(selectedBase.dataset.price);
+        const prefix = selectedBase.dataset.prefix || "";
+        const activeAddons = addonButtons.filter((b) => b.classList.contains("is-active"));
+        const pricedAddons = activeAddons.filter((b) => b.dataset.note === "по прайсу");
+        const totalText = prefix + formatRub(basePrice) + (pricedAddons.length ? " + доп." : "");
+
+        const items = [{ name: baseLabel, val: prefix + formatRub(basePrice) }];
+        activeAddons.forEach((b) => {
+          items.push({ name: b.dataset.label, val: b.dataset.note });
+        });
+
+        const msgLines = [
+          "Здравствуйте! Хочу записаться в барбершоп «По кайфу» (Подольск, Революционный пр-т, 58).",
+          "Выбрал в конструкторе:",
+          "• " + baseLabel + " — " + prefix + formatRub(basePrice)
+        ];
+        activeAddons.forEach((b) => {
+          msgLines.push("• " + b.dataset.label + " (" + b.dataset.note + ")");
+        });
+        msgLines.push("Ориентировочный расчёт: " + totalText + ". Подскажите свободное время?");
+        return { totalText, items, message: msgLines.join("\n") };
+      }
+
+      function render() {
+        const data = getSummaryData();
+        summaryTotal.textContent = data.totalText;
+        summaryList.innerHTML = "";
+        data.items.forEach((item) => {
+          const li = document.createElement("li");
+          const s1 = document.createElement("span");
+          s1.textContent = item.name;
+          const s2 = document.createElement("span");
+          s2.textContent = item.val;
+          if (item.val.includes("₽")) s2.className = "price";
+          li.appendChild(s1);
+          li.appendChild(s2);
+          summaryList.appendChild(li);
+        });
+
+        const waUrl = "https://wa.me/" + PHONE_DIGITS + "?text=" + encodeURIComponent(data.message);
+        waLink.href = waUrl;
+        mbWaLink.href = waUrl;
+        tgLink.href = "https://t.me/+" + PHONE_DIGITS;
+      }
+
+      baseButtons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          baseButtons.forEach((b) => b.classList.remove("is-active"));
+          btn.classList.add("is-active");
+          selectedBase = btn;
+          render();
+        });
+      });
+
+      addonButtons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const active = btn.classList.toggle("is-active");
+          btn.querySelector(".check-box").textContent = active ? "✓" : "";
+          render();
+        });
+      });
+
+      document.querySelectorAll("[data-pick-base]").forEach((el) => {
+        el.addEventListener("click", () => {
+          const target = baseButtons.find((b) => b.dataset.id === el.dataset.pickBase);
+          if (target) {
+            baseButtons.forEach((b) => b.classList.remove("is-active"));
+            target.classList.add("is-active");
+            selectedBase = target;
+            render();
+          }
+          document.getElementById("constructor").scrollIntoView({ behavior: "smooth" });
+        });
+      });
+
+      document.querySelectorAll("[data-pick-addon]").forEach((el) => {
+        el.addEventListener("click", () => {
+          const target = addonButtons.find((b) => b.dataset.id === el.dataset.pickAddon);
+          if (target && !target.classList.contains("is-active")) {
+            target.classList.add("is-active");
+            target.querySelector(".check-box").textContent = "✓";
+            render();
+          }
+          document.getElementById("constructor").scrollIntoView({ behavior: "smooth" });
+        });
+      });
+
+      copyBtn.addEventListener("click", async () => {
+        const text = getSummaryData().message;
+        try {
+          await navigator.clipboard.writeText(text);
+          showToast("Состав визита скопирован");
+        } catch {
+          const ta = document.createElement("textarea");
+          ta.value = text;
+          ta.style.position = "fixed";
+          ta.style.opacity = "0";
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand("copy");
+          document.body.removeChild(ta);
+          showToast("Состав визита скопирован");
+        }
+      });
+
+      render();
+    })();
+  </script>
+</body>
+</html>

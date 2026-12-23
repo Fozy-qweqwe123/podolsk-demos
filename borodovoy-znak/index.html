@@ -1,0 +1,1285 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Бородовой знакъ — мужская парикмахерская в Подольске</title>
+  <meta name="description" content="Барбершоп «Бородовой знакъ» в Подольске, ул. Карла Маркса, 25/130 (пр-т Ленина, 130/25, 1 эт.). Рейтинг 5.0 на Яндекс Картах (110+ оценок). Стрижки от 2 000 ₽, ножницами ~2 300 ₽, биозавивка от 10 000 ₽." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230F2922'/%3E%3Crect x='5' y='5' width='54' height='54' fill='none' stroke='%23A68446' stroke-width='2'/%3E%3Crect x='9' y='9' width='46' height='46' fill='none' stroke='%23A68446' stroke-width='0.8'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-family='Georgia,serif' font-style='italic' font-size='24' fill='%23F6F2EA'%3E%D0%91%D0%97%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --emerald: #0F2922;
+      --emerald-deep: #0A1C17;
+      --emerald-soft: #173A30;
+      --parchment: #F6F2EA;
+      --parchment-deep: #ECE5D8;
+      --brass: #A68446;
+      --brass-light: #C8A96B;
+      --brass-line: rgba(166, 132, 70, 0.42);
+      --ink: #17211E;
+      --muted: #585A52;
+      --cream-muted: rgba(246, 242, 234, 0.72);
+      --font-serif: "Cormorant Garamond", Georgia, serif;
+      --font-body: "Manrope", system-ui, -apple-system, sans-serif;
+      --container: 1180px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      overflow-x: clip;
+      scroll-behavior: smooth;
+      background: var(--parchment);
+      color: var(--ink);
+      font-family: var(--font-body);
+      font-size: 15.5px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    img { display: block; max-width: 100%; height: auto; }
+    a { color: inherit; }
+    button { font: inherit; cursor: pointer; }
+    .tabular { font-variant-numeric: tabular-nums; }
+    .price { white-space: nowrap; font-variant-numeric: tabular-nums; }
+
+    .container {
+      width: 100%;
+      max-width: var(--container);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Demo Banner */
+    .demo-strip {
+      background: var(--emerald-deep);
+      color: rgba(246, 242, 234, 0.86);
+      border-bottom: 1px solid var(--brass-line);
+      font-size: 12.5px;
+    }
+    .demo-strip.is-hidden { display: none; }
+    .demo-strip__inner {
+      max-width: var(--container);
+      margin: 0 auto;
+      padding: 9px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      text-align: center;
+    }
+    .demo-strip__dismiss {
+      background: transparent;
+      color: var(--brass-light);
+      border: 1px solid var(--brass-line);
+      padding: 3px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      transition: background 0.2s, color 0.2s;
+    }
+    .demo-strip__dismiss:hover {
+      background: var(--brass);
+      color: var(--emerald-deep);
+    }
+
+    /* Centered Serif Crest Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(15, 41, 34, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--brass-line);
+      color: var(--parchment);
+    }
+    .header-inner {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 16px;
+      min-height: 82px;
+    }
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+    .nav-left a {
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: rgba(246, 242, 234, 0.8);
+      transition: color 0.2s;
+      white-space: nowrap;
+    }
+    .nav-left a:hover { color: var(--brass-light); }
+
+    .brand {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      text-decoration: none;
+      text-align: center;
+      gap: 2px;
+    }
+    .brand-row {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .brand-crest {
+      width: 30px;
+      height: 30px;
+      border: 1px solid var(--brass);
+      display: grid;
+      place-items: center;
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-weight: 700;
+      font-size: 14px;
+      color: var(--brass-light);
+      flex: 0 0 auto;
+    }
+    .brand-name {
+      font-family: var(--font-serif);
+      font-size: 24px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--parchment);
+      white-space: nowrap;
+      line-height: 1;
+    }
+    .brand-meta {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--brass-light);
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 18px;
+    }
+    .header-phone {
+      text-decoration: none;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--parchment);
+      white-space: nowrap;
+    }
+    .header-phone:hover { color: var(--brass-light); }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 26px;
+      border: 1px solid transparent;
+      border-radius: 0;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: background 0.2s, border-color 0.2s, color 0.2s;
+    }
+    .btn-brass {
+      background: var(--brass);
+      color: var(--emerald-deep);
+      border-color: var(--brass);
+    }
+    .btn-brass:hover {
+      background: var(--brass-light);
+      border-color: var(--brass-light);
+    }
+    .btn-outline-brass {
+      background: transparent;
+      color: var(--parchment);
+      border-color: var(--brass-line);
+    }
+    .btn-outline-brass:hover {
+      border-color: var(--brass-light);
+      color: var(--brass-light);
+    }
+    .btn-emerald {
+      background: var(--emerald);
+      color: var(--parchment);
+      border-color: var(--emerald);
+    }
+    .btn-emerald:hover { background: var(--emerald-soft); }
+    .btn-sm { padding: 9px 16px; font-size: 12px; }
+    .cta-label-short { display: none; }
+
+    /* Hero */
+    .hero {
+      background: var(--emerald);
+      color: var(--parchment);
+      padding: 64px 0 72px;
+      border-bottom: 1px solid var(--brass-line);
+    }
+    .hero-head {
+      text-align: center;
+      max-width: 780px;
+      margin: 0 auto 44px;
+    }
+    .hero-ornament {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      font-size: 11.5px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--brass-light);
+      margin-bottom: 20px;
+    }
+    .hero-ornament::before,
+    .hero-ornament::after {
+      content: "";
+      width: 34px;
+      height: 1px;
+      background: var(--brass-line);
+    }
+    .hero h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(38px, 5.6vw, 68px);
+      font-weight: 600;
+      line-height: 1.04;
+      letter-spacing: -0.01em;
+      margin: 0 0 18px;
+      color: var(--parchment);
+    }
+    .hero h1 em {
+      font-style: italic;
+      color: var(--brass-light);
+      font-weight: 500;
+    }
+    .hero-sub {
+      font-size: 16px;
+      color: var(--cream-muted);
+      max-width: 580px;
+      margin: 0 auto 28px;
+    }
+    .hero-ctas {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .hero-figure {
+      margin: 0 auto;
+      max-width: 980px;
+    }
+    .double-frame {
+      padding: 10px;
+      border: 1px solid var(--brass);
+      background: var(--emerald-deep);
+    }
+    .double-frame__inner {
+      border: 1px solid var(--brass-line);
+      overflow: hidden;
+      aspect-ratio: 16 / 9;
+      background: #081512;
+    }
+    .double-frame__inner img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 42%;
+    }
+    .media-caption {
+      margin-top: 12px;
+      text-align: center;
+      font-size: 12.5px;
+      color: var(--cream-muted);
+      letter-spacing: 0.02em;
+    }
+    .section-parchment .media-caption { color: var(--muted); }
+
+    .hero-ledger {
+      margin: 34px auto 0;
+      max-width: 980px;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      border-top: 1px solid var(--brass-line);
+      border-bottom: 1px solid var(--brass-line);
+    }
+    .ledger-item {
+      padding: 18px 16px;
+      text-align: center;
+      border-right: 1px solid rgba(166, 132, 70, 0.25);
+    }
+    .ledger-item:last-child { border-right: 0; }
+    .ledger-item strong {
+      display: block;
+      font-family: var(--font-serif);
+      font-size: 22px;
+      font-weight: 600;
+      color: var(--brass-light);
+      line-height: 1.15;
+    }
+    .ledger-item span {
+      font-size: 12px;
+      letter-spacing: 0.04em;
+      color: var(--cream-muted);
+    }
+
+    /* Sections */
+    .section { padding: 84px 0; }
+    .section-parchment { background: var(--parchment); color: var(--ink); }
+    .section-emerald {
+      background: var(--emerald);
+      color: var(--parchment);
+      border-top: 1px solid var(--brass-line);
+      border-bottom: 1px solid var(--brass-line);
+    }
+    .editorial-head {
+      text-align: center;
+      max-width: 660px;
+      margin: 0 auto 48px;
+    }
+    .eyebrow {
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--brass);
+      margin-bottom: 12px;
+    }
+    .section-emerald .eyebrow { color: var(--brass-light); }
+    .section-title {
+      font-family: var(--font-serif);
+      font-size: clamp(32px, 4vw, 48px);
+      font-weight: 600;
+      line-height: 1.08;
+      margin: 0 0 12px;
+    }
+    .section-title em { font-style: italic; font-weight: 500; }
+    .section-desc {
+      margin: 0;
+      color: var(--muted);
+      font-size: 15px;
+    }
+    .section-emerald .section-desc { color: var(--cream-muted); }
+
+    /* Apothecary Price Menu */
+    .menu-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.32fr) minmax(0, 0.68fr);
+      gap: 44px;
+      align-items: start;
+    }
+    .apothecary-card {
+      background: #FCF9F4;
+      border: 1px solid var(--brass);
+      padding: 8px;
+    }
+    .apothecary-inner {
+      border: 1px solid var(--brass-line);
+      padding: 36px 38px;
+    }
+    .menu-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 22px;
+    }
+    .menu-item-btn {
+      width: 100%;
+      background: transparent;
+      border: 0;
+      padding: 0 0 6px;
+      text-align: left;
+      transition: opacity 0.18s;
+    }
+    .menu-item-btn:hover .menu-name { color: var(--brass); }
+    .menu-row {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      margin-bottom: 4px;
+    }
+    .menu-name {
+      font-family: var(--font-serif);
+      font-size: 24px;
+      font-weight: 600;
+      color: var(--emerald);
+      line-height: 1.15;
+      transition: color 0.18s;
+    }
+    .menu-leader {
+      flex: 1;
+      border-bottom: 1px dotted var(--brass);
+      transform: translateY(-4px);
+      min-width: 18px;
+    }
+    .menu-price {
+      font-family: var(--font-serif);
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--emerald);
+    }
+    .menu-note {
+      display: block;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+    .menu-footer-note {
+      margin-top: 26px;
+      padding-top: 18px;
+      border-top: 1px solid var(--brass-line);
+      font-size: 13px;
+      color: var(--muted);
+      font-style: italic;
+    }
+
+    .side-plate {
+      margin: 0;
+    }
+    .plate-frame {
+      padding: 8px;
+      border: 1px solid var(--brass);
+      background: var(--parchment-deep);
+    }
+    .plate-frame img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      object-position: 56% 32%;
+    }
+    .plate-fact {
+      margin-top: 20px;
+      padding: 20px;
+      border-left: 2px solid var(--brass);
+      background: var(--parchment-deep);
+      font-size: 14px;
+      color: var(--ink);
+    }
+    .plate-fact strong {
+      display: block;
+      font-family: var(--font-serif);
+      font-size: 21px;
+      color: var(--emerald);
+      margin-bottom: 6px;
+    }
+
+    /* High-Ticket Interactive Grooming Configurator */
+    .config-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+      gap: 32px;
+      align-items: start;
+    }
+    .config-box {
+      border: 1px solid var(--brass-line);
+      background: var(--emerald-deep);
+      padding: 32px;
+      min-width: 0;
+    }
+    .config-subtitle {
+      font-family: var(--font-serif);
+      font-size: 24px;
+      font-weight: 600;
+      color: var(--brass-light);
+      margin: 0 0 16px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--brass-line);
+    }
+    .option-stack {
+      display: grid;
+      gap: 10px;
+      margin-bottom: 28px;
+    }
+    .option-stack:last-child { margin-bottom: 0; }
+    .opt-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 15px 18px;
+      background: transparent;
+      border: 1px solid rgba(166, 132, 70, 0.34);
+      color: var(--parchment);
+      text-align: left;
+      transition: background 0.18s, border-color 0.18s;
+      min-width: 0;
+    }
+    .opt-btn:hover { border-color: var(--brass-light); }
+    .opt-btn.is-active {
+      background: rgba(166, 132, 70, 0.16);
+      border-color: var(--brass-light);
+    }
+    .opt-btn.is-disabled {
+      opacity: 0.45;
+      pointer-events: none;
+    }
+    .opt-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+    .opt-mark {
+      width: 18px;
+      height: 18px;
+      border: 1px solid var(--brass-light);
+      display: grid;
+      place-items: center;
+      font-size: 12px;
+      color: var(--emerald-deep);
+      flex: 0 0 auto;
+    }
+    .opt-mark--radio { border-radius: 50%; }
+    .opt-btn.is-active .opt-mark {
+      background: var(--brass-light);
+    }
+    .opt-name {
+      display: block;
+      font-weight: 600;
+      font-size: 14.5px;
+      color: var(--parchment);
+    }
+    .opt-desc {
+      display: block;
+      font-size: 12.5px;
+      color: var(--cream-muted);
+    }
+    .opt-price {
+      font-family: var(--font-serif);
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--brass-light);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    /* Parchment Receipt Panel */
+    .receipt-outer {
+      padding: 8px;
+      border: 1px solid var(--brass);
+      background: var(--parchment);
+      color: var(--ink);
+      position: sticky;
+      top: 102px;
+    }
+    .receipt-inner {
+      border: 1px solid var(--brass-line);
+      padding: 28px;
+    }
+    .receipt-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--brass);
+      margin-bottom: 8px;
+    }
+    .receipt-total {
+      font-family: var(--font-serif);
+      font-size: clamp(32px, 3.6vw, 42px);
+      font-weight: 700;
+      color: var(--emerald);
+      line-height: 1.05;
+      margin: 0 0 8px;
+    }
+    .receipt-note {
+      font-size: 12.5px;
+      color: var(--muted);
+      margin: 0 0 20px;
+    }
+    .receipt-list {
+      list-style: none;
+      margin: 0 0 22px;
+      padding: 16px 0;
+      border-top: 1px solid var(--brass-line);
+      border-bottom: 1px solid var(--brass-line);
+      display: grid;
+      gap: 10px;
+      font-size: 14px;
+    }
+    .receipt-list li {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+    }
+    .receipt-list span:last-child {
+      font-family: var(--font-serif);
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--emerald);
+      white-space: nowrap;
+    }
+    .receipt-actions {
+      display: grid;
+      gap: 10px;
+    }
+    .receipt-actions .btn { width: 100%; }
+    .btn-wa {
+      background: #1F7A4D;
+      color: #FFFFFF;
+      border-color: #1F7A4D;
+    }
+    .btn-wa:hover { background: #18643E; }
+    .btn-tg {
+      background: #1D689E;
+      color: #FFFFFF;
+      border-color: #1D689E;
+    }
+    .btn-tg:hover { background: #165582; }
+    .btn-copy {
+      background: transparent;
+      color: var(--emerald);
+      border-color: var(--brass);
+    }
+    .btn-copy:hover {
+      background: var(--emerald);
+      color: var(--parchment);
+      border-color: var(--emerald);
+    }
+
+    /* Footer */
+    .site-footer {
+      background: var(--emerald-deep);
+      color: var(--cream-muted);
+      padding: 58px 0 34px;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 32px;
+      padding-bottom: 32px;
+      border-bottom: 1px solid var(--brass-line);
+    }
+    .footer-title {
+      font-family: var(--font-serif);
+      font-size: 26px;
+      font-weight: 600;
+      color: var(--parchment);
+      margin: 0 0 8px;
+      letter-spacing: 0.04em;
+    }
+    .footer-heading {
+      font-size: 11.5px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--brass-light);
+      margin: 0 0 12px;
+      font-weight: 600;
+    }
+    .footer-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 8px;
+      font-size: 14px;
+    }
+    .footer-list a { text-decoration: none; color: var(--parchment); }
+    .footer-list a:hover { color: var(--brass-light); }
+    .footer-bottom {
+      padding-top: 22px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 12.5px;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 88px;
+      transform: translateX(-50%) translateY(16px);
+      background: var(--emerald-deep);
+      color: var(--parchment);
+      border: 1px solid var(--brass-light);
+      padding: 12px 22px;
+      font-size: 13.5px;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease, transform 0.22s ease;
+      z-index: 90;
+      white-space: nowrap;
+      max-width: calc(100vw - 32px);
+    }
+    .toast.is-show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    /* Mobile Bar */
+    .mobile-bar {
+      display: none;
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 70;
+      background: var(--emerald-deep);
+      border-top: 1px solid var(--brass);
+      padding: 10px 12px calc(10px + env(safe-area-inset-bottom, 0px));
+      gap: 8px;
+    }
+    .mobile-bar a {
+      flex: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 11px 8px;
+      font-size: 12.5px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .mb-call { background: rgba(246, 242, 234, 0.1); color: var(--parchment); border: 1px solid var(--brass-line); }
+    .mb-wa { background: #1F7A4D; color: #FFFFFF; }
+    .mb-calc { background: var(--brass); color: var(--emerald-deep); }
+
+    /* Responsive */
+    @media (max-width: 1024px) {
+      .header-inner { grid-template-columns: auto auto; justify-content: space-between; }
+      .nav-left, .header-phone { display: none; }
+      .brand { align-items: flex-start; text-align: left; }
+      .menu-grid, .config-grid { grid-template-columns: 1fr; }
+      .receipt-outer { position: static; }
+      .hero-ledger { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .ledger-item:nth-child(2) { border-right: 0; }
+      .ledger-item:nth-child(1), .ledger-item:nth-child(2) { border-bottom: 1px solid rgba(166, 132, 70, 0.25); }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 767px) {
+      body { padding-bottom: 74px; }
+      .container { padding: 0 16px; }
+      .demo-strip__inner { padding: 8px 14px; font-size: 12px; gap: 8px; }
+      .brand-sep, .brand-city { display: none; }
+      .brand-meta { display: none; }
+      .brand-name { font-size: 18px; letter-spacing: 0.03em; }
+      .header-inner { min-height: 66px; }
+      .cta-label-full { display: none; }
+      .cta-label-short { display: inline; }
+      .hero { padding: 40px 0 48px; }
+      .hero-head { margin-bottom: 30px; }
+      .double-frame { padding: 6px; }
+      .hero-ledger { grid-template-columns: 1fr 1fr; }
+      .ledger-item strong { font-size: 19px; }
+      .section { padding: 58px 0; }
+      .apothecary-inner { padding: 24px 18px; }
+      .menu-name, .menu-price { font-size: 20px; }
+      .config-box, .receipt-inner { padding: 22px 18px; }
+      .footer-grid { grid-template-columns: 1fr; gap: 24px; }
+      .mobile-bar { display: flex; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="demo-strip" id="demoStrip">
+    <div class="demo-strip__inner">
+      <span>Концепт сайта для «Бородовой знакъ» · При запуске подставим ваши реальные фото и прайс</span>
+      <button type="button" class="demo-strip__dismiss" id="dismissDemo">Убрать плашку</button>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <nav class="nav-left" aria-label="Навигация">
+        <a href="#menu">Прейскурант</a>
+        <a href="#configurator">Конструктор</a>
+        <a href="#contacts">Адрес</a>
+      </nav>
+
+      <a class="brand" href="#top" aria-label="Бородовой знакъ — Подольск">
+        <span class="brand-row">
+          <span class="brand-crest" aria-hidden="true">БЗ</span>
+          <span class="brand-name">Бородовой знакъ</span>
+        </span>
+        <span class="brand-meta">
+          <span class="brand-sep" aria-hidden="true">—</span>
+          <span class="brand-city">Подольск</span>
+          <span class="brand-sep" aria-hidden="true">—</span>
+        </span>
+      </a>
+
+      <div class="header-right">
+        <a class="header-phone tabular" href="tel:+79250339993">+7 (925) 033-99-93</a>
+        <a class="btn btn-brass btn-sm" href="#configurator">
+          <span class="cta-label-full">Записаться</span>
+          <span class="cta-label-short">Запись</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero" aria-label="Главный экран">
+      <div class="container">
+        <div class="hero-head">
+          <div class="hero-ornament">Мужская парикмахерская · Подольск</div>
+          <h1>Ремесло стрижки и <em>чистая форма</em> бороды</h1>
+          <p class="hero-sub">Классическая работа ножницами, оформление бороды, камуфляж седины и биозавивка на ул. Карла Маркса, 25/130 (пр-т Ленина, 130/25).</p>
+          <div class="hero-ctas">
+            <a class="btn btn-brass" href="#configurator">Рассчитать визит</a>
+            <a class="btn btn-outline-brass" href="#menu">Смотреть прейскурант</a>
+          </div>
+        </div>
+
+        <figure class="hero-figure">
+          <div class="double-frame">
+            <div class="double-frame__inner">
+              <img src="./assets/hero.jpg" alt="Кабинет барбершопа в изумрудном и латунном стилях с кожаным креслом" />
+            </div>
+          </div>
+          <figcaption class="media-caption">Иллюстративное фото концепта — при запуске подставим настоящие фотографии интерьера «Бородовой знакъ».</figcaption>
+        </figure>
+
+        <div class="hero-ledger" aria-label="Ключевые показатели">
+          <div class="ledger-item">
+            <strong class="tabular">★ 5.0</strong>
+            <span>110+ оценок · Яндекс Карты</span>
+          </div>
+          <div class="ledger-item">
+            <strong class="tabular">09:00–21:00</strong>
+            <span>Ежедневно, без выходных</span>
+          </div>
+          <div class="ledger-item">
+            <strong class="price">от&nbsp;2&nbsp;000&nbsp;₽</strong>
+            <span>Мужская стрижка</span>
+          </div>
+          <div class="ledger-item">
+            <strong class="price">от&nbsp;10&nbsp;000&nbsp;₽</strong>
+            <span>Биозавивка</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Editorial Apothecary Price Menu -->
+    <section class="section section-parchment" id="menu">
+      <div class="container">
+        <div class="editorial-head">
+          <div class="eyebrow">Прейскурант</div>
+          <h2 class="section-title">Аптекарская <em>точность</em> в каждой детали</h2>
+          <p class="section-desc">Нажмите на любую позицию прейскуранта, чтобы перенести её в калькулятор ниже.</p>
+        </div>
+
+        <div class="menu-grid">
+          <div class="apothecary-card">
+            <div class="apothecary-inner">
+              <ul class="menu-list">
+                <li>
+                  <button type="button" class="menu-item-btn" data-select-base="haircut">
+                    <span class="menu-row">
+                      <span class="menu-name">Мужская стрижка</span>
+                      <span class="menu-leader" aria-hidden="true"></span>
+                      <span class="menu-price price">от&nbsp;2&nbsp;000&nbsp;₽</span>
+                    </span>
+                    <span class="menu-note">Классические и современные формы с мытьём и укладкой</span>
+                  </button>
+                </li>
+                <li>
+                  <button type="button" class="menu-item-btn" data-select-base="scissors">
+                    <span class="menu-row">
+                      <span class="menu-name">Стрижка ножницами</span>
+                      <span class="menu-leader" aria-hidden="true"></span>
+                      <span class="menu-price price">~2&nbsp;300&nbsp;₽</span>
+                    </span>
+                    <span class="menu-note">Тонкая ручная работа под естественный рост волос</span>
+                  </button>
+                </li>
+                <li>
+                  <button type="button" class="menu-item-btn" data-select-base="beard">
+                    <span class="menu-row">
+                      <span class="menu-name">Оформление бороды</span>
+                      <span class="menu-leader" aria-hidden="true"></span>
+                      <span class="menu-price price">~1&nbsp;800&nbsp;₽</span>
+                    </span>
+                    <span class="menu-note">Архитектура контура, аккуратная длина и уход</span>
+                  </button>
+                </li>
+                <li>
+                  <button type="button" class="menu-item-btn" data-select-base="kids">
+                    <span class="menu-row">
+                      <span class="menu-name">Детская стрижка</span>
+                      <span class="menu-leader" aria-hidden="true"></span>
+                      <span class="menu-price price">~1&nbsp;800&nbsp;₽</span>
+                    </span>
+                    <span class="menu-note">Аккуратный образ для юных джентльменов</span>
+                  </button>
+                </li>
+                <li>
+                  <button type="button" class="menu-item-btn" data-select-addon="camo">
+                    <span class="menu-row">
+                      <span class="menu-name">Камуфляж седины</span>
+                      <span class="menu-leader" aria-hidden="true"></span>
+                      <span class="menu-price price">от&nbsp;1&nbsp;500&nbsp;₽</span>
+                    </span>
+                    <span class="menu-note">Деликатная тонировка без резких границ отрастания</span>
+                  </button>
+                </li>
+                <li>
+                  <button type="button" class="menu-item-btn" data-select-addon="biowave">
+                    <span class="menu-row">
+                      <span class="menu-name">Биозавивка</span>
+                      <span class="menu-leader" aria-hidden="true"></span>
+                      <span class="menu-price price">от&nbsp;10&nbsp;000&nbsp;₽</span>
+                    </span>
+                    <span class="menu-note">Стойкая текстура и объём, индивидуальный подбор состава</span>
+                  </button>
+                </li>
+              </ul>
+              <p class="menu-footer-note">Указанные суммы носят ориентировочный характер. Точная стоимость сложных работ (в том числе биозавивки) подтверждается мастером после консультации.</p>
+            </div>
+          </div>
+
+          <figure class="side-plate">
+            <div class="plate-frame">
+              <img src="./assets/detail.jpg" alt="Мастер доводит контур бороды и висков" />
+            </div>
+            <figcaption class="media-caption">Иллюстративное фото работы мастера — при запуске заменим на кадр из «Бородовой знакъ».</figcaption>
+            <div class="plate-fact">
+              <strong>Подольск, 1 этаж</strong>
+              ул. Карла Маркса, 25/130 (пр-т Ленина, 130/25). Открываемся раньше многих — с <span class="tabular">09:00</span> до <span class="tabular">21:00</span> ежедневно.
+            </div>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- High-Ticket Interactive Grooming Configurator -->
+    <section class="section section-emerald" id="configurator">
+      <div class="container">
+        <div class="editorial-head">
+          <div class="eyebrow">Конструктор образа</div>
+          <h2 class="section-title">Индивидуальный <em>расчёт визита</em></h2>
+          <p class="section-desc">Скомбинируйте стрижку ножницами, бороду, камуфляж или биозавивку и сразу отправьте состав в WhatsApp.</p>
+        </div>
+
+        <div class="config-grid">
+          <div class="config-box">
+            <h3 class="config-subtitle">I. Основная услуга</h3>
+            <div class="option-stack" id="baseStack">
+              <button type="button" class="opt-btn is-active" data-id="haircut" data-label="Мужская стрижка" data-price="2000" data-prefix="от ">
+                <span class="opt-left">
+                  <span class="opt-mark opt-mark--radio" aria-hidden="true"></span>
+                  <span>
+                    <span class="opt-name">Мужская стрижка</span>
+                    <span class="opt-desc">Классический формат визита</span>
+                  </span>
+                </span>
+                <span class="opt-price price">от&nbsp;2&nbsp;000&nbsp;₽</span>
+              </button>
+
+              <button type="button" class="opt-btn" data-id="scissors" data-label="Стрижка ножницами" data-price="2300" data-prefix="~">
+                <span class="opt-left">
+                  <span class="opt-mark opt-mark--radio" aria-hidden="true"></span>
+                  <span>
+                    <span class="opt-name">Стрижка ножницами</span>
+                    <span class="opt-desc">Полностью ручная техника</span>
+                  </span>
+                </span>
+                <span class="opt-price price">~2&nbsp;300&nbsp;₽</span>
+              </button>
+
+              <button type="button" class="opt-btn" data-id="beard" data-label="Только борода" data-price="1800" data-prefix="~">
+                <span class="opt-left">
+                  <span class="opt-mark opt-mark--radio" aria-hidden="true"></span>
+                  <span>
+                    <span class="opt-name">Только борода</span>
+                    <span class="opt-desc">Оформление формы и контура</span>
+                  </span>
+                </span>
+                <span class="opt-price price">~1&nbsp;800&nbsp;₽</span>
+              </button>
+
+              <button type="button" class="opt-btn" data-id="kids" data-label="Детская стрижка" data-price="1800" data-prefix="~">
+                <span class="opt-left">
+                  <span class="opt-mark opt-mark--radio" aria-hidden="true"></span>
+                  <span>
+                    <span class="opt-name">Детская стрижка</span>
+                    <span class="opt-desc">Спокойная стрижка для ребёнка</span>
+                  </span>
+                </span>
+                <span class="opt-price price">~1&nbsp;800&nbsp;₽</span>
+              </button>
+            </div>
+
+            <h3 class="config-subtitle">II. Уход и специальные процедуры</h3>
+            <div class="option-stack" id="addonStack">
+              <button type="button" class="opt-btn" data-id="beard-add" data-label="Оформление бороды" data-price="1800" data-prefix="~">
+                <span class="opt-left">
+                  <span class="opt-mark" aria-hidden="true"></span>
+                  <span>
+                    <span class="opt-name">Оформление бороды</span>
+                    <span class="opt-desc">Добавить к основной стрижке</span>
+                  </span>
+                </span>
+                <span class="opt-price price">~1&nbsp;800&nbsp;₽</span>
+              </button>
+
+              <button type="button" class="opt-btn" data-id="camo" data-label="Камуфляж седины" data-price="1500" data-prefix="от ">
+                <span class="opt-left">
+                  <span class="opt-mark" aria-hidden="true"></span>
+                  <span>
+                    <span class="opt-name">Камуфляж седины</span>
+                    <span class="opt-desc">Естественная тонировка</span>
+                  </span>
+                </span>
+                <span class="opt-price price">от&nbsp;1&nbsp;500&nbsp;₽</span>
+              </button>
+
+              <button type="button" class="opt-btn" data-id="biowave" data-label="Биозавивка" data-price="10000" data-prefix="от ">
+                <span class="opt-left">
+                  <span class="opt-mark" aria-hidden="true"></span>
+                  <span>
+                    <span class="opt-name">Биозавивка</span>
+                    <span class="opt-desc">Долгосрочная текстура и объём волос</span>
+                  </span>
+                </span>
+                <span class="opt-price price">от&nbsp;10&nbsp;000&nbsp;₽</span>
+              </button>
+            </div>
+          </div>
+
+          <aside class="receipt-outer" aria-live="polite">
+            <div class="receipt-inner">
+              <div class="receipt-label">Ориентировочный расчёт</div>
+              <p class="receipt-total price" id="receiptTotal">от&nbsp;2&nbsp;000&nbsp;₽</p>
+              <p class="receipt-note">Расчёт носит ориентировочный характер. Точная сумма подтверждается мастером после осмотра волос.</p>
+              <ul class="receipt-list" id="receiptList"></ul>
+              <div class="receipt-actions">
+                <a class="btn btn-wa" id="waLink" href="https://wa.me/79250339993" target="_blank" rel="noopener noreferrer">Отправить в WhatsApp</a>
+                <a class="btn btn-tg" id="tgLink" href="https://t.me/+79250339993" target="_blank" rel="noopener noreferrer">Написать в Telegram</a>
+                <button type="button" class="btn btn-copy" id="copyBtn">Скопировать расчёт</button>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="contacts">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h3 class="footer-title">Бородовой знакъ</h3>
+          <p style="margin: 0; font-size: 14px; max-width: 340px;">Мужская парикмахерская в Подольске. Стрижки, ножницы, оформление бороды, камуфляж седины и биозавивка.</p>
+        </div>
+        <div>
+          <h4 class="footer-heading">Адрес и часы работы</h4>
+          <ul class="footer-list">
+            <li>Подольск, ул. Карла Маркса, 25/130</li>
+            <li>(пр-т Ленина, 130/25, 1 этаж)</li>
+            <li class="tabular">Ежедневно 09:00–21:00</li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="footer-heading">Контакты и соцсети</h4>
+          <ul class="footer-list">
+            <li><a class="tabular" href="tel:+79250339993">+7 (925) 033-99-93</a></li>
+            <li class="tabular">★ 5.0 (110+ оценок) · Яндекс Карты</li>
+            <li>ВКонтакте: «Бородовой Знакъ — Подольск»</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© Барбершоп «Бородовой знакъ», Подольск</span>
+        <span>Демо-концепт · Реальные фото и прайс подставляются при запуске</span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="mobile-bar" role="region" aria-label="Быстрые действия">
+    <a class="mb-call" href="tel:+79250339993">Звонок</a>
+    <a class="mb-wa" id="mbWaLink" href="https://wa.me/79250339993" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+    <a class="mb-calc" href="#configurator">Расчёт</a>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite">Скопировано</div>
+
+  <script>
+    (function () {
+      const PHONE_DIGITS = "79250339993";
+      const demoStrip = document.getElementById("demoStrip");
+      document.getElementById("dismissDemo").addEventListener("click", () => {
+        demoStrip.classList.add("is-hidden");
+      });
+
+      const baseBtns = Array.from(document.querySelectorAll("#baseStack .opt-btn"));
+      const addonBtns = Array.from(document.querySelectorAll("#addonStack .opt-btn"));
+      const beardAddon = addonBtns.find((b) => b.dataset.id === "beard-add");
+      const receiptTotal = document.getElementById("receiptTotal");
+      const receiptList = document.getElementById("receiptList");
+      const waLink = document.getElementById("waLink");
+      const mbWaLink = document.getElementById("mbWaLink");
+      const tgLink = document.getElementById("tgLink");
+      const copyBtn = document.getElementById("copyBtn");
+      const toast = document.getElementById("toast");
+
+      let selectedBase = baseBtns[0];
+      let toastTimer = null;
+
+      function formatRub(num) {
+        return num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, "\u00A0") + "\u00A0₽";
+      }
+
+      function showToast(text) {
+        toast.textContent = text;
+        toast.classList.add("is-show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toast.classList.remove("is-show"), 2400);
+      }
+
+      function syncBeardConstraint() {
+        const isOnlyBeard = selectedBase.dataset.id === "beard";
+        if (isOnlyBeard) {
+          beardAddon.classList.remove("is-active");
+          beardAddon.classList.add("is-disabled");
+          beardAddon.querySelector(".opt-mark").textContent = "";
+        } else {
+          beardAddon.classList.remove("is-disabled");
+        }
+      }
+
+      function getCalculation() {
+        const basePrice = Number(selectedBase.dataset.price);
+        const basePrefix = selectedBase.dataset.prefix || "";
+        let total = basePrice;
+        let hasRange = basePrefix.includes("от") || basePrefix.includes("~");
+
+        const items = [{
+          name: selectedBase.dataset.label,
+          val: basePrefix + formatRub(basePrice)
+        }];
+
+        addonBtns.forEach((b) => {
+          if (!b.classList.contains("is-active")) return;
+          const p = Number(b.dataset.price);
+          const pref = b.dataset.prefix || "";
+          total += p;
+          if (pref.includes("от") || pref.includes("~")) hasRange = true;
+          items.push({ name: b.dataset.label, val: pref + formatRub(p) });
+        });
+
+        const totalPrefix = items.length > 1 || hasRange ? "от\u00A0" : "";
+        const totalText = (selectedBase.dataset.prefix === "~" && items.length === 1 ? "~" : totalPrefix) + formatRub(total);
+
+        const lines = [
+          "Здравствуйте! Хочу записаться в «Бородовой знакъ» (Подольск, ул. Карла Маркса, 25/130).",
+          "Собрал в конструкторе:"
+        ];
+        items.forEach((i) => lines.push("• " + i.name + " — " + i.val));
+        lines.push("Ориентировочный расчёт: " + totalText + ". Подскажите, пожалуйста, свободное время.");
+        return { totalText, items, message: lines.join("\n") };
+      }
+
+      function render() {
+        syncBeardConstraint();
+        const data = getCalculation();
+        receiptTotal.textContent = data.totalText;
+        receiptList.innerHTML = "";
+        data.items.forEach((item) => {
+          const li = document.createElement("li");
+          const s1 = document.createElement("span");
+          s1.textContent = item.name;
+          const s2 = document.createElement("span");
+          s2.textContent = item.val;
+          s2.className = "price";
+          li.appendChild(s1);
+          li.appendChild(s2);
+          receiptList.appendChild(li);
+        });
+
+        const waUrl = "https://wa.me/" + PHONE_DIGITS + "?text=" + encodeURIComponent(data.message);
+        waLink.href = waUrl;
+        mbWaLink.href = waUrl;
+        tgLink.href = "https://t.me/+" + PHONE_DIGITS;
+      }
+
+      baseBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          baseBtns.forEach((b) => b.classList.remove("is-active"));
+          btn.classList.add("is-active");
+          selectedBase = btn;
+          render();
+        });
+      });
+
+      addonBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          if (btn.classList.contains("is-disabled")) return;
+          const active = btn.classList.toggle("is-active");
+          btn.querySelector(".opt-mark").textContent = active ? "✓" : "";
+          render();
+        });
+      });
+
+      document.querySelectorAll("[data-select-base]").forEach((el) => {
+        el.addEventListener("click", () => {
+          const target = baseBtns.find((b) => b.dataset.id === el.dataset.selectBase);
+          if (target) {
+            baseBtns.forEach((b) => b.classList.remove("is-active"));
+            target.classList.add("is-active");
+            selectedBase = target;
+            render();
+          }
+          document.getElementById("configurator").scrollIntoView({ behavior: "smooth" });
+        });
+      });
+
+      document.querySelectorAll("[data-select-addon]").forEach((el) => {
+        el.addEventListener("click", () => {
+          const target = addonBtns.find((b) => b.dataset.id === el.dataset.selectAddon);
+          if (target && !target.classList.contains("is-active")) {
+            target.classList.add("is-active");
+            target.querySelector(".opt-mark").textContent = "✓";
+            render();
+          }
+          document.getElementById("configurator").scrollIntoView({ behavior: "smooth" });
+        });
+      });
+
+      copyBtn.addEventListener("click", async () => {
+        const text = getCalculation().message;
+        try {
+          await navigator.clipboard.writeText(text);
+          showToast("Расчёт скопирован");
+        } catch {
+          const ta = document.createElement("textarea");
+          ta.value = text;
+          ta.style.position = "fixed";
+          ta.style.opacity = "0";
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand("copy");
+          document.body.removeChild(ta);
+          showToast("Расчёт скопирован");
+        }
+      });
+
+      render();
+    })();
+  </script>
+</body>
+</html>
