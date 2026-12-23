@@ -5,198 +5,273 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Пудовкин мебель — Мебель из массива дерева на заказ в Подольске</title>
   <meta name="description" content="Столярная мастерская Ивана Пудовкина в Подольске (ул. Рощинская, территория ПХМЗ): дуб, ясень, карагач, орех, сосна, шпонированные и жалюзийные фасады." />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23141619'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23ffffff' font-family='Arial,sans-serif' font-weight='600' font-size='24'%3EПМ%3C/text%3E%3C/svg%3E" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232D4739'/%3E%3Crect x='5' y='5' width='54' height='54' rx='10' fill='none' stroke='%23EBE3D5' stroke-opacity='0.5' stroke-width='1.5'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' fill='%23F7F3EC' font-family='Georgia,serif' font-weight='600' font-size='24'%3E%D0%9F%D0%9C%3C/text%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #fafafa; --ivory: #f3f1ec; --surface: #ffffff; --ink: #141619; --ink-secondary: #5e646e; --ink-muted: #8c919b;
-      --line: rgba(20, 22, 25, 0.08); --line-strong: rgba(20, 22, 25, 0.14);
-      --accent: #9a7b4f; --accent-soft: rgba(154, 123, 79, 0.11); --accent-line: rgba(154, 123, 79, 0.28);
-      --wa: #146c43; --wa-hover: #0f5635;
-      --shadow-card: 0 1px 2px rgba(16, 18, 22, 0.03), 0 18px 44px -16px rgba(16, 18, 22, 0.08);
-      --shadow-hero: 0 2px 6px rgba(16, 18, 22, 0.04), 0 32px 72px -24px rgba(16, 20, 28, 0.18);
-      --shadow-btn: 0 10px 24px -10px rgba(20, 22, 25, 0.42);
-      --shadow-soft: 0 1px 3px rgba(16, 18, 22, 0.03), 0 10px 28px -12px rgba(16, 18, 22, 0.06);
-      --font: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
-      --container: 1200px;
+      --parchment: #F7F3EC;
+      --clay: #EBE3D5;
+      --cream: #FDFBF7;
+      --walnut: #231B15;
+      --walnut-soft: #534438;
+      --walnut-muted: #827162;
+      --forest: #2D4739;
+      --forest-dark: #21352A;
+      --forest-soft: rgba(45, 71, 57, 0.1);
+      --forest-line: rgba(45, 71, 57, 0.28);
+      --line: rgba(35, 27, 21, 0.13);
+      --line-strong: rgba(35, 27, 21, 0.25);
+      --wa: #21593D;
+      --wa-hover: #18442E;
+      --shadow-atelier: 0 26px 64px -32px rgba(35, 27, 21, 0.28);
+      --shadow-soft: 0 12px 30px -20px rgba(35, 27, 21, 0.16);
+      --serif: 'Playfair Display', Georgia, 'Times New Roman', serif;
+      --sans: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+      --container: 1220px;
     }
+
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; background: var(--bg); color: var(--ink); font-family: var(--font); -webkit-font-smoothing: antialiased; overflow-x: clip; }
-    body { background: var(--bg); color: var(--ink); line-height: 1.55; overflow-x: clip; font-feature-settings: "cv02", "cv03", "cv04", "cv11"; }
+    html { scroll-behavior: smooth; background: var(--parchment); color: var(--walnut); font-family: var(--sans); -webkit-font-smoothing: antialiased; overflow-x: clip; }
+    body { background: var(--parchment); color: var(--walnut); line-height: 1.58; overflow-x: clip; }
     a { color: inherit; text-decoration: none; }
     button { font: inherit; color: inherit; cursor: pointer; border: none; background: none; }
     img { max-width: 100%; display: block; }
     .tabular { font-variant-numeric: tabular-nums; }
     .container { width: 100%; max-width: var(--container); margin: 0 auto; padding: 0 28px; }
 
-    .demo-strip { background: #efece5; border-bottom: 1px solid var(--line); font-size: 12.5px; color: var(--ink-secondary); }
+    /* Demo strip */
+    .demo-strip { background: var(--forest); color: rgba(247, 243, 236, 0.9); font-size: 12px; border-bottom: 1px solid rgba(247, 243, 236, 0.14); }
     .demo-strip-inner { display: flex; align-items: center; justify-content: center; gap: 14px; min-height: 36px; padding-top: 6px; padding-bottom: 6px; position: relative; text-align: center; }
-    .demo-dismiss { position: absolute; right: 28px; top: 50%; transform: translateY(-50%); font-size: 12px; font-weight: 500; color: var(--ink-secondary); padding: 4px 10px; border-radius: 999px; transition: 0.16s ease; }
-    .demo-dismiss:hover { background: rgba(20, 22, 25, 0.06); color: var(--ink); }
+    .demo-strip strong { color: #FFFFFF; font-weight: 600; }
+    .demo-dismiss { position: absolute; right: 28px; top: 50%; transform: translateY(-50%); font-size: 11.5px; font-weight: 500; color: rgba(247, 243, 236, 0.85); padding: 3px 10px; border: 1px solid rgba(247, 243, 236, 0.28); border-radius: 3px; transition: 0.16s ease; }
+    .demo-dismiss:hover { background: rgba(247, 243, 236, 0.15); color: #fff; }
 
-    .header { position: sticky; top: 0; z-index: 50; background: rgba(250, 250, 250, 0.82); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border-bottom: 1px solid var(--line); }
+    /* Header */
+    .header { position: sticky; top: 0; z-index: 50; background: rgba(247, 243, 236, 0.92); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border-bottom: 1px solid var(--line); }
     .header-inner { display: flex; align-items: center; justify-content: space-between; height: 76px; gap: 20px; }
-    .brand { display: flex; align-items: center; gap: 10px; flex-shrink: 0; min-width: 0; }
-    .brand-name { font-size: 16px; font-weight: 600; letter-spacing: -0.02em; white-space: nowrap; }
-    .brand-sep { width: 3px; height: 3px; border-radius: 999px; background: var(--accent); flex-shrink: 0; }
-    .brand-city { font-size: 13.5px; color: var(--ink-muted); white-space: nowrap; }
-    .nav { display: flex; align-items: center; gap: 30px; }
-    .nav a { font-size: 14px; font-weight: 500; color: var(--ink-secondary); transition: color 0.18s ease; }
-    .nav a:hover { color: var(--ink); }
+    .brand { display: flex; align-items: center; gap: 12px; flex-shrink: 0; min-width: 0; }
+    .brand-crest { width: 36px; height: 36px; border: 1.5px solid var(--walnut); display: grid; place-items: center; font-family: var(--serif); font-weight: 700; font-size: 13.5px; color: var(--forest); flex-shrink: 0; background: var(--cream); }
+    .brand-copy { display: flex; flex-direction: column; line-height: 1.1; min-width: 0; }
+    .brand-name { font-family: var(--serif); font-size: 19px; font-weight: 700; color: var(--walnut); white-space: nowrap; }
+    .brand-sub { font-size: 11px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: var(--walnut-muted); white-space: nowrap; margin-top: 2px; }
+    .nav { display: flex; align-items: center; gap: 28px; }
+    .nav a { font-size: 13.5px; font-weight: 500; color: var(--walnut-soft); transition: color 0.16s ease; }
+    .nav a:hover { color: var(--forest); }
     .header-right { display: flex; align-items: center; gap: 18px; flex-shrink: 0; }
-    .header-phone { font-size: 14px; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .header-phone { font-size: 13.5px; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
 
-    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 14px 28px; border-radius: 999px; font-size: 14.5px; font-weight: 600; letter-spacing: -0.01em; transition: 0.18s ease; white-space: nowrap; }
-    .btn-dark { background: var(--ink); color: #fff; box-shadow: var(--shadow-btn); }
-    .btn-dark:hover { background: #272a2f; transform: translateY(-1px); }
-    .btn-light { background: var(--surface); color: var(--ink); border: 1px solid var(--line-strong); box-shadow: var(--shadow-soft); }
-    .btn-light:hover { border-color: rgba(20, 22, 25, 0.26); transform: translateY(-1px); }
-    .btn-wa { background: var(--wa); color: #fff; box-shadow: 0 10px 24px -10px rgba(20, 108, 67, 0.45); }
-    .btn-wa:hover { background: var(--wa-hover); transform: translateY(-1px); }
-    .btn-sm { padding: 10px 20px; font-size: 13.5px; }
+    /* Buttons */
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 13px 24px; border-radius: 3px; font-size: 13.5px; font-weight: 600; letter-spacing: 0.02em; transition: 0.18s ease; white-space: nowrap; }
+    .btn-forest { background: var(--forest); color: var(--parchment); border: 1px solid var(--forest); }
+    .btn-forest:hover { background: var(--forest-dark); border-color: var(--forest-dark); }
+    .btn-walnut { background: var(--walnut); color: var(--parchment); border: 1px solid var(--walnut); }
+    .btn-walnut:hover { background: #3A2E25; }
+    .btn-outline { background: transparent; color: var(--walnut); border: 1px solid var(--line-strong); }
+    .btn-outline:hover { border-color: var(--walnut); background: var(--cream); }
+    .btn-wa { background: var(--wa); color: #fff; border: 1px solid var(--wa); }
+    .btn-wa:hover { background: var(--wa-hover); }
+    .btn-sm { padding: 9px 18px; font-size: 13px; }
 
-    .hero { padding: 48px 0 76px; background: radial-gradient(ellipse 80% 55% at 50% 0%, #f3efe6 0%, rgba(250, 250, 250, 0) 70%), var(--bg); }
-    .hero-copy { text-align: center; max-width: 940px; margin: 0 auto 36px; }
-    .rating-pill { display: inline-flex; align-items: center; gap: 8px; padding: 8px 18px; border-radius: 999px; background: var(--accent-soft); border: 1px solid var(--accent-line); color: #745b36; font-size: 13px; font-weight: 600; margin-bottom: 20px; }
-    .rating-pill .star { color: var(--accent); }
-    .hero h1 { font-size: clamp(31px, 4.2vw, 54px); font-weight: 500; line-height: 1.07; letter-spacing: -0.036em; margin-bottom: 16px; }
-    .hero-lead { font-size: clamp(15.5px, 1.4vw, 17.5px); line-height: 1.56; color: var(--ink-secondary); max-width: 660px; margin: 0 auto 26px; }
-    .hero-actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; }
-    .hero-media { border-radius: 24px; overflow: hidden; background: var(--ivory); box-shadow: var(--shadow-hero); border: 1px solid rgba(255, 255, 255, 0.7); margin-bottom: 28px; }
-    .hero-media img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
-    .hero-info-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
-    .info-card { background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 22px 24px; box-shadow: var(--shadow-soft); }
-    .info-label { font-size: 12px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--accent); margin-bottom: 6px; }
-    .info-value { font-size: 15.5px; font-weight: 600; }
-    .info-sub { font-size: 13px; color: var(--ink-muted); margin-top: 3px; }
+    /* Atelier Editorial Split Hero */
+    .hero { padding: 48px 0 80px; background: var(--parchment); border-bottom: 1px solid var(--line); }
+    .hero-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 36px; align-items: stretch; }
+    .atelier-frame { background: var(--cream); border: 1px solid var(--line-strong); padding: 10px; display: flex; }
+    .atelier-panel { border: 1px solid var(--line); padding: 40px 38px; display: flex; flex-direction: column; justify-content: space-between; width: 100%; background: var(--parchment); }
+    .atelier-eyebrow { font-size: 11.5px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--forest); margin-bottom: 18px; display: flex; align-items: center; gap: 10px; }
+    .atelier-eyebrow::before { content: ""; width: 24px; height: 1px; background: var(--forest); display: inline-block; }
+    .hero h1 { font-family: var(--serif); font-size: clamp(32px, 3.85vw, 52px); font-weight: 600; line-height: 1.08; letter-spacing: -0.015em; color: var(--walnut); margin-bottom: 18px; }
+    .hero h1 em { font-style: italic; color: var(--forest); font-weight: 500; }
+    .hero-lead { font-size: 15.5px; color: var(--walnut-soft); line-height: 1.62; margin-bottom: 24px; }
+    .species-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 28px; }
+    .species-pill { font-size: 12px; font-weight: 600; color: var(--walnut); padding: 6px 12px; border: 1px solid var(--line-strong); background: var(--cream); letter-spacing: 0.03em; display: inline-flex; align-items: center; gap: 7px; }
+    .species-dot { width: 10px; height: 10px; border-radius: 50%; border: 1px solid rgba(35,27,21,0.2); flex-shrink: 0; }
+    .dot-oak { background: #B38A58; }
+    .dot-ash { background: #D7C2A2; }
+    .dot-elm { background: #7D5434; }
+    .dot-walnut { background: #4E3524; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 24px; }
+    .atelier-meta { display: flex; justify-content: space-between; gap: 14px; padding-top: 18px; border-top: 1px solid var(--line); font-size: 12.5px; color: var(--walnut-muted); flex-wrap: wrap; }
+    .atelier-meta strong { color: var(--walnut); font-weight: 600; }
 
-    .section { padding: 88px 0; }
-    .section-pearl { background: var(--bg); }
-    .section-ivory { background: var(--ivory); }
-    .section-head { max-width: 680px; margin-bottom: 42px; }
-    .section-eyebrow { display: inline-block; font-size: 12.5px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent); margin-bottom: 12px; }
-    .section-title { font-size: clamp(28px, 3.4vw, 44px); font-weight: 500; line-height: 1.1; letter-spacing: -0.035em; margin-bottom: 14px; }
-    .section-desc { font-size: 16px; color: var(--ink-secondary); line-height: 1.6; }
+    .hero-visual { margin: 0; display: flex; flex-direction: column; justify-content: space-between; }
+    .hero-img-frame { background: var(--cream); border: 1px solid var(--line-strong); padding: 10px; box-shadow: var(--shadow-atelier); flex: 1; display: flex; }
+    .hero-img-frame img { width: 100%; height: 100%; min-height: 360px; object-fit: cover; }
+    .hero-visual-cap { margin-top: 12px; display: flex; justify-content: space-between; align-items: baseline; gap: 12px; font-size: 12.5px; color: var(--walnut-muted); }
+    .hero-visual-cap strong { font-family: var(--serif); font-size: 15px; font-weight: 600; color: var(--walnut); }
 
-    .price-card { background: var(--surface); border: 1px solid var(--line); border-radius: 24px; box-shadow: var(--shadow-card); overflow: hidden; }
-    .price-row { display: grid; grid-template-columns: minmax(0, 1.6fr) 170px 148px; gap: 24px; align-items: center; padding: 24px 32px; border-bottom: 1px solid var(--line); transition: 0.16s ease; }
-    .price-row:last-child { border-bottom: none; }
-    .price-row:hover { background: #faf9f6; }
-    .price-name { font-size: 17px; font-weight: 600; letter-spacing: -0.015em; margin-bottom: 4px; }
-    .price-scope { font-size: 14px; color: var(--ink-secondary); }
-    .price-val { font-size: 17px; font-weight: 600; font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
-    .price-toggle { justify-self: end; padding: 9px 18px; border-radius: 999px; font-size: 13px; font-weight: 600; border: 1px solid var(--line-strong); background: var(--surface); white-space: nowrap; transition: 0.16s ease; }
-    .price-toggle:hover { border-color: var(--ink); }
-    .price-toggle.active { background: var(--ink); border-color: var(--ink); color: #fff; }
-    .section-note { margin-top: 20px; font-size: 13.5px; color: var(--ink-muted); max-width: 720px; }
+    /* Sections */
+    .section { padding: 86px 0; }
+    .section-clay { background: var(--clay); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .section-parchment { background: var(--parchment); }
+    .section-head { max-width: 680px; margin-bottom: 40px; }
+    .section-eyebrow { display: inline-block; font-size: 11.5px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--forest); margin-bottom: 10px; }
+    .section-title { font-family: var(--serif); font-size: clamp(30px, 3.6vw, 46px); font-weight: 600; line-height: 1.08; color: var(--walnut); margin-bottom: 12px; }
+    .section-title em { font-style: italic; color: var(--forest); font-weight: 500; }
+    .section-desc { font-size: 15.5px; color: var(--walnut-soft); line-height: 1.6; }
 
-    .config-layout { display: grid; grid-template-columns: minmax(0, 1.32fr) minmax(0, 0.88fr); gap: 32px; align-items: start; }
+    /* Artisanal Item Cards */
+    .item-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+    .item-card { background: var(--cream); border: 1px solid var(--line-strong); padding: 28px 30px; display: flex; flex-direction: column; justify-content: space-between; gap: 22px; transition: 0.18s ease; }
+    .item-card:hover { border-color: var(--forest); box-shadow: var(--shadow-soft); }
+    .item-card.active { border-color: var(--forest); box-shadow: inset 0 0 0 1px var(--forest), var(--shadow-soft); }
+    .item-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; border-bottom: 1px solid var(--line); padding-bottom: 12px; margin-bottom: 14px; }
+    .item-roman { font-family: var(--serif); font-size: 22px; font-style: italic; color: var(--forest); font-weight: 600; }
+    .item-days { font-size: 12px; font-weight: 600; color: var(--walnut-muted); letter-spacing: 0.04em; }
+    .item-card h3 { font-family: var(--serif); font-size: 26px; font-weight: 600; line-height: 1.14; margin-bottom: 8px; color: var(--walnut); }
+    .item-card p { font-size: 14.5px; color: var(--walnut-soft); line-height: 1.58; }
+    .item-foot { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding-top: 16px; border-top: 1px solid var(--line); }
+    .item-price { font-size: 18px; font-weight: 700; color: var(--walnut); font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .item-toggle { padding: 8px 16px; font-size: 12.5px; font-weight: 600; border: 1px solid var(--line-strong); color: var(--walnut); background: var(--parchment); border-radius: 3px; transition: 0.16s ease; white-space: nowrap; }
+    .item-toggle:hover { border-color: var(--forest); }
+    .item-toggle.active { background: var(--forest); border-color: var(--forest); color: var(--parchment); }
+    .section-note { margin-top: 20px; font-size: 13px; color: var(--walnut-muted); max-width: 740px; }
+
+    /* Wood-Species Swatch Configurator */
+    .config-layout { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.9fr); gap: 32px; align-items: start; }
     .config-controls { display: flex; flex-direction: column; gap: 32px; }
-    .config-group-label { font-size: 13.5px; font-weight: 600; margin-bottom: 14px; display: flex; align-items: center; gap: 10px; }
-    .config-step { display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); font-size: 12px; font-weight: 700; }
-    .option-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
-    .option-grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .opt-card { position: relative; text-align: left; padding: 18px 20px; border-radius: 16px; background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow-soft); transition: 0.16s ease; min-width: 0; }
-    .opt-card:hover { border-color: var(--line-strong); transform: translateY(-1px); }
-    .opt-card.active { background: var(--ink); border-color: var(--ink); color: #fff; box-shadow: 0 12px 28px -14px rgba(20, 22, 25, 0.45); }
-    .opt-title { display: block; font-size: 14.5px; font-weight: 600; line-height: 1.3; padding-right: 22px; }
-    .opt-sub { display: block; font-size: 12.5px; color: var(--ink-muted); margin-top: 5px; font-variant-numeric: tabular-nums; }
-    .opt-card.active .opt-sub { color: rgba(255, 255, 255, 0.68); }
-    .opt-check { position: absolute; top: 16px; right: 16px; width: 18px; height: 18px; border-radius: 999px; border: 1px solid var(--line-strong); display: grid; place-items: center; font-size: 10px; color: transparent; transition: 0.16s ease; }
-    .opt-card.active .opt-check { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .config-group-head { display: flex; justify-content: space-between; align-items: baseline; padding-bottom: 10px; border-bottom: 1px solid var(--line-strong); margin-bottom: 14px; }
+    .config-group-title { font-family: var(--serif); font-size: 24px; font-weight: 600; color: var(--walnut); }
+    .config-group-step { font-size: 11.5px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--forest); }
 
-    .estimate-card { background: var(--surface); border: 1px solid var(--line); border-radius: 24px; padding: 34px; box-shadow: var(--shadow-card); position: sticky; top: 100px; overflow: hidden; }
-    .estimate-card::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, #b89868 0%, #9a7b4f 50%, #c9af84 100%); }
-    .estimate-label { font-size: 12.5px; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; color: var(--accent); margin-bottom: 12px; }
-    .estimate-price { font-size: clamp(23px, 2.4vw, 32px); font-weight: 600; letter-spacing: -0.035em; font-variant-numeric: tabular-nums; white-space: nowrap; line-height: 1.15; margin-bottom: 6px; }
-    .estimate-days { font-size: 14px; color: var(--ink-secondary); margin-bottom: 24px; }
-    .estimate-rows { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 18px 0; margin-bottom: 24px; display: flex; flex-direction: column; gap: 12px; }
-    .estimate-row { display: flex; justify-content: space-between; gap: 16px; font-size: 14px; }
-    .estimate-row span { color: var(--ink-muted); flex-shrink: 0; }
-    .estimate-row strong { font-weight: 600; text-align: right; }
-    .estimate-actions { display: flex; flex-direction: column; gap: 10px; }
+    .wood-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+    .wood-card { text-align: left; padding: 18px 16px; background: var(--cream); border: 1px solid var(--line-strong); display: flex; flex-direction: column; gap: 12px; transition: 0.18s ease; min-width: 0; }
+    .wood-card:hover { border-color: var(--forest); }
+    .wood-card.active { background: var(--walnut); border-color: var(--walnut); color: var(--parchment); }
+    .wood-swatch { width: 48px; height: 48px; border-radius: 50%; border: 2px solid rgba(35, 27, 21, 0.2); box-shadow: inset 0 2px 5px rgba(255,255,255,0.22), inset 0 -3px 6px rgba(35,27,21,0.3); }
+    .wood-card.active .wood-swatch { border-color: var(--parchment); box-shadow: 0 0 0 3px var(--forest); }
+    .wood-pine { background: repeating-linear-gradient(96deg, #D9C39E 0px, #CFB48A 4px, #E4D1B1 9px, #C6A77B 14px); }
+    .wood-oak { background: repeating-linear-gradient(104deg, #B58852 0px, #9E7340 5px, #C59B65 10px, #8E6536 15px); }
+    .wood-walnut { background: repeating-linear-gradient(112deg, #6E472D 0px, #52331E 5px, #82573A 11px, #462A18 16px); }
+    .wood-name { font-weight: 600; font-size: 14.5px; line-height: 1.25; }
+    .wood-sub { font-size: 12px; color: var(--walnut-muted); font-variant-numeric: tabular-nums; margin-top: 2px; }
+    .wood-card.active .wood-sub { color: rgba(247, 243, 236, 0.72); }
+
+    .opt-grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .opt-grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+    .opt-card { position: relative; text-align: left; padding: 15px 16px; background: var(--cream); border: 1px solid var(--line-strong); transition: 0.16s ease; min-width: 0; }
+    .opt-card:hover { border-color: var(--forest); }
+    .opt-card.active { background: var(--walnut); border-color: var(--walnut); color: var(--parchment); }
+    .opt-title { display: block; font-size: 14px; font-weight: 600; line-height: 1.3; padding-right: 20px; }
+    .opt-sub { display: block; font-size: 12px; color: var(--walnut-muted); margin-top: 4px; font-variant-numeric: tabular-nums; }
+    .opt-card.active .opt-sub { color: rgba(247, 243, 236, 0.72); }
+    .opt-check { position: absolute; top: 14px; right: 14px; width: 16px; height: 16px; border: 1px solid var(--line-strong); display: grid; place-items: center; font-size: 10px; color: transparent; }
+    .opt-card.active .opt-check { background: var(--forest); border-color: #84A995; color: #fff; }
+
+    /* Deep Forest Green Estimate Card */
+    .estimate-card { background: var(--forest); color: var(--parchment); border: 1px solid var(--forest-dark); padding: 34px 30px; position: sticky; top: 98px; box-shadow: var(--shadow-atelier); }
+    .estimate-eyebrow { font-size: 11px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: #C2D4C9; margin-bottom: 10px; }
+    .estimate-price { font-family: var(--serif); font-size: clamp(28px, 2.6vw, 37px); font-weight: 600; line-height: 1.1; font-variant-numeric: tabular-nums; white-space: nowrap; color: #FFFFFF; margin-bottom: 6px; }
+    .estimate-days { font-size: 13.5px; color: rgba(247, 243, 236, 0.78); margin-bottom: 20px; }
+    .estimate-wood-bar { display: flex; align-items: center; gap: 12px; padding: 12px; background: rgba(247, 243, 236, 0.08); border: 1px solid rgba(247, 243, 236, 0.16); margin-bottom: 20px; }
+    .estimate-wood-dot { width: 28px; height: 28px; border-radius: 50%; border: 1.5px solid rgba(247, 243, 236, 0.7); flex: 0 0 28px; }
+    .estimate-wood-txt { font-size: 12.5px; color: rgba(247, 243, 236, 0.78); line-height: 1.3; }
+    .estimate-wood-txt strong { display: block; color: #fff; font-size: 13.5px; font-weight: 600; }
+    .estimate-rows { border-top: 1px solid rgba(247, 243, 236, 0.2); border-bottom: 1px solid rgba(247, 243, 236, 0.2); padding: 16px 0; margin-bottom: 22px; display: flex; flex-direction: column; gap: 10px; }
+    .estimate-row { display: flex; justify-content: space-between; gap: 14px; font-size: 13.5px; }
+    .estimate-row span { color: rgba(247, 243, 236, 0.68); flex-shrink: 0; }
+    .estimate-row strong { color: #FFFFFF; font-weight: 600; text-align: right; }
+    .estimate-actions { display: flex; flex-direction: column; gap: 9px; }
     .estimate-actions .btn { width: 100%; }
-    .estimate-note { font-size: 12.5px; color: var(--ink-muted); line-height: 1.5; margin-top: 16px; text-align: center; }
+    .estimate-card .btn-parchment { background: var(--parchment); color: var(--walnut); border: 1px solid var(--parchment); }
+    .estimate-card .btn-parchment:hover { background: #FFFFFF; }
+    .estimate-card .btn-ghost-light { background: transparent; color: var(--parchment); border: 1px solid rgba(247, 243, 236, 0.32); }
+    .estimate-card .btn-ghost-light:hover { border-color: var(--parchment); }
+    .estimate-note { font-size: 12px; color: rgba(247, 243, 236, 0.68); line-height: 1.5; margin-top: 14px; text-align: center; }
 
-    .gallery-grid { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr); gap: 24px; margin-bottom: 44px; }
+    /* Personal Master's Note Block */
+    .master-frame { background: var(--cream); border: 1px solid var(--line-strong); padding: 12px; margin-bottom: 48px; }
+    .master-inner { border: 1px solid var(--line); padding: 44px 48px; background: var(--parchment); display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 40px; align-items: center; }
+    .master-badge-col { border-right: 1px solid var(--line-strong); padding-right: 32px; }
+    .master-monogram { width: 72px; height: 72px; background: var(--forest); color: var(--parchment); display: grid; place-items: center; font-family: var(--serif); font-size: 26px; font-weight: 600; margin-bottom: 14px; }
+    .master-label { font-size: 11px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--forest); margin-bottom: 4px; }
+    .master-name { font-family: var(--serif); font-size: 20px; font-weight: 600; line-height: 1.2; color: var(--walnut); }
+    .master-place { font-size: 12.5px; color: var(--walnut-muted); margin-top: 4px; }
+    .master-quote { font-family: var(--serif); font-size: clamp(21px, 2.2vw, 28px); font-style: italic; line-height: 1.38; color: var(--walnut); margin-bottom: 18px; }
+    .master-sig { font-size: 13.5px; color: var(--walnut-soft); }
+    .master-sig strong { color: var(--walnut); font-weight: 600; }
+
+    /* Gallery & Hallmarks */
+    .gallery-grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); gap: 24px; margin-bottom: 42px; }
     .gallery-item { margin: 0; }
-    .gallery-frame { border-radius: 24px; overflow: hidden; background: var(--ivory); box-shadow: var(--shadow-card); border: 1px solid var(--line); }
+    .gallery-frame { background: var(--cream); border: 1px solid var(--line-strong); padding: 10px; }
     .gallery-frame img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
-    .gallery-caption { margin-top: 14px; display: flex; justify-content: space-between; gap: 12px; padding: 0 4px; }
-    .gallery-caption strong { font-size: 14.5px; font-weight: 600; }
-    .gallery-caption span { font-size: 12.5px; color: var(--ink-muted); white-space: nowrap; }
+    .gallery-caption { margin-top: 12px; display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+    .gallery-caption strong { font-family: var(--serif); font-size: 20px; font-weight: 600; color: var(--walnut); }
+    .gallery-caption span { font-size: 11.5px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--forest); font-weight: 600; white-space: nowrap; }
 
-    .features-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
-    .feature-card { background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 28px; box-shadow: var(--shadow-soft); }
-    .feature-num { font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent); margin-bottom: 10px; display: block; }
-    .feature-card h3 { font-size: 18px; font-weight: 600; margin-bottom: 8px; }
-    .feature-card p { font-size: 14.5px; color: var(--ink-secondary); line-height: 1.58; }
+    .hallmarks-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
+    .hallmark { background: var(--cream); border: 1px solid var(--line); padding: 22px; }
+    .hallmark-num { font-size: 11.5px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--forest); display: block; margin-bottom: 8px; }
+    .hallmark h3 { font-family: var(--serif); font-size: 21px; font-weight: 600; line-height: 1.2; margin-bottom: 8px; }
+    .hallmark p { font-size: 13.5px; color: var(--walnut-soft); line-height: 1.56; }
 
-    .contacts-grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: 24px; align-items: stretch; }
-    .contact-panel { background: var(--surface); border: 1px solid var(--line); border-radius: 24px; padding: 12px 32px; box-shadow: var(--shadow-card); min-width: 0; }
-    .contact-row { display: grid; grid-template-columns: 128px minmax(0, 1fr); gap: 20px; padding: 22px 0; border-bottom: 1px solid var(--line); align-items: start; }
+    /* Contacts */
+    .contacts-grid { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr); gap: 26px; align-items: stretch; }
+    .contact-panel { background: var(--cream); border: 1px solid var(--line-strong); padding: 8px 30px; min-width: 0; }
+    .contact-row { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 16px; padding: 22px 0; border-bottom: 1px solid var(--line); align-items: start; }
     .contact-row:last-child { border-bottom: none; }
-    .contact-key { font-size: 12.5px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--ink-muted); padding-top: 3px; }
-    .contact-val { min-width: 0; font-size: 16px; font-weight: 600; line-height: 1.45; overflow-wrap: anywhere; }
-    .contact-sub { font-size: 13.5px; font-weight: 400; color: var(--ink-secondary); margin-top: 4px; }
-    .vk-link { display: inline-flex; align-items: center; gap: 10px; max-width: 100%; }
-    .vk-badge { display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: 8px; background: var(--ink); color: #fff; flex: 0 0 28px; }
-    .vk-text { min-width: 0; overflow-wrap: anywhere; border-bottom: 1px solid var(--line-strong); padding-bottom: 1px; transition: 0.16s ease; }
-    .vk-link:hover .vk-text { border-color: var(--ink); }
-    .location-panel { background: var(--ivory); border: 1px solid var(--line); border-radius: 24px; padding: 36px; display: flex; flex-direction: column; justify-content: space-between; gap: 28px; min-width: 0; }
-    .location-eyebrow { font-size: 12px; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; color: var(--accent); margin-bottom: 10px; }
-    .location-title { font-size: 24px; font-weight: 500; letter-spacing: -0.025em; line-height: 1.25; margin-bottom: 12px; }
-    .location-desc { font-size: 14.5px; color: var(--ink-secondary); line-height: 1.6; }
-    .location-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+    .contact-key { font-size: 11.5px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--forest); padding-top: 3px; }
+    .contact-val { min-width: 0; font-size: 16px; font-weight: 600; color: var(--walnut); overflow-wrap: anywhere; }
+    .contact-sub { font-size: 13.5px; font-weight: 400; color: var(--walnut-soft); margin-top: 4px; }
 
-    .footer { background: var(--bg); border-top: 1px solid var(--line); padding: 32px 0; font-size: 13px; color: var(--ink-muted); }
+    .location-panel { background: var(--walnut); color: var(--parchment); padding: 34px; display: flex; flex-direction: column; justify-content: space-between; gap: 24px; min-width: 0; }
+    .loc-eyebrow { font-size: 11.5px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #C2D4C9; margin-bottom: 10px; }
+    .loc-title { font-family: var(--serif); font-size: 30px; font-weight: 500; line-height: 1.15; margin-bottom: 10px; }
+    .loc-desc { font-size: 14.5px; color: rgba(247, 243, 236, 0.78); line-height: 1.6; }
+    .loc-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+    .location-panel .btn-parchment { background: var(--parchment); color: var(--walnut); }
+    .location-panel .btn-parchment:hover { background: #fff; }
+    .location-panel .btn-ghost-inv { background: transparent; color: var(--parchment); border: 1px solid rgba(247, 243, 236, 0.34); }
+    .location-panel .btn-ghost-inv:hover { border-color: var(--parchment); }
+
+    /* Footer */
+    .footer { background: var(--parchment); border-top: 1px solid var(--line); padding: 28px 0; font-size: 13px; color: var(--walnut-muted); }
     .footer-inner { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
-    .mobile-bar { display: none; position: fixed; left: 0; right: 0; bottom: 0; width: 100%; max-width: 100vw; box-sizing: border-box; z-index: 60; background: rgba(255, 255, 255, 0.92); backdrop-filter: blur(18px); border-top: 1px solid var(--line); padding: 10px 12px calc(10px + env(safe-area-inset-bottom)); grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.05fr); gap: 8px; }
-    .mobile-bar .btn { padding: 11px 6px; font-size: 13px; border-radius: 999px; min-width: 0; box-shadow: none; }
-    .toast { position: fixed; bottom: 28px; left: 50%; transform: translateX(-50%) translateY(16px); background: var(--ink); color: #fff; padding: 12px 22px; border-radius: 999px; font-size: 13.5px; font-weight: 500; box-shadow: 0 14px 34px rgba(16, 18, 22, 0.28); opacity: 0; visibility: hidden; pointer-events: none; transition: 0.2s ease; z-index: 90; }
+
+    /* Mobile bar & toast */
+    .mobile-bar { display: none; position: fixed; left: 0; right: 0; bottom: 0; width: 100%; max-width: 100vw; box-sizing: border-box; z-index: 60; background: rgba(247, 243, 236, 0.94); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); border-top: 1px solid var(--line-strong); padding: 9px 12px calc(9px + env(safe-area-inset-bottom)); grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.05fr); gap: 8px; }
+    .mobile-bar .btn { padding: 11px 6px; font-size: 12.5px; min-width: 0; }
+    .toast { position: fixed; bottom: 26px; left: 50%; transform: translateX(-50%) translateY(16px); background: var(--walnut); color: var(--parchment); padding: 11px 20px; border-radius: 3px; font-size: 13px; font-weight: 500; box-shadow: 0 12px 28px rgba(35, 27, 21, 0.32); opacity: 0; visibility: hidden; pointer-events: none; transition: 0.2s ease; z-index: 90; }
     .toast.show { opacity: 1; visibility: visible; transform: translateX(-50%) translateY(0); }
 
-    @media (max-width: 1024px) {
+    @media (max-width: 1080px) {
       .nav { display: none; }
-      .config-layout, .gallery-grid, .contacts-grid { grid-template-columns: 1fr; }
+      .hero-grid, .config-layout, .gallery-grid, .contacts-grid, .master-inner { grid-template-columns: 1fr; }
+      .master-badge-col { border-right: none; border-bottom: 1px solid var(--line); padding-right: 0; padding-bottom: 20px; }
       .estimate-card { position: static; }
-      .hero-info-grid { grid-template-columns: 1fr; }
+      .hallmarks-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
     @media (max-width: 767px) {
-      body { padding-bottom: 74px; }
+      body { padding-bottom: 72px; }
       .container { padding: 0 18px; }
-      .demo-strip-inner { justify-content: space-between; text-align: left; font-size: 11.5px; padding-right: 18px; }
+      .demo-strip-inner { justify-content: space-between; text-align: left; font-size: 11px; line-height: 1.35; gap: 10px; }
       .demo-dismiss { position: static; transform: none; flex-shrink: 0; }
-      .header-inner { height: 64px; gap: 12px; }
-      .header-phone, .brand-sep, .brand-city { display: none; }
-      .brand-name { font-size: 15px; }
-      .hero { padding: 36px 0 48px; }
-      .hero-copy { margin-bottom: 28px; }
+      .header-inner { height: 64px; gap: 10px; }
+      .brand-sub, .header-phone { display: none; }
+      .brand-name { font-size: 17px; }
+      .hero { padding: 26px 0 54px; }
+      .atelier-panel { padding: 26px 20px; }
       .hero-actions .btn { width: 100%; }
-      .hero-media { border-radius: 18px; }
+      .hero-img-frame img { min-height: 240px; aspect-ratio: 4 / 3; }
+      .hero-visual-cap { flex-direction: column; gap: 2px; }
       .section { padding: 56px 0; }
-      .price-card { border-radius: 20px; }
-      .price-row { grid-template-columns: minmax(0, 1fr) auto; gap: 10px 14px; padding: 20px; }
-      .price-name { font-size: 15.5px; }
-      .price-val { font-size: 15px; }
-      .price-toggle { grid-column: 1 / -1; justify-self: start; }
-      .option-grid, .option-grid-2, .features-grid { grid-template-columns: 1fr; }
-      .estimate-card { padding: 24px; border-radius: 20px; }
-      .estimate-price { font-size: clamp(21px, 5.8vw, 27px); }
-      .gallery-frame { border-radius: 18px; }
+      .item-grid, .wood-grid, .opt-grid-2, .opt-grid-3, .hallmarks-grid { grid-template-columns: 1fr; }
+      .wood-card { flex-direction: row; align-items: center; gap: 14px; }
+      .wood-swatch { flex: 0 0 44px; width: 44px; height: 44px; }
+      .estimate-card { padding: 24px 20px; }
+      .estimate-price { font-size: clamp(24px, 7vw, 32px); }
+      .master-inner { padding: 26px 20px; gap: 20px; }
       .gallery-caption { flex-direction: column; gap: 2px; }
-      .contact-panel, .location-panel { border-radius: 20px; }
-      .contact-panel { padding: 6px 22px; }
-      .contact-row { grid-template-columns: 1fr; gap: 6px; padding: 18px 0; }
-      .location-panel { padding: 26px 22px; }
-      .location-actions .btn { width: 100%; }
+      .contact-panel { padding: 4px 20px; }
+      .contact-row { grid-template-columns: 1fr; gap: 5px; padding: 18px 0; }
+      .location-panel { padding: 26px 20px; }
+      .loc-actions .btn { width: 100%; }
       .mobile-bar { display: grid; }
-      .toast { bottom: 84px; max-width: calc(100vw - 32px); text-align: center; }
+      .toast { bottom: 82px; max-width: calc(100vw - 32px); text-align: center; }
     }
-    @media (max-width: 420px) { .vk-text { font-size: 13px; } }
-</style>
+  </style>
 </head>
 <body>
   <div class="demo-strip" id="demoStrip">
@@ -205,126 +280,424 @@
       <button type="button" class="demo-dismiss" id="closeDemo">Скрыть</button>
     </div>
   </div>
+
   <header class="header">
     <div class="container header-inner">
-      <a href="#top" class="brand"><span class="brand-name">Пудовкин мебель</span><span class="brand-sep" aria-hidden="true"></span><span class="brand-city">Столярная мастерская</span></a>
-      <nav class="nav" aria-label="Навигация"><a href="#services">Прайс</a><a href="#calculator">Расчёт</a><a href="#advantages">Подход</a><a href="#contacts">Контакты</a></nav>
-      <div class="header-right"><a href="tel:+79262571335" class="header-phone">+7 (926) 257-13-35</a><a href="#calculator" class="btn btn-dark btn-sm">Расчёт</a></div>
+      <a href="#top" class="brand">
+        <span class="brand-crest" aria-hidden="true">ПМ</span>
+        <span class="brand-copy">
+          <span class="brand-name">Пудовкин мебель</span>
+          <span class="brand-sub">Столярная мастерская</span>
+        </span>
+      </a>
+      <nav class="nav" aria-label="Навигация">
+        <a href="#catalog">Изделия</a>
+        <a href="#calculator">Расчёт</a>
+        <a href="#master">Мастерская</a>
+        <a href="#contacts">Контакты</a>
+      </nav>
+      <div class="header-right">
+        <a href="tel:+79262571335" class="header-phone">+7 (926) 257-13-35</a>
+        <a href="#calculator" class="btn btn-forest btn-sm">Расчёт</a>
+      </div>
     </div>
   </header>
+
   <main id="top">
+    <!-- Atelier Editorial Split Hero -->
     <section class="hero">
-      <div class="container">
-        <div class="hero-copy">
-          <div class="rating-pill"><span class="star" aria-hidden="true">★</span><span>Массив дуба, ясеня и карагача · Ручная работа</span></div>
-          <h1>Мебель из&nbsp;натурального массива и&nbsp;шпона на&nbsp;заказ</h1>
-          <p class="hero-lead">Столярная мастерская Ивана Пудовкина в Подольске: авторские столы, шкафы с жалюзийными фасадами, стеллажи и шпонированная мебель под ваш интерьер.</p>
-          <div class="hero-actions">
-            <a href="#calculator" class="btn btn-dark">Рассчитать стоимость</a>
-            <a href="https://wa.me/79262571335?text=Здравствуйте,%20Иван!%20Хочу%20обсудить%20изделие%20из%20массива." target="_blank" rel="noopener" class="btn btn-light">Написать в WhatsApp</a>
+      <div class="container hero-grid">
+        <div class="atelier-frame">
+          <div class="atelier-panel">
+            <div>
+              <div class="atelier-eyebrow">Подольск · территория ПХМЗ · ручная работа</div>
+              <h1>Мебель из&nbsp;натурального <em>массива</em> и&nbsp;шпона на&nbsp;заказ</h1>
+              <p class="hero-lead">Столярная мастерская Ивана Пудовкина в Подольске: авторские столы, шкафы с жалюзийными фасадами, стеллажи и шпонированная мебель под ваш интерьер.</p>
+              <div class="species-pills" aria-label="Породы дерева">
+                <span class="species-pill"><span class="species-dot dot-oak" aria-hidden="true"></span>Дуб</span>
+                <span class="species-pill"><span class="species-dot dot-ash" aria-hidden="true"></span>Ясень</span>
+                <span class="species-pill"><span class="species-dot dot-elm" aria-hidden="true"></span>Карагач</span>
+                <span class="species-pill"><span class="species-dot dot-walnut" aria-hidden="true"></span>Орех</span>
+              </div>
+              <div class="hero-actions">
+                <a href="#calculator" class="btn btn-forest">Рассчитать стоимость</a>
+                <a href="https://wa.me/79262571335?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5,%20%D0%98%D0%B2%D0%B0%D0%BD!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BE%D0%B1%D1%81%D1%83%D0%B4%D0%B8%D1%82%D1%8C%20%D0%B8%D0%B7%D0%B4%D0%B5%D0%BB%D0%B8%D0%B5%20%D0%B8%D0%B7%20%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2%D0%B0." target="_blank" rel="noopener" class="btn btn-outline">Написать в WhatsApp</a>
+              </div>
+            </div>
+            <div class="atelier-meta">
+              <span><strong>Мастерская:</strong> ул. Рощинская (ПХМЗ)</span>
+              <span><strong>Личный осмотр</strong> дерева и отделки</span>
+            </div>
           </div>
         </div>
-        <div class="hero-media"><img src="./assets/hero.jpg" alt="Пудовкин мебель — Подольск" /></div>
-        <div class="hero-info-grid"><div class="info-card"><div class="info-label">Мастерская</div><div class="info-value">ул. Рощинская (ПХМЗ)</div><div class="info-sub">г. Подольск · живой осмотр дерева</div></div><div class="info-card"><div class="info-label">Породы дерева</div><div class="info-value">Дуб, ясень, карагач</div><div class="info-sub">Также орех, сосна и натуральный шпон</div></div><div class="info-card"><div class="info-label">Стиль</div><div class="info-value">Индивидуальные проекты</div><div class="info-sub">Жалюзийные фасады, шкафы, столы</div></div></div>
+
+        <figure class="hero-visual">
+          <div class="hero-img-frame">
+            <img src="./assets/hero.jpg" alt="Пудовкин мебель — обеденная группа и мебель из массива дуба" />
+          </div>
+          <figcaption class="hero-visual-cap">
+            <strong>Массив дуба и ореха в живом интерьере</strong>
+            <span>Индивидуальная столярная работа</span>
+          </figcaption>
+        </figure>
       </div>
     </section>
-    <section class="section section-pearl" id="services">
+
+    <!-- Artisanal Item Cards -->
+    <section class="section section-clay" id="catalog">
       <div class="container">
-        <div class="section-head"><span class="section-eyebrow">Прайс-лист</span><h2 class="section-title">Изделия мастерской</h2><p class="section-desc">Стоимость зависит от породы дерева, размеров и типа финишного покрытия.</p></div>
-        <div class="price-card" id="priceLedger"><div class="price-row"><div><div class="price-name">Стол или консоль из массива</div><div class="price-scope">Живой рисунок древесины, надёжная столярная склейка, масло/лак</div></div><div class="price-val">от 75&nbsp;000&nbsp;₽</div><button type="button" class="price-toggle active" data-service="table">В расчёте ✓</button></div><div class="price-row"><div><div class="price-name">Шкаф с жалюзийными фасадами</div><div class="price-scope">Дышащие реечные дверцы под заказ в прихожую, спальню или санузел</div></div><div class="price-val">от 82&nbsp;000&nbsp;₽</div><button type="button" class="price-toggle" data-service="louver">Добавить</button></div><div class="price-row"><div><div class="price-name">Стеллаж или библиотека из дерева</div><div class="price-scope">Точные габариты под нишу или стену, тёплая натуральная фактура</div></div><div class="price-val">от 64&nbsp;000&nbsp;₽</div><button type="button" class="price-toggle" data-service="rack">Добавить</button></div><div class="price-row"><div><div class="price-name">Корпусная мебель со шпоном</div><div class="price-scope">Тумбы, комоды, кухни и встроенные шкафы с подбором текстуры</div></div><div class="price-val">от 95&nbsp;000&nbsp;₽</div><button type="button" class="price-toggle" data-service="veneer">Добавить</button></div></div>
+        <div class="section-head">
+          <span class="section-eyebrow">Каталог мастерской</span>
+          <h2 class="section-title">Изделия с&nbsp;<em>характером</em> дерева</h2>
+          <p class="section-desc">Стоимость зависит от породы дерева, размеров и типа финишного покрытия. Нажмите «Добавить», чтобы включить позицию в расчёт ниже.</p>
+        </div>
+
+        <div class="item-grid" id="itemCards">
+          <article class="item-card active" data-card="table">
+            <div>
+              <div class="item-head"><span class="item-roman">I</span><span class="item-days">18–19 дней</span></div>
+              <h3>Стол или консоль из массива</h3>
+              <p>Живой рисунок древесины, надёжная столярная склейка, покрытие маслом с воском или матовым лаком.</p>
+            </div>
+            <div class="item-foot">
+              <span class="item-price">от 75&nbsp;000&nbsp;₽</span>
+              <button type="button" class="item-toggle active" data-service="table">В расчёте ✓</button>
+            </div>
+          </article>
+
+          <article class="item-card" data-card="louver">
+            <div>
+              <div class="item-head"><span class="item-roman">II</span><span class="item-days">20–21 день</span></div>
+              <h3>Шкаф с жалюзийными фасадами</h3>
+              <p>Дышащие реечные дверцы под заказ в прихожую, спальню или санузел с точной подгонкой под проём.</p>
+            </div>
+            <div class="item-foot">
+              <span class="item-price">от 82&nbsp;000&nbsp;₽</span>
+              <button type="button" class="item-toggle" data-service="louver">Добавить</button>
+            </div>
+          </article>
+
+          <article class="item-card" data-card="rack">
+            <div>
+              <div class="item-head"><span class="item-roman">III</span><span class="item-days">16–17 дней</span></div>
+              <h3>Стеллаж или библиотека из дерева</h3>
+              <p>Точные габариты под нишу или стену, тёплая натуральная фактура и устойчивая конструкция.</p>
+            </div>
+            <div class="item-foot">
+              <span class="item-price">от 64&nbsp;000&nbsp;₽</span>
+              <button type="button" class="item-toggle" data-service="rack">Добавить</button>
+            </div>
+          </article>
+
+          <article class="item-card" data-card="veneer">
+            <div>
+              <div class="item-head"><span class="item-roman">IV</span><span class="item-days">22–23 дня</span></div>
+              <h3>Корпусная мебель со шпоном</h3>
+              <p>Тумбы, комоды, кухни и встроенные шкафы с аккуратным подбором текстуры натурального шпона.</p>
+            </div>
+            <div class="item-foot">
+              <span class="item-price">от 95&nbsp;000&nbsp;₽</span>
+              <button type="button" class="item-toggle" data-service="veneer">Добавить</button>
+            </div>
+          </article>
+        </div>
         <p class="section-note">Цены указаны ориентировочно для демонстрационного концепта. Точную смету фиксируем до начала работ после осмотра или расчёта по фото.</p>
       </div>
     </section>
-    <section class="section section-ivory" id="calculator">
+
+    <!-- Wood-Species Visual Swatch Configurator -->
+    <section class="section section-parchment" id="calculator">
       <div class="container">
-        <div class="section-head"><span class="section-eyebrow">Конфигуратор</span><h2 class="section-title">Предварительный расчёт</h2><p class="section-desc">Выберите параметры и отправьте готовую заявку в WhatsApp или Telegram.</p></div>
+        <div class="section-head">
+          <span class="section-eyebrow">Конфигуратор породы и сметы</span>
+          <h2 class="section-title">Предварительный расчёт</h2>
+          <p class="section-desc">Выберите породу дерева, нужные изделия и финишное покрытие — готовую заявку можно сразу отправить Ивану в WhatsApp или Telegram.</p>
+        </div>
+
         <div class="config-layout">
           <div class="config-controls">
-            <div><div class="config-group-label"><span class="config-step">1</span> Порода дерева</div><div class="option-grid" id="group1"><button type="button" class="opt-card active" data-mult="1" data-phone="79262571335" data-label="Сосна / ясень"><span class="opt-check" aria-hidden="true">✓</span><span class="opt-title">Сосна / ясень</span><span class="opt-sub">выраженная фактура</span></button><button type="button" class="opt-card" data-mult="1.3" data-phone="79262571335" data-label="Натуральный дуб"><span class="opt-check" aria-hidden="true">✓</span><span class="opt-title">Дуб</span><span class="opt-sub">+30% к бюджету</span></button><button type="button" class="opt-card" data-mult="1.5" data-phone="79262571335" data-label="Карагач / орех"><span class="opt-check" aria-hidden="true">✓</span><span class="opt-title">Карагач / орех</span><span class="opt-sub">+50% (премиум)</span></button></div></div>
-            <div><div class="config-group-label"><span class="config-step">2</span> Что нужно изготовить</div><div class="option-grid option-grid-2" id="serviceGroup"><button type="button" class="opt-card active" data-id="table" data-price="75000" data-days="18" data-label="Стол из массива"><span class="opt-check" aria-hidden="true">✓</span><span class="opt-title">Стол из массива</span><span class="opt-sub">от 75 000 ₽</span></button><button type="button" class="opt-card" data-id="louver" data-price="82000" data-days="20" data-label="Жалюзийный шкаф"><span class="opt-check" aria-hidden="true">✓</span><span class="opt-title">Жалюзийный шкаф</span><span class="opt-sub">от 82 000 ₽</span></button><button type="button" class="opt-card" data-id="rack" data-price="64000" data-days="16" data-label="Стеллаж из массива"><span class="opt-check" aria-hidden="true">✓</span><span class="opt-title">Стеллаж из массива</span><span class="opt-sub">от 64 000 ₽</span></button><button type="button" class="opt-card" data-id="veneer" data-price="95000" data-days="22" data-label="Шпонированные фасады"><span class="opt-check" aria-hidden="true">✓</span><span class="opt-title">Шпонированные фасады</span><span class="opt-sub">от 95 000 ₽</span></button></div></div>
-            <div><div class="config-group-label"><span class="config-step">3</span> Финишное покрытие</div><div class="option-grid" id="group3"><button type="button" class="opt-card active" data-mult="1" data-label="Масло с воском"><span class="opt-check" aria-hidden="true">✓</span><span class="opt-title">Масло с воском</span><span class="opt-sub">живой тактильный эффект</span></button><button type="button" class="opt-card" data-mult="1.08" data-label="Матовый лак"><span class="opt-check" aria-hidden="true">✓</span><span class="opt-title">Матовый лак</span><span class="opt-sub">защита от влаги</span></button><button type="button" class="opt-card" data-mult="1.15" data-label="Тонировка / эмаль"><span class="opt-check" aria-hidden="true">✓</span><span class="opt-title">Под оттенок</span><span class="opt-sub">подбор по образцу</span></button></div></div>
+            <div>
+              <div class="config-group-head">
+                <span class="config-group-title">Порода дерева</span>
+                <span class="config-group-step">Шаг 01</span>
+              </div>
+              <div class="wood-grid" id="group1">
+                <button type="button" class="wood-card active" data-mult="1" data-phone="79262571335" data-label="Сосна / ясень" data-swatch="wood-pine" data-desc="Светлая древесина, выраженная фактура">
+                  <span class="wood-swatch wood-pine" aria-hidden="true"></span>
+                  <div>
+                    <div class="wood-name">Сосна / ясень</div>
+                    <div class="wood-sub">выраженная фактура</div>
+                  </div>
+                </button>
+                <button type="button" class="wood-card" data-mult="1.3" data-phone="79262571335" data-label="Натуральный дуб" data-swatch="wood-oak" data-desc="Тёплый благородный тон, высокая плотность">
+                  <span class="wood-swatch wood-oak" aria-hidden="true"></span>
+                  <div>
+                    <div class="wood-name">Дуб</div>
+                    <div class="wood-sub">+30% к бюджету</div>
+                  </div>
+                </button>
+                <button type="button" class="wood-card" data-mult="1.5" data-phone="79262571335" data-label="Карагач / орех" data-swatch="wood-walnut" data-desc="Глубокий тёмный рисунок, премиальная порода">
+                  <span class="wood-swatch wood-walnut" aria-hidden="true"></span>
+                  <div>
+                    <div class="wood-name">Карагач / орех</div>
+                    <div class="wood-sub">+50% (премиум)</div>
+                  </div>
+                </button>
+              </div>
+            </div>
+
+            <div>
+              <div class="config-group-head">
+                <span class="config-group-title">Что нужно изготовить</span>
+                <span class="config-group-step">Шаг 02 · можно несколько</span>
+              </div>
+              <div class="opt-grid-2" id="serviceGroup">
+                <button type="button" class="opt-card active" data-id="table" data-price="75000" data-days="18" data-label="Стол из массива">
+                  <span class="opt-check" aria-hidden="true">✓</span>
+                  <span class="opt-title">Стол из массива</span>
+                  <span class="opt-sub">от 75&nbsp;000&nbsp;₽</span>
+                </button>
+                <button type="button" class="opt-card" data-id="louver" data-price="82000" data-days="20" data-label="Жалюзийный шкаф">
+                  <span class="opt-check" aria-hidden="true">✓</span>
+                  <span class="opt-title">Жалюзийный шкаф</span>
+                  <span class="opt-sub">от 82&nbsp;000&nbsp;₽</span>
+                </button>
+                <button type="button" class="opt-card" data-id="rack" data-price="64000" data-days="16" data-label="Стеллаж из массива">
+                  <span class="opt-check" aria-hidden="true">✓</span>
+                  <span class="opt-title">Стеллаж из массива</span>
+                  <span class="opt-sub">от 64&nbsp;000&nbsp;₽</span>
+                </button>
+                <button type="button" class="opt-card" data-id="veneer" data-price="95000" data-days="22" data-label="Шпонированные фасады">
+                  <span class="opt-check" aria-hidden="true">✓</span>
+                  <span class="opt-title">Шпонированные фасады</span>
+                  <span class="opt-sub">от 95&nbsp;000&nbsp;₽</span>
+                </button>
+              </div>
+            </div>
+
+            <div>
+              <div class="config-group-head">
+                <span class="config-group-title">Финишное покрытие</span>
+                <span class="config-group-step">Шаг 03</span>
+              </div>
+              <div class="opt-grid-3" id="group3">
+                <button type="button" class="opt-card active" data-mult="1" data-label="Масло с воском">
+                  <span class="opt-check" aria-hidden="true">✓</span>
+                  <span class="opt-title">Масло с воском</span>
+                  <span class="opt-sub">живой тактильный эффект</span>
+                </button>
+                <button type="button" class="opt-card" data-mult="1.08" data-label="Матовый лак">
+                  <span class="opt-check" aria-hidden="true">✓</span>
+                  <span class="opt-title">Матовый лак</span>
+                  <span class="opt-sub">защита от влаги</span>
+                </button>
+                <button type="button" class="opt-card" data-mult="1.15" data-label="Тонировка / эмаль">
+                  <span class="opt-check" aria-hidden="true">✓</span>
+                  <span class="opt-title">Под оттенок</span>
+                  <span class="opt-sub">подбор по образцу</span>
+                </button>
+              </div>
+            </div>
           </div>
+
           <aside class="estimate-card">
-            <div class="estimate-label">Ориентир бюджета</div>
-            <div class="estimate-price" id="estimateRange">—</div>
-            <div class="estimate-days" id="estimateDays">—</div>
+            <div class="estimate-eyebrow">Ориентир бюджета</div>
+            <div class="estimate-price" id="estimateRange">75&nbsp;000&nbsp;–&nbsp;91&nbsp;500&nbsp;₽</div>
+            <div class="estimate-days" id="estimateDays">Ориентир срока: 18–19 дн.</div>
+
+            <div class="estimate-wood-bar">
+              <span class="estimate-wood-dot wood-pine" id="woodPreviewDot" aria-hidden="true"></span>
+              <div class="estimate-wood-txt">
+                <strong id="woodPreviewName">Сосна / ясень</strong>
+                <span id="woodPreviewDesc">Светлая древесина, выраженная фактура</span>
+              </div>
+            </div>
+
             <div class="estimate-rows">
               <div class="estimate-row"><span>Древесина</span><strong id="sum1">Сосна / ясень</strong></div>
               <div class="estimate-row"><span>Выбрано</span><strong id="sumServices">Стол из массива</strong></div>
               <div class="estimate-row"><span>Покрытие</span><strong id="sum3">Масло с воском</strong></div>
             </div>
+
             <div class="estimate-actions">
-              <a href="#" id="sendWaBtn" target="_blank" rel="noopener" class="btn btn-wa">Отправить расчёт в WhatsApp</a>
-              <a href="https://t.me/+79262571335" id="sendTgBtn" target="_blank" rel="noopener" class="btn btn-light">Написать в Telegram</a>
-              <button type="button" id="copyBtn" class="btn btn-light">Скопировать смету</button>
+              <a href="#" id="sendWaBtn" target="_blank" rel="noopener" class="btn btn-parchment">Отправить расчёт в WhatsApp</a>
+              <a href="https://t.me/+79262571335" id="sendTgBtn" target="_blank" rel="noopener" class="btn btn-ghost-light">Написать в Telegram</a>
+              <button type="button" id="copyBtn" class="btn btn-ghost-light">Скопировать смету</button>
             </div>
             <p class="estimate-note">Уточните детали в чате — назовём точную стоимость и ближайшие свободные даты.</p>
           </aside>
         </div>
       </div>
     </section>
-    <section class="section section-pearl" id="advantages">
+
+    <!-- Personal Master's Note Block + Gallery -->
+    <section class="section section-clay" id="master">
       <div class="container">
-        <div class="section-head"><span class="section-eyebrow">О компании</span><h2 class="section-title">Вещи с характером натурального дерева</h2><p class="section-desc">Каждое изделие собирается вручную в Подольске — от выбора доски до финальной шлифовки и пропитки маслом.</p></div>
-        <div class="gallery-grid"><figure class="gallery-item"><div class="gallery-frame"><img src="./assets/hero.jpg" alt="Мебель из массива дуба и ореха в светлом интерьере" /></div><figcaption class="gallery-caption"><strong>Массив и шпон</strong><span>Ручная работа</span></figcaption></figure><figure class="gallery-item"><div class="gallery-frame"><img src="./assets/wardrobe.jpg" alt="Встроенные шкафы с тёплой подсветкой" /></div><figcaption class="gallery-caption"><strong>Точная подгонка</strong><span>Под заказ</span></figcaption></figure></div>
-        <div class="features-grid"><div class="feature-card"><span class="feature-num">01 · Материалы</span><h3>Настоящий массив без имитаций</h3><p>Работаем с дубом, карагачом, ясенем, орехом, сосной и натуральным шпоном.</p></div><div class="feature-card"><span class="feature-num">02 · Мастерство</span><h3>Аккуратные стыки и фурнитура</h3><p>Внимательное отношение к деталям, кромкам и жалюзийным фасадам.</p></div><div class="feature-card"><span class="feature-num">03 · Индивидуальность</span><h3>Любые размеры и оттенки</h3><p>Повторим референс из Pinterest или разработаем проект с нуля.</p></div><div class="feature-card"><span class="feature-num">04 · Открытость</span><h3>Личный контроль мастера</h3><p>Общаетесь напрямую с Иваном Пудовкиным — без менеджеров-посредников.</p></div></div>
+        <div class="master-frame">
+          <div class="master-inner">
+            <div class="master-badge-col">
+              <div class="master-monogram" aria-hidden="true">ИП</div>
+              <div class="master-label">Слово мастера</div>
+              <div class="master-name">Иван Пудовкин</div>
+              <div class="master-place">Подольск · ул. Рощинская (ПХМЗ)</div>
+            </div>
+            <div>
+              <blockquote class="master-quote">
+                «Каждое изделие мы собираем вручную в нашей мастерской на территории ПХМЗ — от выбора доски до финальной шлифовки и пропитки маслом. Вы общаетесь напрямую со мной, без менеджеров-посредников, и всегда можете приехать посмотреть дерево вживую.»
+              </blockquote>
+              <p class="master-sig"><strong>Пудовкин мебель</strong> — дуб, ясень, карагач, орех, сосна и натуральный шпон под ваши размеры.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="gallery-grid">
+          <figure class="gallery-item">
+            <div class="gallery-frame"><img src="./assets/hero.jpg" alt="Мебель из массива дуба и ореха в светлом интерьере" /></div>
+            <figcaption class="gallery-caption"><strong>Массив и шпон</strong><span>Ручная работа</span></figcaption>
+          </figure>
+          <figure class="gallery-item">
+            <div class="gallery-frame"><img src="./assets/wardrobe.jpg" alt="Встроенные шкафы с тёплой подсветкой" /></div>
+            <figcaption class="gallery-caption"><strong>Точная подгонка</strong><span>Под заказ</span></figcaption>
+          </figure>
+        </div>
+
+        <div class="hallmarks-grid">
+          <div class="hallmark"><span class="hallmark-num">01 · Материалы</span><h3>Настоящий массив без имитаций</h3><p>Работаем с дубом, карагачом, ясенем, орехом, сосной и натуральным шпоном.</p></div>
+          <div class="hallmark"><span class="hallmark-num">02 · Мастерство</span><h3>Аккуратные стыки и фурнитура</h3><p>Внимательное отношение к деталям, кромкам и жалюзийным фасадам.</p></div>
+          <div class="hallmark"><span class="hallmark-num">03 · Индивидуальность</span><h3>Любые размеры и оттенки</h3><p>Повторим референс из Pinterest или разработаем проект с нуля.</p></div>
+          <div class="hallmark"><span class="hallmark-num">04 · Открытость</span><h3>Личный контроль мастера</h3><p>Общаетесь напрямую с Иваном Пудовкиным — без менеджеров-посредников.</p></div>
+        </div>
       </div>
     </section>
-    <section class="section section-ivory" id="contacts">
+
+    <!-- Contacts -->
+    <section class="section section-parchment" id="contacts">
       <div class="container">
-        <div class="section-head"><span class="section-eyebrow">Контакты</span><h2 class="section-title">Запись и консультация</h2><p class="section-desc">Свяжитесь удобным способом — ответим на вопросы и согласуем время визита.</p></div>
+        <div class="section-head">
+          <span class="section-eyebrow">Контакты</span>
+          <h2 class="section-title">Запись и <em>консультация</em></h2>
+          <p class="section-desc">Свяжитесь удобным способом — ответим на вопросы и согласуем время визита в мастерскую.</p>
+        </div>
+
         <div class="contacts-grid">
           <div class="contact-panel">
-            <div class="contact-row"><div class="contact-key">Адрес</div><div class="contact-val">г. Подольск, ул. Рощинская (территория ПХМЗ)<div class="contact-sub">Столярная мастерская Ивана Пудовкина</div></div></div>
-            <div class="contact-row"><div class="contact-key">Телефон</div><div class="contact-val tabular"><a href="tel:+79262571335">+7 (926) 257-13-35</a><div class="contact-sub">WhatsApp / Telegram</div></div></div>
-            <div class="contact-row"><div class="contact-key">График</div><div class="contact-val">По предварительной договорённости<div class="contact-sub">Приглашаем выбрать дерево и отделку лично</div></div></div>
-            
+            <div class="contact-row">
+              <div class="contact-key">Адрес</div>
+              <div class="contact-val">г. Подольск, ул. Рощинская (территория ПХМЗ)<div class="contact-sub">Столярная мастерская Ивана Пудовкина</div></div>
+            </div>
+            <div class="contact-row">
+              <div class="contact-key">Телефон</div>
+              <div class="contact-val tabular"><a href="tel:+79262571335">+7 (926) 257-13-35</a><div class="contact-sub">WhatsApp / Telegram</div></div>
+            </div>
+            <div class="contact-row">
+              <div class="contact-key">График</div>
+              <div class="contact-val">По предварительной договорённости<div class="contact-sub">Приглашаем выбрать дерево и отделку лично</div></div>
+            </div>
           </div>
+
           <div class="location-panel">
-            <div><div class="location-eyebrow">Как нас найти</div><h3 class="location-title">Подольск, ул. Рощинская (ПХМЗ)</h3><p class="location-desc">На рабочем сайте здесь размещается интерактивная карта с маршрутом в мастерскую.</p></div>
-            <div class="location-actions">
-              <a href="https://yandex.ru/maps/?text=%D0%9F%D0%BE%D0%B4%D0%BE%D0%BB%D1%8C%D1%81%D0%BA%20%D0%A0%D0%BE%D1%89%D0%B8%D0%BD%D1%81%D0%BA%D0%B0%D1%8F%20%D0%9F%D1%83%D0%B4%D0%BE%D0%B2%D0%BA%D0%B8%D0%BD%20%D0%BC%D0%B5%D0%B1%D0%B5%D0%BB%D1%8C" target="_blank" rel="noopener" class="btn btn-dark">Открыть на Картах</a>
-              <button type="button" id="copyAddrBtn" class="btn btn-light">Скопировать адрес</button>
+            <div>
+              <div class="loc-eyebrow">Как нас найти</div>
+              <h3 class="loc-title">Подольск, ул. Рощинская (ПХМЗ)</h3>
+              <p class="loc-desc">На рабочем сайте здесь размещается интерактивная карта с маршрутом в мастерскую.</p>
+            </div>
+            <div class="loc-actions">
+              <a href="https://yandex.ru/maps/?text=%D0%9F%D0%BE%D0%B4%D0%BE%D0%BB%D1%8C%D1%81%D0%BA%20%D0%A0%D0%BE%D1%89%D0%B8%D0%BD%D1%81%D0%BA%D0%B0%D1%8F%20%D0%9F%D1%83%D0%B4%D0%BE%D0%B2%D0%BA%D0%B8%D0%BD%20%D0%BC%D0%B5%D0%B1%D0%B5%D0%BB%D1%8C" target="_blank" rel="noopener" class="btn btn-parchment">Открыть на Картах</a>
+              <button type="button" id="copyAddrBtn" class="btn btn-ghost-inv">Скопировать адрес</button>
             </div>
           </div>
         </div>
       </div>
     </section>
   </main>
-  <footer class="footer"><div class="container footer-inner"><span>© Пудовкин мебель · Подольск</span><span>Демонстрационная версия · наполнение фото и точным прайсом при запуске</span></div></footer>
-  <nav class="mobile-bar" aria-label="Быстрые действия"><a href="tel:+79262571335" class="btn btn-light">Позвонить</a><a href="https://wa.me/79262571335" target="_blank" rel="noopener" class="btn btn-wa">WhatsApp</a><a href="#calculator" class="btn btn-dark">Расчёт</a></nav>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>© Пудовкин мебель · Подольск</span>
+      <span>Демонстрационная версия · наполнение фото и точным прайсом при запуске</span>
+    </div>
+  </footer>
+
+  <nav class="mobile-bar" aria-label="Быстрые действия">
+    <a href="tel:+79262571335" class="btn btn-outline">Позвонить</a>
+    <a href="https://wa.me/79262571335" target="_blank" rel="noopener" class="btn btn-wa">WhatsApp</a>
+    <a href="#calculator" class="btn btn-forest">Расчёт</a>
+  </nav>
   <div class="toast" id="toast" role="status" aria-live="polite">Скопировано</div>
+
   <script>
     (function () {
-      const CFG = {"name": "Пудовкин мебель", "defaultPhone": "79262571335", "g1Init": "Сосна / ясень", "g1Mult": 1, "g3Init": "Масло с воском", "g3Mult": 1, "copyAddr": "г. Подольск, ул. Рощинская, территория ПХМЗ", "waIntro": "Здравствуйте, Иван! Интересует мебель из массива в «Пудовкин мебель» (Подольск).", "unitLabel": "Ориентир срока"};
+      const CFG = {
+        name: 'Пудовкин мебель',
+        defaultPhone: '79262571335',
+        g1Init: 'Сосна / ясень',
+        g1Mult: 1,
+        g3Init: 'Масло с воском',
+        g3Mult: 1,
+        copyAddr: 'г. Подольск, ул. Рощинская, территория ПХМЗ',
+        waIntro: 'Здравствуйте, Иван! Интересует мебель из массива в «Пудовкин мебель» (Подольск).',
+        unitLabel: 'Ориентир срока'
+      };
+
       const demoStrip = document.getElementById('demoStrip');
       const closeDemo = document.getElementById('closeDemo');
       if (demoStrip && closeDemo) closeDemo.addEventListener('click', () => demoStrip.style.display = 'none');
+
       const toast = document.getElementById('toast');
       let tt;
-      function showToast(m) { toast.textContent = m; toast.classList.add('show'); clearTimeout(tt); tt = setTimeout(() => toast.classList.remove('show'), 2200); }
-      const st = { g1Label: CFG.g1Init, g1Mult: CFG.g1Mult, g3Label: CFG.g3Init, g3Mult: CFG.g3Mult, phone: CFG.defaultPhone };
-      const g1Btns = document.querySelectorAll('#group1 .opt-card');
+      function showToast(m) {
+        toast.textContent = m;
+        toast.classList.add('show');
+        clearTimeout(tt);
+        tt = setTimeout(() => toast.classList.remove('show'), 2200);
+      }
+
+      const st = {
+        g1Label: CFG.g1Init,
+        g1Mult: CFG.g1Mult,
+        g1Swatch: 'wood-pine',
+        g1Desc: 'Светлая древесина, выраженная фактура',
+        g3Label: CFG.g3Init,
+        g3Mult: CFG.g3Mult,
+        phone: CFG.defaultPhone
+      };
+
+      const g1Btns = document.querySelectorAll('#group1 .wood-card');
       const sBtns = document.querySelectorAll('#serviceGroup .opt-card');
-      const lBtns = document.querySelectorAll('#priceLedger .price-toggle');
+      const lBtns = document.querySelectorAll('#itemCards .item-toggle');
+      const itemCards = document.querySelectorAll('#itemCards .item-card');
       const g3Btns = document.querySelectorAll('#group3 .opt-card');
       const eRange = document.getElementById('estimateRange');
       const eDays = document.getElementById('estimateDays');
+      const woodPreviewDot = document.getElementById('woodPreviewDot');
+      const woodPreviewName = document.getElementById('woodPreviewName');
+      const woodPreviewDesc = document.getElementById('woodPreviewDesc');
       const sum1 = document.getElementById('sum1');
       const sumS = document.getElementById('sumServices');
       const sum3 = document.getElementById('sum3');
       const waBtn = document.getElementById('sendWaBtn');
       const tgBtn = document.getElementById('sendTgBtn');
+
       const r500 = n => Math.round(n / 500) * 500;
       const fmt = n => n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, '\u00A0');
-      function syncLedger() {
+
+      function syncCards() {
         const ids = new Set(Array.from(sBtns).filter(b => b.classList.contains('active')).map(b => b.dataset.id));
-        lBtns.forEach(b => { const on = ids.has(b.dataset.service); b.classList.toggle('active', on); b.textContent = on ? 'В расчёте ✓' : 'Добавить'; });
+        lBtns.forEach(b => {
+          const on = ids.has(b.dataset.service);
+          b.classList.toggle('active', on);
+          b.textContent = on ? 'В расчёте ✓' : 'Добавить';
+        });
+        itemCards.forEach(card => {
+          card.classList.toggle('active', ids.has(card.dataset.card));
+        });
       }
+
       function msg() {
         const names = Array.from(sBtns).filter(b => b.classList.contains('active')).map(b => b.dataset.label).join(', ');
-        return `${CFG.waIntro}\n${st.g1Label}\nВыбрано: ${names}\nОпция: ${st.g3Label}\nОриентир по сайту: ${eRange.textContent}`;
+        return `${CFG.waIntro}\nДревесина: ${st.g1Label}\nВыбрано: ${names}\nПокрытие: ${st.g3Label}\nОриентир по сайту: ${eRange.textContent}`;
       }
+
       function calc() {
         let sel = Array.from(sBtns).filter(b => b.classList.contains('active'));
         if (!sel.length) { sBtns[0].classList.add('active'); sel = [sBtns[0]]; }
@@ -332,21 +705,67 @@
         const days = sel.reduce((a, b) => Math.max(a, Number(b.dataset.days)), 1);
         const low = r500(base * st.g1Mult * st.g3Mult);
         const high = r500(low * 1.22);
-        eRange.textContent = `${fmt(low)} – ${fmt(high)}\u00A0₽`;
+        eRange.textContent = `${fmt(low)}\u00A0–\u00A0${fmt(high)}\u00A0₽`;
         eDays.textContent = `${CFG.unitLabel}: ${days === 1 ? '1 дн.' : days + '–' + (days + 1) + ' дн.'}`;
         sum1.textContent = st.g1Label;
         sumS.textContent = sel.map(b => b.dataset.label).join(', ');
         sum3.textContent = st.g3Label;
+        woodPreviewDot.className = `estimate-wood-dot ${st.g1Swatch}`;
+        woodPreviewName.textContent = st.g1Label;
+        woodPreviewDesc.textContent = st.g1Desc;
         waBtn.href = `https://wa.me/${st.phone}?text=${encodeURIComponent(msg())}`;
         tgBtn.href = `https://t.me/+${st.phone}`;
-        syncLedger();
+        syncCards();
       }
-      g1Btns.forEach(b => b.addEventListener('click', () => { g1Btns.forEach(x => x.classList.remove('active')); b.classList.add('active'); st.g1Label = b.dataset.label; st.g1Mult = Number(b.dataset.mult); st.phone = b.dataset.phone || CFG.defaultPhone; calc(); }));
-      sBtns.forEach(b => b.addEventListener('click', () => { b.classList.toggle('active'); if (!Array.from(sBtns).some(x => x.classList.contains('active'))) b.classList.add('active'); calc(); }));
-      lBtns.forEach(b => b.addEventListener('click', () => { const t = Array.from(sBtns).find(x => x.dataset.id === b.dataset.service); if (!t) return; t.classList.toggle('active'); if (!Array.from(sBtns).some(x => x.classList.contains('active'))) { t.classList.add('active'); showToast('Должна остаться минимум одна услуга'); } else { showToast(t.classList.contains('active') ? 'Добавлено в расчёт ниже' : 'Убрано из расчёта'); } calc(); }));
-      g3Btns.forEach(b => b.addEventListener('click', () => { g3Btns.forEach(x => x.classList.remove('active')); b.classList.add('active'); st.g3Label = b.dataset.label; st.g3Mult = Number(b.dataset.mult); calc(); }));
-      document.getElementById('copyBtn').addEventListener('click', async () => { try { await navigator.clipboard.writeText(msg()); showToast('Смета скопирована'); } catch { showToast('Не удалось скопировать'); } });
-      document.getElementById('copyAddrBtn').addEventListener('click', async () => { try { await navigator.clipboard.writeText(CFG.copyAddr); showToast('Адрес скопирован'); } catch { showToast(CFG.copyAddr); } });
+
+      g1Btns.forEach(b => b.addEventListener('click', () => {
+        g1Btns.forEach(x => x.classList.remove('active'));
+        b.classList.add('active');
+        st.g1Label = b.dataset.label;
+        st.g1Mult = Number(b.dataset.mult);
+        st.g1Swatch = b.dataset.swatch;
+        st.g1Desc = b.dataset.desc;
+        st.phone = b.dataset.phone || CFG.defaultPhone;
+        calc();
+      }));
+
+      sBtns.forEach(b => b.addEventListener('click', () => {
+        b.classList.toggle('active');
+        if (!Array.from(sBtns).some(x => x.classList.contains('active'))) b.classList.add('active');
+        calc();
+      }));
+
+      lBtns.forEach(b => b.addEventListener('click', () => {
+        const t = Array.from(sBtns).find(x => x.dataset.id === b.dataset.service);
+        if (!t) return;
+        t.classList.toggle('active');
+        if (!Array.from(sBtns).some(x => x.classList.contains('active'))) {
+          t.classList.add('active');
+          showToast('Должно остаться минимум одно изделие');
+        } else {
+          showToast(t.classList.contains('active') ? 'Добавлено в расчёт ниже' : 'Убрано из расчёта');
+        }
+        calc();
+      }));
+
+      g3Btns.forEach(b => b.addEventListener('click', () => {
+        g3Btns.forEach(x => x.classList.remove('active'));
+        b.classList.add('active');
+        st.g3Label = b.dataset.label;
+        st.g3Mult = Number(b.dataset.mult);
+        calc();
+      }));
+
+      document.getElementById('copyBtn').addEventListener('click', async () => {
+        try { await navigator.clipboard.writeText(msg()); showToast('Смета скопирована'); }
+        catch { showToast('Не удалось скопировать'); }
+      });
+
+      document.getElementById('copyAddrBtn').addEventListener('click', async () => {
+        try { await navigator.clipboard.writeText(CFG.copyAddr); showToast('Адрес скопирован'); }
+        catch { showToast(CFG.copyAddr); }
+      });
+
       calc();
     })();
   </script>
