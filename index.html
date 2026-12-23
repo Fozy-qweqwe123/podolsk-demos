@@ -3,104 +3,47 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Демо-сайты — Подольск | Портфолио концептов</title>
+  <title>Демо-сайты — Подольск (10 концептов)</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23141619'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23ffffff' font-family='Arial,sans-serif' font-weight='600' font-size='26'%3E%D0%9F%D0%94%3C/text%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
-    :root {
-      --bg: #fafafa;
-      --ivory: #f3f1ec;
-      --surface: #ffffff;
-      --ink: #141619;
-      --ink-secondary: #5e646e;
-      --ink-muted: #8c919b;
-      --line: rgba(20, 22, 25, 0.08);
-      --accent: #9a7b4f;
-      --accent-soft: rgba(154, 123, 79, 0.11);
-      --shadow: 0 1px 2px rgba(16, 18, 22, 0.03), 0 18px 44px -16px rgba(16, 18, 22, 0.08);
-      --font: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-    }
+    :root { --bg: #fafafa; --ivory: #f3f1ec; --surface: #ffffff; --ink: #141619; --ink-secondary: #5e646e; --line: rgba(20,22,25,0.08); --accent: #9a7b4f; --accent-soft: rgba(154,123,79,0.11); --shadow: 0 1px 2px rgba(16,18,22,0.03), 0 18px 44px -16px rgba(16,18,22,0.08); --font: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html, body { background: var(--bg); color: var(--ink); font-family: var(--font); -webkit-font-smoothing: antialiased; min-height: 100vh; }
-    .wrap { max-width: 1120px; margin: 0 auto; padding: 72px 24px 88px; }
-    .eyebrow { display: inline-block; font-size: 12.5px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent); background: var(--accent-soft); padding: 7px 16px; border-radius: 999px; margin-bottom: 20px; }
+    .wrap { max-width: 1160px; margin: 0 auto; padding: 64px 24px 88px; }
+    .eyebrow { display: inline-block; font-size: 12.5px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent); background: var(--accent-soft); padding: 7px 16px; border-radius: 999px; margin-bottom: 18px; }
     h1 { font-size: clamp(32px, 4.4vw, 52px); font-weight: 500; letter-spacing: -0.036em; line-height: 1.08; margin-bottom: 14px; }
-    .lead { font-size: 16.5px; color: var(--ink-secondary); max-width: 600px; line-height: 1.58; margin-bottom: 48px; }
+    .lead { font-size: 16.5px; color: var(--ink-secondary); max-width: 620px; line-height: 1.58; margin-bottom: 44px; }
     .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; }
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: 24px;
-      overflow: hidden;
-      box-shadow: var(--shadow);
-      text-decoration: none;
-      color: inherit;
-      display: flex;
-      flex-direction: column;
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
-    }
-    .card:hover { transform: translateY(-3px); box-shadow: 0 24px 56px -18px rgba(16, 18, 22, 0.14); }
+    .card { background: var(--surface); border: 1px solid var(--line); border-radius: 24px; overflow: hidden; box-shadow: var(--shadow); text-decoration: none; color: inherit; display: flex; flex-direction: column; transition: transform 0.2s ease, box-shadow 0.2s ease; }
+    .card:hover { transform: translateY(-3px); box-shadow: 0 24px 56px -18px rgba(16,18,22,0.14); }
     .card img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block; background: var(--ivory); }
-    .card-body { padding: 26px 28px 30px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
-    .card-meta { font-size: 12.5px; font-weight: 600; color: var(--accent); letter-spacing: 0.02em; }
-    .card h2 { font-size: 22px; font-weight: 600; letter-spacing: -0.02em; }
-    .card p { font-size: 14.5px; color: var(--ink-secondary); line-height: 1.52; margin-bottom: 12px; }
-    .card-cta { margin-top: auto; font-size: 14px; font-weight: 600; color: var(--ink); display: inline-flex; align-items: center; gap: 6px; }
-    @media (max-width: 767px) {
-      .wrap { padding: 48px 18px 64px; }
-      .grid { grid-template-columns: 1fr; }
-      .card-body { padding: 22px; }
-    }
+    .card-body { padding: 24px 26px 26px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+    .card-meta { font-size: 12.5px; font-weight: 600; color: var(--accent); }
+    .card h2 { font-size: 21px; font-weight: 600; letter-spacing: -0.02em; }
+    .card p { font-size: 14px; color: var(--ink-secondary); line-height: 1.5; margin-bottom: 10px; }
+    .card-cta { margin-top: auto; font-size: 13.5px; font-weight: 600; color: var(--ink); }
+    @media (max-width: 767px) { .wrap { padding: 44px 18px 64px; } .grid { grid-template-columns: 1fr; } .card-body { padding: 20px; } }
   </style>
 </head>
 <body>
   <main class="wrap">
-    <span class="eyebrow">Подольск · Демо-концепты</span>
-    <h1>Готовые концепты сайтов для локального бизнеса</h1>
-    <p class="lead">Подборка интерактивных одностраничников с прайсами, калькуляторами стоимости и быстрой записью в WhatsApp и Telegram — адаптированы под телефон и готовы к запуску под ключ.</p>
-
+    <span class="eyebrow">Подольск · 10 концептов</span>
+    <h1>Готовые концепты сайтов для бизнеса</h1>
+    <p class="lead">Подборка интерактивных одностраничников с прайсами, калькуляторами стоимости и быстрой записью в WhatsApp и Telegram — полностью готовы к запуску под ключ.</p>
     <div class="grid">
-      <a class="card" href="./autoremzona/">
-        <img src="./autoremzona/assets/hero-light.jpg" alt="АвтоРемЗона — Подольск" />
-        <div class="card-body">
-          <div class="card-meta">Кузовной ремонт · ★ 5.0 (150+ оценок)</div>
-          <h2>АвтоРемЗона</h2>
-          <p>Стапель, локальная и полная окраска, ремонт бамперов и PDR. Прайс + конфигуратор оценки по фото.</p>
-          <span class="card-cta">Открыть демо →</span>
-        </div>
-      </a>
-
-      <a class="card" href="./chikibaboni/">
-        <img src="./chikibaboni/assets/hero.jpg" alt="Chikibaboni detailing — Подольск" />
-        <div class="card-body">
-          <div class="card-meta">Детейлинг и PPF · ★ 5.0 (50+ отзывов)</div>
-          <h2>Chikibaboni detailing</h2>
-          <p>Бронеплёнка, полировка, керамика, антихром и химчистка на 2-й Пилотной. Премиальная подача и расчёт стоимости.</p>
-          <span class="card-cta">Открыть демо →</span>
-        </div>
-      </a>
-
-      <a class="card" href="./gs-detailing/">
-        <img src="./gs-detailing/assets/hero.jpg" alt="G.S. Detailing — Подольск" />
-        <div class="card-body">
-          <div class="card-meta">Тонировка и детейлинг · ★ 5.0 + 40+ Авито</div>
-          <h2>G.S. Detailing</h2>
-          <p>Атермальная тонировка, полиуретан, полировка, керамика и химчистка на ул. Клемента Готвальда.</p>
-          <span class="card-cta">Открыть демо →</span>
-        </div>
-      </a>
-
-      <a class="card" href="./karamel-mebel/">
-        <img src="./karamel-mebel/assets/hero.jpg" alt="Мебель на заказ Карамель — Подольск" />
-        <div class="card-body">
-          <div class="card-meta">Кухни и мебель на заказ · от 14 дней</div>
-          <h2>Мебель «Карамель»</h2>
-          <p>Дизайнерские кухни, встроенные шкафы и гардеробные с бесплатным замером по Подольску и югу МО.</p>
-          <span class="card-cta">Открыть демо →</span>
-        </div>
-      </a>
+      <a class="card" href="./autoremzona/"><img src="./autoremzona/assets/hero-light.jpg" alt="АвтоРемЗона" /><div class="card-body"><div class="card-meta">Кузовной ремонт · ★ 5.0 (150+)</div><h2>АвтоРемЗона</h2><p>Стапель, локальная и полная окраска, ремонт бамперов и PDR.</p><span class="card-cta">Открыть демо →</span></div></a>
+      <a class="card" href="./chikibaboni/"><img src="./chikibaboni/assets/hero.jpg" alt="Chikibaboni detailing" /><div class="card-body"><div class="card-meta">Детейлинг и PPF · ★ 5.0 (50+)</div><h2>Chikibaboni detailing</h2><p>Бронеплёнка, полировка, керамика, антихром и химчистка.</p><span class="card-cta">Открыть демо →</span></div></a>
+      <a class="card" href="./gs-detailing/"><img src="./gs-detailing/assets/hero.jpg" alt="G.S. Detailing" /><div class="card-body"><div class="card-meta">Тонировка и детейлинг · ★ 5.0</div><h2>G.S. Detailing</h2><p>Атермальная тонировка, полиуретан, полировка и керамика до 22:00.</p><span class="card-cta">Открыть демо →</span></div></a>
+      <a class="card" href="./detail-garazh/"><img src="./detail-garazh/assets/hero.jpg" alt="Детейл гараж" /><div class="card-body"><div class="card-meta">Детейлинг · ★ 5.0 (40+)</div><h2>Детейл гараж</h2><p>Полировка, удаление царапин, керамика, химчистка и антидождь.</p><span class="card-cta">Открыть демо →</span></div></a>
+      <a class="card" href="./detailing-box/"><img src="./detailing-box/assets/hero.jpg" alt="Детейлинг Бокс" /><div class="card-body"><div class="card-meta">Детейлинг · 2 филиала · ★ ~4.9</div><h2>Детейлинг Бокс</h2><p>Единый сайт с выбором филиала (Комсомольская / Дзержинского).</p><span class="card-cta">Открыть демо →</span></div></a>
+      <a class="card" href="./blestyasche/"><img src="./blestyasche/assets/hero.jpg" alt="Блестяще" /><div class="card-body"><div class="card-meta">Климовск · до 23:00 · ★ ~4.8</div><h2>Блестяще</h2><p>Оклейка полиуретаном, полировка, керамика и жидкое стекло.</p><span class="card-cta">Открыть демо →</span></div></a>
+      <a class="card" href="./avto-garazh/"><img src="./avto-garazh/assets/hero.jpg" alt="Авто Гараж" /><div class="card-body"><div class="card-meta">Климовск · антикор и сервис · ★ 5.0</div><h2>Авто Гараж</h2><p>Антикор с фотоотчётами, кузовной ремонт, шумоизоляция и ТО.</p><span class="card-cta">Открыть демо →</span></div></a>
+      <a class="card" href="./karamel-mebel/"><img src="./karamel-mebel/assets/hero.jpg" alt="Мебель Карамель" /><div class="card-body"><div class="card-meta">Кухни и шкафы · от 14 дней</div><h2>Мебель «Карамель»</h2><p>Дизайнерские кухни, встроенные шкафы и бесплатный замер.</p><span class="card-cta">Открыть демо →</span></div></a>
+      <a class="card" href="./mebel-tseh-11/"><img src="./mebel-tseh-11/assets/hero.jpg" alt="Мебельный цех 11" /><div class="card-body"><div class="card-meta">Своё производство · Подольск</div><h2>Мебельный цех 11</h2><p>Кухни, детские и встроенные шкафы напрямую от производителя.</p><span class="card-cta">Открыть демо →</span></div></a>
+      <a class="card" href="./pudovkin-mebel/"><img src="./pudovkin-mebel/assets/hero.jpg" alt="Пудовкин мебель" /><div class="card-body"><div class="card-meta">Столярная мастерская · массив дерева</div><h2>Пудовкин мебель</h2><p>Мебель из дуба, ясеня и карагача, шпон и жалюзийные фасады.</p><span class="card-cta">Открыть демо →</span></div></a>
     </div>
   </main>
 </body>

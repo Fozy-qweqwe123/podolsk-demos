@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Панель отправки в 1 клик — Подольск (10 лидов)</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23141619'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23ffffff' font-family='Arial,sans-serif' font-weight='600' font-size='24'%3E10%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f6f5f1;
+      --surface: #ffffff;
+      --ivory: #efece5;
+      --ink: #141619;
+      --ink-secondary: #5e646e;
+      --ink-muted: #8c919b;
+      --line: rgba(20, 22, 25, 0.08);
+      --line-strong: rgba(20, 22, 25, 0.16);
+      --accent: #9a7b4f;
+      --accent-soft: rgba(154, 123, 79, 0.12);
+      --wa: #146c43;
+      --wa-hover: #0f5635;
+      --tg: #1c7fb6;
+      --tg-hover: #166a99;
+      --ok: #166534;
+      --ok-bg: #dcfce7;
+      --warn: #854d0e;
+      --warn-bg: #fef9c3;
+      --blue: #1e40af;
+      --blue-bg: #dbeafe;
+      --shadow: 0 1px 2px rgba(16, 18, 22, 0.03), 0 14px 36px -14px rgba(16, 18, 22, 0.08);
+      --font: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { background: var(--bg); color: var(--ink); font-family: var(--font); -webkit-font-smoothing: antialiased; overflow-x: clip; }
+    body { padding-bottom: 56px; line-height: 1.5; }
+    a { color: inherit; text-decoration: none; }
+    button, textarea { font: inherit; color: inherit; }
+    button { cursor: pointer; border: none; background: none; }
+
+    .wrap { max-width: 980px; margin: 0 auto; padding: 28px 18px 0; }
+
+    .top-bar { margin-bottom: 22px; }
+    .eyebrow { display: inline-block; font-size: 12px; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; color: var(--accent); background: var(--accent-soft); padding: 6px 14px; border-radius: 999px; margin-bottom: 12px; }
+    h1 { font-size: clamp(26px, 4vw, 38px); font-weight: 600; letter-spacing: -0.03em; line-height: 1.1; margin-bottom: 8px; }
+    .subtitle { font-size: 14.5px; color: var(--ink-secondary); max-width: 680px; }
+
+    /* Stats */
+    .stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin: 22px 0 18px; }
+    .stat-box { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 14px 16px; box-shadow: var(--shadow); }
+    .stat-num { font-size: 24px; font-weight: 700; font-variant-numeric: tabular-nums; line-height: 1.1; }
+    .stat-lbl { font-size: 12px; color: var(--ink-muted); font-weight: 500; margin-top: 3px; }
+
+    /* Filters */
+    .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; align-items: center; }
+    .filter-btn { padding: 8px 16px; border-radius: 999px; font-size: 13px; font-weight: 600; background: var(--surface); border: 1px solid var(--line-strong); color: var(--ink-secondary); transition: 0.15s ease; }
+    .filter-btn:hover { border-color: var(--ink); color: var(--ink); }
+    .filter-btn.active { background: var(--ink); border-color: var(--ink); color: #fff; }
+    .reset-btn { margin-left: auto; font-size: 12.5px; color: var(--ink-muted); font-weight: 500; padding: 6px 10px; border-radius: 8px; }
+    .reset-btn:hover { color: #b91c1c; background: rgba(185, 28, 28, 0.06); }
+
+    /* Lead Cards */
+    .cards { display: flex; flex-direction: column; gap: 16px; }
+    .card { background: var(--surface); border: 1px solid var(--line); border-radius: 22px; padding: 22px; box-shadow: var(--shadow); }
+    .card.is-sent { border-left: 4px solid #3b82f6; }
+    .card.is-replied { border-left: 4px solid #eab308; }
+    .card.is-won { border-left: 4px solid #16a34a; }
+    .card.is-lost { opacity: 0.62; }
+
+    .card-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; margin-bottom: 10px; }
+    .card-title-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .card-idx { font-size: 12px; font-weight: 700; color: var(--accent); background: var(--accent-soft); padding: 3px 9px; border-radius: 999px; font-variant-numeric: tabular-nums; }
+    .card-name { font-size: 19px; font-weight: 700; letter-spacing: -0.02em; }
+    .card-niche { font-size: 13px; color: var(--ink-secondary); margin-bottom: 6px; }
+    .card-meta { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 13px; color: var(--ink-secondary); margin-bottom: 14px; font-variant-numeric: tabular-nums; }
+    .card-meta strong { color: var(--ink); font-weight: 600; }
+
+    .status-badge { font-size: 12px; font-weight: 600; padding: 5px 11px; border-radius: 999px; background: var(--ivory); color: var(--ink-secondary); white-space: nowrap; }
+    .status-badge[data-status="sent"] { background: var(--blue-bg); color: var(--blue); }
+    .status-badge[data-status="replied"] { background: var(--warn-bg); color: var(--warn); }
+    .status-badge[data-status="followup"] { background: #ffedd5; color: #9a3412; }
+    .status-badge[data-status="won"] { background: var(--ok-bg); color: var(--ok); }
+    .status-badge[data-status="lost"] { background: #f3f4f6; color: #6b7280; }
+
+    .msg-label { display: flex; justify-content: space-between; align-items: center; font-size: 12px; font-weight: 600; color: var(--ink-muted); margin-bottom: 6px; }
+    .msg-box {
+      width: 100%;
+      min-height: 118px;
+      padding: 13px 14px;
+      border-radius: 14px;
+      border: 1px solid var(--line-strong);
+      background: #faf9f6;
+      font-size: 13.5px;
+      line-height: 1.5;
+      resize: vertical;
+      margin-bottom: 14px;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+    .msg-box:focus { outline: none; border-color: var(--ink); background: #fff; }
+
+    .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 11px 18px; border-radius: 999px; font-size: 13.5px; font-weight: 600; transition: 0.15s ease; white-space: nowrap; }
+    .btn-wa { background: var(--wa); color: #fff; }
+    .btn-wa:hover { background: var(--wa-hover); }
+    .btn-tg { background: var(--tg); color: #fff; }
+    .btn-tg:hover { background: var(--tg-hover); }
+    .btn-soft { background: var(--ivory); color: var(--ink); border: 1px solid var(--line); }
+    .btn-soft:hover { border-color: var(--ink); }
+    .btn-link { background: #fff; color: var(--ink); border: 1px solid var(--line-strong); }
+    .btn-link:hover { border-color: var(--ink); }
+
+    .status-row { display: flex; flex-wrap: wrap; gap: 6px; padding-top: 12px; border-top: 1px solid var(--line); align-items: center; }
+    .status-row-lbl { font-size: 12px; color: var(--ink-muted); font-weight: 600; margin-right: 4px; }
+    .st-pill { padding: 6px 11px; border-radius: 999px; font-size: 12px; font-weight: 600; background: #faf9f6; border: 1px solid var(--line); color: var(--ink-secondary); transition: 0.15s ease; }
+    .st-pill:hover { border-color: var(--ink); color: var(--ink); }
+    .st-pill.active { background: var(--ink); border-color: var(--ink); color: #fff; }
+
+    /* Cheat sheet */
+    .cheat { margin-top: 28px; background: var(--surface); border: 1px solid var(--line); border-radius: 22px; overflow: hidden; box-shadow: var(--shadow); }
+    .cheat summary { padding: 20px 22px; font-size: 16.5px; font-weight: 700; cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; }
+    .cheat summary::-webkit-details-marker { display: none; }
+    .cheat summary::after { content: "▾"; color: var(--ink-muted); font-size: 16px; transition: transform 0.2s ease; }
+    .cheat[open] summary::after { transform: rotate(180deg); }
+    .cheat-body { padding: 0 22px 22px; display: flex; flex-direction: column; gap: 12px; border-top: 1px solid var(--line); padding-top: 16px; }
+    .script-item { background: #faf9f6; border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; }
+    .script-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 6px; }
+    .script-head strong { font-size: 14px; }
+    .script-text { font-size: 13.5px; color: var(--ink-secondary); line-height: 1.5; white-space: pre-line; }
+    .copy-mini { font-size: 12px; font-weight: 600; padding: 5px 12px; border-radius: 999px; background: var(--surface); border: 1px solid var(--line-strong); color: var(--ink); white-space: nowrap; }
+    .copy-mini:hover { background: var(--ink); color: #fff; border-color: var(--ink); }
+
+    .toast { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(16px); background: var(--ink); color: #fff; padding: 11px 20px; border-radius: 999px; font-size: 13px; font-weight: 500; box-shadow: 0 12px 28px rgba(0,0,0,0.25); opacity: 0; visibility: hidden; pointer-events: none; transition: 0.2s ease; z-index: 99; }
+    .toast.show { opacity: 1; visibility: visible; transform: translateX(-50%) translateY(0); }
+
+    @media (max-width: 640px) {
+      .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .card { padding: 18px; border-radius: 18px; }
+      .actions .btn-wa, .actions .btn-tg { flex: 1 1 calc(50% - 4px); }
+      .actions .btn-soft, .actions .btn-link { flex: 1 1 auto; }
+      .reset-btn { margin-left: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="top-bar">
+      <span class="eyebrow">Личный пульт · Подольск</span>
+      <h1>Отправка демо в 1 клик</h1>
+      <p class="subtitle">
+        Нажми «Открыть в WhatsApp» — откроется чат с нужным номером и готовым текстом. Тебе остаётся только нажать «Отправить» и отметить статус (сохраняется прямо в браузере).
+      </p>
+
+      <div class="stats">
+        <div class="stat-box"><div class="stat-num" id="statTotal">10</div><div class="stat-lbl">Всего лидов</div></div>
+        <div class="stat-box"><div class="stat-num" id="statSent">0</div><div class="stat-lbl">Отправлено</div></div>
+        <div class="stat-box"><div class="stat-num" id="statReplied">0</div><div class="stat-lbl">Ответили</div></div>
+        <div class="stat-box"><div class="stat-num" id="statWon">0</div><div class="stat-lbl">Сделки</div></div>
+      </div>
+
+      <div class="filters" id="filterBar">
+        <button type="button" class="filter-btn active" data-filter="all">Все (10)</button>
+        <button type="button" class="filter-btn" data-filter="new">Новые</button>
+        <button type="button" class="filter-btn" data-filter="sent">Отправлено</button>
+        <button type="button" class="filter-btn" data-filter="replied">Ответили</button>
+        <button type="button" class="filter-btn" data-filter="auto">Авто (7)</button>
+        <button type="button" class="filter-btn" data-filter="furniture">Мебель (3)</button>
+        <button type="button" class="reset-btn" id="resetBtn">Сбросить прогресс</button>
+      </div>
+    </div>
+
+    <div class="cards" id="leadsContainer"></div>
+
+    <details class="cheat" open>
+      <summary>Шпаргалка ответов (копировать в 1 клик)</summary>
+      <div class="cheat-body" id="cheatBody"></div>
+    </details>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite">Скопировано</div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = 'podolsk_crm_v1';
+      const BASE_URL = 'https://fozy-qweqwe123.github.io/podolsk-demos/';
+
+      const STATUS_LABELS = {
+        new: 'Новый',
+        sent: 'Отправлено',
+        replied: 'Ответил',
+        followup: 'Дожим',
+        won: 'Сделка',
+        lost: 'Отказ'
+      };
+
+      const LEADS = [
+        {
+          id: 'autoremzona',
+          idx: 1,
+          name: 'АвтоРемЗона',
+          cat: 'auto',
+          niche: 'Кузовной ремонт, покраска, стапель, PDR',
+          rating: '5.0 (150+ оценок, «Хорошее место»)',
+          address: 'пос. Сосновый Бор, Промышленная ул., д. 5',
+          phone: '79255435245',
+          phoneDisplay: '+7 (925) 543-52-45',
+          altPhone: '+7 (910) 407-40-60',
+          vk: 'https://vk.com/kuzovnoyremont_autoremzona',
+          demo: BASE_URL + 'autoremzona/',
+          message: `Добрый день! Нашёл ваш сервис «АвтоРемЗона» на Яндекс Картах в Подольске — отличная репутация, 5.0 и больше 150 оценок. Заметил, что сейчас нет отдельного сайта.\n\nСобрал живой концепт сайта именно под вас — с прайсом и калькулятором оценки ремонта по фото:\n${BASE_URL}autoremzona/\n\nУдобнее открыть с телефона. Если зайдёт — наполню вашими реальными фото «до/после» и запущу под ключ за 2 дня.`
+        },
+        {
+          id: 'chikibaboni',
+          idx: 2,
+          name: 'Chikibaboni detailing',
+          cat: 'auto',
+          niche: 'Детейлинг, бронеплёнка, полировка, керамика',
+          rating: '5.0 (50+ отзывов, Яндекс Карты)',
+          address: '2-я Пилотная ул., д. 18',
+          phone: '79938969976',
+          phoneDisplay: '+7 (993) 896-99-76',
+          vk: '',
+          demo: BASE_URL + 'chikibaboni/',
+          message: `Добрый день! Увидел студию «Chikibaboni detailing» в Подольске на 2-й Пилотной — отличный рейтинг 5.0 и 50+ отзывов. Заметил, что вместо полноценного сайта сейчас только шаблон clients.site.\n\nСобрал концепт сайта под ваш уровень — с прайсом и конфигуратором комплекса:\n${BASE_URL}chikibaboni/\n\nПосмотрите с телефона. Если понравится — подставлю ваши реальные фото работ и запущу за 2 дня.`
+        },
+        {
+          id: 'gs-detailing',
+          idx: 3,
+          name: 'G.S. Detailing',
+          cat: 'auto',
+          niche: 'Тонировка, полиуретан, полировка, керамика, химчистка',
+          rating: '5.0 (Яндекс) + 40+ отзывов Авито',
+          address: 'ул. Клемента Готвальда, д. 6В (4 эт., бокс 20)',
+          phone: '79670900880',
+          phoneDisplay: '+7 (967) 090-08-80',
+          vk: '',
+          demo: BASE_URL + 'gs-detailing/',
+          message: `Добрый день! Нашёл «G.S. Detailing» на Готвальда, 6В — крутой рейтинг 5.0 и больше 40 отзывов на Авито. Заметил, что у вас сейчас только шаблон clients.site, а у соседей по площадке уже есть свои сайты.\n\nНабросал живой пример сайта под вас — с прайсом, калькулятором и записью до 22:00:\n${BASE_URL}gs-detailing/\n\nОткройте с телефона — если зайдёт, заменю фото на ваши реальные работы и запущу под ключ за 2 дня.`
+        },
+        {
+          id: 'detail-garazh',
+          idx: 4,
+          name: 'Детейл гараж',
+          cat: 'auto',
+          niche: 'Полировка, керамика, удаление царапин, химчистка, антидождь',
+          rating: '5.0 (40+ оценок, «Хорошее место»)',
+          address: 'Тепличная ул., вл. 5 (р-н ст. Силикатная)',
+          phone: '79801223096',
+          phoneDisplay: '+7 (980) 122-30-96',
+          vk: '',
+          demo: BASE_URL + 'detail-garazh/',
+          message: `Добрый день! Нашёл «Детейл гараж» на Тепличной — отличный рейтинг 5.0 и статус «Хорошее место». Заметил, что сайта сейчас нет, а с карт клиент уходит только в Telegram.\n\nСделал живой концепт сайта специально под вас — с прайсом и расчётом стоимости:\n${BASE_URL}detail-garazh/\n\nПосмотрите с телефона. Если понравится — добавлю ваши реальные фото и запущу под ключ за 2 дня.`
+        },
+        {
+          id: 'detailing-box',
+          idx: 5,
+          name: 'Детейлинг Бокс (Detailing Box)',
+          cat: 'auto',
+          niche: 'Комплексный детейлинг, керамика, полировка, оклейка (2 точки)',
+          rating: '~4.9 (Яндекс / 2ГИС)',
+          address: 'Комсомольская ул., 28А и ул. Дзержинского',
+          phone: '79992194349',
+          phoneDisplay: '+7 (999) 219-43-49',
+          altPhone: '+7 (993) 633-43-49',
+          vk: 'https://vk.com/detailingboxpodolsk',
+          demo: BASE_URL + 'detailing-box/',
+          message: `Добрый день! Видел «Детейлинг Бокс» в Подольске (~4.9 на картах), заметил, что у вас две точки и трафик расходится между ВК, Taplink и clients.site.\n\nСобрал единый концепт сайта с выбором филиала (Комсомольская / Дзержинского) и расчётом цены:\n${BASE_URL}detailing-box/\n\nГляньте с телефона — если идея зайдёт, доработаю под ваши реальные фото и запущу за 2 дня.`
+        },
+        {
+          id: 'blestyasche',
+          idx: 6,
+          name: 'Блестяще',
+          cat: 'auto',
+          niche: 'Оклейка плёнкой, полировка, керамика, химчистка (до 23:00)',
+          rating: '~4.8 (десятки оценок, Яндекс Карты)',
+          address: 'мкр. Климовск, Симферопольская ул., вл. 20 (бокс 89)',
+          phone: '79999890400',
+          phoneDisplay: '+7 (999) 989-04-00',
+          vk: 'https://vk.com/club211508640',
+          demo: BASE_URL + 'blestyasche/',
+          message: `Добрый день! Нашёл студию «Блестяще» в Климовске — отличный рейтинг и удобный график до 23:00, но пока без своего сайта (только группа ВК).\n\nНабросал современный пример сайта именно под вас с прайсом и расчётом стоимости:\n${BASE_URL}blestyasche/\n\nОткройте с телефона — если понравится, подставлю ваши фото и запущу под ключ за 2 дня.`
+        },
+        {
+          id: 'avto-garazh',
+          idx: 7,
+          name: 'Авто Гараж',
+          cat: 'auto',
+          niche: 'Антикор, кузовной ремонт, покраска, шумоизоляция, ходовая',
+          rating: '5.0 («Хорошее место», Яндекс Карты)',
+          address: 'мкр. Климовск, Коммунальная ул.',
+          phone: '79161585413',
+          phoneDisplay: '+7 (916) 158-54-13',
+          vk: '',
+          demo: BASE_URL + 'avto-garazh/',
+          message: `Добрый день! Нашёл ваш сервис «Авто Гараж» в Климовске — отличный рейтинг 5.0 и «Хорошее место», но заметил, что собственного сайта пока нет.\n\nСобрал живой концепт под антикор, кузовной ремонт и обслуживание с калькулятором:\n${BASE_URL}avto-garazh/\n\nПосмотрите с телефона. Если зайдёт — наполню вашими фотоотчётами и запущу за 2 дня.`
+        },
+        {
+          id: 'karamel-mebel',
+          idx: 8,
+          name: 'Мебель «Карамель»',
+          cat: 'furniture',
+          niche: 'Дизайнерские кухни, шкафы, гардеробные (бесплатный замер)',
+          rating: 'Отзывы в группе VK · от 14 дней',
+          address: 'Подольск, Щербинка, Видное, Чехов, Домодедово',
+          phone: '79999695759',
+          phoneDisplay: '+7 (999) 969-57-59',
+          vk: 'https://vk.com/caramelmebel',
+          demo: BASE_URL + 'karamel-mebel/',
+          message: `Добрый день! Нашёл вашу студию мебели «Карамель» в Подольске — понравился формат с бесплатным замером и сроками от 14 дней, но заметил, что сейчас работаете только через ВК.\n\nСделал живой концепт сайта под вас с каталогом и онлайн-расчётом бюджета кухни/шкафа:\n${BASE_URL}karamel-mebel/\n\nПосмотрите с телефона. Если идея понравится — загружу ваши реальные проекты и запущу за 2–3 дня.`
+        },
+        {
+          id: 'mebel-tseh-11',
+          idx: 9,
+          name: 'Мебельный цех 11',
+          cat: 'furniture',
+          niche: 'Собственное производство мебели: кухни, детские, шкафы',
+          rating: '~4.3 (10–13 оценок, Яндекс Карты)',
+          address: 'ул. Лобачёва, д. 12',
+          phone: '79151458852',
+          phoneDisplay: '+7 (915) 145-88-52',
+          vk: '',
+          demo: BASE_URL + 'mebel-tseh-11/',
+          message: `Добрый день! Нашёл «Мебельный цех 11» на ул. Лобачёва в Подольске — здорово, что своё производство без посредников, но сейчас вместо сайта только шаблон clients.site.\n\nСобрал для примера современный сайт с расчётом мебели и записью на замер:\n${BASE_URL}mebel-tseh-11/\n\nПосмотрите с телефона. Если понравится — наполню вашими реальными работами и запущу за 2–3 дня.`
+        },
+        {
+          id: 'pudovkin-mebel',
+          idx: 10,
+          name: 'Пудовкин мебель',
+          cat: 'furniture',
+          niche: 'Столярная мастерская: массив дуба, ясеня, карагача, жалюзийные фасады',
+          rating: '~4.3 (Яндекс Карты)',
+          address: 'ул. Рощинская (территория ПХМЗ)',
+          phone: '79262571335',
+          phoneDisplay: '+7 (926) 257-13-35',
+          vk: '',
+          demo: BASE_URL + 'pudovkin-mebel/',
+          message: `Добрый день, Иван! Нашёл мастерскую «Пудовкин мебель» в Подольске — крутая ниша (массив дерева, жалюзийные фасады), но сейчас вместо сайта только шаблонная визитка clients.site.\n\nСделал светлый минималистичный концепт сайта под уровень столярной мастерской с выбором породы дерева:\n${BASE_URL}pudovkin-mebel/\n\nГляньте с телефона — если зайдёт, заменю фото на ваши изделия и запущу под ключ за 2–3 дня.`
+        }
+      ];
+
+      const SCRIPTS = [
+        {
+          title: '«Сколько стоит?»',
+          text: 'Базовый запуск под ключ — 15 000 ₽ (первым 2–3 клиентам из Подольска делаю по цене кейса — 10 000 ₽).\nВ цену входит: замена демо-фото на ваши реальные работы, правка прайса и контактов, подключение заявок в ваш WhatsApp/Telegram и выкладка на ваш домен .ru. Без предоплаты до показа готового варианта.'
+        },
+        {
+          title: '«Нам клиенты и так с Карт / Авито идут»',
+          text: 'Это отлично — значит, у вас сильная репутация. Сайт нужен не вместо Карт, а чтобы не терять тех, кто уже зашёл вас проверить: человек сразу видит уровень подачи, примерный бюджет в калькуляторе и в один клик отправляет заявку вам в мессенджер, а не уходит сравнивать дальше.'
+        },
+        {
+          title: '«Дорого / подумаем»',
+          text: 'Понимаю, без спешки. Демо-ссылка никуда не денется — если решите запуститься позже или захотите зафиксировать цену 10 000 ₽ без предоплаты до показа готового варианта с вашими правками, просто напишите сюда.'
+        },
+        {
+          title: 'Дожим (через 2 дня, если прочитали и молчат)',
+          text: 'Добрый день! Удалось взглянуть на пример сайта? Если нужно поменять услуги, цены или фото под вас — напишите, поправлю и покажу.'
+        }
+      ];
+
+      let store = {};
+      try { store = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}'); } catch { store = {}; }
+      const saveStore = () => localStorage.setItem(STORAGE_KEY, JSON.stringify(store));
+      const getStatus = id => (store[id] && store[id].status) || 'new';
+      const getMsg = lead => (store[lead.id] && typeof store[lead.id].message === 'string') ? store[lead.id].message : lead.message;
+
+      let activeFilter = 'all';
+      const container = document.getElementById('leadsContainer');
+      const toast = document.getElementById('toast');
+      let toastTimer;
+      function showToast(msg) {
+        toast.textContent = msg;
+        toast.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toast.classList.remove('show'), 2200);
+      }
+
+      function updateStats() {
+        const statuses = LEADS.map(l => getStatus(l.id));
+        document.getElementById('statTotal').textContent = LEADS.length;
+        document.getElementById('statSent').textContent = statuses.filter(s => ['sent', 'replied', 'followup', 'won'].includes(s)).length;
+        document.getElementById('statReplied').textContent = statuses.filter(s => ['replied', 'won'].includes(s)).length;
+        document.getElementById('statWon').textContent = statuses.filter(s => s === 'won').length;
+      }
+
+      function render() {
+        container.innerHTML = '';
+        const filtered = LEADS.filter(lead => {
+          const st = getStatus(lead.id);
+          if (activeFilter === 'all') return true;
+          if (activeFilter === 'new') return st === 'new';
+          if (activeFilter === 'sent') return st === 'sent' || st === 'followup';
+          if (activeFilter === 'replied') return st === 'replied' || st === 'won';
+          if (activeFilter === 'auto') return lead.cat === 'auto';
+          if (activeFilter === 'furniture') return lead.cat === 'furniture';
+          return true;
+        });
+
+        filtered.forEach(lead => {
+          const st = getStatus(lead.id);
+          const msg = getMsg(lead);
+          const card = document.createElement('article');
+          card.className = 'card' + (st === 'sent' || st === 'followup' ? ' is-sent' : st === 'replied' ? ' is-replied' : st === 'won' ? ' is-won' : st === 'lost' ? ' is-lost' : '');
+
+          const waHref = `https://wa.me/${lead.phone}?text=${encodeURIComponent(msg)}`;
+          const tgHref = `https://t.me/+${lead.phone}`;
+
+          card.innerHTML = `
+            <div class="card-head">
+              <div>
+                <div class="card-title-row">
+                  <span class="card-idx">#${lead.idx}</span>
+                  <h2 class="card-name">${lead.name}</h2>
+                </div>
+                <div class="card-niche">${lead.niche}</div>
+              </div>
+              <span class="status-badge" data-status="${st}">${STATUS_LABELS[st]}</span>
+            </div>
+
+            <div class="card-meta">
+              <span><strong>Тел:</strong> ${lead.phoneDisplay}${lead.altPhone ? ' / ' + lead.altPhone : ''}</span>
+              <span><strong>Рейтинг:</strong> ${lead.rating}</span>
+              <span><strong>Адрес:</strong> ${lead.address}</span>
+            </div>
+
+            <div class="msg-label">
+              <span>Текст сообщения (можно отредактировать — ссылка WhatsApp обновится)</span>
+            </div>
+            <textarea class="msg-box" data-id="${lead.id}"></textarea>
+
+            <div class="actions">
+              <a class="btn btn-wa" href="${waHref}" target="_blank" rel="noopener" data-wa="${lead.id}">Открыть в WhatsApp</a>
+              <a class="btn btn-tg" href="${tgHref}" target="_blank" rel="noopener">Telegram</a>
+              <button type="button" class="btn btn-soft" data-copy="${lead.id}">Скопировать текст</button>
+              <a class="btn btn-link" href="${lead.demo}" target="_blank" rel="noopener">Демо ↗</a>
+              ${lead.vk ? `<a class="btn btn-link" href="${lead.vk}" target="_blank" rel="noopener">VK ↗</a>` : ''}
+            </div>
+
+            <div class="status-row">
+              <span class="status-row-lbl">Статус:</span>
+              ${Object.entries(STATUS_LABELS).map(([k, v]) => `<button type="button" class="st-pill ${st === k ? 'active' : ''}" data-lead="${lead.id}" data-st="${k}">${v}</button>`).join('')}
+            </div>
+          `;
+
+          const textarea = card.querySelector('textarea');
+          textarea.value = msg;
+          const waBtn = card.querySelector(`[data-wa="${lead.id}"]`);
+
+          textarea.addEventListener('input', () => {
+            store[lead.id] = { ...(store[lead.id] || {}), message: textarea.value };
+            saveStore();
+            waBtn.href = `https://wa.me/${lead.phone}?text=${encodeURIComponent(textarea.value)}`;
+          });
+
+          waBtn.addEventListener('click', () => {
+            if (getStatus(lead.id) === 'new') {
+              store[lead.id] = { ...(store[lead.id] || {}), status: 'sent' };
+              saveStore();
+              setTimeout(() => { updateStats(); render(); }, 400);
+            }
+          });
+
+          card.querySelector(`[data-copy="${lead.id}"]`).addEventListener('click', async () => {
+            try {
+              await navigator.clipboard.writeText(textarea.value);
+              showToast(`Текст для «${lead.name}» скопирован`);
+            } catch {
+              textarea.select();
+              showToast('Выделил текст — нажми Ctrl+C');
+            }
+          });
+
+          card.querySelectorAll('.st-pill').forEach(pill => {
+            pill.addEventListener('click', () => {
+              store[lead.id] = { ...(store[lead.id] || {}), status: pill.dataset.st };
+              saveStore();
+              updateStats();
+              render();
+              showToast(`${lead.name}: ${STATUS_LABELS[pill.dataset.st]}`);
+            });
+          });
+
+          container.appendChild(card);
+        });
+
+        updateStats();
+      }
+
+      document.querySelectorAll('.filter-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          activeFilter = btn.dataset.filter;
+          render();
+        });
+      });
+
+      document.getElementById('resetBtn').addEventListener('click', () => {
+        if (confirm('Сбросить все статусы и правки сообщений?')) {
+          store = {};
+          saveStore();
+          render();
+          showToast('Прогресс сброшен');
+        }
+      });
+
+      const cheatBody = document.getElementById('cheatBody');
+      SCRIPTS.forEach(s => {
+        const div = document.createElement('div');
+        div.className = 'script-item';
+        div.innerHTML = `<div class="script-head"><strong>${s.title}</strong><button type="button" class="copy-mini">Скопировать</button></div><div class="script-text"></div>`;
+        div.querySelector('.script-text').textContent = s.text;
+        div.querySelector('.copy-mini').addEventListener('click', async () => {
+          try { await navigator.clipboard.writeText(s.text); showToast('Ответ скопирован'); } catch { showToast('Не удалось скопировать'); }
+        });
+        cheatBody.appendChild(div);
+      });
+
+      render();
+    })();
+  </script>
+</body>
+</html>
