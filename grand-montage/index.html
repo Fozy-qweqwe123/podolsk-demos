@@ -1,0 +1,1290 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Grand montage — электромонтаж и сборка щитов в Подольске</title>
+<meta name="description" content="Grand montage в Подольске (Юбилейная ул., 13А): комплексный электромонтаж квартир, частных домов и коммерции, замена проводки, сборка электрощитов, монтаж розеток и света. Рейтинг 4.8 на Яндекс Картах.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='6' fill='%2318181B'/%3E%3Crect x='4' y='4' width='56' height='56' rx='3' fill='none' stroke='%23EAB308' stroke-width='3'/%3E%3Cpath d='M36 12L18 35h12l-2 17 18-23H34l2-17z' fill='%23EAB308'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Montserrat:wght@600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #F5F5F4;
+    --surface: #FFFFFF;
+    --graphite: #18181B;
+    --graphite-2: #27272A;
+    --graphite-3: #3F3F46;
+    --volt: #EAB308;
+    --volt-hover: #FACC15;
+    --volt-text: #B45309;
+    --ink: #18181B;
+    --muted: #52525B;
+    --line: #D4D4D8;
+    --line-dark: rgba(255, 255, 255, 0.14);
+    --font-display: 'Montserrat', 'Segoe UI', sans-serif;
+    --font-body: 'Manrope', 'Segoe UI', sans-serif;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    overflow-x: clip;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-body);
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    scroll-behavior: smooth;
+  }
+
+  img { display: block; max-width: 100%; height: auto; }
+  a { color: inherit; text-decoration: none; }
+  button { font: inherit; cursor: pointer; border: none; background: none; color: inherit; }
+  .num { font-variant-numeric: tabular-nums; }
+  .vk-text { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1.5px; }
+
+  .container {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  /* High-voltage demo strip */
+  .demo-strip {
+    background: var(--volt);
+    color: var(--graphite);
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.3;
+    border-bottom: 1px solid #CA8A04;
+  }
+  .demo-strip-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 9px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .demo-dismiss {
+    font-size: 12px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    padding: 5px 12px;
+    background: var(--graphite);
+    color: var(--volt);
+    border-radius: 2px;
+    white-space: nowrap;
+  }
+  .demo-dismiss:hover { background: var(--graphite-2); }
+  .demo-strip.is-hidden { display: none; }
+
+  /* Sharp dark header */
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: var(--graphite);
+    color: #F4F4F5;
+    border-bottom: 1px solid var(--line-dark);
+  }
+  .header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    height: 70px;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    min-width: 0;
+  }
+  .brand-mark {
+    width: 36px;
+    height: 36px;
+    border: 2px solid var(--volt);
+    border-radius: 3px;
+    display: grid;
+    place-items: center;
+    flex: 0 0 auto;
+  }
+  .brand-name {
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: 18px;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    color: #FFFFFF;
+    white-space: nowrap;
+  }
+  .brand-sep {
+    width: 1px;
+    height: 16px;
+    background: var(--graphite-3);
+    flex: 0 0 auto;
+  }
+  .brand-city {
+    font-size: 12.5px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #A1A1AA;
+    white-space: nowrap;
+  }
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    font-size: 13px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: #D4D4D8;
+  }
+  .nav-links a:hover { color: var(--volt); }
+  .header-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex: 0 0 auto;
+  }
+  .header-phone {
+    font-size: 14px;
+    font-weight: 700;
+    color: #FFFFFF;
+    white-space: nowrap;
+  }
+  .header-phone:hover { color: var(--volt); }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 13px 22px;
+    border-radius: 3px;
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 13.5px;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    line-height: 1.1;
+    transition: background .18s ease, border-color .18s ease, color .18s ease, transform .12s ease;
+    white-space: nowrap;
+  }
+  .btn:active { transform: translateY(1px); }
+  .btn-volt {
+    background: var(--volt);
+    color: var(--graphite);
+    border: 1.5px solid var(--volt);
+  }
+  .btn-volt:hover { background: var(--volt-hover); border-color: var(--volt-hover); }
+  .btn-dark {
+    background: var(--graphite);
+    color: #FFFFFF;
+    border: 1.5px solid var(--graphite);
+  }
+  .btn-dark:hover { background: var(--graphite-2); }
+  .btn-ghost-dark {
+    background: transparent;
+    color: #FFFFFF;
+    border: 1.5px solid rgba(255,255,255,0.32);
+  }
+  .btn-ghost-dark:hover { border-color: var(--volt); color: var(--volt); }
+  .btn-outline {
+    background: var(--surface);
+    color: var(--graphite);
+    border: 1.5px solid var(--line);
+  }
+  .btn-outline:hover { border-color: var(--graphite); }
+
+  .header-cta { padding: 10px 16px; font-size: 12.5px; }
+  .cta-mobile { display: none; }
+
+  /* Architectural Dark Hero */
+  .hero {
+    background: var(--graphite);
+    color: #F4F4F5;
+    padding: 58px 0 64px;
+    position: relative;
+    border-bottom: 4px solid var(--volt);
+  }
+  .hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+    background-size: 48px 48px;
+    pointer-events: none;
+  }
+  .hero-grid {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    gap: 44px;
+    align-items: center;
+  }
+  .kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-family: var(--font-display);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--volt);
+    margin-bottom: 18px;
+  }
+  .kicker::before {
+    content: "";
+    width: 28px;
+    height: 2px;
+    background: var(--volt);
+  }
+  .hero h1 {
+    margin: 0 0 18px;
+    font-family: var(--font-display);
+    font-size: clamp(30px, 4.2vw, 48px);
+    font-weight: 900;
+    line-height: 1.08;
+    letter-spacing: -0.02em;
+    color: #FFFFFF;
+    text-transform: uppercase;
+  }
+  .hero h1 span { color: var(--volt); }
+  .hero-lead {
+    margin: 0 0 28px;
+    font-size: 16.5px;
+    color: #D4D4D8;
+    line-height: 1.62;
+    max-width: 520px;
+  }
+  .hero-ctas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 28px;
+  }
+  .hero-schedule {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 24px;
+    padding-top: 18px;
+    border-top: 1px solid var(--line-dark);
+    font-size: 13.5px;
+    color: #A1A1AA;
+  }
+  .hero-schedule strong { color: #FFFFFF; }
+
+  .photo-figure { margin: 0; }
+  .photo-frame-dark {
+    border: 1px solid rgba(255,255,255,0.2);
+    padding: 6px;
+    background: #111113;
+  }
+  .photo-frame-dark img {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+  }
+  .photo-caption-dark {
+    margin-top: 10px;
+    font-size: 12.5px;
+    color: #A1A1AA;
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .photo-caption-dark strong { color: #F4F4F5; font-weight: 700; }
+
+  .photo-frame-light {
+    border: 1px solid var(--line);
+    padding: 6px;
+    background: var(--surface);
+  }
+  .photo-frame-light img {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+  }
+  .photo-caption-light {
+    margin-top: 10px;
+    font-size: 12.5px;
+    color: var(--muted);
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .photo-caption-light strong { color: var(--graphite); font-weight: 700; }
+
+  /* Ruled Metrics Strip */
+  .metrics-bar {
+    background: var(--surface);
+    border-bottom: 1px solid var(--line);
+  }
+  .metrics-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .metric-cell {
+    padding: 24px 20px;
+    border-right: 1px solid var(--line);
+  }
+  .metric-cell:last-child { border-right: none; }
+  .metric-value {
+    font-family: var(--font-display);
+    font-size: clamp(22px, 2.4vw, 29px);
+    font-weight: 900;
+    color: var(--graphite);
+    line-height: 1.1;
+    margin-bottom: 6px;
+  }
+  .metric-value .volt-text { color: var(--volt-text); }
+  .metric-label {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--muted);
+  }
+
+  /* Sections */
+  .section { padding: 76px 0; }
+  .section-head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 24px;
+    padding-bottom: 22px;
+    border-bottom: 2px solid var(--graphite);
+    margin-bottom: 34px;
+    flex-wrap: wrap;
+  }
+  .section-idx {
+    font-family: var(--font-display);
+    font-size: 12.5px;
+    font-weight: 900;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--volt-text);
+    display: block;
+    margin-bottom: 8px;
+  }
+  .section-head h2 {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: clamp(25px, 3.2vw, 37px);
+    font-weight: 900;
+    line-height: 1.12;
+    letter-spacing: -0.02em;
+    text-transform: uppercase;
+    color: var(--graphite);
+  }
+  .section-head p {
+    margin: 0;
+    max-width: 420px;
+    color: var(--muted);
+    font-size: 15px;
+  }
+
+  /* Service Matrix */
+  .matrix-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    border-top: 1px solid var(--line);
+    border-left: 1px solid var(--line);
+    background: var(--surface);
+  }
+  .matrix-card {
+    padding: 28px 24px;
+    border-right: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    transition: background .18s ease;
+  }
+  .matrix-card:hover { background: #FAFAF9; }
+  .matrix-num {
+    display: inline-grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    background: var(--graphite);
+    color: var(--volt);
+    font-family: var(--font-display);
+    font-size: 13px;
+    font-weight: 900;
+  }
+  .matrix-card h3 {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: 18px;
+    font-weight: 800;
+    color: var(--graphite);
+    line-height: 1.25;
+  }
+  .matrix-card p {
+    margin: 0;
+    font-size: 14.5px;
+    color: var(--muted);
+  }
+  .matrix-foot {
+    margin-top: auto;
+    padding-top: 14px;
+    border-top: 1px dashed var(--line);
+    font-size: 12.5px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--volt-text);
+  }
+
+  .estimate-banner {
+    margin-top: 22px;
+    background: var(--graphite);
+    color: #F4F4F5;
+    padding: 18px 22px;
+    border-left: 4px solid var(--volt);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    font-size: 14.5px;
+  }
+  .estimate-banner strong { color: var(--volt); }
+
+  /* Configurator */
+  .config-section {
+    background: var(--graphite);
+    color: #F4F4F5;
+    padding: 80px 0;
+    border-top: 1px solid var(--line-dark);
+    border-bottom: 1px solid var(--line-dark);
+  }
+  .config-section .section-idx { color: var(--volt); }
+  .config-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+    gap: 36px;
+    align-items: start;
+  }
+  .config-title {
+    margin: 0 0 12px;
+    font-family: var(--font-display);
+    font-size: clamp(26px, 3.2vw, 38px);
+    font-weight: 900;
+    line-height: 1.12;
+    text-transform: uppercase;
+    color: #FFFFFF;
+  }
+  .config-sub {
+    margin: 0 0 28px;
+    color: #A1A1AA;
+    font-size: 15.5px;
+    max-width: 520px;
+  }
+  .opt-block { margin-bottom: 24px; }
+  .opt-label {
+    display: block;
+    font-family: var(--font-display);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #D4D4D8;
+    margin-bottom: 10px;
+  }
+  .opt-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .opt-btn {
+    padding: 14px 16px;
+    text-align: left;
+    border: 1.5px solid #3F3F46;
+    background: #222226;
+    color: #E4E4E7;
+    font-weight: 700;
+    font-size: 14.5px;
+    border-radius: 3px;
+    transition: border-color .16s ease, background .16s ease, color .16s ease;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .opt-btn::after {
+    content: "";
+    width: 10px;
+    height: 10px;
+    border: 1.5px solid #71717A;
+    flex: 0 0 auto;
+  }
+  .opt-btn:hover { border-color: var(--volt); color: #FFFFFF; }
+  .opt-btn.is-active {
+    background: var(--volt);
+    color: var(--graphite);
+    border-color: var(--volt);
+    font-weight: 800;
+  }
+  .opt-btn.is-active::after {
+    background: var(--graphite);
+    border-color: var(--graphite);
+  }
+
+  .config-summary {
+    background: #FFFFFF;
+    color: var(--graphite);
+    border-left: 6px solid var(--volt);
+    padding: 28px 26px;
+  }
+  .summary-tag {
+    font-family: var(--font-display);
+    font-size: 11.5px;
+    font-weight: 900;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--volt-text);
+    margin-bottom: 10px;
+    display: block;
+  }
+  .summary-heading {
+    margin: 0 0 10px;
+    font-family: var(--font-display);
+    font-size: 22px;
+    font-weight: 900;
+    line-height: 1.2;
+    color: var(--graphite);
+  }
+  .summary-spec {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 6px 14px;
+    font-size: 14px;
+    padding: 14px 0;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    margin-bottom: 16px;
+  }
+  .summary-spec dt { color: var(--muted); font-weight: 600; }
+  .summary-spec dd { margin: 0; font-weight: 800; color: var(--graphite); text-align: right; }
+  .summary-note {
+    font-size: 13.5px;
+    color: var(--muted);
+    margin: 0 0 18px;
+    line-height: 1.5;
+  }
+  .summary-actions { display: grid; gap: 10px; }
+  .summary-actions .btn { width: 100%; }
+  .summary-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  /* Precision detail split */
+  .detail-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 0.96fr) minmax(0, 1.04fr);
+    gap: 44px;
+    align-items: center;
+  }
+  .tech-list {
+    display: grid;
+    gap: 0;
+    border-top: 1px solid var(--line);
+  }
+  .tech-item {
+    display: grid;
+    grid-template-columns: 42px minmax(0, 1fr);
+    gap: 14px;
+    padding: 18px 0;
+    border-bottom: 1px solid var(--line);
+    align-items: start;
+  }
+  .tech-idx {
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: 15px;
+    color: var(--volt-text);
+    padding-top: 2px;
+  }
+  .tech-item h4 {
+    margin: 0 0 4px;
+    font-family: var(--font-display);
+    font-size: 17px;
+    font-weight: 800;
+    color: var(--graphite);
+  }
+  .tech-item p {
+    margin: 0;
+    font-size: 14px;
+    color: var(--muted);
+  }
+
+  /* Contacts */
+  .contacts-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+    gap: 20px;
+  }
+  .contact-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    padding: 30px;
+  }
+  .contact-card.dark {
+    background: var(--graphite);
+    color: #F4F4F5;
+    border-color: var(--graphite);
+  }
+  .contact-card h3 {
+    margin: 0 0 8px;
+    font-family: var(--font-display);
+    font-size: 20px;
+    font-weight: 900;
+    text-transform: uppercase;
+  }
+  .phone-big {
+    display: inline-block;
+    font-family: var(--font-display);
+    font-size: clamp(23px, 3vw, 31px);
+    font-weight: 900;
+    color: var(--volt);
+    margin: 8px 0 18px;
+  }
+  .schedule-rows {
+    display: grid;
+    gap: 8px;
+    font-size: 14.5px;
+    padding-top: 16px;
+    border-top: 1px solid var(--line);
+  }
+  .schedule-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .schedule-row span { color: var(--muted); }
+  .schedule-row strong { color: var(--graphite); }
+
+  /* FAQ */
+  .faq-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+  .faq-item {
+    background: var(--surface);
+    border: 1px solid var(--line);
+  }
+  .faq-item summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 18px 20px;
+    font-family: var(--font-display);
+    font-size: 15.5px;
+    font-weight: 800;
+    color: var(--graphite);
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    align-items: center;
+  }
+  .faq-item summary::-webkit-details-marker { display: none; }
+  .faq-item summary::after {
+    content: "+";
+    font-size: 20px;
+    color: var(--volt-text);
+    font-weight: 900;
+    flex: 0 0 auto;
+  }
+  .faq-item[open] summary::after { content: "−"; }
+  .faq-body {
+    padding: 0 20px 18px;
+    font-size: 14px;
+    color: var(--muted);
+    line-height: 1.55;
+  }
+
+  /* Footer */
+  .site-footer {
+    background: var(--graphite);
+    color: #A1A1AA;
+    padding: 44px 0 34px;
+    border-top: 4px solid var(--volt);
+  }
+  .footer-top {
+    display: flex;
+    justify-content: space-between;
+    gap: 24px;
+    flex-wrap: wrap;
+    padding-bottom: 24px;
+    border-bottom: 1px solid var(--line-dark);
+  }
+  .footer-brand {
+    font-family: var(--font-display);
+    font-size: 21px;
+    font-weight: 900;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: #FFFFFF;
+    margin-bottom: 8px;
+  }
+  .footer-bottom {
+    padding-top: 18px;
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    font-size: 12.5px;
+    color: #71717A;
+  }
+
+  /* Toast */
+  .toast {
+    position: fixed;
+    left: 50%;
+    bottom: 92px;
+    transform: translateX(-50%) translateY(16px);
+    background: var(--graphite);
+    color: #FFFFFF;
+    border: 1.5px solid var(--volt);
+    padding: 11px 18px;
+    font-size: 13.5px;
+    font-weight: 700;
+    border-radius: 3px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .2s ease, transform .2s ease;
+    z-index: 80;
+    white-space: nowrap;
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  /* Mobile bar */
+  .mobile-bar {
+    display: none;
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 60;
+    background: var(--graphite);
+    border-top: 2px solid var(--volt);
+    padding: 10px 14px calc(10px + env(safe-area-inset-bottom, 0px));
+    gap: 10px;
+  }
+  .mobile-bar .btn {
+    flex: 1 1 0;
+    padding: 13px 10px;
+    font-size: 12.5px;
+  }
+
+  @media (max-width: 980px) {
+    .nav-links, .header-phone { display: none; }
+    .hero-grid, .config-grid, .detail-grid, .contacts-grid { grid-template-columns: 1fr; }
+    .matrix-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .metrics-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .metric-cell:nth-child(2) { border-right: none; }
+    .metric-cell:nth-child(1), .metric-cell:nth-child(2) { border-bottom: 1px solid var(--line); }
+    .faq-grid { grid-template-columns: 1fr; }
+  }
+
+  @media (max-width: 767px) {
+    body { padding-bottom: 76px; }
+    .container { padding: 0 16px; }
+    .demo-strip-inner { padding: 8px 14px; font-size: 12px; }
+    .brand-sep, .brand-city { display: none; }
+    .brand-name { font-size: 15.5px; }
+    .brand-mark { width: 32px; height: 32px; }
+    .cta-desktop { display: none; }
+    .cta-mobile { display: inline; }
+    .header-cta { padding: 9px 12px; font-size: 12px; }
+    .header-inner { height: 62px; }
+    .hero { padding: 38px 0 46px; }
+    .matrix-grid, .opt-grid, .summary-row { grid-template-columns: 1fr; }
+    .metrics-grid { grid-template-columns: 1fr 1fr; }
+    .metric-cell { padding: 18px 14px; }
+    .section, .config-section { padding: 52px 0; }
+    .mobile-bar { display: flex; }
+    .toast { bottom: 84px; max-width: calc(100vw - 32px); white-space: normal; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<div class="demo-strip" id="demoStrip">
+  <div class="demo-strip-inner">
+    <span>Концепт сайта для «Grand montage» · При запуске подставим ваши реальные фото и прайс</span>
+    <button class="demo-dismiss" type="button" id="dismissDemo">Убрать плашку</button>
+  </div>
+</div>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="#top" aria-label="Grand montage — на главную">
+      <span class="brand-mark" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+          <path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z" fill="#EAB308"/>
+        </svg>
+      </span>
+      <span class="brand-name">Grand montage</span>
+      <span class="brand-sep" aria-hidden="true"></span>
+      <span class="brand-city">Подольск</span>
+    </a>
+
+    <nav class="nav-links" aria-label="Навигация по сайту">
+      <a href="#services">Работы</a>
+      <a href="#configurator">Смета</a>
+      <a href="#standards">Подход</a>
+      <a href="#contacts">Контакты</a>
+    </nav>
+
+    <div class="header-actions">
+      <a class="header-phone num" href="tel:+79271532770">+7 (927) 153-27-70</a>
+      <a class="btn btn-volt header-cta" href="#configurator">
+        <span class="cta-desktop">Рассчитать смету</span>
+        <span class="cta-mobile">Расчёт</span>
+      </a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <div class="kicker num">Подольск · ★ 4.8 (16 оценок, Яндекс Карты)</div>
+        <h1>Электромонтаж и сборка щитов <span>под нагрузку объекта</span></h1>
+        <p class="hero-lead">
+          Выполняем комплексный электромонтаж в квартирах, частных домах и коммерческих помещениях.
+          Замена проводки, сборка распределительных щитов, монтаж розеток, выключателей и освещения — расчёт по смете после осмотра.
+        </p>
+        <div class="hero-ctas">
+          <a class="btn btn-volt" href="#configurator">Собрать заявку на смету</a>
+          <a class="btn btn-ghost-dark" href="tel:+79271532770">+7 (927) 153-27-70</a>
+        </div>
+        <div class="hero-schedule num">
+          <span><strong>Пн–Пт:</strong> 09:00–20:00</span>
+          <span><strong>Сб–Вс:</strong> 10:00–15:00</span>
+          <span><strong>Адрес:</strong> Юбилейная ул., 13А</span>
+        </div>
+      </div>
+
+      <figure class="photo-figure">
+        <div class="photo-frame-dark">
+          <img src="./assets/hero.jpg" alt="Аккуратно собранный встроенный электрощит с ровной укладкой кабелей по DIN-рейкам">
+        </div>
+        <figcaption class="photo-caption-dark">
+          <strong>Чистая сборка и читаемая разводка линий</strong>
+          <span>Иллюстрация концепта (электрощит)</span>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="metrics-bar" aria-label="Ключевые показатели">
+    <div class="container metrics-grid">
+      <div class="metric-cell">
+        <div class="metric-value num"><span class="volt-text">4.8 ★</span></div>
+        <div class="metric-label">Рейтинг на Яндекс Картах</div>
+      </div>
+      <div class="metric-cell">
+        <div class="metric-value num">16 оценок</div>
+        <div class="metric-label">~15 отзывов от заказчиков</div>
+      </div>
+      <div class="metric-cell">
+        <div class="metric-value num">09–20</div>
+        <div class="metric-label">Будни · в выходные 10–15</div>
+      </div>
+      <div class="metric-cell">
+        <div class="metric-value">По смете</div>
+        <div class="metric-label">Фиксация после осмотра объекта</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="services">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="section-idx num">01 / Виды работ</span>
+          <h2>Электромонтаж любого масштаба</h2>
+        </div>
+        <p>Никаких «примерных» ценников с потолка: каждая задача оценивается по реальной смете после осмотра помещения или плана.</p>
+      </div>
+
+      <div class="matrix-grid">
+        <article class="matrix-card">
+          <span class="matrix-num num">01</span>
+          <h3>Квартиры (новостройка и вторичка)</h3>
+          <p>Комплексный монтаж электрики под планировку кухни, санузла и жилых комнат с запасом на бытовую технику.</p>
+          <div class="matrix-foot">По смете после осмотра</div>
+        </article>
+        <article class="matrix-card">
+          <span class="matrix-num num">02</span>
+          <h3>Частные дома и коттеджи</h3>
+          <p>Ввод, распределение групп нагрузки, освещение этажей и хозяйственных зон, подготовка щитов под реальное потребление.</p>
+          <div class="matrix-foot">По смете после осмотра</div>
+        </article>
+        <article class="matrix-card">
+          <span class="matrix-num num">03</span>
+          <h3>Коммерческие помещения</h3>
+          <p>Электромонтаж для офисов, магазинов, мастерских и сервисов с аккуратной разводкой и удобным доступом к автоматам.</p>
+          <div class="matrix-foot">По смете после осмотра</div>
+        </article>
+        <article class="matrix-card">
+          <span class="matrix-num num">04</span>
+          <h3>Сборка электрощитов</h3>
+          <p>Компоновка групп, обжим проводов, аккуратная трассировка кабелей и понятная логика распределения линий.</p>
+          <div class="matrix-foot">По смете после осмотра</div>
+        </article>
+        <article class="matrix-card">
+          <span class="matrix-num num">05</span>
+          <h3>Замена проводки</h3>
+          <p>Демонтаж старых линий, прокладка новых кабельных трасс и пересборка распределительных узлов в жилом и нежилом фонде.</p>
+          <div class="matrix-foot">По смете после осмотра</div>
+        </article>
+        <article class="matrix-card">
+          <span class="matrix-num num">06</span>
+          <h3>Розетки, выключатели и свет</h3>
+          <p>Чистовая установка механизмов, подключение основного и локального освещения, проверка каждой точки после монтажа.</p>
+          <div class="matrix-foot">По смете после осмотра</div>
+        </article>
+      </div>
+
+      <div class="estimate-banner">
+        <span><strong>Прозрачный подход к бюджету:</strong> точная стоимость работ рассчитывается по смете после осмотра объекта — без скрытых доплат в конце ремонта.</span>
+        <a class="btn btn-volt" href="#configurator">Запросить смету</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="config-section" id="configurator">
+    <div class="container config-grid">
+      <div>
+        <span class="section-idx num">02 / Конфигуратор заявки</span>
+        <h2 class="config-title">Конфигуратор электромонтажа</h2>
+        <p class="config-sub">Отметьте тип объекта и нужный объём работ — сформируем готовое сообщение для расчёта сметы в WhatsApp.</p>
+
+        <div class="opt-block">
+          <span class="opt-label">Тип объекта</span>
+          <div class="opt-grid" id="objectOpts">
+            <button class="opt-btn is-active" type="button" data-value="Новостройка">Новостройка</button>
+            <button class="opt-btn" type="button" data-value="Вторичка">Вторичка</button>
+            <button class="opt-btn" type="button" data-value="Частный дом">Частный дом</button>
+            <button class="opt-btn" type="button" data-value="Коммерция">Коммерция</button>
+          </div>
+        </div>
+
+        <div class="opt-block">
+          <span class="opt-label">Объём работ</span>
+          <div class="opt-grid" id="scopeOpts">
+            <button class="opt-btn is-active" type="button" data-value="Под ключ">Под ключ</button>
+            <button class="opt-btn" type="button" data-value="Сборка щита">Сборка щита</button>
+            <button class="opt-btn" type="button" data-value="Замена проводки">Замена проводки</button>
+            <button class="opt-btn" type="button" data-value="Розетки и свет">Розетки и свет</button>
+          </div>
+        </div>
+      </div>
+
+      <aside class="config-summary" aria-live="polite">
+        <span class="summary-tag">Запрос на расчёт сметы</span>
+        <h3 class="summary-heading" id="summaryHeading">Новостройка — Под ключ</h3>
+        <dl class="summary-spec">
+          <dt>Объект</dt><dd id="specObject">Новостройка</dd>
+          <dt>Работы</dt><dd id="specScope">Под ключ</dd>
+          <dt>Стоимость</dt><dd>По смете после осмотра</dd>
+        </dl>
+        <p class="summary-note" id="summaryNote">
+          Выезд и расчёт сметы в Подольске: согласуем удобное время (Пн–Пт 09:00–20:00, Сб–Вс 10:00–15:00). Если есть план или фото щита — приложите их в чате.
+        </p>
+        <div class="summary-actions">
+          <a class="btn btn-volt" id="waCta" href="https://wa.me/79271532770" target="_blank" rel="noopener">
+            Получить расчёт сметы в WhatsApp
+          </a>
+          <div class="summary-row">
+            <a class="btn btn-dark" id="tgCta" href="https://t.me/+79271532770" target="_blank" rel="noopener">Telegram</a>
+            <button class="btn btn-outline" type="button" id="copyConfigBtn">Копировать</button>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section" id="standards">
+    <div class="container detail-grid">
+      <div>
+        <span class="section-idx num">03 / Инженерный стандарт</span>
+        <h2 style="margin:0 0 12px;font-family:var(--font-display);font-size:clamp(25px,3vw,36px);font-weight:900;line-height:1.12;text-transform:uppercase;color:var(--graphite);">Порядок внутри щита — безопасность всего объекта</h2>
+        <p style="margin:0 0 22px;color:var(--muted);font-size:15.5px;">Электромонтаж скрывается за отделкой на долгие годы, поэтому качество соединений и распределение линий закладываются сразу.</p>
+        <div class="tech-list">
+          <div class="tech-item">
+            <span class="tech-idx num">01</span>
+            <div>
+              <h4>Осмотр до старта работ</h4>
+              <p>Оцениваем состояние ввода, количество точек, расположение щита и формируем подробную смету.</p>
+            </div>
+          </div>
+          <div class="tech-item">
+            <span class="tech-idx num">02</span>
+            <div>
+              <h4>Аккуратный монтаж соединений</h4>
+              <p>Используем наконечники, ровную укладку жил и надёжную фиксацию проводников в клеммных блоках.</p>
+            </div>
+          </div>
+          <div class="tech-item">
+            <span class="tech-idx num">03</span>
+            <div>
+              <h4>Понятная структура щита</h4>
+              <p>Каждая линия разделена по группам — удобно обслуживать, отключать нужный участок и проверять нагрузку.</p>
+            </div>
+          </div>
+          <div class="tech-item">
+            <span class="tech-idx num">04</span>
+            <div>
+              <h4>Проверка перед сдачей</h4>
+              <p>Контролируем работу розеток, выключателей, световых групп и автоматов после завершения монтажа.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <figure class="photo-figure">
+        <div class="photo-frame-light">
+          <img src="./assets/detail.jpg" alt="Электрик в перчатках подключает обжатые медные жилы в клеммный блок на DIN-рейке">
+        </div>
+        <figcaption class="photo-caption-light">
+          <strong>Обжим жил и аккуратная коммутация в щите</strong>
+          <span>Иллюстрация концепта</span>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section" id="contacts" style="padding-top:0;">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="section-idx num">04 / Контакты</span>
+          <h2>Подольск, Юбилейная ул., 13А</h2>
+        </div>
+        <p>Свяжитесь удобным способом: звонок, WhatsApp или Telegram.</p>
+      </div>
+
+      <div class="contacts-grid">
+        <div class="contact-card dark">
+          <h3>Прямая связь с мастером</h3>
+          <a class="phone-big num" href="tel:+79271532770">+7 (927) 153-27-70</a>
+          <div style="display:flex;flex-wrap:wrap;gap:10px;">
+            <a class="btn btn-volt" href="tel:+79271532770">Позвонить</a>
+            <a class="btn btn-ghost-dark" href="https://wa.me/79271532770" target="_blank" rel="noopener">WhatsApp</a>
+            <button class="btn btn-ghost-dark" type="button" id="copyPhoneBtn">Скопировать номер</button>
+          </div>
+        </div>
+
+        <div class="contact-card">
+          <h3>Адрес и график работы</h3>
+          <p style="margin:6px 0 14px;font-size:16px;font-weight:700;color:var(--graphite);">Подольск, Юбилейная ул., 13А</p>
+          <div class="schedule-rows num">
+            <div class="schedule-row"><span>Понедельник — Пятница</span><strong>09:00–20:00</strong></div>
+            <div class="schedule-row"><span>Суббота — Воскресенье</span><strong>10:00–15:00</strong></div>
+            <div class="schedule-row"><span>Рейтинг Яндекс Карты</span><strong>★ 4.8 (16 оценок)</strong></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0;">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="section-idx num">05 / Вопросы</span>
+          <h2>Частые вопросы по смете и срокам</h2>
+        </div>
+      </div>
+      <div class="faq-grid">
+        <details class="faq-item" open>
+          <summary>Почему на сайте нет фиксированных цен?</summary>
+          <div class="faq-body">Объём электромонтажа зависит от материала стен, длины трасс, количества групп в щите и схемы освещения. Чтобы не называть неточные цифры, «Grand montage» фиксирует стоимость по смете после осмотра объекта.</div>
+        </details>
+        <details class="faq-item">
+          <summary>Вы работаете только с квартирами?</summary>
+          <div class="faq-body">Нет. Выполняем работы в новостройках, квартирах вторичного фонда, частных домах и коммерческих помещениях.</div>
+        </details>
+        <details class="faq-item">
+          <summary>Можно ли заказать только сборку щита?</summary>
+          <div class="faq-body">Да, можно выбрать отдельный вид работ в конфигураторе — например, «Сборка щита», «Замена проводки» или «Розетки и свет».</div>
+        </details>
+        <details class="faq-item">
+          <summary>Как быстро можно согласовать осмотр?</summary>
+          <div class="faq-body">Принимаем заявки в будни с 09:00 до 20:00 и в выходные с 10:00 до 15:00 по телефону +7 (927) 153-27-70 или в WhatsApp.</div>
+        </details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-top">
+      <div>
+        <div class="footer-brand">Grand montage</div>
+        <div style="font-size:14px;max-width:440px;">Комплексный электромонтаж в квартирах, частных домах и коммерции. Сборка щитов, замена проводки, монтаж розеток, выключателей и освещения.</div>
+      </div>
+      <div style="display:grid;gap:6px;font-size:14px;color:#E4E4E7;">
+        <a href="tel:+79271532770" class="num"><span class="vk-text">+7 (927) 153-27-70</span></a>
+        <span>Подольск, Юбилейная ул., 13А</span>
+        <span class="num">Пн–Пт 09:00–20:00 · Сб–Вс 10:00–15:00</span>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>Демо-концепт лендинга для «Grand montage» · ★ 4.8 (16 оценок, ~15 отзывов, Яндекс Карты)</span>
+      <span>Иллюстративные изображения используются для демонстрации макета</span>
+    </div>
+  </div>
+</footer>
+
+<div class="mobile-bar" role="navigation" aria-label="Быстрые действия">
+  <a class="btn btn-ghost-dark" href="tel:+79271532770">Позвонить</a>
+  <a class="btn btn-volt" id="mobileWaBtn" href="https://wa.me/79271532770" target="_blank" rel="noopener">Смета WA</a>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite">Скопировано</div>
+
+<script>
+(function () {
+  var PHONE_RAW = '79271532770';
+  var PHONE_HUMAN = '+7 (927) 153-27-70';
+
+  var demoStrip = document.getElementById('demoStrip');
+  var dismissDemo = document.getElementById('dismissDemo');
+  if (dismissDemo && demoStrip) {
+    dismissDemo.addEventListener('click', function () {
+      demoStrip.classList.add('is-hidden');
+    });
+  }
+
+  var toastEl = document.getElementById('toast');
+  var toastTimer = null;
+  function showToast(msg) {
+    if (!toastEl) return;
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () {
+      toastEl.classList.remove('show');
+    }, 2400);
+  }
+
+  function copyText(text, okMsg) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () {
+        showToast(okMsg);
+      }).catch(function () {
+        fallbackCopy(text, okMsg);
+      });
+    } else {
+      fallbackCopy(text, okMsg);
+    }
+  }
+
+  function fallbackCopy(text, okMsg) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try {
+      document.execCommand('copy');
+      showToast(okMsg);
+    } catch (e) {
+      showToast('Не удалось скопировать');
+    }
+    document.body.removeChild(ta);
+  }
+
+  var state = {
+    obj: 'Новостройка',
+    scope: 'Под ключ'
+  };
+
+  var summaryHeading = document.getElementById('summaryHeading');
+  var specObject = document.getElementById('specObject');
+  var specScope = document.getElementById('specScope');
+  var waCta = document.getElementById('waCta');
+  var tgCta = document.getElementById('tgCta');
+  var mobileWaBtn = document.getElementById('mobileWaBtn');
+  var copyConfigBtn = document.getElementById('copyConfigBtn');
+  var copyPhoneBtn = document.getElementById('copyPhoneBtn');
+
+  function buildMessage() {
+    return 'Здравствуйте! Обращаюсь в Grand montage (Подольск). Нужен расчёт сметы после осмотра. Объект: ' +
+      state.obj + '. Работы: ' + state.scope + '. Подскажите ближайшее время для связи или выезда.';
+  }
+
+  function render() {
+    var msg = buildMessage();
+    var waUrl = 'https://wa.me/' + PHONE_RAW + '?text=' + encodeURIComponent(msg);
+    var tgUrl = 'https://t.me/+' + PHONE_RAW;
+
+    if (summaryHeading) summaryHeading.textContent = state.obj + ' — ' + state.scope;
+    if (specObject) specObject.textContent = state.obj;
+    if (specScope) specScope.textContent = state.scope;
+    if (waCta) waCta.setAttribute('href', waUrl);
+    if (mobileWaBtn) mobileWaBtn.setAttribute('href', waUrl);
+    if (tgCta) tgCta.setAttribute('href', tgUrl);
+  }
+
+  function bindGroup(id, key) {
+    var wrap = document.getElementById(id);
+    if (!wrap) return;
+    var btns = wrap.querySelectorAll('.opt-btn');
+    btns.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        btns.forEach(function (b) { b.classList.remove('is-active'); });
+        btn.classList.add('is-active');
+        state[key] = btn.getAttribute('data-value') || '';
+        render();
+      });
+    });
+  }
+
+  bindGroup('objectOpts', 'obj');
+  bindGroup('scopeOpts', 'scope');
+
+  if (copyConfigBtn) {
+    copyConfigBtn.addEventListener('click', function () {
+      copyText(buildMessage(), 'Текст запроса сметы скопирован');
+    });
+  }
+
+  if (copyPhoneBtn) {
+    copyPhoneBtn.addEventListener('click', function () {
+      copyText(PHONE_HUMAN, 'Номер ' + PHONE_HUMAN + ' скопирован');
+    });
+  }
+
+  render();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,1294 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>База Нерудных Материалов и Спецтехники — уборка снега, очистка крыш и JCB</title>
+<meta name="description" content="Чеховский г.о., с. Новый Быт, д. 240/241: очистка крыш от снега, наледи и сосулек (высотные работы), расчистка техникой JCB и МТЗ, самосвалы, манипуляторы, автокраны, доставка сыпучих за 1–2 ч. ★ 5.0 (86 оценок).">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230B132B'/%3E%3Cpath d='M32 10v44M10 32h44M16.5 16.5l31 31M47.5 16.5l-31 31' stroke='%2338BDF8' stroke-width='4.5' stroke-linecap='round'/%3E%3Ccircle cx='32' cy='32' r='6' fill='%230284C7' stroke='%23FFFFFF' stroke-width='2.5'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=Rubik:wght@600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #F8FAFC;
+    --surface: #FFFFFF;
+    --ice: #E0F2FE;
+    --ice-soft: #F0F9FF;
+    --arctic: #0B132B;
+    --arctic-2: #162244;
+    --cyan: #0284C7;
+    --cyan-dark: #0369A1;
+    --cyan-bright: #38BDF8;
+    --ink: #0F172A;
+    --muted: #475569;
+    --line: #CBD5E1;
+    --radius-xl: 24px;
+    --radius-lg: 18px;
+    --radius-md: 12px;
+    --shadow-lg: 0 22px 54px rgba(11, 19, 43, 0.14);
+    --shadow-sm: 0 8px 22px rgba(11, 19, 43, 0.06);
+    --font-display: 'Rubik', 'Segoe UI', sans-serif;
+    --font-body: 'Golos Text', 'Segoe UI', sans-serif;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    overflow-x: clip;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-body);
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    scroll-behavior: smooth;
+  }
+
+  img { display: block; max-width: 100%; height: auto; }
+  a { color: inherit; text-decoration: none; }
+  button { font: inherit; cursor: pointer; border: none; background: none; color: inherit; }
+  .num { font-variant-numeric: tabular-nums; }
+  .vk-text { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1.5px; }
+
+  .container {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 22px;
+  }
+
+  /* Demo strip */
+  .demo-strip {
+    background: var(--cyan);
+    color: #FFFFFF;
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1.35;
+  }
+  .demo-strip-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 8px 22px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .demo-dismiss {
+    background: rgba(11, 19, 43, 0.25);
+    color: #FFFFFF;
+    font-size: 12.5px;
+    font-weight: 700;
+    padding: 5px 12px;
+    border-radius: 999px;
+    border: 1px solid rgba(255,255,255,0.35);
+    white-space: nowrap;
+  }
+  .demo-dismiss:hover { background: rgba(11, 19, 43, 0.4); }
+  .demo-strip.is-hidden { display: none; }
+
+  /* Header */
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: rgba(11, 19, 43, 0.94);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    color: #F8FAFC;
+    border-bottom: 1px solid rgba(56, 189, 248, 0.22);
+  }
+  .header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    height: 70px;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+  }
+  .brand-mark {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    background: var(--arctic-2);
+    border: 1px solid rgba(56, 189, 248, 0.45);
+    display: grid;
+    place-items: center;
+    flex: 0 0 auto;
+  }
+  .brand-name {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 16.5px;
+    line-height: 1.1;
+    color: #FFFFFF;
+    white-space: nowrap;
+  }
+  .brand-sep {
+    width: 4px;
+    height: 4px;
+    border-radius: 99px;
+    background: var(--cyan-bright);
+    flex: 0 0 auto;
+  }
+  .brand-city {
+    font-size: 13px;
+    font-weight: 500;
+    color: #BAE6FD;
+    white-space: nowrap;
+  }
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    font-size: 14px;
+    font-weight: 500;
+    color: #CBD5E1;
+  }
+  .nav-links a:hover { color: var(--cyan-bright); }
+  .header-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex: 0 0 auto;
+  }
+  .header-phone {
+    font-weight: 700;
+    font-size: 14px;
+    color: #FFFFFF;
+    white-space: nowrap;
+  }
+  .header-phone:hover { color: var(--cyan-bright); }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 13px 22px;
+    border-radius: 12px;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 14.5px;
+    line-height: 1.1;
+    transition: background .18s ease, transform .12s ease, border-color .18s ease;
+    white-space: nowrap;
+  }
+  .btn:active { transform: translateY(1px); }
+  .btn-cyan {
+    background: var(--cyan);
+    color: #FFFFFF;
+    box-shadow: 0 10px 24px rgba(2, 132, 199, 0.34);
+  }
+  .btn-cyan:hover { background: var(--cyan-dark); }
+  .btn-white {
+    background: #FFFFFF;
+    color: var(--arctic);
+  }
+  .btn-white:hover { background: var(--ice); }
+  .btn-outline-light {
+    background: rgba(255,255,255,0.08);
+    color: #FFFFFF;
+    border: 1px solid rgba(255,255,255,0.28);
+  }
+  .btn-outline-light:hover { background: rgba(255,255,255,0.16); border-color: var(--cyan-bright); }
+  .btn-outline {
+    background: var(--surface);
+    color: var(--ink);
+    border: 1.5px solid var(--line);
+  }
+  .btn-outline:hover { border-color: var(--cyan); color: var(--cyan-dark); }
+  .btn-wa {
+    background: #15803D;
+    color: #FFFFFF;
+  }
+  .btn-wa:hover { background: #166534; }
+
+  .header-cta { padding: 10px 16px; font-size: 13.5px; border-radius: 10px; }
+  .cta-mobile { display: none; }
+
+  /* Stacked Cinematic Hero (Midnight Arctic -> Dramatic Photo Showcase) */
+  .hero {
+    background:
+      radial-gradient(ellipse 720px 340px at 82% 0%, rgba(2, 132, 199, 0.28), transparent 68%),
+      var(--arctic);
+    color: #F8FAFC;
+    padding: 50px 0 42px;
+  }
+  .hero-top {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    gap: 28px;
+    align-items: end;
+    margin-bottom: 32px;
+  }
+  .rating-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(56, 189, 248, 0.14);
+    border: 1px solid rgba(56, 189, 248, 0.35);
+    color: #E0F2FE;
+    padding: 7px 14px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 16px;
+  }
+  .rating-badge strong { color: #FFFFFF; }
+  .hero h1 {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: clamp(30px, 4.3vw, 52px);
+    font-weight: 900;
+    line-height: 1.08;
+    letter-spacing: -0.02em;
+    color: #FFFFFF;
+  }
+  .hero h1 span { color: var(--cyan-bright); }
+  .hero-side {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    align-items: flex-start;
+  }
+  .hero-lead {
+    margin: 0;
+    font-size: 16px;
+    color: #CBD5E1;
+    line-height: 1.6;
+  }
+  .hero-ctas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .hero-figure {
+    margin: 0;
+  }
+  .hero-media {
+    border-radius: var(--radius-xl);
+    overflow: hidden;
+    border: 1px solid rgba(186, 230, 253, 0.25);
+    box-shadow: 0 28px 64px rgba(0, 0, 0, 0.38);
+    background: var(--arctic-2);
+  }
+  .hero-media img {
+    width: 100%;
+    aspect-ratio: 21 / 9;
+    object-fit: cover;
+    object-position: center 45%;
+  }
+  .hero-caption {
+    margin-top: 12px;
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    font-size: 13px;
+    color: #94A3B8;
+  }
+  .hero-caption strong { color: #E2E8F0; font-weight: 600; }
+
+  /* Dispatcher Coverage Ribbon */
+  .coverage-ribbon {
+    background: var(--surface);
+    border-bottom: 1px solid var(--line);
+    padding: 18px 0;
+  }
+  .ribbon-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    flex-wrap: wrap;
+  }
+  .city-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+  }
+  .city-pill {
+    padding: 6px 12px;
+    border-radius: 999px;
+    background: var(--ice-soft);
+    border: 1px solid #BAE6FD;
+    color: var(--arctic);
+    font-size: 13px;
+    font-weight: 600;
+  }
+  .ribbon-fast {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--cyan-dark);
+  }
+
+  /* Sections */
+  .section { padding: 72px 0; }
+  .section-ice {
+    background: var(--ice-soft);
+    border-top: 1px solid #BAE6FD;
+    border-bottom: 1px solid #BAE6FD;
+  }
+  .section-head {
+    max-width: 680px;
+    margin-bottom: 34px;
+  }
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--font-display);
+    font-size: 12.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--cyan-dark);
+    margin-bottom: 10px;
+  }
+  .section-head h2 {
+    margin: 0 0 10px;
+    font-family: var(--font-display);
+    font-size: clamp(26px, 3.2vw, 38px);
+    font-weight: 900;
+    line-height: 1.13;
+    letter-spacing: -0.02em;
+    color: var(--arctic);
+  }
+  .section-head p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 16px;
+  }
+
+  /* Roof Spotlight */
+  .roof-spotlight {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 32px;
+    align-items: center;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-xl);
+    padding: 28px;
+    box-shadow: var(--shadow-sm);
+    margin-bottom: 24px;
+  }
+  .photo-figure { margin: 0; }
+  .photo-box {
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    border: 1px solid var(--line);
+    background: var(--ice-soft);
+  }
+  .photo-box img {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+  }
+  .photo-caption {
+    margin-top: 9px;
+    font-size: 12.5px;
+    color: var(--muted);
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .photo-caption strong { color: var(--arctic); }
+  .priority-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--ice);
+    color: var(--cyan-dark);
+    font-size: 12.5px;
+    font-weight: 700;
+    padding: 6px 12px;
+    border-radius: 999px;
+    margin-bottom: 12px;
+  }
+  .roof-spotlight h3 {
+    margin: 0 0 12px;
+    font-family: var(--font-display);
+    font-size: clamp(22px, 2.6vw, 29px);
+    font-weight: 800;
+    line-height: 1.18;
+    color: var(--arctic);
+  }
+  .roof-spotlight p {
+    margin: 0 0 18px;
+    color: var(--muted);
+    font-size: 15px;
+  }
+  .check-list {
+    display: grid;
+    gap: 8px;
+    margin: 0 0 22px;
+    padding: 0;
+    list-style: none;
+    font-size: 14.5px;
+    color: var(--ink);
+  }
+  .check-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+  }
+  .check-list svg { color: var(--cyan); flex: 0 0 auto; margin-top: 3px; }
+
+  /* Services Grid */
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+  }
+  .service-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    padding: 22px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    box-shadow: var(--shadow-sm);
+    transition: border-color .18s ease, transform .18s ease;
+  }
+  .service-card:hover { border-color: var(--cyan); transform: translateY(-2px); }
+  .svc-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    background: var(--ice);
+    color: var(--cyan-dark);
+    display: grid;
+    place-items: center;
+  }
+  .service-card h3 {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: 17.5px;
+    font-weight: 800;
+    line-height: 1.25;
+    color: var(--arctic);
+  }
+  .service-card p {
+    margin: 0;
+    font-size: 14px;
+    color: var(--muted);
+  }
+  .fleet-row {
+    margin-top: 22px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+  }
+  .fleet-label {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--arctic);
+    margin-right: 4px;
+  }
+  .fleet-chip {
+    background: var(--arctic);
+    color: #E0F2FE;
+    padding: 7px 14px;
+    border-radius: 10px;
+    font-family: var(--font-display);
+    font-size: 13.5px;
+    font-weight: 700;
+  }
+
+  /* Interactive Winter Service & City Selector */
+  .selector-shell {
+    background: var(--surface);
+    border: 1px solid #BAE6FD;
+    border-top: 5px solid var(--cyan);
+    border-radius: var(--radius-xl);
+    padding: 34px;
+    box-shadow: var(--shadow-lg);
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    gap: 32px;
+    align-items: start;
+  }
+  .sel-group { margin-bottom: 22px; }
+  .sel-label {
+    display: block;
+    font-family: var(--font-display);
+    font-size: 13.5px;
+    font-weight: 800;
+    color: var(--arctic);
+    margin-bottom: 10px;
+  }
+  .sel-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+  }
+  .sel-chip {
+    padding: 11px 15px;
+    border-radius: 12px;
+    border: 1.5px solid var(--line);
+    background: var(--bg);
+    color: var(--ink);
+    font-size: 14px;
+    font-weight: 600;
+    transition: all .16s ease;
+    text-align: left;
+  }
+  .sel-chip:hover { border-color: var(--cyan); background: var(--ice-soft); }
+  .sel-chip.is-active {
+    background: var(--cyan);
+    border-color: var(--cyan);
+    color: #FFFFFF;
+    font-weight: 700;
+    box-shadow: 0 6px 18px rgba(2, 132, 199, 0.25);
+  }
+  .dispatch-card {
+    background: var(--arctic);
+    color: #F8FAFC;
+    border-radius: var(--radius-lg);
+    padding: 26px 24px;
+  }
+  .dispatch-tag {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    color: #7DD3FC;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-bottom: 10px;
+  }
+  .dispatch-title {
+    margin: 0 0 8px;
+    font-family: var(--font-display);
+    font-size: 21px;
+    font-weight: 800;
+    color: #FFFFFF;
+    line-height: 1.25;
+  }
+  .dispatch-desc {
+    margin: 0 0 16px;
+    font-size: 14px;
+    color: #CBD5E1;
+    line-height: 1.5;
+  }
+  .dispatch-preview {
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(56, 189, 248, 0.28);
+    border-radius: 12px;
+    padding: 12px 14px;
+    font-size: 13px;
+    color: #E0F2FE;
+    margin-bottom: 18px;
+    line-height: 1.45;
+  }
+  .dispatch-actions { display: grid; gap: 10px; }
+  .dispatch-actions .btn { width: 100%; }
+  .dispatch-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .dispatch-phones {
+    margin-top: 14px;
+    padding-top: 12px;
+    border-top: 1px solid rgba(255,255,255,0.14);
+    font-size: 13px;
+    color: #BAE6FD;
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  /* Trust Band */
+  .trust-band {
+    background: var(--arctic);
+    color: #F8FAFC;
+    padding: 58px 0;
+  }
+  .trust-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+  }
+  .trust-item {
+    background: var(--arctic-2);
+    border: 1px solid rgba(56, 189, 248, 0.2);
+    border-radius: var(--radius-lg);
+    padding: 22px;
+  }
+  .trust-val {
+    font-family: var(--font-display);
+    font-size: 28px;
+    font-weight: 900;
+    color: var(--cyan-bright);
+    margin-bottom: 6px;
+    line-height: 1.1;
+  }
+  .trust-label {
+    font-size: 14px;
+    color: #CBD5E1;
+  }
+
+  /* Contacts & FAQ */
+  .contacts-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    gap: 20px;
+  }
+  .info-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    padding: 28px;
+    box-shadow: var(--shadow-sm);
+  }
+  .info-card h3 {
+    margin: 0 0 12px;
+    font-family: var(--font-display);
+    font-size: 20px;
+    font-weight: 800;
+    color: var(--arctic);
+  }
+  .phone-stack {
+    display: grid;
+    gap: 8px;
+    margin-bottom: 18px;
+  }
+  .phone-main {
+    font-family: var(--font-display);
+    font-size: clamp(22px, 3vw, 29px);
+    font-weight: 900;
+    color: var(--arctic);
+  }
+  .phone-extra {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--cyan-dark);
+  }
+
+  .faq-list {
+    display: grid;
+    gap: 12px;
+    max-width: 840px;
+  }
+  .faq-item {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md);
+  }
+  .faq-item summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 18px 20px;
+    font-family: var(--font-display);
+    font-size: 16.5px;
+    font-weight: 700;
+    color: var(--arctic);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+  }
+  .faq-item summary::-webkit-details-marker { display: none; }
+  .faq-item summary::after {
+    content: "+";
+    font-size: 22px;
+    color: var(--cyan-dark);
+    font-weight: 700;
+    flex: 0 0 auto;
+  }
+  .faq-item[open] summary::after { content: "−"; }
+  .faq-body {
+    padding: 0 20px 18px;
+    font-size: 14.5px;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+
+  /* Footer */
+  .site-footer {
+    background: var(--arctic);
+    color: #94A3B8;
+    padding: 46px 0 36px;
+    border-top: 4px solid var(--cyan);
+  }
+  .footer-top {
+    display: flex;
+    justify-content: space-between;
+    gap: 24px;
+    flex-wrap: wrap;
+    padding-bottom: 22px;
+    border-bottom: 1px solid rgba(255,255,255,0.12);
+  }
+  .footer-brand {
+    font-family: var(--font-display);
+    font-size: 20px;
+    font-weight: 800;
+    color: #FFFFFF;
+    margin-bottom: 8px;
+  }
+  .footer-bottom {
+    padding-top: 16px;
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    font-size: 12.5px;
+    color: #64748B;
+  }
+
+  /* Toast */
+  .toast {
+    position: fixed;
+    left: 50%;
+    bottom: 92px;
+    transform: translateX(-50%) translateY(16px);
+    background: var(--arctic);
+    color: #FFFFFF;
+    border: 1.5px solid var(--cyan-bright);
+    padding: 11px 18px;
+    border-radius: 999px;
+    font-size: 13.5px;
+    font-weight: 600;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .2s ease, transform .2s ease;
+    z-index: 80;
+    white-space: nowrap;
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  /* Mobile bar */
+  .mobile-bar {
+    display: none;
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 60;
+    background: rgba(11, 19, 43, 0.96);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-top: 1px solid rgba(56, 189, 248, 0.35);
+    padding: 10px 14px calc(10px + env(safe-area-inset-bottom, 0px));
+    gap: 10px;
+  }
+  .mobile-bar .btn {
+    flex: 1 1 0;
+    padding: 12px 10px;
+    font-size: 14px;
+  }
+
+  @media (max-width: 1024px) {
+    .nav-links, .header-phone { display: none; }
+    .hero-top, .roof-spotlight, .selector-shell, .contacts-grid { grid-template-columns: 1fr; }
+    .services-grid, .trust-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .hero-media img { aspect-ratio: 16 / 10; }
+  }
+
+  @media (max-width: 767px) {
+    body { padding-bottom: 76px; }
+    .container { padding: 0 16px; }
+    .demo-strip-inner { padding: 8px 14px; font-size: 12px; }
+    .brand-sep, .brand-city { display: none; }
+    .brand-name { font-size: 14px; max-width: 195px; overflow: hidden; text-overflow: ellipsis; }
+    .brand-mark { width: 32px; height: 32px; }
+    .cta-desktop { display: none; }
+    .cta-mobile { display: inline; }
+    .header-cta { padding: 9px 13px; font-size: 13px; }
+    .header-inner { height: 62px; }
+    .hero { padding: 32px 0 32px; }
+    .hero-media img { aspect-ratio: 16 / 10; }
+    .services-grid, .trust-grid, .dispatch-row { grid-template-columns: 1fr; }
+    .roof-spotlight, .selector-shell { padding: 20px; }
+    .section { padding: 52px 0; }
+    .mobile-bar { display: flex; }
+    .toast { bottom: 84px; max-width: calc(100vw - 32px); white-space: normal; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<div class="demo-strip" id="demoStrip">
+  <div class="demo-strip-inner">
+    <span>Концепт сайта для «База Нерудных Материалов и Спецтехники» · При запуске подставим ваши реальные фото и прайс</span>
+    <button class="demo-dismiss" type="button" id="dismissDemo">Убрать плашку</button>
+  </div>
+</div>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="#top" aria-label="База Нерудных Материалов и Спецтехники — на главную">
+      <span class="brand-mark" aria-hidden="true">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none">
+          <path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6L5.6 18.4" stroke="#38BDF8" stroke-width="2.1" stroke-linecap="round"/>
+          <circle cx="12" cy="12" r="2.6" fill="#FFFFFF"/>
+        </svg>
+      </span>
+      <span class="brand-name">База Нерудных и Спецтехники</span>
+      <span class="brand-sep" aria-hidden="true"></span>
+      <span class="brand-city">Новый Быт</span>
+    </a>
+
+    <nav class="nav-links" aria-label="Навигация по сайту">
+      <a href="#services">Услуги</a>
+      <a href="#dispatch">Заявка</a>
+      <a href="#trust">Отзывы</a>
+      <a href="#contacts">Контакты</a>
+    </nav>
+
+    <div class="header-actions">
+      <a class="header-phone num" href="tel:+79037959787">+7 (903) 795-97-87</a>
+      <a class="btn btn-cyan header-cta" href="#dispatch">
+        <span class="cta-desktop">Заказать выезд</span>
+        <span class="cta-mobile">Выезд</span>
+      </a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="container">
+      <div class="hero-top">
+        <div>
+          <div class="rating-badge num">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="#38BDF8" aria-hidden="true"><path d="M12 2l2.9 6.26L22 9.27l-5 4.87L18.2 21 12 17.77 5.8 21 7 14.14l-5-4.87 7.1-1.01L12 2z"/></svg>
+            <strong>5.0</strong> · 86 оценок, 55 отзывов (Яндекс Карты + Avito)
+          </div>
+          <h1>Уборка снега, очистка крыш и <span>спецтехника</span> по югу МО</h1>
+        </div>
+        <div class="hero-side">
+          <p class="hero-lead">
+            Очистка крыш от снега, наледи и сосулек (высотные работы), расчистка участков и вытаскивание авто, аренда JCB, МТЗ, самосвалов, манипуляторов и автокранов. Доставка сыпучих материалов за 1–2 часа.
+          </p>
+          <div class="hero-ctas">
+            <a class="btn btn-cyan" href="#dispatch">Оформить заявку</a>
+            <a class="btn btn-outline-light num" href="tel:+79037959787">+7 (903) 795-97-87</a>
+          </div>
+        </div>
+      </div>
+
+      <figure class="hero-figure">
+        <div class="hero-media">
+          <img src="./assets/hero.jpg" alt="Экскаватор-погрузчик JCB расчищает заснеженную дорогу в коттеджном посёлке">
+        </div>
+        <figcaption class="hero-caption">
+          <strong>Расчистка проездов и участков техникой JCB и МТЗ</strong>
+          <span>Иллюстрация концепта · База: с. Новый Быт, д. 240/241</span>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="coverage-ribbon" aria-label="Районы выезда">
+    <div class="container ribbon-inner">
+      <div class="city-pills">
+        <span style="font-size:13px;font-weight:700;color:var(--muted);margin-right:4px;">Выезд:</span>
+        <span class="city-pill">Чехов</span>
+        <span class="city-pill">Подольск</span>
+        <span class="city-pill">Климовск</span>
+        <span class="city-pill">Домодедово</span>
+        <span class="city-pill">Юг МО</span>
+      </div>
+      <div class="ribbon-fast">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+        Доставка сыпучих материалов за 1–2 ч
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="services">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Зимние и круглогодичные работы</span>
+        <h2>От снега с крыши до сыпучих с базы</h2>
+        <p>Выезжаем по Чехову, Подольску, Климовску, Домодедово и югу Московской области напрямую с базы в селе Новый Быт.</p>
+      </div>
+
+      <div class="roof-spotlight">
+        <figure class="photo-figure">
+          <div class="photo-box">
+            <img src="./assets/detail.jpg" alt="Очистка металлической кровли от плотного слоя снега специальным скребком">
+          </div>
+          <figcaption class="photo-caption">
+            <strong>Очистка крыш от снега, наледи и сосулек</strong>
+            <span>Иллюстрация высотных работ</span>
+          </figcaption>
+        </figure>
+
+        <div>
+          <span class="priority-tag">Зимний приоритет · Высотные работы</span>
+          <h3>Очистка крыш от снега, наледи и сосулек</h3>
+          <p>Снимаем снеговую нагрузку и убираем опасные карнизы с частных домов, хозпостроек и коммерческих зданий, чтобы защитить кровлю, водостоки и проход под ними.</p>
+          <ul class="check-list">
+            <li>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
+              <span>Очистка скатов от слежавшегося снега и наледи</span>
+            </li>
+            <li>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
+              <span>Сбивание сосулек по периметру кровли и козырьков</span>
+            </li>
+            <li>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
+              <span>При необходимости — вывоз сброшенного снега самосвалом</span>
+            </li>
+          </ul>
+          <a class="btn btn-cyan" href="#dispatch">Заказать чистку крыши</a>
+        </div>
+      </div>
+
+      <div class="services-grid">
+        <article class="service-card">
+          <div class="svc-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M3 17h18M5 17l2-7h10l2 7M9 10V6h6v4"/></svg>
+          </div>
+          <h3>Расчистка участков и вытаскивание авто</h3>
+          <p>Убираем снег с парковок, въездов и дорог к СНТ. Помогаем вытащить застрявший в сугробе автомобиль.</p>
+        </article>
+
+        <article class="service-card">
+          <div class="svc-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><rect x="2" y="7" width="14" height="10" rx="2"/><path d="M16 10h3l3 3v4h-6"/><circle cx="7" cy="18" r="2"/><circle cx="18" cy="18" r="2"/></svg>
+          </div>
+          <h3>Аренда спецтехники</h3>
+          <p>Техника с базы для зимней уборки, погрузки и строительных задач: JCB, МТЗ, самосвалы, манипуляторы и автокраны.</p>
+        </article>
+
+        <article class="service-card">
+          <div class="svc-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M3 19l6-6 4 4 8-8"/><path d="M15 9h6v6"/></svg>
+          </div>
+          <h3>Земляные работы</h3>
+          <p>Копка, планировка и подготовка участков силами экскаваторов-погрузчиков и тракторной техники.</p>
+        </article>
+
+        <article class="service-card">
+          <div class="svc-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg>
+          </div>
+          <h3>Доставка сыпучих за 1–2 ч</h3>
+          <p>Оперативная отгрузка и доставка нерудных материалов самосвалами напрямую с базы в с. Новый Быт.</p>
+        </article>
+      </div>
+
+      <div class="fleet-row">
+        <span class="fleet-label">Парк техники:</span>
+        <span class="fleet-chip">JCB</span>
+        <span class="fleet-chip">МТЗ</span>
+        <span class="fleet-chip">Самосвалы</span>
+        <span class="fleet-chip">Манипуляторы</span>
+        <span class="fleet-chip">Автокраны</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-ice" id="dispatch">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Диспетчерская заявка</span>
+        <h2>Быстрый выбор услуги и района</h2>
+        <p>Выберите задачу и населённый пункт — готовый текст заявки подставится в WhatsApp, Telegram или скопируется одним нажатием.</p>
+      </div>
+
+      <div class="selector-shell">
+        <div>
+          <div class="sel-group">
+            <span class="sel-label">1. Какая услуга нужна?</span>
+            <div class="sel-chips" id="serviceChips">
+              <button class="sel-chip is-active" type="button" data-value="Чистка крыш от снега и сосулек">Чистка крыш от снега и сосулек</button>
+              <button class="sel-chip" type="button" data-value="Расчистка техникой JCB и МТЗ">Расчистка техникой JCB и МТЗ</button>
+              <button class="sel-chip" type="button" data-value="Вывоз снега самосвалом">Вывоз снега самосвалом</button>
+              <button class="sel-chip" type="button" data-value="Доставка нерудных за 1–2 ч">Доставка нерудных за 1–2 ч</button>
+            </div>
+          </div>
+
+          <div class="sel-group" style="margin-bottom:0;">
+            <span class="sel-label">2. Район выезда</span>
+            <div class="sel-chips" id="cityChips">
+              <button class="sel-chip is-active" type="button" data-value="Чехов">Чехов</button>
+              <button class="sel-chip" type="button" data-value="Подольск">Подольск</button>
+              <button class="sel-chip" type="button" data-value="Климовск">Климовск</button>
+              <button class="sel-chip" type="button" data-value="Домодедово">Домодедово</button>
+              <button class="sel-chip" type="button" data-value="Юг МО">Юг МО</button>
+            </div>
+          </div>
+        </div>
+
+        <aside class="dispatch-card" aria-live="polite">
+          <span class="dispatch-tag">Готовая заявка</span>
+          <h3 class="dispatch-title" id="dispatchTitle">Чистка крыш от снега и сосулек · Чехов</h3>
+          <p class="dispatch-desc" id="dispatchDesc">Высотные работы по очистке кровли, наледи и сосулек. Подскажите площадь или фото дома для расчёта.</p>
+          <div class="dispatch-preview" id="dispatchPreview"></div>
+          <div class="dispatch-actions">
+            <a class="btn btn-wa" id="waLink" href="https://wa.me/79037959787" target="_blank" rel="noopener">
+              Отправить в WhatsApp
+            </a>
+            <div class="dispatch-row">
+              <a class="btn btn-cyan" id="tgLink" href="https://t.me/+79037959787" target="_blank" rel="noopener">Telegram</a>
+              <button class="btn btn-outline-light" type="button" id="copyBtn">Скопировать</button>
+            </div>
+          </div>
+          <div class="dispatch-phones num">
+            <a href="tel:+79037959787"><span class="vk-text">+7 (903) 795-97-87</span></a>
+            <a href="tel:+79958881310"><span class="vk-text">+7 (995) 888-13-10</span></a>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="trust-band" id="trust">
+    <div class="container">
+      <div class="trust-grid">
+        <div class="trust-item">
+          <div class="trust-val num">5.0 ★</div>
+          <div class="trust-label">Рейтинг на Яндекс Картах и Avito</div>
+        </div>
+        <div class="trust-item">
+          <div class="trust-val num">86</div>
+          <div class="trust-label">Оценок от клиентов</div>
+        </div>
+        <div class="trust-item">
+          <div class="trust-val num">55</div>
+          <div class="trust-label">Подтверждённых отзывов</div>
+        </div>
+        <div class="trust-item">
+          <div class="trust-val num">1–2 ч</div>
+          <div class="trust-label">Доставка сыпучих материалов</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="contacts">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">База и контакты</span>
+        <h2>Чеховский г.о., с. Новый Быт, д. 240/241</h2>
+        <p>Основной и дополнительный номера для заказа техники, чистки кровли и доставки нерудных материалов.</p>
+      </div>
+
+      <div class="contacts-grid">
+        <div class="info-card">
+          <h3>Телефоны диспетчерской</h3>
+          <div class="phone-stack num">
+            <a class="phone-main" href="tel:+79037959787">+7 (903) 795-97-87</a>
+            <a class="phone-extra" href="tel:+79958881310">Доп.: +7 (995) 888-13-10</a>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:10px;">
+            <a class="btn btn-cyan" href="tel:+79037959787">Позвонить</a>
+            <button class="btn btn-outline" type="button" id="copyPhoneBtn">Скопировать основной</button>
+          </div>
+        </div>
+
+        <div class="info-card">
+          <h3>Зона обслуживания</h3>
+          <p style="margin:0 0 12px;font-size:15.5px;font-weight:700;color:var(--arctic);">с. Новый Быт, д. 240/241 (Чеховский г.о.)</p>
+          <p style="margin:0;color:var(--muted);font-size:14.5px;line-height:1.6;">
+            Выезд по городам и районам: Чехов, Подольск, Климовск, Домодедово и юг Московской области. Уточняйте свободное окно на технику и высотные работы по телефону или в WhatsApp.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-ice">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Частые вопросы</span>
+        <h2>Что важно знать перед заказом техники</h2>
+      </div>
+      <div class="faq-list">
+        <details class="faq-item" open>
+          <summary>Какие районы вы обслуживаете?</summary>
+          <div class="faq-body">База находится в Чеховском г.о., с. Новый Быт, д. 240/241. Выезжаем в Чехов, Подольск, Климовск, Домодедово и по югу Московской области.</div>
+        </details>
+        <details class="faq-item">
+          <summary>Выполняете ли вы очистку крыш от снега и сосулек?</summary>
+          <div class="faq-body">Да, выполняем высотные работы по очистке кровли от снега, наледи и сосулек, а также расчистку участков и вывоз снега самосвалами.</div>
+        </details>
+        <details class="faq-item">
+          <summary>Какая спецтехника доступна для аренды?</summary>
+          <div class="faq-body">В наличии JCB, МТЗ, самосвалы, манипуляторы и автокраны — под земляные работы, расчистку территорий и погрузку.</div>
+        </details>
+        <details class="faq-item">
+          <summary>Как быстро доставляете сыпучие материалы?</summary>
+          <div class="faq-body">Доставка нерудных материалов занимает 1–2 часа при наличии свободной машины — уточнить время подачи можно по номеру +7 (903) 795-97-87 или доп. +7 (995) 888-13-10.</div>
+        </details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-top">
+      <div>
+        <div class="footer-brand">База Нерудных Материалов и Спецтехники</div>
+        <div style="font-size:14px;max-width:460px;">Очистка крыш от снега, наледи и сосулек, расчистка участков и вытаскивание авто, аренда JCB, МТЗ, самосвалов, манипуляторов, автокранов, земляные работы и доставка сыпучих за 1–2 ч.</div>
+      </div>
+      <div style="display:grid;gap:6px;font-size:14px;color:#E2E8F0;">
+        <a href="tel:+79037959787" class="num"><span class="vk-text">+7 (903) 795-97-87</span></a>
+        <a href="tel:+79958881310" class="num"><span class="vk-text">+7 (995) 888-13-10</span></a>
+        <span>Чеховский г.о., с. Новый Быт, д. 240/241</span>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>Демо-концепт лендинга · ★ 5.0 (86 оценок, 55 отзывов, Яндекс Карты + Avito)</span>
+      <span>Используются иллюстративные изображения для презентации макета</span>
+    </div>
+  </div>
+</footer>
+
+<div class="mobile-bar" role="navigation" aria-label="Быстрые действия">
+  <a class="btn btn-outline-light" href="tel:+79037959787">Позвонить</a>
+  <a class="btn btn-wa" id="mobileWaBtn" href="https://wa.me/79037959787" target="_blank" rel="noopener">WhatsApp</a>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite">Скопировано</div>
+
+<script>
+(function () {
+  var PHONE_RAW = '79037959787';
+  var PHONE_HUMAN = '+7 (903) 795-97-87';
+
+  var demoStrip = document.getElementById('demoStrip');
+  var dismissDemo = document.getElementById('dismissDemo');
+  if (dismissDemo && demoStrip) {
+    dismissDemo.addEventListener('click', function () {
+      demoStrip.classList.add('is-hidden');
+    });
+  }
+
+  var toastEl = document.getElementById('toast');
+  var toastTimer = null;
+  function showToast(msg) {
+    if (!toastEl) return;
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () {
+      toastEl.classList.remove('show');
+    }, 2400);
+  }
+
+  function copyText(text, okMsg) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () {
+        showToast(okMsg);
+      }).catch(function () {
+        fallbackCopy(text, okMsg);
+      });
+    } else {
+      fallbackCopy(text, okMsg);
+    }
+  }
+
+  function fallbackCopy(text, okMsg) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try {
+      document.execCommand('copy');
+      showToast(okMsg);
+    } catch (e) {
+      showToast('Не удалось скопировать');
+    }
+    document.body.removeChild(ta);
+  }
+
+  var state = {
+    service: 'Чистка крыш от снега и сосулек',
+    city: 'Чехов'
+  };
+
+  var serviceNotes = {
+    'Чистка крыш от снега и сосулек': 'Высотные работы по очистке кровли, наледи и сосулек. Подскажите тип крыши или приложите фото в чате.',
+    'Расчистка техникой JCB и МТЗ': 'Расчистка дорог, участков и парковок, при необходимости поможем вытащить застрявший автомобиль.',
+    'Вывоз снега самосвалом': 'Погрузка и вывоз снежных масс самосвалами с базы в с. Новый Быт.',
+    'Доставка нерудных за 1–2 ч': 'Оперативная подача сыпучих материалов самосвалами. Сообщите материал и нужный объём.'
+  };
+
+  var dispatchTitle = document.getElementById('dispatchTitle');
+  var dispatchDesc = document.getElementById('dispatchDesc');
+  var dispatchPreview = document.getElementById('dispatchPreview');
+  var waLink = document.getElementById('waLink');
+  var tgLink = document.getElementById('tgLink');
+  var mobileWaBtn = document.getElementById('mobileWaBtn');
+  var copyBtn = document.getElementById('copyBtn');
+  var copyPhoneBtn = document.getElementById('copyPhoneBtn');
+
+  function buildMessage() {
+    return 'Здравствуйте! Нужна услуга: ' + state.service +
+      '. Район: ' + state.city +
+      '. Подскажите, пожалуйста, ближайшее время подачи и условия.';
+  }
+
+  function render() {
+    var msg = buildMessage();
+    var waUrl = 'https://wa.me/' + PHONE_RAW + '?text=' + encodeURIComponent(msg);
+    var tgUrl = 'https://t.me/+' + PHONE_RAW;
+
+    if (dispatchTitle) dispatchTitle.textContent = state.service + ' · ' + state.city;
+    if (dispatchDesc) dispatchDesc.textContent = serviceNotes[state.service] || '';
+    if (dispatchPreview) dispatchPreview.textContent = 'Текст заявки: «' + msg + '»';
+    if (waLink) waLink.setAttribute('href', waUrl);
+    if (mobileWaBtn) mobileWaBtn.setAttribute('href', waUrl);
+    if (tgLink) tgLink.setAttribute('href', tgUrl);
+  }
+
+  function bindGroup(id, key) {
+    var wrap = document.getElementById(id);
+    if (!wrap) return;
+    var chips = wrap.querySelectorAll('.sel-chip');
+    chips.forEach(function (chip) {
+      chip.addEventListener('click', function () {
+        chips.forEach(function (c) { c.classList.remove('is-active'); });
+        chip.classList.add('is-active');
+        state[key] = chip.getAttribute('data-value') || '';
+        render();
+      });
+    });
+  }
+
+  bindGroup('serviceChips', 'service');
+  bindGroup('cityChips', 'city');
+
+  if (copyBtn) {
+    copyBtn.addEventListener('click', function () {
+      copyText(buildMessage(), 'Текст заявки скопирован');
+    });
+  }
+
+  if (copyPhoneBtn) {
+    copyPhoneBtn.addEventListener('click', function () {
+      copyText(PHONE_HUMAN, 'Номер ' + PHONE_HUMAN + ' скопирован');
+    });
+  }
+
+  render();
+})();
+</script>
+</body>
+</html>

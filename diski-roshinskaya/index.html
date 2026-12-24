@@ -1,0 +1,1736 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Порошковая покраска дисков в Подольске — мастер Александр</title>
+  <meta name="description" content="Порошковая покраска дисков с пескоструем в Подольске, Рощинская ул., 14. Комплект R13–R22 от 8 000 ₽. Правка, аргонная сварка, шиномонтаж. Рейтинг 5.0.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23111318'/%3E%3Ccircle cx='32' cy='32' r='20' fill='none' stroke='%23FFFFFF' stroke-width='5'/%3E%3Ccircle cx='32' cy='32' r='7' fill='%232563EB'/%3E%3Cpath d='M32 12v13M32 39v13M12 32h13M39 32h13' stroke='%23FFFFFF' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #FFFFFF;
+      --surface: #F6F7FA;
+      --surface-alt: #EEF1F6;
+      --line: #E3E7EF;
+      --line-strong: #CBD3E1;
+      --ink: #111318;
+      --ink-muted: #525B6B;
+      --ink-soft: #6C7688;
+      --accent: #2563EB;
+      --accent-hover: #1D4ED8;
+      --accent-soft: #EFF4FF;
+      --ok: #15803D;
+      --radius-xl: 28px;
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-pill: 999px;
+      --container: 1200px;
+      --shadow-card: 0 10px 30px -18px rgba(17, 19, 24, 0.14);
+      --shadow-soft: 0 4px 14px -8px rgba(17, 19, 24, 0.08);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      overflow-x: clip;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Onest', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+      font-size: 16px;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: clip;
+      font-variant-numeric: tabular-nums;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    .price {
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .container {
+      width: min(var(--container), calc(100% - 32px));
+      margin-inline: auto;
+    }
+
+    /* Demo strip */
+    .demo-strip {
+      background: var(--surface);
+      border-bottom: 1px solid var(--line);
+      font-size: 13px;
+      color: var(--ink-muted);
+    }
+
+    .demo-strip__inner {
+      min-height: 40px;
+      padding: 8px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .demo-strip__text {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .demo-strip__dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+      flex-shrink: 0;
+    }
+
+    .demo-strip__close {
+      border: 1px solid var(--line-strong);
+      background: #FFFFFF;
+      color: var(--ink);
+      border-radius: var(--radius-pill);
+      padding: 4px 12px;
+      font-size: 12px;
+      font-weight: 500;
+      transition: background 0.15s ease, border-color 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .demo-strip__close:hover {
+      background: var(--surface-alt);
+      border-color: var(--ink-soft);
+    }
+
+    .demo-strip.is-hidden {
+      display: none;
+    }
+
+    /* Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .header-inner {
+      height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      min-width: 0;
+      flex-shrink: 1;
+    }
+
+    .brand-mark {
+      width: 36px;
+      height: 36px;
+      border-radius: 12px;
+      background: var(--ink);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .brand-label {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-name {
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+
+    .brand-sep {
+      color: var(--line-strong);
+      font-weight: 400;
+    }
+
+    .brand-city {
+      font-size: 14px;
+      color: var(--ink-muted);
+      font-weight: 500;
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--ink-muted);
+    }
+
+    .nav a:hover {
+      color: var(--ink);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+
+    .header-phone {
+      font-size: 14px;
+      font-weight: 600;
+      white-space: nowrap;
+      color: var(--ink);
+    }
+
+    .header-phone:hover {
+      color: var(--accent);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border-radius: var(--radius-pill);
+      font-size: 15px;
+      font-weight: 600;
+      padding: 13px 22px;
+      border: 1px solid transparent;
+      transition: transform 0.14s ease, background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #FFFFFF;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+    }
+
+    .btn-dark {
+      background: var(--ink);
+      color: #FFFFFF;
+    }
+
+    .btn-dark:hover {
+      background: #232732;
+    }
+
+    .btn-outline {
+      background: #FFFFFF;
+      border-color: var(--line-strong);
+      color: var(--ink);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--ink);
+      background: var(--surface);
+    }
+
+    .btn-compact {
+      padding: 10px 18px;
+      font-size: 14px;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 48px 0 64px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.02fr) minmax(0, 1fr);
+      gap: 44px;
+      align-items: center;
+    }
+
+    .trust-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 14px;
+      border-radius: var(--radius-pill);
+      background: var(--surface);
+      border: 1px solid var(--line);
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ink-muted);
+      margin-bottom: 22px;
+    }
+
+    .trust-star {
+      color: #D97706;
+      font-weight: 700;
+    }
+
+    .hero h1 {
+      margin: 0 0 18px;
+      font-size: clamp(34px, 4.7vw, 56px);
+      line-height: 1.06;
+      letter-spacing: -0.035em;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .hero h1 span {
+      color: var(--accent);
+    }
+
+    .hero-lead {
+      margin: 0 0 28px;
+      font-size: 18px;
+      line-height: 1.6;
+      color: var(--ink-muted);
+      max-width: 520px;
+    }
+
+    .hero-cta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 32px;
+    }
+
+    .hero-meta {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      padding-top: 24px;
+      border-top: 1px solid var(--line);
+    }
+
+    .meta-item strong {
+      display: block;
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--ink);
+      letter-spacing: -0.01em;
+    }
+
+    .meta-item span {
+      display: block;
+      font-size: 13px;
+      color: var(--ink-soft);
+      margin-top: 2px;
+    }
+
+    .studio-figure {
+      margin: 0;
+    }
+
+    .studio-figure__frame {
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow-card);
+      aspect-ratio: 16 / 10;
+    }
+
+    .studio-figure__frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .studio-figure figcaption {
+      margin-top: 10px;
+      font-size: 13px;
+      color: var(--ink-soft);
+      padding-inline: 4px;
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    /* Section */
+    .section {
+      padding: 68px 0;
+    }
+
+    .section--muted {
+      background: var(--surface);
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .section-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 24px;
+      margin-bottom: 34px;
+      flex-wrap: wrap;
+    }
+
+    .section-kicker {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--accent);
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .section-title {
+      margin: 0;
+      font-size: clamp(28px, 3.2vw, 40px);
+      line-height: 1.12;
+      letter-spacing: -0.03em;
+      font-weight: 700;
+    }
+
+    .section-sub {
+      margin: 0;
+      color: var(--ink-muted);
+      font-size: 16px;
+      max-width: 440px;
+    }
+
+    /* Calculator */
+    .calc-shell {
+      background: #FFFFFF;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-xl);
+      padding: 32px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .calc-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+      gap: 32px;
+      align-items: start;
+    }
+
+    .swatch-stage {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+    }
+
+    .swatch-preview {
+      height: 176px;
+      border-radius: var(--radius-md);
+      background: linear-gradient(135deg, #4F5660 0%, #3C424A 45%, #282C33 100%);
+      position: relative;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      padding: 18px 20px;
+      color: #FFFFFF;
+      border: 1px solid rgba(17, 19, 24, 0.08);
+      transition: background 0.28s ease;
+      overflow: hidden;
+    }
+
+    .swatch-preview::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 24% 20%, rgba(255, 255, 255, 0.34), transparent 52%);
+      pointer-events: none;
+    }
+
+    .swatch-preview.is-gloss::after {
+      content: "";
+      position: absolute;
+      top: -40%;
+      right: 14%;
+      width: 34%;
+      height: 180%;
+      transform: rotate(22deg);
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.28), transparent);
+      pointer-events: none;
+    }
+
+    .swatch-preview__info {
+      position: relative;
+      z-index: 1;
+    }
+
+    .swatch-preview__name {
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+    }
+
+    .swatch-preview__meta {
+      font-size: 13px;
+      opacity: 0.88;
+      margin-top: 3px;
+    }
+
+    .swatch-preview__badge {
+      position: relative;
+      z-index: 1;
+      padding: 5px 11px;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 255, 255, 0.16);
+      backdrop-filter: blur(8px);
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .swatch-preview.is-light-swatch {
+      color: var(--ink);
+    }
+
+    .swatch-preview.is-light-swatch .swatch-preview__badge {
+      background: rgba(17, 19, 24, 0.08);
+    }
+
+    .field-label {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      margin-bottom: 10px;
+      display: block;
+    }
+
+    .swatch-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 18px;
+    }
+
+    .swatch-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 13px;
+      border-radius: var(--radius-pill);
+      border: 1.5px solid var(--line);
+      background: #FFFFFF;
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 500;
+      transition: border-color 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .swatch-chip:hover {
+      border-color: var(--line-strong);
+    }
+
+    .swatch-chip.is-active {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    .swatch-dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      border: 1px solid rgba(17, 19, 24, 0.2);
+      flex-shrink: 0;
+    }
+
+    .swatch-note {
+      margin: 14px 0 0;
+      font-size: 13px;
+      color: var(--ink-soft);
+    }
+
+    .calc-group {
+      margin-bottom: 24px;
+    }
+
+    .radius-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .radius-btn {
+      text-align: left;
+      padding: 14px 16px;
+      border-radius: var(--radius-md);
+      border: 1.5px solid var(--line);
+      background: #FFFFFF;
+      color: var(--ink);
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .radius-btn:hover {
+      border-color: var(--line-strong);
+      background: var(--surface);
+    }
+
+    .radius-btn.is-active {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .radius-btn__size {
+      display: block;
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .radius-btn__price {
+      display: block;
+      font-size: 13px;
+      color: var(--ink-muted);
+      margin-top: 2px;
+      white-space: nowrap;
+    }
+
+    .options-list {
+      display: grid;
+      gap: 10px;
+    }
+
+    .option-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 13px 16px;
+      border-radius: var(--radius-md);
+      border: 1.5px solid var(--line);
+      background: #FFFFFF;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background 0.15s ease;
+      user-select: none;
+    }
+
+    .option-row:hover {
+      border-color: var(--line-strong);
+    }
+
+    .option-row.is-active {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .option-row__left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .option-row input {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--accent);
+      margin: 0;
+      flex-shrink: 0;
+    }
+
+    .option-row__title {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .option-row__tag {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--ink-soft);
+      white-space: nowrap;
+    }
+
+    /* Result bar */
+    .calc-result {
+      margin-top: 28px;
+      padding-top: 24px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .result-caption {
+      font-size: 13px;
+      color: var(--ink-soft);
+      font-weight: 500;
+    }
+
+    .result-total {
+      font-size: clamp(26px, 3vw, 34px);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: var(--ink);
+      line-height: 1.1;
+      margin-top: 2px;
+      white-space: nowrap;
+    }
+
+    .result-summary {
+      font-size: 13px;
+      color: var(--ink-muted);
+      margin-top: 6px;
+    }
+
+    .result-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    /* Price cards */
+    .price-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .price-card {
+      background: #FFFFFF;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+    }
+
+    .price-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--line-strong);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .price-card__size {
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .price-card__desc {
+      font-size: 14px;
+      color: var(--ink-muted);
+      margin-top: 4px;
+    }
+
+    .price-card__value {
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--accent);
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+    }
+
+    .price-note {
+      margin-top: 20px;
+      font-size: 14px;
+      color: var(--ink-muted);
+    }
+
+    /* Process split */
+    .process-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 44px;
+      align-items: center;
+    }
+
+    .steps-list {
+      display: grid;
+      gap: 14px;
+    }
+
+    .step-card {
+      display: grid;
+      grid-template-columns: 44px minmax(0, 1fr);
+      gap: 16px;
+      align-items: start;
+      padding: 18px 20px;
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--line);
+      background: #FFFFFF;
+    }
+
+    .step-num {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 800;
+      font-size: 15px;
+      display: grid;
+      place-items: center;
+    }
+
+    .step-card h3 {
+      margin: 0 0 4px;
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .step-card p {
+      margin: 0;
+      font-size: 14px;
+      color: var(--ink-muted);
+    }
+
+    /* Additional services */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .service-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 26px;
+    }
+
+    .service-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      background: #FFFFFF;
+      border: 1px solid var(--line);
+      display: grid;
+      place-items: center;
+      color: var(--accent);
+      margin-bottom: 16px;
+    }
+
+    .service-card h3 {
+      margin: 0 0 8px;
+      font-size: 19px;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+    }
+
+    .service-card p {
+      margin: 0;
+      font-size: 15px;
+      color: var(--ink-muted);
+    }
+
+    /* Contacts card */
+    .contact-card {
+      background: var(--ink);
+      color: #FFFFFF;
+      border-radius: var(--radius-xl);
+      padding: 42px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+      gap: 36px;
+      align-items: center;
+    }
+
+    .contact-card .section-kicker {
+      color: #60A5FA;
+    }
+
+    .contact-card h2 {
+      margin: 0 0 12px;
+      font-size: clamp(28px, 3vw, 38px);
+      line-height: 1.12;
+      letter-spacing: -0.03em;
+    }
+
+    .contact-card p {
+      margin: 0 0 24px;
+      color: #C7CEDB;
+      font-size: 16px;
+      max-width: 460px;
+    }
+
+    .contact-phone {
+      display: inline-block;
+      font-size: clamp(24px, 3vw, 34px);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: #FFFFFF;
+      margin-bottom: 20px;
+      white-space: nowrap;
+    }
+
+    .contact-phone:hover {
+      color: #93C5FD;
+    }
+
+    .contact-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .btn-ghost-dark {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #FFFFFF;
+    }
+
+    .btn-ghost-dark:hover {
+      background: rgba(255, 255, 255, 0.16);
+      border-color: rgba(255, 255, 255, 0.36);
+    }
+
+    .contact-details {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: var(--radius-lg);
+      padding: 26px;
+      display: grid;
+      gap: 16px;
+    }
+
+    .detail-row {
+      padding-bottom: 14px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .detail-row:last-child {
+      padding-bottom: 0;
+      border-bottom: 0;
+    }
+
+    .detail-row__label {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #9BA4B5;
+      margin-bottom: 4px;
+      font-weight: 600;
+    }
+
+    .detail-row__val {
+      font-size: 16px;
+      font-weight: 600;
+      color: #FFFFFF;
+    }
+
+    .detail-row__sub {
+      font-size: 13px;
+      color: #B4BDCD;
+      margin-top: 3px;
+    }
+
+    .vk-line {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: #FFFFFF;
+    }
+
+    .vk-text {
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      text-decoration-color: rgba(147, 197, 253, 0.7);
+    }
+
+    /* Footer */
+    .site-footer {
+      padding: 32px 0 42px;
+      font-size: 13px;
+      color: var(--ink-soft);
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      border-top: 1px solid var(--line);
+      padding-top: 24px;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 24px;
+      transform: translate(-50%, 16px);
+      background: var(--ink);
+      color: #FFFFFF;
+      padding: 12px 20px;
+      border-radius: var(--radius-pill);
+      font-size: 14px;
+      font-weight: 500;
+      box-shadow: 0 14px 30px -10px rgba(17, 19, 24, 0.4);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 80;
+      white-space: nowrap;
+    }
+
+    .toast.is-visible {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+
+    /* Mobile fixed bar */
+    .mobile-bar {
+      display: none;
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-top: 1px solid var(--line);
+      padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
+      gap: 10px;
+    }
+
+    .mobile-bar .btn {
+      flex: 1;
+      padding: 12px 10px;
+      font-size: 14px;
+    }
+
+    /* Responsive */
+    @media (max-width: 980px) {
+      .hero-grid,
+      .calc-grid,
+      .process-grid,
+      .contact-card {
+        grid-template-columns: 1fr;
+      }
+
+      .price-grid,
+      .services-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .nav,
+      .header-phone {
+        display: none;
+      }
+
+      .calc-shell {
+        padding: 24px;
+      }
+
+      .contact-card {
+        padding: 30px 24px;
+      }
+    }
+
+    @media (max-width: 767px) {
+      body {
+        padding-bottom: 78px;
+      }
+
+      .brand-sep,
+      .brand-city {
+        display: none;
+      }
+
+      .header-inner {
+        height: 64px;
+      }
+
+      .hero {
+        padding: 28px 0 44px;
+      }
+
+      .hero-meta {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 10px;
+      }
+
+      .meta-item strong {
+        font-size: 15px;
+      }
+
+      .meta-item span {
+        font-size: 12px;
+      }
+
+      .section {
+        padding: 48px 0;
+      }
+
+      .radius-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .price-grid,
+      .services-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .calc-shell {
+        padding: 18px;
+      }
+
+      .swatch-stage {
+        padding: 16px;
+      }
+
+      .swatch-preview {
+        height: 144px;
+      }
+
+      .result-actions {
+        width: 100%;
+      }
+
+      .result-actions .btn {
+        flex: 1 1 auto;
+      }
+
+      .mobile-bar {
+        display: flex;
+      }
+
+      .toast {
+        bottom: 86px;
+        max-width: calc(100% - 28px);
+        white-space: normal;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="demo-strip" id="demoStrip">
+    <div class="container demo-strip__inner">
+      <div class="demo-strip__text">
+        <span class="demo-strip__dot" aria-hidden="true"></span>
+        <span>Концепт сайта для «Порошковая покраска дисков (мастер Александр)» · При запуске подставим ваши реальные фото и прайс</span>
+      </div>
+      <button type="button" class="demo-strip__close" id="dismissDemo">Убрать плашку</button>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <circle cx="12" cy="12" r="8.5" stroke="#FFFFFF" stroke-width="2.2"/>
+            <circle cx="12" cy="12" r="2.8" fill="#2563EB"/>
+            <path d="M12 3.5V9.2M12 14.8V20.5M3.5 12H9.2M14.8 12H20.5" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span class="brand-label">
+          <span class="brand-name">Покраска дисков</span>
+          <span class="brand-sep">·</span>
+          <span class="brand-city">Подольск</span>
+        </span>
+      </a>
+
+      <nav class="nav" aria-label="Навигация">
+        <a href="#calc">Калькулятор RAL</a>
+        <a href="#prices">Прайс</a>
+        <a href="#process">Этапы</a>
+        <a href="#contacts">Контакты</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="tel:+79777573353" class="header-phone">+7 (977) 757-33-53</a>
+        <a href="#calc" class="btn btn-primary btn-compact">Расчёт</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="trust-pill">
+            <span class="trust-star" aria-hidden="true">★ 5.0</span>
+            <span>~50–80 оценок и отзывов · Яндекс Карты, 2ГИС</span>
+          </div>
+          <h1>Порошковая покраска дисков <span>в Подольске</span></h1>
+          <p class="hero-lead">
+            Мастер Александр: полный цикл восстановления литых и штампованных дисков — от пескоструя и правки до запекания в полимерной камере. Комплект R13–R22 от <span class="price">8&nbsp;000&nbsp;₽</span>.
+          </p>
+          <div class="hero-cta">
+            <a href="#calc" class="btn btn-primary">Подобрать цвет и диаметр</a>
+            <a href="tel:+79777573353" class="btn btn-outline">Позвонить мастеру</a>
+          </div>
+          <div class="hero-meta">
+            <div class="meta-item">
+              <strong class="price">от 8&nbsp;000&nbsp;₽</strong>
+              <span>комплект с пескоструем</span>
+            </div>
+            <div class="meta-item">
+              <strong>Пн–Пт</strong>
+              <span>09:00–18:00</span>
+            </div>
+            <div class="meta-item">
+              <strong>Рощинская, 14</strong>
+              <span>Подольск</span>
+            </div>
+          </div>
+        </div>
+
+        <figure class="studio-figure">
+          <div class="studio-figure__frame">
+            <img src="./assets/hero.jpg" alt="Восстановленный литой диск после порошковой покраски в светлой студии">
+          </div>
+          <figcaption>
+            <span>Иллюстрация концепта · При запуске заменим на фото готовых комплектов Александра</span>
+            <span>Покраска + пескоструй</span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section section--muted" id="calc">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">Интерактивный подбор</div>
+            <h2 class="section-title">Калькулятор цвета RAL и диаметра</h2>
+          </div>
+          <p class="section-sub">
+            Выберите оттенок, размер дисков и нужные сопутствующие работы — заявка сразу подставится в WhatsApp, Telegram или скопируется.
+          </p>
+        </div>
+
+        <div class="calc-shell">
+          <div class="calc-grid">
+            <div class="swatch-stage">
+              <span class="field-label">Образец оттенка</span>
+              <div class="swatch-preview" id="swatchPreview">
+                <div class="swatch-preview__info">
+                  <div class="swatch-preview__name" id="swatchName">Графит сатин</div>
+                  <div class="swatch-preview__meta" id="swatchCode">RAL 7024 · Сатиновое покрытие</div>
+                </div>
+                <span class="swatch-preview__badge" id="swatchFinish">Сатин</span>
+              </div>
+
+              <div class="swatch-chips" role="group" aria-label="Выбор оттенка RAL">
+                <button type="button" class="swatch-chip is-active" data-name="Графит сатин" data-code="RAL 7024" data-finish="Сатин" data-bg="linear-gradient(135deg, #4F5660 0%, #3C424A 46%, #282C33 100%)" data-light="0" data-gloss="0">
+                  <span class="swatch-dot" style="background:#3C424A"></span>Графит сатин
+                </button>
+                <button type="button" class="swatch-chip" data-name="Чёрный глянец" data-code="RAL 9005" data-finish="Глянец" data-bg="linear-gradient(135deg, #272B33 0%, #111318 48%, #07080B 100%)" data-light="0" data-gloss="1">
+                  <span class="swatch-dot" style="background:#111318"></span>Чёрный глянец
+                </button>
+                <button type="button" class="swatch-chip" data-name="Бронза металлик" data-code="Металлик" data-finish="Металлик" data-bg="linear-gradient(135deg, #9A7C58 0%, #6E563B 50%, #4A3825 100%)" data-light="0" data-gloss="1">
+                  <span class="swatch-dot" style="background:#6E563B"></span>Бронза металлик
+                </button>
+                <button type="button" class="swatch-chip" data-name="Серебро классик" data-code="Классик" data-finish="Металлик" data-bg="linear-gradient(135deg, #E2E6EC 0%, #C4C9D1 52%, #9EA6B2 100%)" data-light="1" data-gloss="1">
+                  <span class="swatch-dot" style="background:#C4C9D1"></span>Серебро классик
+                </button>
+                <button type="button" class="swatch-chip" data-name="Антрацит мат" data-code="Матовый" data-finish="Мат" data-bg="linear-gradient(135deg, #3A4048 0%, #2E3339 55%, #22262B 100%)" data-light="0" data-gloss="0">
+                  <span class="swatch-dot" style="background:#2E3339"></span>Антрацит мат
+                </button>
+              </div>
+              <p class="swatch-note">
+                Оттенок на экране передан условно. Финальный цвет и степень блеска подбираются по живому каталогу RAL при сдаче дисков.
+              </p>
+            </div>
+
+            <div>
+              <div class="calc-group">
+                <span class="field-label">1. Диаметр дисков (комплект 4 шт. с пескоструем)</span>
+                <div class="radius-grid" role="group" aria-label="Диаметр дисков">
+                  <button type="button" class="radius-btn" data-size="R13–R15" data-price="8000">
+                    <span class="radius-btn__size">R13–R15</span>
+                    <span class="radius-btn__price">от 8&nbsp;000&nbsp;₽</span>
+                  </button>
+                  <button type="button" class="radius-btn is-active" data-size="R16–R17" data-price="10000">
+                    <span class="radius-btn__size">R16–R17</span>
+                    <span class="radius-btn__price">от 10&nbsp;000&nbsp;₽</span>
+                  </button>
+                  <button type="button" class="radius-btn" data-size="R18–R19" data-price="12000">
+                    <span class="radius-btn__size">R18–R19</span>
+                    <span class="radius-btn__price">от 12&nbsp;000&nbsp;₽</span>
+                  </button>
+                  <button type="button" class="radius-btn" data-size="R20" data-price="13000">
+                    <span class="radius-btn__size">R20</span>
+                    <span class="radius-btn__price">от 13&nbsp;000&nbsp;₽</span>
+                  </button>
+                  <button type="button" class="radius-btn" data-size="R21" data-price="15000">
+                    <span class="radius-btn__size">R21</span>
+                    <span class="radius-btn__price">от 15&nbsp;000&nbsp;₽</span>
+                  </button>
+                  <button type="button" class="radius-btn" data-size="R22" data-price="16000">
+                    <span class="radius-btn__size">R22</span>
+                    <span class="radius-btn__price">от 16&nbsp;000&nbsp;₽</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="calc-group" style="margin-bottom:0">
+                <span class="field-label">2. Дополнительные работы (уточняются после осмотра)</span>
+                <div class="options-list">
+                  <label class="option-row">
+                    <span class="option-row__left">
+                      <input type="checkbox" class="addon-check" value="Правка / прокатка дисков">
+                      <span class="option-row__title">Правка / прокатка дисков</span>
+                    </span>
+                    <span class="option-row__tag">по осмотру</span>
+                  </label>
+                  <label class="option-row">
+                    <span class="option-row__left">
+                      <input type="checkbox" class="addon-check" value="Аргонная сварка трещины">
+                      <span class="option-row__title">Аргонная сварка трещины</span>
+                    </span>
+                    <span class="option-row__tag">по осмотру</span>
+                  </label>
+                  <label class="option-row">
+                    <span class="option-row__left">
+                      <input type="checkbox" class="addon-check" value="Шиномонтаж">
+                      <span class="option-row__title">Шиномонтаж</span>
+                    </span>
+                    <span class="option-row__tag">по осмотру</span>
+                  </label>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="calc-result">
+            <div>
+              <div class="result-caption">ориентировочный расчёт</div>
+              <div class="result-total" id="calcTotal">от 10&nbsp;000&nbsp;₽</div>
+              <div class="result-summary" id="calcSummary">R16–R17 · Графит сатин (RAL 7024) · с пескоструем</div>
+            </div>
+
+            <div class="result-actions">
+              <a href="https://wa.me/79777573353" id="waLink" target="_blank" rel="noopener" class="btn btn-primary">Отправить в WhatsApp</a>
+              <a href="https://t.me/+79777573353" id="tgLink" target="_blank" rel="noopener" class="btn btn-dark">Telegram</a>
+              <button type="button" class="btn btn-outline" id="copyOrder">Скопировать</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="prices">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">Прозрачный прайс</div>
+            <h2 class="section-title">Стоимость покраски комплекта</h2>
+          </div>
+          <p class="section-sub">
+            В базовую цену комплекта входит пескоструйная обработка, подготовка поверхности и порошковое покрытие.
+          </p>
+        </div>
+
+        <div class="price-grid">
+          <div class="price-card">
+            <div>
+              <div class="price-card__size">R13–R15</div>
+              <div class="price-card__desc">Комплект с пескоструем и полимеризацией</div>
+            </div>
+            <div class="price-card__value price">от 8&nbsp;000&nbsp;₽</div>
+          </div>
+          <div class="price-card">
+            <div>
+              <div class="price-card__size">R16–R17</div>
+              <div class="price-card__desc">Комплект с пескоструем и полимеризацией</div>
+            </div>
+            <div class="price-card__value price">от 10&nbsp;000&nbsp;₽</div>
+          </div>
+          <div class="price-card">
+            <div>
+              <div class="price-card__size">R18–R19</div>
+              <div class="price-card__desc">Комплект с пескоструем и полимеризацией</div>
+            </div>
+            <div class="price-card__value price">от 12&nbsp;000&nbsp;₽</div>
+          </div>
+          <div class="price-card">
+            <div>
+              <div class="price-card__size">R20</div>
+              <div class="price-card__desc">Комплект с пескоструем и полимеризацией</div>
+            </div>
+            <div class="price-card__value price">от 13&nbsp;000&nbsp;₽</div>
+          </div>
+          <div class="price-card">
+            <div>
+              <div class="price-card__size">R21</div>
+              <div class="price-card__desc">Комплект с пескоструем и полимеризацией</div>
+            </div>
+            <div class="price-card__value price">от 15&nbsp;000&nbsp;₽</div>
+          </div>
+          <div class="price-card">
+            <div>
+              <div class="price-card__size">R22</div>
+              <div class="price-card__desc">Комплект с пескоструем и полимеризацией</div>
+            </div>
+            <div class="price-card__value price">от 16&nbsp;000&nbsp;₽</div>
+          </div>
+        </div>
+        <p class="price-note">
+          Точная стоимость зависит от состояния дисков, наличия сколов, бордюрки и выбранного эффекта покрытия — уточним перед началом работ.
+        </p>
+      </div>
+    </section>
+
+    <section class="section section--muted" id="process">
+      <div class="container process-grid">
+        <figure class="studio-figure">
+          <div class="studio-figure__frame">
+            <img src="./assets/detail.jpg" alt="Крупный план спицы диска с ровным порошковым покрытием и контрастным акцентом">
+          </div>
+          <figcaption>
+            <span>Фактура покрытия крупным планом (иллюстрация концепта)</span>
+            <span>Контроль геометрии и слоя</span>
+          </figcaption>
+        </figure>
+
+        <div>
+          <div class="section-kicker">Технология работы</div>
+          <h2 class="section-title" style="margin-bottom:24px">Как восстанавливаем диски</h2>
+          <div class="steps-list">
+            <div class="step-card">
+              <div class="step-num">01</div>
+              <div>
+                <h3>Осмотр и согласование оттенка</h3>
+                <p>Проверяем геометрию, трещины и бордюрные повреждения. Фиксируем цвет по каталогу RAL и ориентировочную стоимость.</p>
+              </div>
+            </div>
+            <div class="step-card">
+              <div class="step-num">02</div>
+              <div>
+                <h3>Пескоструйная очистка</h3>
+                <p>Снимаем старый лак, краску и следы коррозии до чистого металла для ровной адгезии нового слоя.</p>
+              </div>
+            </div>
+            <div class="step-card">
+              <div class="step-num">03</div>
+              <div>
+                <h3>Правка и аргонная сварка</h3>
+                <p>При необходимости выправляем диск и завариваем трещины аргоном перед покраской.</p>
+              </div>
+            </div>
+            <div class="step-card">
+              <div class="step-num">04</div>
+              <div>
+                <h3>Порошковая окраска и камера</h3>
+                <p>Наносим полимерное покрытие и запекаем при высокой температуре. По запросу выполним шиномонтаж.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">Всё в одном месте</div>
+            <h2 class="section-title">Дополнительные услуги</h2>
+          </div>
+          <p class="section-sub">
+            Не нужно возить диски по разным сервисам — базовый ремонт и переобувку можно совместить с покраской.
+          </p>
+        </div>
+
+        <div class="services-grid">
+          <div class="service-card">
+            <div class="service-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="9"/>
+                <path d="M12 7v5l3 3"/>
+              </svg>
+            </div>
+            <h3>Правка и прокатка дисков</h3>
+            <p>Восстанавливаем геометрию после ударов и ям, чтобы убрать биение и вибрацию на ходу.</p>
+          </div>
+          <div class="service-card">
+            <div class="service-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M13 2L3 14h8l-1 8 10-12h-8l1-8z"/>
+              </svg>
+            </div>
+            <h3>Аргонная сварка</h3>
+            <p>Ремонт трещин и сколов на легкосплавных дисках с последующей зачисткой перед окрашиванием.</p>
+          </div>
+          <div class="service-card">
+            <div class="service-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="8"/>
+                <circle cx="12" cy="12" r="3"/>
+              </svg>
+            </div>
+            <h3>Шиномонтаж</h3>
+            <p>Снятие, установка и сборка колёс после полимеризации покрытия — можно забрать готовый комплект.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:12px" id="contacts">
+      <div class="container">
+        <div class="contact-card">
+          <div>
+            <div class="section-kicker">Запись к мастеру</div>
+            <h2>Обсудим ваш комплект напрямую с Александром</h2>
+            <p>
+              Пришлите фото дисков и диаметр в WhatsApp или Telegram — подскажем по срокам, наличию оттенка RAL и ориентировочной стоимости.
+            </p>
+            <a href="tel:+79777573353" class="contact-phone">+7 (977) 757-33-53</a>
+            <div class="contact-buttons">
+              <a href="https://wa.me/79777573353" target="_blank" rel="noopener" class="btn btn-primary">WhatsApp</a>
+              <a href="https://t.me/+79777573353" target="_blank" rel="noopener" class="btn btn-ghost-dark">Telegram</a>
+              <a href="tel:+79777573353" class="btn btn-ghost-dark">Позвонить</a>
+            </div>
+          </div>
+
+          <div class="contact-details">
+            <div class="detail-row">
+              <div class="detail-row__label">Адрес мастерской</div>
+              <div class="detail-row__val">Подольск, Рощинская ул., 14</div>
+              <div class="detail-row__sub">Уточнить заезд можно по телефону перед визитом</div>
+            </div>
+            <div class="detail-row">
+              <div class="detail-row__label">График работы</div>
+              <div class="detail-row__val">Пн–Пт 09:00–18:00</div>
+            </div>
+            <div class="detail-row">
+              <div class="detail-row__label">Рейтинг и отзывы</div>
+              <div class="detail-row__val">★ 5.0 · ~50–80 оценок и отзывов</div>
+              <div class="detail-row__sub">Яндекс Карты, 2ГИС</div>
+            </div>
+            <div class="detail-row">
+              <div class="detail-row__label">Соцсети и мессенджеры</div>
+              <div class="detail-row__val">
+                <span class="vk-line">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="color:#93C5FD;flex-shrink:0">
+                    <path d="M12.785 16.241s.288-.032.436-.194c.136-.148.132-.427.132-.427s-.02-1.304.587-1.496c.598-.188 1.368 1.259 2.184 1.814.616.42 1.084.328 1.084.328l2.178-.03s1.14-.07.6-.967c-.045-.073-.317-.661-1.628-1.872-1.374-1.268-1.19-1.063.465-3.258 1.008-1.337 1.411-2.154 1.285-2.502-.12-.333-.86-.245-.86-.245l-2.453.015s-.182-.025-.317.056c-.132.079-.217.263-.217.263s-.388 1.032-.906 1.91c-1.092 1.853-1.529 1.951-1.707 1.836-.415-.268-.311-1.077-.311-1.651 0-1.795.272-2.543-.53-2.737-.266-.064-.462-.106-1.142-.113-.873-.009-1.611.003-2.029.208-.278.136-.492.44-.362.457.162.022.528.099.722.363.25.341.241 1.107.241 1.107s.144 2.111-.335 2.372c-.329.18-.779-.187-1.747-1.86-.495-.856-.869-1.802-.869-1.802s-.072-.177-.201-.272c-.156-.115-.375-.151-.375-.151l-2.331.015s-.35.01-.478.162c-.114.135-.009.414-.009.414s1.824 4.269 3.889 6.421c1.894 1.973 4.045 1.844 4.045 1.844h.974z"/>
+                  </svg>
+                  <span class="vk-text">ВКонтакте</span>
+                </span>
+                · WhatsApp · Telegram
+              </div>
+              <div class="detail-row__sub">Прямую ссылку на сообщество ВК подключим при публикации сайта</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>© Порошковая покраска дисков · мастер Александр · Подольск, Рощинская ул., 14</div>
+      <div>Демонстрационный концепт сайта · <a href="tel:+79777573353">+7 (977) 757-33-53</a></div>
+    </div>
+  </footer>
+
+  <div class="mobile-bar" role="region" aria-label="Быстрые действия">
+    <a href="tel:+79777573353" class="btn btn-outline">Позвонить</a>
+    <a href="https://wa.me/79777573353" id="mobileWa" target="_blank" rel="noopener" class="btn btn-primary">WhatsApp</a>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite">Заявка скопирована в буфер обмена</div>
+
+  <script>
+    (function () {
+      const strip = document.getElementById('demoStrip');
+      const dismissBtn = document.getElementById('dismissDemo');
+      if (strip && dismissBtn) {
+        dismissBtn.addEventListener('click', function () {
+          strip.classList.add('is-hidden');
+        });
+      }
+
+      const preview = document.getElementById('swatchPreview');
+      const swatchName = document.getElementById('swatchName');
+      const swatchCode = document.getElementById('swatchCode');
+      const swatchFinish = document.getElementById('swatchFinish');
+      const calcTotal = document.getElementById('calcTotal');
+      const calcSummary = document.getElementById('calcSummary');
+      const waLink = document.getElementById('waLink');
+      const tgLink = document.getElementById('tgLink');
+      const mobileWa = document.getElementById('mobileWa');
+      const copyBtn = document.getElementById('copyOrder');
+      const toast = document.getElementById('toast');
+
+      const state = {
+        size: 'R16–R17',
+        price: 10000,
+        colorName: 'Графит сатин',
+        colorCode: 'RAL 7024',
+        colorFinish: 'Сатин',
+        addons: []
+      };
+
+      function formatRub(num) {
+        return 'от\u00A0' + num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, '\u00A0') + '\u00A0₽';
+      }
+
+      function buildMessage() {
+        const parts = [
+          'Здравствуйте, Александр! Хочу записаться на порошковую покраску дисков.',
+          'Диаметр: ' + state.size + ' (базово ' + formatRub(state.price).replace(/\u00A0/g, ' ') + ' с пескоструем).',
+          'Оттенок: ' + state.colorName + (state.colorCode && state.colorCode !== state.colorFinish ? ' (' + state.colorCode + ')' : '') + '.'
+        ];
+        if (state.addons.length > 0) {
+          parts.push('Дополнительно: ' + state.addons.join(', ') + ' (уточнить по осмотру).');
+        }
+        parts.push('Расчёт ориентировочный — подскажите ближайшую запись.');
+        return parts.join('\n');
+      }
+
+      function render() {
+        const hasAddons = state.addons.length > 0;
+        calcTotal.textContent = formatRub(state.price) + (hasAddons ? ' +' : '');
+        const summaryParts = [
+          state.size,
+          state.colorName + (state.colorCode && state.colorCode !== state.colorFinish ? ' (' + state.colorCode + ')' : ''),
+          hasAddons ? state.addons.join(', ') + ' — по осмотру' : 'с пескоструем'
+        ];
+        calcSummary.textContent = summaryParts.join(' · ');
+
+        const msg = buildMessage();
+        const encoded = encodeURIComponent(msg);
+        const waHref = 'https://wa.me/79777573353?text=' + encoded;
+        waLink.href = waHref;
+        mobileWa.href = waHref;
+        tgLink.href = 'https://t.me/+79777573353';
+      }
+
+      let toastTimer = null;
+      function showToast(text) {
+        toast.textContent = text;
+        toast.classList.add('is-visible');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          toast.classList.remove('is-visible');
+        }, 2600);
+      }
+
+      document.querySelectorAll('.swatch-chip').forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          document.querySelectorAll('.swatch-chip').forEach(function (el) {
+            el.classList.remove('is-active');
+          });
+          chip.classList.add('is-active');
+
+          state.colorName = chip.dataset.name;
+          state.colorCode = chip.dataset.code;
+          state.colorFinish = chip.dataset.finish;
+
+          preview.style.background = chip.dataset.bg;
+          preview.classList.toggle('is-light-swatch', chip.dataset.light === '1');
+          preview.classList.toggle('is-gloss', chip.dataset.gloss === '1');
+          swatchName.textContent = state.colorName;
+          swatchCode.textContent = (state.colorCode === state.colorFinish ? 'Палитра подбора' : state.colorCode) + ' · ' + state.colorFinish;
+          swatchFinish.textContent = state.colorFinish;
+          render();
+        });
+      });
+
+      document.querySelectorAll('.radius-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          document.querySelectorAll('.radius-btn').forEach(function (el) {
+            el.classList.remove('is-active');
+          });
+          btn.classList.add('is-active');
+          state.size = btn.dataset.size;
+          state.price = Number(btn.dataset.price);
+          render();
+        });
+      });
+
+      document.querySelectorAll('.addon-check').forEach(function (chk) {
+        chk.addEventListener('change', function () {
+          const row = chk.closest('.option-row');
+          if (row) row.classList.toggle('is-active', chk.checked);
+          state.addons = Array.from(document.querySelectorAll('.addon-check:checked')).map(function (c) {
+            return c.value;
+          });
+          render();
+        });
+      });
+
+      copyBtn.addEventListener('click', function () {
+        const text = buildMessage();
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(function () {
+            showToast('Заявка скопирована — можно вставить в чат');
+          }).catch(function () {
+            fallbackCopy(text);
+          });
+        } else {
+          fallbackCopy(text);
+        }
+      });
+
+      function fallbackCopy(text) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.left = '-9999px';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          showToast('Заявка скопирована — можно вставить в чат');
+        } catch (err) {
+          showToast('Не удалось скопировать — нажмите WhatsApp');
+        }
+        document.body.removeChild(ta);
+      }
+
+      render();
+    })();
+  </script>
+</body>
+</html>

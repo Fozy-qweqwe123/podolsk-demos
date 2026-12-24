@@ -1,0 +1,1279 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Токарь Pro — ЧПУ, токарно-фрезерные работы, гибка и резка в Щербинке</title>
+  <meta name="description" content="Токарь Pro в Щербинке, квартал № 120, 3, стр. 8 (ТК «Удобный», Симферопольское ш., 17ж). ЧПУ, токарно-фрезерные работы, гибка и резка металла. Минимальные позиции от 500 ₽. Рейтинг 4.6.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='4' fill='%23231F1E'/%3E%3Crect x='8' y='8' width='48' height='48' fill='none' stroke='%23D97706' stroke-width='4'/%3E%3Cpath d='M20 22h24v6H35v16h-6V28h-9v-6z' fill='%23EFECE6'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #EFECE6;
+      --bg-card: #F8F6F2;
+      --stone: #E4DFD6;
+      --oxide: #231F1E;
+      --oxide-soft: #312B29;
+      --ink: #1C1918;
+      --ink-muted: #564F4B;
+      --ink-soft: #706863;
+      --ochre: #D97706;
+      --ochre-hover: #B45309;
+      --ochre-soft: #F9EAD2;
+      --border: #231F1E;
+      --border-soft: #CBC3B8;
+      --radius: 4px;
+      --container: 1220px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      overflow-x: clip;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Golos Text', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      font-size: 16px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: clip;
+      font-variant-numeric: tabular-nums;
+    }
+
+    h1, h2, h3, .oswald {
+      font-family: 'Oswald', -apple-system, BlinkMacSystemFont, 'Arial Narrow', Arial, sans-serif;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, input {
+      font-family: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    .price {
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .container {
+      width: min(var(--container), calc(100% - 32px));
+      margin-inline: auto;
+    }
+
+    /* Demo strip */
+    .demo-strip {
+      background: var(--oxide);
+      color: #DDD5CA;
+      font-size: 13px;
+      border-bottom: 2px solid var(--ochre);
+    }
+
+    .demo-strip__inner {
+      min-height: 38px;
+      padding: 7px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .demo-strip__text {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .demo-strip__square {
+      width: 8px;
+      height: 8px;
+      background: var(--ochre);
+      flex-shrink: 0;
+    }
+
+    .demo-strip__close {
+      background: transparent;
+      border: 1px solid #59504C;
+      color: #EFECE6;
+      padding: 3px 10px;
+      border-radius: 2px;
+      font-size: 12px;
+      font-weight: 500;
+      white-space: nowrap;
+    }
+
+    .demo-strip__close:hover {
+      border-color: var(--ochre);
+      color: #FFFFFF;
+    }
+
+    .demo-strip.is-hidden {
+      display: none;
+    }
+
+    /* Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(239, 236, 230, 0.96);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1.5px solid var(--border);
+    }
+
+    .header-inner {
+      height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      background: var(--oxide);
+      border-radius: 2px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      border: 1.5px solid var(--oxide);
+    }
+
+    .brand-label {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-name {
+      font-family: 'Oswald', sans-serif;
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      line-height: 1;
+    }
+
+    .brand-sep {
+      color: var(--border-soft);
+    }
+
+    .brand-city {
+      font-size: 13px;
+      color: var(--ink-muted);
+      font-weight: 500;
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink-muted);
+    }
+
+    .nav a:hover {
+      color: var(--ink);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-shrink: 0;
+    }
+
+    .header-phone {
+      font-size: 14px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .header-phone:hover {
+      color: var(--ochre-hover);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 20px;
+      border-radius: 2px;
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      border: 1.5px solid transparent;
+      transition: background 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+      white-space: nowrap;
+    }
+
+    .btn-ochre {
+      background: var(--ochre);
+      color: #FFFFFF;
+      border-color: var(--ochre);
+    }
+
+    .btn-ochre:hover {
+      background: var(--ochre-hover);
+      border-color: var(--ochre-hover);
+    }
+
+    .btn-oxide {
+      background: var(--oxide);
+      color: #EFECE6;
+      border-color: var(--oxide);
+    }
+
+    .btn-oxide:hover {
+      background: var(--oxide-soft);
+    }
+
+    .btn-line {
+      background: transparent;
+      border-color: var(--oxide);
+      color: var(--oxide);
+    }
+
+    .btn-line:hover {
+      background: var(--stone);
+    }
+
+    .btn-line-light {
+      background: transparent;
+      border-color: #6E6560;
+      color: #EFECE6;
+    }
+
+    .btn-line-light:hover {
+      border-color: #EFECE6;
+      background: rgba(255, 255, 255, 0.07);
+    }
+
+    .btn-compact {
+      padding: 9px 16px;
+      font-size: 13px;
+    }
+
+    /* Editorial Masthead Hero */
+    .hero {
+      padding: 40px 0 56px;
+    }
+
+    .masthead {
+      border-left: 5px solid var(--ochre);
+      padding-left: 22px;
+      margin-bottom: 30px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    .masthead-kicker {
+      font-size: 13px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--ink-muted);
+      margin-bottom: 8px;
+    }
+
+    .masthead h1 {
+      margin: 0;
+      font-size: clamp(38px, 6vw, 68px);
+      line-height: 0.98;
+      letter-spacing: 0.01em;
+      text-transform: uppercase;
+      font-weight: 700;
+      max-width: 800px;
+    }
+
+    .masthead-stats {
+      display: grid;
+      gap: 8px;
+      text-align: right;
+      min-width: 210px;
+    }
+
+    .stat-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 8px;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .stat-pill strong {
+      color: var(--ochre-hover);
+    }
+
+    .min-price-tag {
+      font-family: 'Oswald', sans-serif;
+      font-size: 26px;
+      font-weight: 700;
+      color: var(--oxide);
+      line-height: 1.05;
+      white-space: nowrap;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.32fr) minmax(0, 0.68fr);
+      gap: 0;
+      border: 1.5px solid var(--border);
+      background: var(--bg-card);
+    }
+
+    .hero-photo {
+      margin: 0;
+      padding: 16px;
+      border-right: 1.5px solid var(--border);
+    }
+
+    .photo-box {
+      overflow: hidden;
+      border-radius: 2px;
+      border: 1px solid var(--border-soft);
+      background: var(--stone);
+      aspect-ratio: 16 / 10;
+    }
+
+    .photo-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .hero-photo figcaption,
+    .editorial-fig figcaption {
+      margin-top: 10px;
+      font-size: 13px;
+      color: var(--ink-soft);
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .hero-panel {
+      background: var(--oxide);
+      color: #EFECE6;
+      padding: 28px 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .hero-panel h2 {
+      margin: 0 0 10px;
+      font-size: 26px;
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+      line-height: 1.1;
+    }
+
+    .hero-panel p {
+      margin: 0;
+      color: #CBC2B8;
+      font-size: 15px;
+      line-height: 1.6;
+    }
+
+    .panel-meta {
+      padding: 14px 0;
+      border-top: 1px solid #443C39;
+      border-bottom: 1px solid #443C39;
+      font-size: 14px;
+      display: grid;
+      gap: 6px;
+    }
+
+    .panel-meta span {
+      color: #B4AAA0;
+    }
+
+    .panel-meta strong {
+      color: #FFFFFF;
+    }
+
+    .panel-cta {
+      display: grid;
+      gap: 10px;
+    }
+
+    .panel-cta .btn {
+      width: 100%;
+    }
+
+    /* Sections */
+    .section {
+      padding: 58px 0;
+    }
+
+    .section-bar {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 20px;
+      border-bottom: 1.5px solid var(--border);
+      padding-bottom: 14px;
+      margin-bottom: 28px;
+      flex-wrap: wrap;
+    }
+
+    .section-bar h2 {
+      margin: 0;
+      font-size: clamp(28px, 3.6vw, 42px);
+      text-transform: uppercase;
+      line-height: 1;
+      letter-spacing: 0.015em;
+    }
+
+    .section-bar p {
+      margin: 0;
+      font-size: 14px;
+      color: var(--ink-muted);
+      max-width: 440px;
+    }
+
+    /* Editorial Configurator */
+    .config-frame {
+      border: 1.5px solid var(--border);
+      background: var(--bg-card);
+    }
+
+    .config-row {
+      display: grid;
+      grid-template-columns: 220px minmax(0, 1fr);
+      border-bottom: 1.5px solid var(--border);
+    }
+
+    .config-label {
+      padding: 22px;
+      background: var(--stone);
+      border-right: 1.5px solid var(--border);
+      font-family: 'Oswald', sans-serif;
+      font-size: 18px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 4px;
+    }
+
+    .config-label span {
+      font-family: 'Golos Text', sans-serif;
+      font-size: 12px;
+      font-weight: 500;
+      text-transform: none;
+      letter-spacing: 0;
+      color: var(--ink-muted);
+    }
+
+    .config-options {
+      padding: 18px 22px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .opt-btn {
+      padding: 10px 15px;
+      border-radius: 2px;
+      border: 1.5px solid var(--border-soft);
+      background: #FFFFFF;
+      color: var(--ink);
+      font-size: 14px;
+      font-weight: 600;
+      transition: background 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+    }
+
+    .opt-btn:hover {
+      border-color: var(--border);
+    }
+
+    .opt-btn.is-active {
+      background: var(--ochre-soft);
+      border-color: var(--ochre);
+      color: var(--oxide);
+    }
+
+    .config-output {
+      background: var(--oxide);
+      color: #EFECE6;
+      padding: 26px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    .out-kicker {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #F59E0B;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .out-summary {
+      font-family: 'Oswald', sans-serif;
+      font-size: clamp(22px, 2.6vw, 28px);
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+      line-height: 1.15;
+    }
+
+    .out-note {
+      font-size: 13px;
+      color: #C4BBB0;
+      margin-top: 6px;
+    }
+
+    .out-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    /* Ledger services */
+    .ledger {
+      border-top: 1.5px solid var(--border);
+      border-left: 1.5px solid var(--border);
+      border-right: 1.5px solid var(--border);
+    }
+
+    .ledger-row {
+      display: grid;
+      grid-template-columns: 84px minmax(0, 0.9fr) minmax(0, 1.3fr);
+      gap: 20px;
+      align-items: center;
+      padding: 24px 22px;
+      background: var(--bg-card);
+      border-bottom: 1.5px solid var(--border);
+    }
+
+    .ledger-row:nth-child(even) {
+      background: var(--bg);
+    }
+
+    .ledger-num {
+      font-family: 'Oswald', sans-serif;
+      font-size: 38px;
+      font-weight: 700;
+      color: var(--ochre);
+      line-height: 1;
+    }
+
+    .ledger-row h3 {
+      margin: 0;
+      font-size: 24px;
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+      line-height: 1.12;
+    }
+
+    .ledger-row p {
+      margin: 0;
+      font-size: 15px;
+      color: var(--ink-muted);
+    }
+
+    /* Detail + Directions */
+    .directions-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+      gap: 32px;
+      align-items: start;
+    }
+
+    .editorial-fig {
+      margin: 0;
+      border: 1.5px solid var(--border);
+      padding: 14px;
+      background: var(--bg-card);
+    }
+
+    .dir-card {
+      border: 1.5px solid var(--border);
+      background: var(--bg-card);
+    }
+
+    .dir-card__head {
+      background: var(--oxide);
+      color: #EFECE6;
+      padding: 18px 22px;
+      font-family: 'Oswald', sans-serif;
+      font-size: 24px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .dir-card__body {
+      padding: 24px 22px;
+      display: grid;
+      gap: 16px;
+    }
+
+    .dir-item {
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .dir-item:last-child {
+      padding-bottom: 0;
+      border-bottom: 0;
+    }
+
+    .dir-item__k {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ochre-hover);
+      margin-bottom: 4px;
+    }
+
+    .dir-item__v {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .dir-item__s {
+      font-size: 14px;
+      color: var(--ink-muted);
+      margin-top: 3px;
+    }
+
+    /* Contact Band */
+    .contact-band {
+      background: var(--oxide);
+      color: #EFECE6;
+      border-top: 3px solid var(--ochre);
+      padding: 46px 0;
+    }
+
+    .contact-band__inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 28px;
+      flex-wrap: wrap;
+    }
+
+    .contact-band h2 {
+      margin: 0 0 8px;
+      font-size: clamp(28px, 3.4vw, 40px);
+      text-transform: uppercase;
+      line-height: 1.05;
+    }
+
+    .contact-band p {
+      margin: 0;
+      color: #C7BEB3;
+      max-width: 520px;
+    }
+
+    .big-phone {
+      display: block;
+      font-family: 'Oswald', sans-serif;
+      font-size: clamp(28px, 3.6vw, 42px);
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      color: #FFFFFF;
+      margin-bottom: 14px;
+      white-space: nowrap;
+    }
+
+    .big-phone:hover {
+      color: #F59E0B;
+    }
+
+    .contact-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    /* Footer */
+    .site-footer {
+      background: #1A1716;
+      color: #A29990;
+      font-size: 13px;
+      padding: 22px 0;
+      border-top: 1px solid #352F2D;
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 24px;
+      transform: translate(-50%, 16px);
+      background: var(--oxide);
+      color: #EFECE6;
+      border: 1.5px solid var(--ochre);
+      padding: 11px 18px;
+      border-radius: 2px;
+      font-size: 14px;
+      font-weight: 500;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 80;
+      white-space: nowrap;
+    }
+
+    .toast.is-visible {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+
+    /* Mobile bar */
+    .mobile-bar {
+      display: none;
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 50;
+      background: var(--oxide);
+      border-top: 2px solid var(--ochre);
+      padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
+      gap: 10px;
+    }
+
+    .mobile-bar .btn {
+      flex: 1;
+      padding: 12px 10px;
+      font-size: 14px;
+    }
+
+    @media (max-width: 980px) {
+      .hero-grid,
+      .directions-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-photo {
+        border-right: 0;
+        border-bottom: 1.5px solid var(--border);
+      }
+
+      .config-row {
+        grid-template-columns: 1fr;
+      }
+
+      .config-label {
+        border-right: 0;
+        border-bottom: 1px solid var(--border-soft);
+        padding: 14px 18px;
+      }
+
+      .ledger-row {
+        grid-template-columns: 56px minmax(0, 1fr);
+        gap: 12px;
+      }
+
+      .ledger-row p {
+        grid-column: 2;
+      }
+
+      .masthead-stats {
+        text-align: left;
+      }
+
+      .stat-pill {
+        justify-content: flex-start;
+      }
+
+      .nav,
+      .header-phone {
+        display: none;
+      }
+    }
+
+    @media (max-width: 767px) {
+      body {
+        padding-bottom: 76px;
+      }
+
+      .brand-sep,
+      .brand-city {
+        display: none;
+      }
+
+      .header-inner {
+        height: 62px;
+      }
+
+      .hero {
+        padding: 26px 0 40px;
+      }
+
+      .masthead {
+        padding-left: 14px;
+        border-left-width: 4px;
+      }
+
+      .section {
+        padding: 44px 0;
+      }
+
+      .config-options {
+        padding: 14px 16px;
+      }
+
+      .config-output {
+        padding: 20px 16px;
+      }
+
+      .out-actions {
+        width: 100%;
+      }
+
+      .out-actions .btn {
+        flex: 1 1 auto;
+      }
+
+      .ledger-row {
+        grid-template-columns: 1fr;
+        padding: 18px 16px;
+      }
+
+      .ledger-row p {
+        grid-column: auto;
+      }
+
+      .ledger-num {
+        font-size: 30px;
+      }
+
+      .mobile-bar {
+        display: flex;
+      }
+
+      .toast {
+        bottom: 84px;
+        max-width: calc(100% - 28px);
+        white-space: normal;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="demo-strip" id="demoStrip">
+    <div class="container demo-strip__inner">
+      <div class="demo-strip__text">
+        <span class="demo-strip__square" aria-hidden="true"></span>
+        <span>Концепт сайта для «Токарь Pro» · При запуске подставим ваши реальные фото и прайс</span>
+      </div>
+      <button type="button" class="demo-strip__close" id="dismissDemo">Убрать плашку</button>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+            <rect x="3" y="3" width="18" height="18" stroke="#D97706" stroke-width="2.2"/>
+            <path d="M7.5 8h9v2.4H13.3V17h-2.6v-6.6H7.5V8z" fill="#EFECE6"/>
+          </svg>
+        </span>
+        <span class="brand-label">
+          <span class="brand-name">Токарь Pro</span>
+          <span class="brand-sep">·</span>
+          <span class="brand-city">Щербинка</span>
+        </span>
+      </a>
+
+      <nav class="nav" aria-label="Навигация">
+        <a href="#config">Расчёт задачи</a>
+        <a href="#services">Услуги</a>
+        <a href="#directions">Как добраться</a>
+        <a href="#contacts">Контакты</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="tel:+79166361074" class="header-phone">+7 (916) 636-10-74</a>
+        <a href="#config" class="btn btn-ochre btn-compact">Расчёт</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container">
+        <div class="masthead">
+          <div>
+            <div class="masthead-kicker">Металлообработка · Щербинка · ТК «Удобный»</div>
+            <h1>ЧПУ, токарно-фрезерные работы, гибка и резка металла</h1>
+          </div>
+          <div class="masthead-stats">
+            <div class="stat-pill"><strong>★ 4.6</strong><span>13 оценок · 10 отзывов · Яндекс Карты</span></div>
+            <div class="min-price-tag price">от 500&nbsp;₽</div>
+          </div>
+        </div>
+
+        <div class="hero-grid">
+          <figure class="hero-photo">
+            <div class="photo-box">
+              <img src="./assets/hero.jpg" alt="Обработка металлической заготовки на фрезерном центре с ЧПУ">
+            </div>
+            <figcaption>
+              <span>Фрезерная ЧПУ-обработка (иллюстрация концепта)</span>
+              <span>Симферопольское ш., 17ж</span>
+            </figcaption>
+          </figure>
+
+          <div class="hero-panel">
+            <div>
+              <h2>По чертежам и образцам</h2>
+              <p>
+                Изготавливаем единичные детали и партии на ЧПУ, выполняем гибку и резку металла. Минимальные позиции начинаются от <span class="price">500&nbsp;₽</span>; точную стоимость считаем по чертежу и объёму партии.
+              </p>
+            </div>
+
+            <div class="panel-meta">
+              <span>Ориентир проезда</span>
+              <strong>ТК «Удобный», Симферопольское ш., 17ж</strong>
+              <span>Щербинка, квартал № 120, 3, стр. 8</span>
+            </div>
+
+            <div class="panel-cta">
+              <a href="#config" class="btn btn-ochre">Сформировать запрос</a>
+              <a href="tel:+79166361074" class="btn btn-line-light">+7 (916) 636-10-74</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:12px" id="config">
+      <div class="container">
+        <div class="section-bar">
+          <h2>Конфигуратор заказа</h2>
+          <p>Отметьте тип операции, размер партии и материал — сразу передадим задачу в WhatsApp или Telegram.</p>
+        </div>
+
+        <div class="config-frame">
+          <div class="config-row">
+            <div class="config-label">
+              01. Операция
+              <span>Что нужно сделать</span>
+            </div>
+            <div class="config-options" data-group="job">
+              <button type="button" class="opt-btn is-active" data-val="ЧПУ-обработка">ЧПУ-обработка</button>
+              <button type="button" class="opt-btn" data-val="Токарно-фрезерные работы">Токарно-фрезерные</button>
+              <button type="button" class="opt-btn" data-val="Гибка металла">Гибка металла</button>
+              <button type="button" class="opt-btn" data-val="Резка металла">Резка металла</button>
+              <button type="button" class="opt-btn" data-val="Изготовление по образцу">По образцу / чертежу</button>
+            </div>
+          </div>
+
+          <div class="config-row">
+            <div class="config-label">
+              02. Партия
+              <span>Объём выпуска</span>
+            </div>
+            <div class="config-options" data-group="batch">
+              <button type="button" class="opt-btn is-active" data-val="Штучно (1–5 шт.)">Штучно (1–5 шт.)</button>
+              <button type="button" class="opt-btn" data-val="Малая партия (6–50 шт.)">Малая партия (6–50 шт.)</button>
+              <button type="button" class="opt-btn" data-val="Серия (50+ шт.)">Серия (50+ шт.)</button>
+            </div>
+          </div>
+
+          <div class="config-row">
+            <div class="config-label">
+              03. Материал
+              <span>Заготовка или лист</span>
+            </div>
+            <div class="config-options" data-group="mat">
+              <button type="button" class="opt-btn is-active" data-val="Сталь">Сталь</button>
+              <button type="button" class="opt-btn" data-val="Нержавейка">Нержавейка</button>
+              <button type="button" class="opt-btn" data-val="Алюминий">Алюминий</button>
+              <button type="button" class="opt-btn" data-val="Цветной металл">Цветной металл</button>
+              <button type="button" class="opt-btn" data-val="Уточнить по чертежу">По чертежу</button>
+            </div>
+          </div>
+
+          <div class="config-output">
+            <div>
+              <div class="out-kicker">Минимальные позиции — от 500&nbsp;₽</div>
+              <div class="out-summary" id="outSummary">ЧПУ-обработка · Штучно (1–5 шт.) · Сталь</div>
+              <div class="out-note">Точный расчёт выполняется по чертежу, фото образца и объёму партии</div>
+            </div>
+
+            <div class="out-actions">
+              <a href="https://wa.me/79166361074" id="waLink" target="_blank" rel="noopener" class="btn btn-ochre">WhatsApp</a>
+              <a href="https://t.me/+79166361074" id="tgLink" target="_blank" rel="noopener" class="btn btn-line-light">Telegram</a>
+              <button type="button" class="btn btn-line-light" id="copyBtn">Скопировать запрос</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:12px" id="services">
+      <div class="container">
+        <div class="section-bar">
+          <h2>Направления цеха</h2>
+          <p>Комплексная обработка металла в Щербинке — от резки заготовки до готовой детали с ЧПУ-точностью.</p>
+        </div>
+
+        <div class="ledger">
+          <div class="ledger-row">
+            <div class="ledger-num">01</div>
+            <h3>ЧПУ-обработка</h3>
+            <p>Выполнение повторяемых и сложных контуров, пазов, отверстий и посадочных мест для штучных заказов и серийных партий.</p>
+          </div>
+          <div class="ledger-row">
+            <div class="ledger-num">02</div>
+            <h3>Токарно-фрезерные работы</h3>
+            <p>Изготовление втулок, валов, фланцев, кронштейнов и корпусных элементов с контролем геометрии и допусков.</p>
+          </div>
+          <div class="ledger-row">
+            <div class="ledger-num">03</div>
+            <h3>Гибка и резка металла</h3>
+            <p>Раскрой и гибка листового металла и заготовок под технические детали, элементы конструкций и крепления.</p>
+          </div>
+          <div class="ledger-row">
+            <div class="ledger-num">04</div>
+            <h3>По чертежам и образцам</h3>
+            <p>Если готового чертежа нет — поможем снять размеры с принесённого образца или оценить задачу по фото.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:12px" id="directions">
+      <div class="container">
+        <div class="section-bar">
+          <h2>Детали и схема проезда</h2>
+          <p>Удобный подъезд со стороны Симферопольского шоссе на территории ТК «Удобный».</p>
+        </div>
+
+        <div class="directions-grid">
+          <figure class="editorial-fig">
+            <div class="photo-box">
+              <img src="./assets/detail.jpg" alt="Изготовленные металлические шестерни, втулки и крепеж с микрометром">
+            </div>
+            <figcaption>
+              <span>Примеры металлообработки (иллюстрация концепта)</span>
+              <span>Минимальные позиции от 500&nbsp;₽</span>
+            </figcaption>
+          </figure>
+
+          <div class="dir-card">
+            <div class="dir-card__head">Как добраться · ТК «Удобный»</div>
+            <div class="dir-card__body">
+              <div class="dir-item">
+                <div class="dir-item__k">Точный адрес</div>
+                <div class="dir-item__v">Щербинка, квартал № 120, 3, стр. 8</div>
+              </div>
+              <div class="dir-item">
+                <div class="dir-item__k">Ориентир в навигаторе</div>
+                <div class="dir-item__v">ТК «Удобный» · Симферопольское ш., 17ж</div>
+                <div class="dir-item__s">Забейте в навигатор ТК «Удобный» (Симферопольское ш., 17ж), затем уточните по телефону строение 8 для удобного подъезда к цеху.</div>
+              </div>
+              <div class="dir-item">
+                <div class="dir-item__k">Время работы и выдача</div>
+                <div class="dir-item__v">Уточните время визита перед приездом</div>
+                <div class="dir-item__s">Напишите в WhatsApp / Telegram или позвоните, чтобы согласовать приёмку образца и готовность заказа.</div>
+              </div>
+              <div class="dir-item">
+                <div class="dir-item__k">Отзывы</div>
+                <div class="dir-item__v">★ 4.6 · 13 оценок, 10 отзывов (Яндекс Карты)</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact-band" id="contacts">
+      <div class="container contact-band__inner">
+        <div>
+          <h2>Обсудить задачу в Токарь Pro</h2>
+          <p>Отправьте чертёж, фото образца или спецификацию партии в WhatsApp или Telegram — ответим по срокам и стоимости.</p>
+        </div>
+        <div>
+          <a href="tel:+79166361074" class="big-phone">+7 (916) 636-10-74</a>
+          <div class="contact-actions">
+            <a href="https://wa.me/79166361074" target="_blank" rel="noopener" class="btn btn-ochre">WhatsApp</a>
+            <a href="https://t.me/+79166361074" target="_blank" rel="noopener" class="btn btn-line-light">Telegram</a>
+            <a href="tel:+79166361074" class="btn btn-line-light">Позвонить</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>© Токарь Pro · Щербинка, квартал № 120, 3, стр. 8 (ТК «Удобный», Симферопольское ш., 17ж)</div>
+      <div>Концепт сайта · +7 (916) 636-10-74</div>
+    </div>
+  </footer>
+
+  <div class="mobile-bar" role="region" aria-label="Быстрые действия">
+    <a href="tel:+79166361074" class="btn btn-line-light">Позвонить</a>
+    <a href="https://wa.me/79166361074" id="mobileWa" target="_blank" rel="noopener" class="btn btn-ochre">WhatsApp</a>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite">Запрос скопирован</div>
+
+  <script>
+    (function () {
+      const strip = document.getElementById('demoStrip');
+      const dismiss = document.getElementById('dismissDemo');
+      if (strip && dismiss) {
+        dismiss.addEventListener('click', function () {
+          strip.classList.add('is-hidden');
+        });
+      }
+
+      const state = {
+        job: 'ЧПУ-обработка',
+        batch: 'Штучно (1–5 шт.)',
+        mat: 'Сталь'
+      };
+
+      const outSummary = document.getElementById('outSummary');
+      const waLink = document.getElementById('waLink');
+      const tgLink = document.getElementById('tgLink');
+      const mobileWa = document.getElementById('mobileWa');
+      const copyBtn = document.getElementById('copyBtn');
+      const toast = document.getElementById('toast');
+
+      function buildMessage() {
+        return [
+          'Здравствуйте! Запрос на металлообработку в «Токарь Pro» (Щербинка).',
+          'Операция: ' + state.job,
+          'Партия: ' + state.batch,
+          'Материал: ' + state.mat,
+          'Чертёж или фото образца отправлю следующим сообщением. Подскажите срок и расчёт.'
+        ].join('\n');
+      }
+
+      function render() {
+        outSummary.textContent = state.job + ' · ' + state.batch + ' · ' + state.mat;
+        const href = 'https://wa.me/79166361074?text=' + encodeURIComponent(buildMessage());
+        waLink.href = href;
+        mobileWa.href = href;
+        tgLink.href = 'https://t.me/+79166361074';
+      }
+
+      let toastTimer = null;
+      function showToast(msg) {
+        toast.textContent = msg;
+        toast.classList.add('is-visible');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          toast.classList.remove('is-visible');
+        }, 2500);
+      }
+
+      document.querySelectorAll('.config-options').forEach(function (group) {
+        const key = group.dataset.group;
+        group.querySelectorAll('.opt-btn').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            group.querySelectorAll('.opt-btn').forEach(function (el) {
+              el.classList.remove('is-active');
+            });
+            btn.classList.add('is-active');
+            state[key] = btn.dataset.val;
+            render();
+          });
+        });
+      });
+
+      copyBtn.addEventListener('click', function () {
+        const text = buildMessage();
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(function () {
+            showToast('Запрос скопирован — можно вставить в чат');
+          }).catch(function () {
+            fallbackCopy(text);
+          });
+        } else {
+          fallbackCopy(text);
+        }
+      });
+
+      function fallbackCopy(text) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.left = '-9999px';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          showToast('Запрос скопирован — можно вставить в чат');
+        } catch (err) {
+          showToast('Не удалось скопировать — нажмите WhatsApp');
+        }
+        document.body.removeChild(ta);
+      }
+
+      render();
+    })();
+  </script>
+</body>
+</html>

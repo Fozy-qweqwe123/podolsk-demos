@@ -1,0 +1,1852 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Теория Воды — отопление, фильтрация и анализ воды в Домодедово</title>
+  <meta name="description" content="Инженерные решения для дома в Домодедово (с. Ям): расчёт систем отопления с подбором оборудования, водоснабжение, системы фильтрации, анализ воды по вторникам, канализация, диагностика и ремонт насосов.">
+  <meta name="theme-color" content="#14362E">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%2314362E'/%3E%3Cpath d='M32 12L46 28a16.5 16.5 0 1 1-28 0L32 12z' fill='%23F3F5F7'/%3E%3Ccircle cx='32' cy='38' r='6' fill='%23B91C1C'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #F3F5F7;
+      --surface: #FFFFFF;
+      --forest: #14362E;
+      --forest-deep: #0D2620;
+      --forest-mid: #1D4A3F;
+      --crimson: #B91C1C;
+      --crimson-hover: #991B1B;
+      --crimson-soft: #FEF2F2;
+      --crimson-line: rgba(185, 28, 28, 0.28);
+      --ink: #111C1A;
+      --ink-2: #3D524D;
+      --ink-3: #647772;
+      --line: rgba(20, 54, 46, 0.14);
+      --line-strong: rgba(20, 54, 46, 0.26);
+      --on-dark: #F3F5F7;
+      --on-dark-muted: rgba(243, 245, 247, 0.72);
+      --on-dark-line: rgba(243, 245, 247, 0.16);
+      --font-display: 'Unbounded', system-ui, -apple-system, sans-serif;
+      --font-body: 'Manrope', system-ui, -apple-system, sans-serif;
+      --radius-sm: 6px;
+      --radius: 12px;
+      --radius-lg: 18px;
+      --container: 1220px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      overflow-x: clip;
+      background: var(--bg);
+    }
+
+    body {
+      margin: 0;
+      overflow-x: clip;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      font-variant-numeric: tabular-nums;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+      height: auto;
+    }
+
+    button, input, textarea {
+      font: inherit;
+      color: inherit;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .price {
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .wrap {
+      width: 100%;
+      max-width: var(--container);
+      margin-inline: auto;
+      padding-inline: 24px;
+    }
+
+    /* Removable demo banner */
+    .demo-strip {
+      background: var(--forest-deep);
+      color: rgba(243, 245, 247, 0.88);
+      font-size: 13px;
+      line-height: 1.4;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .demo-strip[hidden] {
+      display: none !important;
+    }
+
+    .demo-strip-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-block: 9px;
+      flex-wrap: wrap;
+    }
+
+    .demo-strip-text {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .demo-bar {
+      width: 10px;
+      height: 3px;
+      background: var(--crimson);
+      flex-shrink: 0;
+    }
+
+    .demo-dismiss {
+      appearance: none;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      color: #F3F5F7;
+      border-radius: 6px;
+      padding: 4px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.18s ease;
+    }
+
+    .demo-dismiss:hover {
+      background: rgba(255, 255, 255, 0.18);
+    }
+
+    /* Architectural header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(243, 245, 247, 0.94);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line-strong);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 70px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+      flex-shrink: 0;
+    }
+
+    .brand-mark {
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      background: var(--forest);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-family: var(--font-display);
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+      color: var(--ink);
+    }
+
+    .brand-sep {
+      width: 1px;
+      height: 16px;
+      background: var(--line-strong);
+      flex-shrink: 0;
+    }
+
+    .brand-city {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink-2);
+      white-space: nowrap;
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink-2);
+    }
+
+    .nav a {
+      white-space: nowrap;
+      transition: color 0.16s ease;
+    }
+
+    .nav a:hover {
+      color: var(--crimson);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-shrink: 0;
+    }
+
+    .header-phone {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--forest);
+      white-space: nowrap;
+    }
+
+    .header-phone:hover {
+      color: var(--crimson);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 22px;
+      border-radius: 8px;
+      font-family: var(--font-body);
+      font-size: 15px;
+      font-weight: 700;
+      line-height: 1.2;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: background 0.16s ease, border-color 0.16s ease, color 0.16s ease, transform 0.12s ease;
+      white-space: nowrap;
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn-crimson {
+      background: var(--crimson);
+      color: #FFFFFF;
+    }
+
+    .btn-crimson:hover {
+      background: var(--crimson-hover);
+    }
+
+    .btn-forest {
+      background: var(--forest);
+      color: #FFFFFF;
+    }
+
+    .btn-forest:hover {
+      background: var(--forest-deep);
+    }
+
+    .btn-outline-light {
+      background: transparent;
+      border-color: rgba(243, 245, 247, 0.34);
+      color: #F3F5F7;
+    }
+
+    .btn-outline-light:hover {
+      border-color: #FFFFFF;
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .btn-outline-dark {
+      background: transparent;
+      border-color: var(--line-strong);
+      color: var(--ink);
+    }
+
+    .btn-outline-dark:hover {
+      border-color: var(--forest);
+      background: rgba(20, 54, 46, 0.05);
+    }
+
+    .btn-sm {
+      padding: 9px 16px;
+      font-size: 14px;
+    }
+
+    .btn-wa {
+      background: #16A34A;
+      color: #FFFFFF;
+    }
+
+    .btn-wa:hover {
+      background: #15803D;
+    }
+
+    .btn-tg {
+      background: #2563EB;
+      color: #FFFFFF;
+    }
+
+    .btn-tg:hover {
+      background: #1D4ED8;
+    }
+
+    .vk-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-weight: 700;
+      color: var(--forest);
+    }
+
+    .vk-text {
+      text-decoration: underline;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 4px;
+    }
+
+    .vk-link:hover .vk-text {
+      color: var(--crimson);
+    }
+
+    /* Headings */
+    h1, h2, h3, h4 {
+      font-family: var(--font-display);
+      margin: 0;
+      letter-spacing: -0.025em;
+    }
+
+    /* Distinct Forest-Steel Architectural Hero */
+    .hero-top {
+      background: var(--forest);
+      color: var(--on-dark);
+      padding-block: 56px 110px;
+      border-bottom: 3px solid var(--crimson);
+      background-image:
+        linear-gradient(to right, rgba(243, 245, 247, 0.045) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(243, 245, 247, 0.045) 1px, transparent 1px);
+      background-size: 56px 56px;
+    }
+
+    .hero-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: rgba(243, 245, 247, 0.85);
+      padding: 6px 12px;
+      border: 1px solid var(--on-dark-line);
+      border-radius: 6px;
+      background: rgba(13, 38, 32, 0.6);
+      margin-bottom: 24px;
+    }
+
+    .kicker-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: var(--crimson);
+      flex-shrink: 0;
+    }
+
+    .hero-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.65fr);
+      gap: 40px;
+      align-items: end;
+    }
+
+    .hero-top h1 {
+      font-size: clamp(28px, 4.2vw, 50px);
+      font-weight: 700;
+      line-height: 1.12;
+      color: #FFFFFF;
+      margin-bottom: 20px;
+    }
+
+    .hero-lead {
+      font-size: 17px;
+      line-height: 1.65;
+      color: var(--on-dark-muted);
+      max-width: 640px;
+      margin: 0 0 28px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .hero-metrics {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      border: 1px solid var(--on-dark-line);
+      background: rgba(13, 38, 32, 0.55);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    .metric-cell {
+      padding: 18px 20px;
+      border-bottom: 1px solid var(--on-dark-line);
+    }
+
+    .metric-cell:nth-child(odd) {
+      border-right: 1px solid var(--on-dark-line);
+    }
+
+    .metric-cell:nth-last-child(-n+2) {
+      border-bottom: 0;
+    }
+
+    .metric-val {
+      font-family: var(--font-display);
+      font-size: 20px;
+      font-weight: 700;
+      color: #FFFFFF;
+      line-height: 1.2;
+    }
+
+    .metric-val.is-hot {
+      color: #FCA5A5;
+    }
+
+    .metric-lbl {
+      font-size: 12px;
+      color: var(--on-dark-muted);
+      margin-top: 5px;
+      line-height: 1.35;
+    }
+
+    /* Overlapping clean architectural showcase photo */
+    .hero-showcase {
+      margin-top: -78px;
+      position: relative;
+      z-index: 2;
+      padding-bottom: 44px;
+    }
+
+    .photo-figure {
+      margin: 0;
+    }
+
+    .photo-frame {
+      background: var(--surface);
+      padding: 8px;
+      border: 1px solid var(--line-strong);
+      border-radius: var(--radius);
+      box-shadow: 0 22px 50px -28px rgba(13, 38, 32, 0.38);
+    }
+
+    .photo-frame img {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      border-radius: 7px;
+    }
+
+    .photo-figure figcaption {
+      margin-top: 12px;
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      font-size: 13px;
+      line-height: 1.45;
+      color: var(--ink-3);
+    }
+
+    .fig-index {
+      font-family: var(--font-display);
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--crimson);
+      flex-shrink: 0;
+      letter-spacing: 0.04em;
+    }
+
+    /* Tuesday water analysis callout */
+    .tuesday-band {
+      padding-block: 12px 56px;
+    }
+
+    .tuesday-card {
+      background: var(--surface);
+      border: 1px solid var(--line-strong);
+      border-left: 5px solid var(--crimson);
+      border-radius: 12px;
+      padding: 26px 30px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    .tuesday-badge {
+      display: inline-block;
+      font-family: var(--font-display);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--crimson);
+      background: var(--crimson-soft);
+      border: 1px solid var(--crimson-line);
+      padding: 4px 10px;
+      border-radius: 5px;
+      margin-bottom: 10px;
+    }
+
+    .tuesday-copy h2 {
+      font-size: clamp(20px, 2.4vw, 26px);
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 6px;
+    }
+
+    .tuesday-copy p {
+      margin: 0;
+      font-size: 15px;
+      color: var(--ink-2);
+      max-width: 650px;
+    }
+
+    /* Sections */
+    .section {
+      padding-block: 72px;
+      border-top: 1px solid var(--line);
+    }
+
+    .section-white {
+      background: var(--surface);
+    }
+
+    .section-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 24px;
+      margin-bottom: 40px;
+      flex-wrap: wrap;
+    }
+
+    .section-eyebrow {
+      font-family: var(--font-display);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--crimson);
+      margin-bottom: 10px;
+    }
+
+    .section-head h2 {
+      font-size: clamp(24px, 3vw, 36px);
+      font-weight: 700;
+      line-height: 1.16;
+      color: var(--ink);
+      max-width: 640px;
+    }
+
+    .section-head p {
+      margin: 0;
+      font-size: 15px;
+      color: var(--ink-2);
+      max-width: 390px;
+    }
+
+    /* Blueprint numbered solutions matrix */
+    .solutions-list {
+      border-top: 1px solid var(--line-strong);
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .sol-item {
+      padding: 26px 28px 26px 0;
+      border-bottom: 1px solid var(--line);
+      display: grid;
+      grid-template-columns: 46px minmax(0, 1fr);
+      gap: 14px;
+      align-items: start;
+    }
+
+    .sol-item:nth-child(even) {
+      padding-left: 28px;
+      padding-right: 0;
+      border-left: 1px solid var(--line);
+    }
+
+    .sol-num {
+      font-family: var(--font-display);
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--crimson);
+      padding-top: 3px;
+    }
+
+    .sol-item h3 {
+      font-size: 17px;
+      font-weight: 700;
+      line-height: 1.3;
+      color: var(--ink);
+      margin-bottom: 6px;
+    }
+
+    .sol-item p {
+      margin: 0;
+      font-size: 14px;
+      color: var(--ink-2);
+      line-height: 1.55;
+    }
+
+    /* Signature Configurator */
+    .calc-shell {
+      border: 2px solid var(--forest);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      background: var(--surface);
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    }
+
+    .calc-left {
+      padding: 32px;
+    }
+
+    .calc-group + .calc-group {
+      margin-top: 26px;
+      padding-top: 24px;
+      border-top: 1px solid var(--line);
+    }
+
+    .calc-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-display);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--forest);
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+
+    .calc-step {
+      color: var(--crimson);
+    }
+
+    .opt-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .opt-grid.cols-3 {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .opt-btn {
+      appearance: none;
+      text-align: left;
+      background: var(--bg);
+      border: 1px solid var(--line-strong);
+      border-radius: 8px;
+      padding: 13px 14px;
+      cursor: pointer;
+      transition: background 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+    }
+
+    .opt-btn:hover {
+      border-color: var(--forest);
+      background: #FFFFFF;
+    }
+
+    .opt-btn.is-active {
+      background: var(--forest);
+      border-color: var(--forest);
+      color: #FFFFFF;
+    }
+
+    .opt-name {
+      display: block;
+      font-weight: 700;
+      font-size: 14px;
+      line-height: 1.3;
+    }
+
+    .opt-sub {
+      display: block;
+      font-size: 12px;
+      color: var(--ink-3);
+      margin-top: 3px;
+    }
+
+    .opt-btn.is-active .opt-sub {
+      color: rgba(243, 245, 247, 0.78);
+    }
+
+    .tuesday-toggle {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 14px 16px;
+      border-radius: 8px;
+      background: var(--bg);
+      border: 1px solid var(--line-strong);
+      cursor: pointer;
+      transition: border-color 0.16s ease, background 0.16s ease;
+    }
+
+    .tuesday-toggle.is-checked {
+      background: var(--crimson-soft);
+      border-color: var(--crimson);
+    }
+
+    .tuesday-toggle input {
+      width: 19px;
+      height: 19px;
+      margin: 2px 0 0;
+      accent-color: var(--crimson);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .tuesday-toggle strong {
+      display: block;
+      font-size: 14px;
+      color: var(--ink);
+    }
+
+    .tuesday-toggle span {
+      display: block;
+      font-size: 12px;
+      color: var(--ink-2);
+      margin-top: 2px;
+    }
+
+    .calc-input {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1px solid var(--line-strong);
+      border-radius: 8px;
+      background: var(--bg);
+      font-size: 14px;
+      outline: none;
+      transition: border-color 0.16s ease, background 0.16s ease;
+    }
+
+    .calc-input:focus {
+      border-color: var(--forest);
+      background: #FFFFFF;
+    }
+
+    .calc-right {
+      background: var(--forest);
+      color: var(--on-dark);
+      padding: 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .spec-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--on-dark-line);
+    }
+
+    .spec-tag {
+      font-family: var(--font-display);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: rgba(243, 245, 247, 0.8);
+    }
+
+    .spec-lab-pill {
+      display: none;
+      font-size: 11px;
+      font-weight: 700;
+      background: var(--crimson);
+      color: #FFFFFF;
+      padding: 4px 9px;
+      border-radius: 4px;
+      white-space: nowrap;
+    }
+
+    .spec-lab-pill.is-visible {
+      display: inline-block;
+    }
+
+    .calc-right h3 {
+      color: #FFFFFF;
+      font-size: 19px;
+      font-weight: 700;
+      line-height: 1.3;
+    }
+
+    .spec-table {
+      display: grid;
+      gap: 10px;
+      font-size: 14px;
+      padding-block: 14px;
+      border-block: 1px solid var(--on-dark-line);
+    }
+
+    .spec-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .spec-k {
+      color: var(--on-dark-muted);
+    }
+
+    .spec-v {
+      color: #FFFFFF;
+      font-weight: 700;
+      text-align: right;
+    }
+
+    .scope-note {
+      background: rgba(13, 38, 32, 0.65);
+      border-left: 3px solid var(--crimson);
+      padding: 12px 14px;
+      font-size: 13px;
+      line-height: 1.5;
+      color: rgba(243, 245, 247, 0.88);
+    }
+
+    .msg-box {
+      background: var(--forest-deep);
+      border: 1px solid var(--on-dark-line);
+      border-radius: 8px;
+      padding: 12px 14px;
+      font-size: 13px;
+      line-height: 1.5;
+      color: rgba(243, 245, 247, 0.92);
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .calc-actions {
+      display: grid;
+      gap: 10px;
+    }
+
+    .calc-actions .btn {
+      width: 100%;
+    }
+
+    .calc-foot {
+      margin: 0;
+      font-size: 12px;
+      color: var(--on-dark-muted);
+      line-height: 1.45;
+    }
+
+    /* Craft + Process */
+    .craft-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 44px;
+      align-items: center;
+    }
+
+    .process-steps {
+      display: grid;
+      gap: 18px;
+      margin-top: 24px;
+    }
+
+    .p-step {
+      display: grid;
+      grid-template-columns: 44px minmax(0, 1fr);
+      gap: 14px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .p-step:last-child {
+      border-bottom: 0;
+      padding-bottom: 0;
+    }
+
+    .p-num {
+      width: 38px;
+      height: 38px;
+      border-radius: 7px;
+      background: var(--forest);
+      color: #FFFFFF;
+      font-family: var(--font-display);
+      font-size: 13px;
+      font-weight: 700;
+      display: grid;
+      place-items: center;
+    }
+
+    .p-step h3 {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 4px;
+    }
+
+    .p-step p {
+      margin: 0;
+      font-size: 14px;
+      color: var(--ink-2);
+    }
+
+    /* Contacts & Showrooms */
+    .contacts-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+      gap: 24px;
+    }
+
+    .rating-panel {
+      background: var(--forest);
+      color: var(--on-dark);
+      border-radius: var(--radius);
+      padding: 32px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .r-big {
+      font-family: var(--font-display);
+      font-size: 46px;
+      font-weight: 700;
+      line-height: 1;
+      color: #FFFFFF;
+    }
+
+    .r-stars {
+      color: #FCA5A5;
+      letter-spacing: 3px;
+      font-size: 17px;
+      margin-top: 8px;
+    }
+
+    .rating-panel h3 {
+      color: #FFFFFF;
+      font-size: 18px;
+      margin-bottom: 8px;
+    }
+
+    .rating-panel p {
+      margin: 0;
+      font-size: 14px;
+      color: var(--on-dark-muted);
+    }
+
+    .info-panel {
+      background: var(--surface);
+      border: 1px solid var(--line-strong);
+      border-radius: var(--radius);
+      padding: 32px;
+      display: grid;
+      gap: 22px;
+    }
+
+    .info-row {
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .info-row:last-child {
+      padding-bottom: 0;
+      border-bottom: 0;
+    }
+
+    .info-label {
+      font-family: var(--font-display);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--crimson);
+      margin-bottom: 6px;
+    }
+
+    .info-val {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .phones-stack {
+      display: grid;
+      gap: 8px;
+    }
+
+    .phone-line {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .phone-line a {
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--forest);
+      white-space: nowrap;
+    }
+
+    .phone-line a:hover {
+      color: var(--crimson);
+    }
+
+    .phone-note {
+      font-size: 12px;
+      color: var(--ink-3);
+      font-weight: 600;
+    }
+
+    .copy-chip {
+      appearance: none;
+      background: var(--bg);
+      border: 1px solid var(--line-strong);
+      border-radius: 6px;
+      padding: 4px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-2);
+      cursor: pointer;
+    }
+
+    .copy-chip:hover {
+      border-color: var(--forest);
+      color: var(--forest);
+    }
+
+    /* Footer */
+    .site-footer {
+      background: var(--forest-deep);
+      color: var(--on-dark-muted);
+      padding-block: 36px;
+      font-size: 13px;
+      border-top: 3px solid var(--crimson);
+    }
+
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .footer-brand {
+      font-family: var(--font-display);
+      font-size: 14px;
+      font-weight: 700;
+      color: #FFFFFF;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 24px;
+      transform: translate(-50%, 16px);
+      background: var(--forest-deep);
+      color: #FFFFFF;
+      border: 1px solid rgba(252, 165, 165, 0.5);
+      border-radius: 8px;
+      padding: 10px 18px;
+      font-size: 13px;
+      font-weight: 700;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.28);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 80;
+      max-width: calc(100vw - 32px);
+      text-align: center;
+    }
+
+    .toast.is-show {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+
+    /* Mobile bottom bar */
+    .mobile-bar {
+      display: none;
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 60;
+      background: rgba(243, 245, 247, 0.96);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-top: 1px solid var(--line-strong);
+      padding: 8px 12px calc(8px + env(safe-area-inset-bottom));
+      gap: 8px;
+    }
+
+    .mobile-bar a {
+      flex: 1 1 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .mb-call {
+      background: var(--forest);
+      color: #FFFFFF;
+    }
+
+    .mb-wa {
+      background: #16A34A;
+      color: #FFFFFF;
+    }
+
+    .mb-go {
+      background: var(--crimson);
+      color: #FFFFFF;
+    }
+
+    /* Responsive */
+    @media (max-width: 1024px) {
+      .nav, .header-phone {
+        display: none;
+      }
+
+      .hero-layout,
+      .calc-shell,
+      .craft-grid,
+      .contacts-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .solutions-list {
+        grid-template-columns: 1fr;
+      }
+
+      .sol-item,
+      .sol-item:nth-child(even) {
+        padding: 22px 0;
+        border-left: 0;
+      }
+    }
+
+    @media (max-width: 767px) {
+      .wrap {
+        padding-inline: 16px;
+      }
+
+      .header-inner {
+        min-height: 60px;
+        gap: 8px;
+      }
+
+      .brand-sep,
+      .brand-city {
+        display: none;
+      }
+
+      .brand-title {
+        font-size: 14px;
+      }
+
+      .header-actions .btn-sm {
+        padding: 8px 13px;
+        font-size: 13px;
+      }
+
+      .hero-top {
+        padding-block: 36px 86px;
+      }
+
+      .hero-lead {
+        font-size: 15px;
+      }
+
+      .hero-actions .btn {
+        width: 100%;
+      }
+
+      .hero-showcase {
+        margin-top: -58px;
+        padding-bottom: 32px;
+      }
+
+      .tuesday-card,
+      .calc-left,
+      .calc-right,
+      .rating-panel,
+      .info-panel {
+        padding: 20px;
+      }
+
+      .section {
+        padding-block: 52px;
+      }
+
+      .opt-grid,
+      .opt-grid.cols-3 {
+        grid-template-columns: 1fr;
+      }
+
+      .site-footer {
+        padding-bottom: 92px;
+      }
+
+      .mobile-bar {
+        display: flex;
+      }
+
+      .toast {
+        bottom: 76px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="demo-strip" id="demoStrip" role="region" aria-label="Уведомление о концепте">
+    <div class="wrap demo-strip-inner">
+      <span class="demo-strip-text">
+        <span class="demo-bar" aria-hidden="true"></span>
+        Концепт сайта для «Теория Воды» · При запуске подставим ваши реальные фото и прайс
+      </span>
+      <button type="button" class="demo-dismiss" id="demoDismiss">Убрать плашку</button>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#top" aria-label="Теория Воды — наверх">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <path d="M12 3L18.2 10.2a8.2 8.2 0 1 1-12.4 0L12 3z" fill="#F3F5F7"/>
+            <circle cx="12" cy="14.5" r="2.8" fill="#B91C1C"/>
+          </svg>
+        </span>
+        <span class="brand-title">Теория Воды</span>
+        <span class="brand-sep" aria-hidden="true"></span>
+        <span class="brand-city">Домодедово · с. Ям</span>
+      </a>
+
+      <nav class="nav" aria-label="Навигация">
+        <a href="#solutions">Решения</a>
+        <a href="#analysis">Анализ воды</a>
+        <a href="#calculator">Расчёт</a>
+        <a href="#contacts">Павильоны</a>
+      </nav>
+
+      <div class="header-actions">
+        <a class="header-phone tabular" href="tel:+79852450939">+7 (985) 245-09-39</a>
+        <a class="btn btn-crimson btn-sm" href="#calculator">Расчёт</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero-top">
+      <div class="wrap">
+        <div class="hero-kicker">
+          <span class="kicker-dot" aria-hidden="true"></span>
+          Домодедово, с. Ям · пав. 4/9, 4/10 · 07:45–19:00
+        </div>
+
+        <div class="hero-layout">
+          <div>
+            <h1>Инженерное отопление и чистая вода под ваш дом</h1>
+            <p class="hero-lead">
+              Расчёт систем отопления с подбором оборудования, водоснабжение, многоступенчатая фильтрация, анализ воды по вторникам, канализация и ремонт насосов. Стоимость — по расчёту под параметры дома.
+            </p>
+            <div class="hero-actions">
+              <a class="btn btn-crimson" href="#calculator">Подобрать под площадь дома</a>
+              <a class="btn btn-outline-light tabular" href="tel:+79852450939">+7 (985) 245-09-39</a>
+            </div>
+          </div>
+
+          <div class="hero-metrics" aria-label="Ключевые факты">
+            <div class="metric-cell">
+              <div class="metric-val tabular">★ 4.9</div>
+              <div class="metric-lbl">Яндекс Карты · ~90 оценок и отзывов</div>
+            </div>
+            <div class="metric-cell">
+              <div class="metric-val is-hot">Вторник</div>
+              <div class="metric-lbl">день анализа воды</div>
+            </div>
+            <div class="metric-cell">
+              <div class="metric-val tabular">07:45–19:00</div>
+              <div class="metric-lbl">ориентировочный график работы</div>
+            </div>
+            <div class="metric-cell">
+              <div class="metric-val">Под дом</div>
+              <div class="metric-lbl">цены по расчёту и подбору</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="hero-showcase">
+      <div class="wrap">
+        <figure class="photo-figure">
+          <div class="photo-frame">
+            <img src="./assets/hero.jpg" width="1280" height="720" alt="Узел водоподготовки и коллекторная группа на стальной раме в техническом помещении">
+          </div>
+          <figcaption>
+            <span class="fig-index">FIG. 01</span>
+            <span>Иллюстрация концепта: узел фильтрации воды и распределительный коллектор отопления на стальной раме. При запуске подставим реальные фото из павильонов 4/9 и 4/10.</span>
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <section class="tuesday-band" id="analysis">
+      <div class="wrap">
+        <div class="tuesday-card">
+          <div class="tuesday-copy">
+            <span class="tuesday-badge">Еженедельно · По вторникам</span>
+            <h2>Анализ воды — до подбора фильтров</h2>
+            <p>Правильная система фильтрации начинается с показателей вашей воды. Привозите пробу во вторник в павильоны с. Ям (Путейская ул., с30/4) — разберём состав и подберём рабочую схему очистки без лишних ступеней.</p>
+          </div>
+          <button type="button" class="btn btn-crimson" id="bookTuesdayBtn">Записаться на вторник</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-white" id="solutions">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <div class="section-eyebrow">Инженерный каталог</div>
+            <h2>Шесть направлений для автономного дома</h2>
+          </div>
+          <p>Работаем от расчёта и подбора оборудования до диагностики и сервиса насосов.</p>
+        </div>
+
+        <div class="solutions-list">
+          <article class="sol-item">
+            <div class="sol-num">01</div>
+            <div>
+              <h3>Расчёт систем отопления и подбор оборудования</h3>
+              <p>Считаем теплопотери, подбираем котлы, коллекторы, радиаторы и арматуру под площадь и схему дома.</p>
+            </div>
+          </article>
+
+          <article class="sol-item">
+            <div class="sol-num">02</div>
+            <div>
+              <h3>Водоснабжение частного дома</h3>
+              <p>Обустройство ввода воды, обвязка насосного оборудования, гидроаккумуляторов и разводка по точкам потребления.</p>
+            </div>
+          </article>
+
+          <article class="sol-item">
+            <div class="sol-num">03</div>
+            <div>
+              <h3>Системы фильтрации и водоподготовки</h3>
+              <p>Подбор фильтров механической очистки, обезжелезивания, умягчения и комплексной водоподготовки под реальную воду.</p>
+            </div>
+          </article>
+
+          <article class="sol-item">
+            <div class="sol-num">04</div>
+            <div>
+              <h3>Анализ воды (по вторникам)</h3>
+              <p>Приём проб и разбор показателей каждый вторник для точного подбора фильтрационной колонны или картриджной системы.</p>
+            </div>
+          </article>
+
+          <article class="sol-item">
+            <div class="sol-num">05</div>
+            <div>
+              <h3>Канализация и отвод стоков</h3>
+              <p>Подбор и комплектация узлов внутренней и наружной канализации под рельеф участка и число точек.</p>
+            </div>
+          </article>
+
+          <article class="sol-item">
+            <div class="sol-num">06</div>
+            <div>
+              <h3>Диагностика и ремонт насосов</h3>
+              <p>Проверка давления, автоматики и рабочих узлов, выявление неисправностей и обслуживание насосного оборудования.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="calculator">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <div class="section-eyebrow">Конфигуратор под дом</div>
+            <h2>Сформируйте запрос на расчёт</h2>
+          </div>
+          <p>Выберите задачу, площадь дома и при необходимости отметьте запись на анализ воды во вторник.</p>
+        </div>
+
+        <div class="calc-shell">
+          <div class="calc-left">
+            <div class="calc-group">
+              <div class="calc-title"><span class="calc-step">01</span> Задача</div>
+              <div class="opt-grid" data-group="task">
+                <button type="button" class="opt-btn is-active" data-value="Расчёт отопления">
+                  <span class="opt-name">Расчёт отопления</span>
+                  <span class="opt-sub">с подбором оборудования</span>
+                </button>
+                <button type="button" class="opt-btn" data-value="Фильтрация и анализ воды">
+                  <span class="opt-name">Фильтрация и анализ воды</span>
+                  <span class="opt-sub">подбор очистки под пробу</span>
+                </button>
+                <button type="button" class="opt-btn" data-value="Водоснабжение и канализация">
+                  <span class="opt-name">Водоснабжение и канализация</span>
+                  <span class="opt-sub">ввод, разводка, стоки</span>
+                </button>
+                <button type="button" class="opt-btn" data-value="Диагностика насоса">
+                  <span class="opt-name">Диагностика насоса</span>
+                  <span class="opt-sub">проверка и ремонт</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="calc-group">
+              <div class="calc-title"><span class="calc-step">02</span> Площадь дома</div>
+              <div class="opt-grid cols-3" data-group="area">
+                <button type="button" class="opt-btn" data-value="до 100 м²">
+                  <span class="opt-name">до 100 м²</span>
+                  <span class="opt-sub">компактный дом / дача</span>
+                </button>
+                <button type="button" class="opt-btn is-active" data-value="100–200 м²">
+                  <span class="opt-name">100–200 м²</span>
+                  <span class="opt-sub">типовой коттедж</span>
+                </button>
+                <button type="button" class="opt-btn" data-value="200+ м²">
+                  <span class="opt-name">200+ м²</span>
+                  <span class="opt-sub">большой дом / несколько контуров</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="calc-group">
+              <div class="calc-title"><span class="calc-step">03</span> Анализ воды</div>
+              <label class="tuesday-toggle" id="tuesdayLabel">
+                <input type="checkbox" id="tuesdayCheck">
+                <div>
+                  <strong>Записаться на анализ воды во вторник</strong>
+                  <span>Привезу пробу в павильоны (с. Ям, Путейская ул., с30/4) для разбора состава и подбора фильтрации</span>
+                </div>
+              </label>
+            </div>
+
+            <div class="calc-group">
+              <div class="calc-title"><span class="calc-step">04</span> Уточнение (по желанию)</div>
+              <input type="text" class="calc-input" id="extraNote" placeholder="Например: скважина / колодец, этажность, марка насоса">
+            </div>
+          </div>
+
+          <aside class="calc-right" aria-live="polite">
+            <div class="spec-head">
+              <span class="spec-tag">Спецификация запроса</span>
+              <span class="spec-lab-pill" id="labPill">Анализ во вторник</span>
+            </div>
+
+            <h3 id="specHeading">Расчёт отопления · 100–200 м²</h3>
+
+            <div class="spec-table">
+              <div class="spec-row">
+                <span class="spec-k">Задача</span>
+                <span class="spec-v" id="specTask">Расчёт отопления</span>
+              </div>
+              <div class="spec-row">
+                <span class="spec-k">Площадь дома</span>
+                <span class="spec-v" id="specArea">100–200 м²</span>
+              </div>
+              <div class="spec-row">
+                <span class="spec-k">Анализ во вторник</span>
+                <span class="spec-v" id="specTuesday">Не отмечен</span>
+              </div>
+              <div class="spec-row">
+                <span class="spec-k">Стоимость</span>
+                <span class="spec-v">По расчёту под дом</span>
+              </div>
+            </div>
+
+            <div class="scope-note" id="scopeNote">
+              Подготовим расчёт теплопотерь, перечень оборудования и узлов обвязки под ваш дом площадью 100–200 м².
+            </div>
+
+            <div class="msg-box" id="msgPreview"></div>
+
+            <div class="calc-actions">
+              <a class="btn btn-wa" id="waBtn" href="https://wa.me/79852450939" target="_blank" rel="noopener">Отправить в WhatsApp</a>
+              <a class="btn btn-tg" id="tgBtn" href="https://t.me/+79852450939" target="_blank" rel="noopener">Открыть Telegram</a>
+              <button type="button" class="btn btn-outline-light" id="copyBtn">Скопировать запрос</button>
+            </div>
+
+            <p class="calc-foot">Цены формируются индивидуально по расчёту под ваш дом и состав оборудования. Без лишних позиций в смете.</p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-white" id="craft">
+      <div class="wrap craft-grid">
+        <div>
+          <div class="section-eyebrow">Порядок работы</div>
+          <h2 style="font-size: clamp(24px, 3vw, 34px); margin-bottom: 10px;">От замера и пробы — к рабочей схеме</h2>
+          <p style="color: var(--ink-2); margin: 0;">Не продаём случайные коробки с полки: сначала фиксируем задачу и исходные данные дома.</p>
+
+          <div class="process-steps">
+            <div class="p-step">
+              <div class="p-num">01</div>
+              <div>
+                <h3>Заявка и исходные данные</h3>
+                <p>Уточняем площадь дома, источник воды и задачу. При запросе на фильтрацию — принимаем пробу на анализ по вторникам.</p>
+              </div>
+            </div>
+            <div class="p-step">
+              <div class="p-num">02</div>
+              <div>
+                <h3>Инженерный расчёт и подбор</h3>
+                <p>Составляем спецификацию оборудования: котёл, коллекторы, насосная группа, ступени водоподготовки и арматура.</p>
+              </div>
+            </div>
+            <div class="p-step">
+              <div class="p-num">03</div>
+              <div>
+                <h3>Комплектация и диагностика</h3>
+                <p>Выдача оборудования в павильонах с. Ям (4/9 и 4/10), а также диагностика и ремонт насосов при обращении.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <figure class="photo-figure">
+          <div class="photo-frame">
+            <img src="./assets/detail.jpg" width="1280" height="720" alt="Коллекторная группа с расходомерами, манометром и медным подключением">
+          </div>
+          <figcaption>
+            <span class="fig-index">FIG. 02</span>
+            <span>Иллюстрация концепта: балансировочная коллекторная группа с расходомерами и контролем давления.</span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section" id="contacts">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <div class="section-eyebrow">Павильоны и связь</div>
+            <h2>Домодедово, с. Ям · пав. 4/9 и 4/10</h2>
+          </div>
+          <p>Ориентировочный график работы: 07:45–19:00. Перед приездом на анализ воды во вторник напишите или позвоните.</p>
+        </div>
+
+        <div class="contacts-grid">
+          <div class="rating-panel">
+            <div>
+              <div class="r-big tabular">4.9</div>
+              <div class="r-stars" aria-label="Рейтинг 4.9 из 5">★★★★★</div>
+            </div>
+            <div>
+              <h3>~90 оценок и отзывов на Яндекс Картах</h3>
+              <p>Посмотрите реальные отзывы, фотографии павильонов и постройте маршрут до Путейской ул., с30/4 прямо на карте.</p>
+            </div>
+            <div>
+              <a class="vk-link" style="color: #FFFFFF;" href="https://yandex.ru/maps/?text=%D0%94%D0%BE%D0%BC%D0%BE%D0%B4%D0%B5%D0%B4%D0%BE%D0%B2%D0%BE%20%D1%81.%20%D0%AF%D0%BC%20%D0%9F%D1%83%D1%82%D0%B5%D0%B9%D1%81%D0%BA%D0%B0%D1%8F%20%D1%83%D0%BB.%20%D1%8130%2F4%20%D0%A2%D0%B5%D0%BE%D1%80%D0%B8%D1%8F%20%D0%92%D0%BE%D0%B4%D1%8B" target="_blank" rel="noopener">
+                <span class="vk-text">Открыть на карте</span>
+                <span aria-hidden="true">→</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="info-panel">
+            <div class="info-row">
+              <div class="info-label">Адрес павильонов</div>
+              <div class="info-val">Домодедово, с. Ям, Путейская ул., с30/4 (пав. 4/9, 4/10)</div>
+            </div>
+
+            <div class="info-row">
+              <div class="info-label">Режим работы</div>
+              <div class="info-val">Ориентировочно 07:45–19:00 · Анализ воды по вторникам</div>
+            </div>
+
+            <div class="info-row">
+              <div class="info-label">Телефоны</div>
+              <div class="phones-stack">
+                <div class="phone-line">
+                  <div>
+                    <a class="tabular" href="tel:+79852450939">+7 (985) 245-09-39</a>
+                    <span class="phone-note"> · основной · WA / TG</span>
+                  </div>
+                  <button type="button" class="copy-chip" data-copy="+7 (985) 245-09-39">Копировать</button>
+                </div>
+                <div class="phone-line">
+                  <div>
+                    <a class="tabular" href="tel:+79032448870">+7 (903) 244-88-70</a>
+                    <span class="phone-note"> · доп.</span>
+                  </div>
+                  <button type="button" class="copy-chip" data-copy="+7 (903) 244-88-70">Копировать</button>
+                </div>
+                <div class="phone-line">
+                  <div>
+                    <a class="tabular" href="tel:+79166494363">+7 (916) 649-43-63</a>
+                    <span class="phone-note"> · доп.</span>
+                  </div>
+                  <button type="button" class="copy-chip" data-copy="+7 (916) 649-43-63">Копировать</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="info-row">
+              <div class="info-label">Мессенджеры</div>
+              <div style="display: flex; gap: 18px; flex-wrap: wrap;">
+                <a class="vk-link" href="https://wa.me/79852450939" target="_blank" rel="noopener"><span class="vk-text">WhatsApp</span></a>
+                <a class="vk-link" href="https://t.me/+79852450939" target="_blank" rel="noopener"><span class="vk-text">Telegram</span></a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <span class="footer-brand">Теория Воды</span>
+      <span>Домодедово, с. Ям, Путейская ул., с30/4 (пав. 4/9, 4/10)</span>
+      <span>Демо-концепт · При запуске заменим фото на реальные</span>
+    </div>
+  </footer>
+
+  <div class="mobile-bar" role="navigation" aria-label="Быстрые действия">
+    <a class="mb-call" href="tel:+79852450939">Позвонить</a>
+    <a class="mb-wa" id="mobileWa" href="https://wa.me/79852450939" target="_blank" rel="noopener">WhatsApp</a>
+    <a class="mb-go" href="#calculator">Расчёт</a>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (() => {
+      const PHONE_WA = '79852450939';
+      const TG_BASE = 'https://t.me/+79852450939';
+
+      const state = {
+        task: 'Расчёт отопления',
+        area: '100–200 м²',
+        tuesdayAnalysis: false,
+        note: ''
+      };
+
+      const scopeMap = {
+        'Расчёт отопления': (area) => `Подготовим расчёт теплопотерь, перечень оборудования и узлов обвязки под ваш дом (${area}).`,
+        'Фильтрация и анализ воды': (area) => `Подберём многоступенчатую систему очистки воды под расход дома (${area}) и результаты анализа.`,
+        'Водоснабжение и канализация': (area) => `Сформируем схему ввода воды, разводки и отвода стоков под параметры дома (${area}).`,
+        'Диагностика насоса': () => 'Уточним модель и симптомы неисправности, сориентируем по диагностике и ремонту насосного оборудования.'
+      };
+
+      const el = {
+        demoStrip: document.getElementById('demoStrip'),
+        demoDismiss: document.getElementById('demoDismiss'),
+        bookTuesdayBtn: document.getElementById('bookTuesdayBtn'),
+        tuesdayCheck: document.getElementById('tuesdayCheck'),
+        tuesdayLabel: document.getElementById('tuesdayLabel'),
+        extraNote: document.getElementById('extraNote'),
+        labPill: document.getElementById('labPill'),
+        specHeading: document.getElementById('specHeading'),
+        specTask: document.getElementById('specTask'),
+        specArea: document.getElementById('specArea'),
+        specTuesday: document.getElementById('specTuesday'),
+        scopeNote: document.getElementById('scopeNote'),
+        msgPreview: document.getElementById('msgPreview'),
+        waBtn: document.getElementById('waBtn'),
+        mobileWa: document.getElementById('mobileWa'),
+        tgBtn: document.getElementById('tgBtn'),
+        copyBtn: document.getElementById('copyBtn'),
+        toast: document.getElementById('toast')
+      };
+
+      let toastTimer = null;
+      function showToast(text) {
+        el.toast.textContent = text;
+        el.toast.classList.add('is-show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          el.toast.classList.remove('is-show');
+        }, 2600);
+      }
+
+      async function copyText(text, okMessage) {
+        try {
+          if (navigator.clipboard && window.isSecureContext) {
+            await navigator.clipboard.writeText(text);
+          } else {
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand('copy');
+            ta.remove();
+          }
+          showToast(okMessage);
+        } catch (err) {
+          showToast('Не удалось скопировать автоматически — выделите текст вручную');
+        }
+      }
+
+      function buildMessage() {
+        const lines = [
+          'Здравствуйте! Запрос с сайта «Теория Воды» (Домодедово, с. Ям):',
+          `• Задача: ${state.task}`,
+          `• Площадь дома: ${state.area}`,
+          `• Анализ воды во вторник: ${state.tuesdayAnalysis ? 'Да, хочу записаться' : 'Пока не требуется'}`
+        ];
+        if (state.note.trim()) {
+          lines.push(`• Уточнение: ${state.note.trim()}`);
+        }
+        lines.push('Подскажите дальнейшие шаги и расчёт под наш дом.');
+        return lines.join('\n');
+      }
+
+      function render() {
+        const msg = buildMessage();
+        const waUrl = `https://wa.me/${PHONE_WA}?text=${encodeURIComponent(msg)}`;
+
+        el.specHeading.textContent = `${state.task} · ${state.area}`;
+        el.specTask.textContent = state.task;
+        el.specArea.textContent = state.area;
+        el.specTuesday.textContent = state.tuesdayAnalysis ? 'Запись отмечена' : 'Не отмечен';
+        el.labPill.classList.toggle('is-visible', state.tuesdayAnalysis);
+        el.tuesdayLabel.classList.toggle('is-checked', state.tuesdayAnalysis);
+        el.tuesdayCheck.checked = state.tuesdayAnalysis;
+
+        const scopeBuilder = scopeMap[state.task] || scopeMap['Расчёт отопления'];
+        el.scopeNote.textContent = scopeBuilder(state.area);
+        el.msgPreview.textContent = msg;
+        el.waBtn.href = waUrl;
+        el.mobileWa.href = waUrl;
+        el.tgBtn.href = TG_BASE;
+      }
+
+      document.querySelectorAll('[data-group]').forEach((groupEl) => {
+        const groupName = groupEl.getAttribute('data-group');
+        groupEl.querySelectorAll('.opt-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            groupEl.querySelectorAll('.opt-btn').forEach((b) => b.classList.remove('is-active'));
+            btn.classList.add('is-active');
+            state[groupName] = btn.getAttribute('data-value');
+            render();
+          });
+        });
+      });
+
+      el.tuesdayCheck.addEventListener('change', (e) => {
+        state.tuesdayAnalysis = e.target.checked;
+        render();
+      });
+
+      el.bookTuesdayBtn.addEventListener('click', () => {
+        state.task = 'Фильтрация и анализ воды';
+        state.tuesdayAnalysis = true;
+        document.querySelectorAll('[data-group="task"] .opt-btn').forEach((btn) => {
+          btn.classList.toggle('is-active', btn.getAttribute('data-value') === state.task);
+        });
+        render();
+        document.getElementById('calculator').scrollIntoView({ behavior: 'smooth' });
+        showToast('Отмечена запись на анализ воды во вторник');
+      });
+
+      el.extraNote.addEventListener('input', (e) => {
+        state.note = e.target.value;
+        render();
+      });
+
+      el.copyBtn.addEventListener('click', () => {
+        copyText(buildMessage(), 'Текст запроса скопирован — можно вставить в чат');
+      });
+
+      el.tgBtn.addEventListener('click', () => {
+        copyText(buildMessage(), 'Текст скопирован — вставьте его в Telegram');
+      });
+
+      document.querySelectorAll('[data-copy]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const val = btn.getAttribute('data-copy');
+          copyText(val, `Номер скопирован: ${val}`);
+        });
+      });
+
+      el.demoDismiss.addEventListener('click', () => {
+        el.demoStrip.hidden = true;
+      });
+
+      render();
+    })();
+  </script>
+</body>
+</html>

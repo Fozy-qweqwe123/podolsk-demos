@@ -1,0 +1,1335 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ИП Рахманин С. А. — Токарные, фрезерные и сварочные работы в Домодедово</title>
+  <meta name="description" content="ИП Рахманин С. А. — токарь в Домодедово, д. Павловское, Вокзальный пр-д, 31. Токарные, фрезерные и сварочные работы, наплавка и проточка, изготовление по чертежам и образцам. Рейтинг 4.7.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23161B22'/%3E%3Ccircle cx='32' cy='32' r='19' fill='none' stroke='%23EA580C' stroke-width='5'/%3E%3Crect x='29' y='9' width='6' height='12' rx='1' fill='%23F4F6F9'/%3E%3Crect x='29' y='43' width='6' height='12' rx='1' fill='%23F4F6F9'/%3E%3Ccircle cx='32' cy='32' r='6' fill='%23F4F6F9'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #F4F6F9;
+      --surface: #FFFFFF;
+      --slate: #161B22;
+      --slate-2: #1F2630;
+      --slate-border: #2D3643;
+      --line: #D8DEE6;
+      --line-dark: #BDC6D2;
+      --ink: #161B22;
+      --ink-muted: #4E5866;
+      --ink-soft: #687382;
+      --orange: #EA580C;
+      --orange-hover: #C2410C;
+      --orange-soft: #FFF1E8;
+      --radius: 12px;
+      --radius-sm: 8px;
+      --container: 1180px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      overflow-x: clip;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      font-size: 16px;
+      line-height: 1.58;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: clip;
+      font-variant-numeric: tabular-nums;
+    }
+
+    h1, h2, h3, .display {
+      font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, input, textarea {
+      font-family: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    .container {
+      width: min(var(--container), calc(100% - 32px));
+      margin-inline: auto;
+    }
+
+    .price {
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Demo strip */
+    .demo-strip {
+      background: #0F1318;
+      border-bottom: 1px solid #242B35;
+      color: #B6C0CE;
+      font-size: 13px;
+    }
+
+    .demo-strip__inner {
+      min-height: 40px;
+      padding: 8px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .demo-strip__text {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .demo-strip__bar {
+      width: 10px;
+      height: 3px;
+      background: var(--orange);
+      border-radius: 2px;
+      flex-shrink: 0;
+    }
+
+    .demo-strip__close {
+      background: transparent;
+      border: 1px solid #394454;
+      color: #F4F6F9;
+      border-radius: 6px;
+      padding: 4px 11px;
+      font-size: 12px;
+      font-weight: 500;
+      white-space: nowrap;
+    }
+
+    .demo-strip__close:hover {
+      border-color: var(--orange);
+      color: #FFFFFF;
+    }
+
+    .demo-strip.is-hidden {
+      display: none;
+    }
+
+    /* Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(22, 27, 34, 0.96);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--slate-border);
+      color: #FFFFFF;
+    }
+
+    .header-inner {
+      height: 70px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      min-width: 0;
+    }
+
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      background: var(--orange);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .brand-label {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-name {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .brand-sep {
+      color: #4F5B6B;
+    }
+
+    .brand-city {
+      font-size: 13px;
+      color: #A7B2C2;
+      font-weight: 500;
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      font-size: 14px;
+      font-weight: 500;
+      color: #BCC6D4;
+    }
+
+    .nav a:hover {
+      color: #FFFFFF;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-shrink: 0;
+    }
+
+    .header-phone {
+      font-size: 14px;
+      font-weight: 600;
+      color: #FFFFFF;
+      white-space: nowrap;
+    }
+
+    .header-phone:hover {
+      color: #FB923C;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border-radius: var(--radius-sm);
+      font-size: 15px;
+      font-weight: 600;
+      padding: 13px 22px;
+      border: 1px solid transparent;
+      transition: background 0.15s ease, border-color 0.15s ease, transform 0.12s ease;
+      white-space: nowrap;
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn-orange {
+      background: var(--orange);
+      color: #FFFFFF;
+    }
+
+    .btn-orange:hover {
+      background: var(--orange-hover);
+    }
+
+    .btn-slate {
+      background: var(--slate);
+      color: #FFFFFF;
+    }
+
+    .btn-slate:hover {
+      background: #252E3A;
+    }
+
+    .btn-ghost-light {
+      background: rgba(255, 255, 255, 0.06);
+      border-color: #3A4452;
+      color: #FFFFFF;
+    }
+
+    .btn-ghost-light:hover {
+      border-color: #FFFFFF;
+      background: rgba(255, 255, 255, 0.12);
+    }
+
+    .btn-outline {
+      background: #FFFFFF;
+      border-color: var(--line-dark);
+      color: var(--ink);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--ink);
+      background: var(--bg);
+    }
+
+    .btn-compact {
+      padding: 9px 16px;
+      font-size: 14px;
+    }
+
+    /* Hero */
+    .hero {
+      background:
+        linear-gradient(125deg, rgba(255, 255, 255, 0.03) 0%, transparent 45%),
+        repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.015) 0 1px, transparent 1px 4px),
+        var(--slate);
+      color: #FFFFFF;
+      padding: 56px 0 64px;
+      border-bottom: 3px solid var(--orange);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.04fr) minmax(0, 0.96fr);
+      gap: 44px;
+      align-items: center;
+    }
+
+    .rating-strip {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 7px 14px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--slate-border);
+      font-size: 13px;
+      color: #D2DAE6;
+      margin-bottom: 20px;
+    }
+
+    .rating-badge {
+      color: #FB923C;
+      font-weight: 700;
+    }
+
+    .hero h1 {
+      margin: 0 0 16px;
+      font-size: clamp(32px, 4.3vw, 50px);
+      line-height: 1.08;
+      letter-spacing: -0.025em;
+      font-weight: 800;
+    }
+
+    .hero-lead {
+      margin: 0 0 28px;
+      font-size: 17px;
+      line-height: 1.62;
+      color: #C3CCD9;
+      max-width: 530px;
+    }
+
+    .hero-cta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 30px;
+    }
+
+    .hero-specs {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      padding-top: 22px;
+      border-top: 1px solid var(--slate-border);
+    }
+
+    .hero-spec__label {
+      font-size: 12px;
+      color: #8E9BAE;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 4px;
+    }
+
+    .hero-spec__val {
+      font-size: 15px;
+      font-weight: 600;
+      color: #F4F6F9;
+    }
+
+    .photo-figure {
+      margin: 0;
+    }
+
+    .photo-frame {
+      border-radius: var(--radius);
+      overflow: hidden;
+      border: 1px solid var(--slate-border);
+      background: #0F1318;
+      aspect-ratio: 16 / 10;
+    }
+
+    .photo-frame--light {
+      border-color: var(--line);
+      background: #FFFFFF;
+    }
+
+    .photo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .photo-figure figcaption {
+      margin-top: 10px;
+      font-size: 13px;
+      color: #97A4B6;
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .photo-figure--light figcaption {
+      color: var(--ink-soft);
+    }
+
+    /* Sections */
+    .section {
+      padding: 68px 0;
+    }
+
+    .section-head {
+      margin-bottom: 34px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    .kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--orange);
+      margin-bottom: 8px;
+    }
+
+    .kicker::before {
+      content: "";
+      width: 16px;
+      height: 2px;
+      background: var(--orange);
+      display: inline-block;
+    }
+
+    .section-title {
+      margin: 0;
+      font-size: clamp(26px, 3vw, 36px);
+      line-height: 1.15;
+      letter-spacing: -0.025em;
+      font-weight: 800;
+    }
+
+    .section-desc {
+      margin: 0;
+      max-width: 440px;
+      font-size: 15px;
+      color: var(--ink-muted);
+    }
+
+    /* Configurator */
+    .config-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: 0 12px 28px -18px rgba(22, 27, 34, 0.16);
+    }
+
+    .config-top {
+      background: linear-gradient(135deg, #1B212A 0%, #161B22 100%);
+      color: #FFFFFF;
+      padding: 20px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      border-bottom: 1px solid var(--slate-border);
+    }
+
+    .config-top h3 {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 700;
+    }
+
+    .config-top span {
+      font-size: 13px;
+      color: #B4BFCE;
+    }
+
+    .config-body {
+      padding: 28px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: 28px;
+      align-items: start;
+    }
+
+    .field-block {
+      margin-bottom: 22px;
+    }
+
+    .field-block:last-child {
+      margin-bottom: 0;
+    }
+
+    .field-title {
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--ink-muted);
+      margin-bottom: 10px;
+      display: block;
+    }
+
+    .chip-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .chip {
+      border: 1.5px solid var(--line);
+      background: #F9FAFC;
+      color: var(--ink);
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 14px;
+      font-weight: 500;
+      transition: border-color 0.14s ease, background 0.14s ease, color 0.14s ease;
+    }
+
+    .chip:hover {
+      border-color: var(--line-dark);
+      background: #FFFFFF;
+    }
+
+    .chip.is-active {
+      background: var(--orange-soft);
+      border-color: var(--orange);
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    .note-input {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--line);
+      background: #FFFFFF;
+      color: var(--ink);
+      font-size: 14px;
+      resize: vertical;
+      min-height: 76px;
+    }
+
+    .note-input:focus {
+      outline: none;
+      border-color: var(--orange);
+    }
+
+    .summary-panel {
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 22px;
+    }
+
+    .summary-panel__label {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink-soft);
+      margin-bottom: 12px;
+    }
+
+    .summary-rows {
+      display: grid;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 14px;
+      padding-bottom: 9px;
+      border-bottom: 1px dashed var(--line-dark);
+    }
+
+    .summary-row span {
+      color: var(--ink-muted);
+    }
+
+    .summary-row strong {
+      text-align: right;
+      color: var(--ink);
+    }
+
+    .summary-price-note {
+      font-size: 13px;
+      color: var(--ink-muted);
+      background: #FFFFFF;
+      border-left: 3px solid var(--orange);
+      padding: 10px 12px;
+      border-radius: 0 6px 6px 0;
+      margin-bottom: 18px;
+    }
+
+    .summary-actions {
+      display: grid;
+      gap: 10px;
+    }
+
+    .summary-actions .btn {
+      width: 100%;
+    }
+
+    /* Services */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .service-tile {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-top: 3px solid var(--orange);
+      border-radius: var(--radius);
+      padding: 26px;
+    }
+
+    .service-tile__num {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--orange);
+      letter-spacing: 0.08em;
+      margin-bottom: 8px;
+    }
+
+    .service-tile h3 {
+      margin: 0 0 8px;
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+    }
+
+    .service-tile p {
+      margin: 0;
+      font-size: 15px;
+      color: var(--ink-muted);
+    }
+
+    /* Detail split */
+    .detail-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 40px;
+      align-items: center;
+    }
+
+    .workflow-list {
+      display: grid;
+      gap: 16px;
+      margin-top: 22px;
+    }
+
+    .workflow-item {
+      display: grid;
+      grid-template-columns: 38px minmax(0, 1fr);
+      gap: 14px;
+      align-items: start;
+      padding: 16px 18px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+    }
+
+    .workflow-step {
+      width: 38px;
+      height: 38px;
+      border-radius: 8px;
+      background: var(--slate);
+      color: #FFFFFF;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      display: grid;
+      place-items: center;
+    }
+
+    .workflow-item h3 {
+      margin: 0 0 3px;
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    .workflow-item p {
+      margin: 0;
+      font-size: 14px;
+      color: var(--ink-muted);
+    }
+
+    /* Location slate panel */
+    .location-panel {
+      background: var(--slate);
+      color: #FFFFFF;
+      border-radius: var(--radius);
+      padding: 40px;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 36px;
+      border-left: 4px solid var(--orange);
+    }
+
+    .location-panel h2 {
+      margin: 0 0 12px;
+      font-size: clamp(26px, 2.8vw, 34px);
+      line-height: 1.15;
+    }
+
+    .location-panel p {
+      margin: 0 0 22px;
+      color: #C3CCD9;
+    }
+
+    .location-phone {
+      display: inline-block;
+      font-family: 'Montserrat', sans-serif;
+      font-size: clamp(22px, 2.6vw, 30px);
+      font-weight: 800;
+      color: #FFFFFF;
+      margin-bottom: 18px;
+      white-space: nowrap;
+    }
+
+    .location-phone:hover {
+      color: #FB923C;
+    }
+
+    .info-table {
+      display: grid;
+      gap: 14px;
+      background: var(--slate-2);
+      border: 1px solid var(--slate-border);
+      border-radius: var(--radius);
+      padding: 24px;
+    }
+
+    .info-row {
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--slate-border);
+    }
+
+    .info-row:last-child {
+      padding-bottom: 0;
+      border-bottom: 0;
+    }
+
+    .info-row__k {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #96A3B5;
+      margin-bottom: 4px;
+    }
+
+    .info-row__v {
+      font-size: 16px;
+      font-weight: 600;
+      color: #FFFFFF;
+    }
+
+    .info-row__sub {
+      font-size: 13px;
+      color: #B4BFCE;
+      margin-top: 2px;
+    }
+
+    /* Footer */
+    .site-footer {
+      padding: 28px 0 40px;
+      font-size: 13px;
+      color: var(--ink-soft);
+    }
+
+    .footer-inner {
+      border-top: 1px solid var(--line);
+      padding-top: 22px;
+      display: flex;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 24px;
+      transform: translate(-50%, 16px);
+      background: var(--slate);
+      color: #FFFFFF;
+      border: 1px solid var(--orange);
+      padding: 11px 18px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 500;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 80;
+      white-space: nowrap;
+    }
+
+    .toast.is-visible {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+
+    /* Mobile bar */
+    .mobile-bar {
+      display: none;
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 50;
+      background: rgba(22, 27, 34, 0.98);
+      border-top: 1px solid var(--slate-border);
+      padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
+      gap: 10px;
+    }
+
+    .mobile-bar .btn {
+      flex: 1;
+      padding: 12px 10px;
+      font-size: 14px;
+    }
+
+    @media (max-width: 980px) {
+      .hero-grid,
+      .config-body,
+      .detail-grid,
+      .location-panel {
+        grid-template-columns: 1fr;
+      }
+
+      .nav,
+      .header-phone {
+        display: none;
+      }
+    }
+
+    @media (max-width: 767px) {
+      body {
+        padding-bottom: 78px;
+      }
+
+      .brand-sep,
+      .brand-city {
+        display: none;
+      }
+
+      .header-inner {
+        height: 62px;
+      }
+
+      .hero {
+        padding: 32px 0 42px;
+      }
+
+      .hero-specs {
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+      }
+
+      .hero-specs .hero-spec:last-child {
+        grid-column: span 2;
+      }
+
+      .section {
+        padding: 46px 0;
+      }
+
+      .config-top,
+      .config-body {
+        padding: 18px;
+      }
+
+      .services-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .location-panel {
+        padding: 26px 20px;
+      }
+
+      .mobile-bar {
+        display: flex;
+      }
+
+      .toast {
+        bottom: 84px;
+        max-width: calc(100% - 28px);
+        white-space: normal;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="demo-strip" id="demoStrip">
+    <div class="container demo-strip__inner">
+      <div class="demo-strip__text">
+        <span class="demo-strip__bar" aria-hidden="true"></span>
+        <span>Концепт сайта для «ИП Рахманин С. А.» · При запуске подставим ваши реальные фото и прайс</span>
+      </div>
+      <button type="button" class="demo-strip__close" id="dismissDemo">Убрать плашку</button>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.1">
+            <circle cx="12" cy="12" r="7"/>
+            <path d="M12 2v4M12 18v4M2 12h4M18 12h4"/>
+          </svg>
+        </span>
+        <span class="brand-label">
+          <span class="brand-name">ИП Рахманин С. А.</span>
+          <span class="brand-sep">·</span>
+          <span class="brand-city">Домодедово</span>
+        </span>
+      </a>
+
+      <nav class="nav" aria-label="Навигация">
+        <a href="#estimate">Оценка по чертежу</a>
+        <a href="#services">Работы</a>
+        <a href="#process">Как работаем</a>
+        <a href="#contacts">Контакты</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="tel:+79266500038" class="header-phone">+7 (926) 650-00-38</a>
+        <a href="#estimate" class="btn btn-orange btn-compact">Оценка</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="rating-strip">
+            <span class="rating-badge">★ 4.7</span>
+            <span>44 оценки · ~22 отзыва на Яндекс Картах</span>
+          </div>
+          <h1>Токарные, фрезерные и сварочные работы в Домодедово</h1>
+          <p class="hero-lead">
+            Восстановление изношенных деталей наплавкой и проточкой, изготовление валов, втулок и узлов по чертежам и образцам. Точный расчёт делаем по вашему чертежу или фото.
+          </p>
+          <div class="hero-cta">
+            <a href="https://wa.me/79266500038" target="_blank" rel="noopener" class="btn btn-orange">Отправить фото или чертёж в WhatsApp</a>
+            <a href="#estimate" class="btn btn-ghost-light">Собрать заявку</a>
+          </div>
+          <div class="hero-specs">
+            <div class="hero-spec">
+              <div class="hero-spec__label">Режим работы</div>
+              <div class="hero-spec__val">Пн–Пт 09:00–18:00</div>
+            </div>
+            <div class="hero-spec">
+              <div class="hero-spec__label">Перерыв</div>
+              <div class="hero-spec__val">12:00–13:00</div>
+            </div>
+            <div class="hero-spec">
+              <div class="hero-spec__label">Адрес</div>
+              <div class="hero-spec__val">д. Павловское, Вокзальный пр-д, 31</div>
+            </div>
+          </div>
+        </div>
+
+        <figure class="photo-figure">
+          <div class="photo-frame">
+            <img src="./assets/hero.jpg" alt="Токарная обработка металлического вала на станке">
+          </div>
+          <figcaption>
+            <span>Токарная обработка металла (иллюстрация концепта)</span>
+            <span>При запуске — фото вашего цеха</span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section" id="estimate">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="kicker">Быстрый расчёт</div>
+            <h2 class="section-title">Оценка по чертежу / фото детали</h2>
+          </div>
+          <p class="section-desc">
+            Выберите параметры задачи — сформируем аккуратное сообщение для WhatsApp. Фото, эскиз или чертёж прикрепите прямо в чате.
+          </p>
+        </div>
+
+        <div class="config-card">
+          <div class="config-top">
+            <h3>Конфигуратор заявки на мехобработку</h3>
+            <span>Расчёт стоимости — индивидуально по чертежу/фото</span>
+          </div>
+
+          <div class="config-body">
+            <div>
+              <div class="field-block">
+                <span class="field-title">1. Тип работы</span>
+                <div class="chip-grid" data-group="work">
+                  <button type="button" class="chip is-active" data-val="Токарная">Токарная</button>
+                  <button type="button" class="chip" data-val="Фрезерная">Фрезерная</button>
+                  <button type="button" class="chip" data-val="Наплавка и проточка">Наплавка и проточка</button>
+                  <button type="button" class="chip" data-val="Сварочная">Сварочная</button>
+                </div>
+              </div>
+
+              <div class="field-block">
+                <span class="field-title">2. Материал</span>
+                <div class="chip-grid" data-group="material">
+                  <button type="button" class="chip is-active" data-val="Сталь">Сталь</button>
+                  <button type="button" class="chip" data-val="Нержавейка">Нержавейка</button>
+                  <button type="button" class="chip" data-val="Алюминий">Алюминий</button>
+                  <button type="button" class="chip" data-val="Бронза и латунь">Бронза и латунь</button>
+                </div>
+              </div>
+
+              <div class="field-block">
+                <span class="field-title">3. Количество</span>
+                <div class="chip-grid" data-group="qty">
+                  <button type="button" class="chip is-active" data-val="1 шт.">1 шт.</button>
+                  <button type="button" class="chip" data-val="Мелкая серия">Мелкая серия</button>
+                  <button type="button" class="chip" data-val="По образцу">По образцу</button>
+                </div>
+              </div>
+
+              <div class="field-block">
+                <label class="field-title" for="partNote">4. Комментарий (необязательно)</label>
+                <textarea class="note-input" id="partNote" placeholder="Например: диаметр, длина, шаг резьбы или задача по восстановлению"></textarea>
+              </div>
+            </div>
+
+            <div class="summary-panel">
+              <div class="summary-panel__label">Параметры заявки</div>
+              <div class="summary-rows">
+                <div class="summary-row">
+                  <span>Тип работы</span>
+                  <strong id="sumWork">Токарная</strong>
+                </div>
+                <div class="summary-row">
+                  <span>Материал</span>
+                  <strong id="sumMaterial">Сталь</strong>
+                </div>
+                <div class="summary-row">
+                  <span>Количество</span>
+                  <strong id="sumQty">1 шт.</strong>
+                </div>
+              </div>
+
+              <div class="summary-price-note">
+                Фиксированный тариф не подставляем: точную стоимость и срок назовём после просмотра вашего чертежа, эскиза или фотографии детали.
+              </div>
+
+              <div class="summary-actions">
+                <a href="https://wa.me/79266500038" id="waEstimate" target="_blank" rel="noopener" class="btn btn-orange">
+                  Отправить фото или чертёж в WhatsApp
+                </a>
+                <button type="button" class="btn btn-outline" id="copyBtn">Скопировать описание задачи</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:16px" id="services">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="kicker">Направления</div>
+            <h2 class="section-title">Виды работ мастерской</h2>
+          </div>
+          <p class="section-desc">
+            Берём как единичный ремонт изношенных деталей, так и изготовление новых позиций по образцу или чертежу.
+          </p>
+        </div>
+
+        <div class="services-grid">
+          <div class="service-tile">
+            <div class="service-tile__num">01 · ТОКАРНАЯ</div>
+            <h3>Токарные работы</h3>
+            <p>Изготовление и проточка валов, втулок, осей, пальцев, фланцев, шкивов, нарезка наружной и внутренней резьбы.</p>
+          </div>
+          <div class="service-tile">
+            <div class="service-tile__num">02 · ФРЕЗЕРНАЯ</div>
+            <h3>Фрезерные работы</h3>
+            <p>Выборка пазов, шпоночных канавок, плоскостей, уступов и отверстий по заданным размерам.</p>
+          </div>
+          <div class="service-tile">
+            <div class="service-tile__num">03 · ВОССТАНОВЛЕНИЕ</div>
+            <h3>Наплавка и проточка деталей</h3>
+            <p>Восстанавливаем изношенные посадочные места, шейки валов и разбитые узлы с последующей обработкой в размер.</p>
+          </div>
+          <div class="service-tile">
+            <div class="service-tile__num">04 · СВАРКА</div>
+            <h3>Сварочные работы</h3>
+            <p>Сварка и усиление металлических узлов, кронштейнов и элементов при ремонте и изготовлении деталей.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:16px" id="process">
+      <div class="container detail-grid">
+        <figure class="photo-figure photo-figure--light">
+          <div class="photo-frame photo-frame--light">
+            <img src="./assets/detail.jpg" alt="Точные металлические втулки, шестерни, крепеж и микрометр">
+          </div>
+          <figcaption>
+            <span>Точность размеров и контроль (иллюстрация концепта)</span>
+            <span>По чертежам и образцам</span>
+          </figcaption>
+        </figure>
+
+        <div>
+          <div class="kicker">Порядок работы</div>
+          <h2 class="section-title">От фото до готовой детали</h2>
+          <div class="workflow-list">
+            <div class="workflow-item">
+              <div class="workflow-step">1</div>
+              <div>
+                <h3>Отправляете фото или чертёж</h3>
+                <p>Присылаете снимок детали, эскиз с размерами или описание в WhatsApp — можно сразу уточнить материал.</p>
+              </div>
+            </div>
+            <div class="workflow-item">
+              <div class="workflow-step">2</div>
+              <div>
+                <h3>Согласуем стоимость и срок</h3>
+                <p>Оцениваем объём обработки и необходимость наплавки или сварки, называем понятный срок готовности.</p>
+              </div>
+            </div>
+            <div class="workflow-item">
+              <div class="workflow-step">3</div>
+              <div>
+                <h3>Изготовление и выдача</h3>
+                <p>Выполняем работы в мастерской в д. Павловское и сообщаем о готовности, чтобы вы могли забрать деталь.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:16px" id="contacts">
+      <div class="container">
+        <div class="location-panel">
+          <div>
+            <div class="kicker" style="color:#FB923C">Связь с мастером</div>
+            <h2>ИП Рахманин С. А.</h2>
+            <p>
+              Позвоните или напишите в WhatsApp — лучше сразу с фотографией детали или чертежа, чтобы быстрее дать ответ по срокам и стоимости.
+            </p>
+            <a href="tel:+79266500038" class="location-phone">+7 (926) 650-00-38</a>
+            <div class="hero-cta" style="margin-bottom:0">
+              <a href="https://wa.me/79266500038" target="_blank" rel="noopener" class="btn btn-orange">Написать в WhatsApp</a>
+              <a href="tel:+79266500038" class="btn btn-ghost-light">Позвонить</a>
+            </div>
+          </div>
+
+          <div class="info-table">
+            <div class="info-row">
+              <div class="info-row__k">Адрес мастерской</div>
+              <div class="info-row__v">Домодедово, д. Павловское, Вокзальный пр-д, 31</div>
+            </div>
+            <div class="info-row">
+              <div class="info-row__k">График работы</div>
+              <div class="info-row__v">Пн–Пт 09:00–18:00</div>
+              <div class="info-row__sub">Перерыв на обед: 12:00–13:00</div>
+            </div>
+            <div class="info-row">
+              <div class="info-row__k">Рейтинг на Яндекс Картах</div>
+              <div class="info-row__v">★ 4.7 · 44 оценки, ~22 отзыва</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>© ИП Рахманин С. А. · Домодедово, д. Павловское, Вокзальный пр-д, 31</div>
+      <div>Концепт сайта · <a href="tel:+79266500038">+7 (926) 650-00-38</a></div>
+    </div>
+  </footer>
+
+  <div class="mobile-bar" role="region" aria-label="Быстрые действия">
+    <a href="tel:+79266500038" class="btn btn-ghost-light">Позвонить</a>
+    <a href="https://wa.me/79266500038" id="mobileWa" target="_blank" rel="noopener" class="btn btn-orange">WhatsApp</a>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite">Описание скопировано</div>
+
+  <script>
+    (function () {
+      const strip = document.getElementById('demoStrip');
+      const dismiss = document.getElementById('dismissDemo');
+      if (strip && dismiss) {
+        dismiss.addEventListener('click', function () {
+          strip.classList.add('is-hidden');
+        });
+      }
+
+      const state = {
+        work: 'Токарная',
+        material: 'Сталь',
+        qty: '1 шт.',
+        note: ''
+      };
+
+      const sumWork = document.getElementById('sumWork');
+      const sumMaterial = document.getElementById('sumMaterial');
+      const sumQty = document.getElementById('sumQty');
+      const noteInput = document.getElementById('partNote');
+      const waEstimate = document.getElementById('waEstimate');
+      const mobileWa = document.getElementById('mobileWa');
+      const copyBtn = document.getElementById('copyBtn');
+      const toast = document.getElementById('toast');
+
+      function buildMessage() {
+        const lines = [
+          'Здравствуйте! Нужна оценка детали по чертежу/фото.',
+          'Тип работы: ' + state.work,
+          'Материал: ' + state.material,
+          'Количество: ' + state.qty
+        ];
+        const trimmed = state.note.trim();
+        if (trimmed) {
+          lines.push('Комментарий: ' + trimmed);
+        }
+        lines.push('Фото или чертёж прикреплю следующим сообщением.');
+        return lines.join('\n');
+      }
+
+      function render() {
+        sumWork.textContent = state.work;
+        sumMaterial.textContent = state.material;
+        sumQty.textContent = state.qty;
+        const href = 'https://wa.me/79266500038?text=' + encodeURIComponent(buildMessage());
+        waEstimate.href = href;
+        mobileWa.href = href;
+      }
+
+      let toastTimer = null;
+      function showToast(msg) {
+        toast.textContent = msg;
+        toast.classList.add('is-visible');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          toast.classList.remove('is-visible');
+        }, 2500);
+      }
+
+      document.querySelectorAll('.chip-grid').forEach(function (group) {
+        const key = group.dataset.group;
+        group.querySelectorAll('.chip').forEach(function (chip) {
+          chip.addEventListener('click', function () {
+            group.querySelectorAll('.chip').forEach(function (el) {
+              el.classList.remove('is-active');
+            });
+            chip.classList.add('is-active');
+            state[key] = chip.dataset.val;
+            render();
+          });
+        });
+      });
+
+      noteInput.addEventListener('input', function () {
+        state.note = noteInput.value;
+        render();
+      });
+
+      copyBtn.addEventListener('click', function () {
+        const text = buildMessage();
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(function () {
+            showToast('Описание скопировано для отправки');
+          }).catch(function () {
+            fallbackCopy(text);
+          });
+        } else {
+          fallbackCopy(text);
+        }
+      });
+
+      function fallbackCopy(text) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.left = '-9999px';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          showToast('Описание скопировано для отправки');
+        } catch (err) {
+          showToast('Не удалось скопировать — нажмите WhatsApp');
+        }
+        document.body.removeChild(ta);
+      }
+
+      render();
+    })();
+  </script>
+</body>
+</html>
