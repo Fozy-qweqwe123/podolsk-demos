@@ -1,0 +1,2056 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>РасКарс (RasCars) — автосервис и диагностика в Щербинке</title>
+  <meta name="description" content="РасКарс (RasCars) в Щербинке, Железнодорожная ул., 51А. Рейтинг 5.0 на Яндекс Картах (72 оценки, «Хорошее место»). Компьютерная диагностика, автоэлектрика, выхлопная система, плановое ТО, ремонт ДВС и подвески. Ежедневно 10:00–21:00.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230B1220'/%3E%3Cpath d='M18 46L30 18h16l-6 13h8L26 49l5-12H18z' fill='%2310B981'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Nunito:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #0B1220;
+      --bg-dark-elevated: #111B2E;
+      --bg-dark-card: #152238;
+      --bg-dark-deep: #070C16;
+      --bg-ice: #F8FAFC;
+      --bg-ice-alt: #EFF4F9;
+      --surface-white: #FFFFFF;
+
+      --emerald: #10B981;
+      --emerald-bright: #34D399;
+      --emerald-hover: #059669;
+      --emerald-ink: #042117;
+      --emerald-dark-text: #047857;
+      --emerald-soft: rgba(16, 185, 129, 0.14);
+      --emerald-soft-light: #ECFDF5;
+      --emerald-border-dark: rgba(52, 211, 153, 0.36);
+
+      --text-on-dark: #F1F5F9;
+      --text-on-dark-muted: #CBD5E1;
+      --text-on-dark-subtle: #94A3B8;
+
+      --text-on-light: #0F172A;
+      --text-on-light-muted: #334155;
+      --text-on-light-subtle: #475569;
+
+      --border-dark: rgba(148, 163, 184, 0.22);
+      --border-light: #CBD5E1;
+      --border-light-subtle: #E2E8F0;
+
+      --font-display: 'Montserrat', system-ui, -apple-system, 'Segoe UI', sans-serif;
+      --font-body: 'Nunito', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+      --radius-sm: 10px;
+      --radius-md: 16px;
+      --radius-lg: 22px;
+      --radius-pill: 999px;
+
+      --container: 1200px;
+      --shadow-card-dark: 0 20px 50px rgba(0, 0, 0, 0.34);
+      --shadow-card-light: 0 12px 32px rgba(15, 23, 42, 0.06);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      overflow-x: clip;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.55;
+      color: var(--text-on-light);
+      background: var(--bg-dark);
+      overflow-x: clip;
+      padding-bottom: 0;
+    }
+
+    @media (max-width: 768px) {
+      body {
+        padding-bottom: 84px;
+      }
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+      height: auto;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, input, textarea {
+      font-family: inherit;
+      font-size: inherit;
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .price-nowrap {
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .text-link-underline {
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      text-decoration-thickness: 1.5px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--container);
+      margin-inline: auto;
+      padding-inline: 20px;
+    }
+
+    @media (min-width: 960px) {
+      .container {
+        padding-inline: 32px;
+      }
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    /* Demo disclaimer strip */
+    .demo-strip {
+      background: #0F2922;
+      color: #D1FAE5;
+      border-bottom: 1px solid rgba(52, 211, 153, 0.25);
+      font-size: 13px;
+      line-height: 1.4;
+      position: relative;
+      z-index: 60;
+    }
+
+    .demo-strip.is-hidden {
+      display: none;
+    }
+
+    .demo-strip__inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-block: 8px;
+    }
+
+    .demo-strip__text {
+      margin: 0;
+      color: #ECFDF5;
+    }
+
+    .demo-strip__close {
+      flex-shrink: 0;
+      background: rgba(16, 185, 129, 0.16);
+      color: #D1FAE5;
+      border: 1px solid rgba(52, 211, 153, 0.45);
+      border-radius: var(--radius-pill);
+      padding: 4px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.18s ease, color 0.18s ease;
+    }
+
+    .demo-strip__close:hover,
+    .demo-strip__close:focus-visible {
+      background: var(--emerald);
+      color: var(--emerald-ink);
+      outline: none;
+    }
+
+    /* Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(11, 18, 32, 0.94);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-dark);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 68px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      flex-shrink: 0;
+      color: var(--text-on-dark);
+    }
+
+    .brand__mark {
+      width: 36px;
+      height: 36px;
+      flex-shrink: 0;
+    }
+
+    .brand__text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.1;
+    }
+
+    .brand__name {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 17px;
+      letter-spacing: -0.02em;
+      color: #FFFFFF;
+    }
+
+    .brand__sub {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--emerald-bright);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-top: 2px;
+    }
+
+    .nav {
+      display: none;
+      align-items: center;
+      gap: 24px;
+    }
+
+    @media (min-width: 960px) {
+      .nav {
+        display: flex;
+      }
+    }
+
+    .nav a {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-on-dark-muted);
+      transition: color 0.16s ease;
+    }
+
+    .nav a:hover,
+    .nav a:focus-visible {
+      color: var(--emerald-bright);
+      outline: none;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+
+    .header-phone {
+      display: none;
+      font-family: var(--font-display);
+      font-size: 14px;
+      font-weight: 700;
+      color: #FFFFFF;
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+      transition: color 0.16s ease;
+    }
+
+    @media (min-width: 640px) {
+      .header-phone {
+        display: inline-flex;
+        align-items: center;
+      }
+    }
+
+    .header-phone:hover {
+      color: var(--emerald-bright);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 46px;
+      padding: 10px 20px;
+      border-radius: var(--radius-pill);
+      border: 1px solid transparent;
+      font-family: var(--font-display);
+      font-size: 14px;
+      font-weight: 700;
+      line-height: 1.2;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: transform 0.15s ease, background 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+    }
+
+    .btn:focus-visible {
+      outline: 3px solid var(--emerald-bright);
+      outline-offset: 2px;
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn-sm {
+      min-height: 38px;
+      padding: 8px 16px;
+      font-size: 13px;
+    }
+
+    .btn-primary {
+      background: var(--emerald);
+      color: var(--emerald-ink);
+    }
+
+    .btn-primary:hover {
+      background: var(--emerald-bright);
+    }
+
+    .btn-outline-dark {
+      background: rgba(255, 255, 255, 0.04);
+      color: #F8FAFC;
+      border-color: rgba(203, 213, 225, 0.36);
+    }
+
+    .btn-outline-dark:hover {
+      background: rgba(255, 255, 255, 0.1);
+      border-color: #FFFFFF;
+    }
+
+    .btn-outline-light {
+      background: #FFFFFF;
+      color: var(--text-on-light);
+      border-color: var(--border-light);
+    }
+
+    .btn-outline-light:hover {
+      border-color: var(--emerald-dark-text);
+      color: var(--emerald-dark-text);
+    }
+
+    .btn-dark-solid {
+      background: var(--bg-dark);
+      color: #FFFFFF;
+    }
+
+    .btn-dark-solid:hover {
+      background: #1E293B;
+    }
+
+    /* Section bands */
+    .band-dark {
+      background: var(--bg-dark);
+      color: var(--text-on-dark);
+    }
+
+    .band-dark-elevated {
+      background: var(--bg-dark-elevated);
+      color: var(--text-on-dark);
+      border-top: 1px solid var(--border-dark);
+      border-bottom: 1px solid var(--border-dark);
+    }
+
+    .band-ice {
+      background: var(--bg-ice);
+      color: var(--text-on-light);
+    }
+
+    .section {
+      padding-block: 56px;
+    }
+
+    @media (min-width: 960px) {
+      .section {
+        padding-block: 80px;
+      }
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-display);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+
+    .eyebrow--dark {
+      color: var(--emerald-bright);
+    }
+
+    .eyebrow--light {
+      color: var(--emerald-dark-text);
+    }
+
+    .eyebrow-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: currentColor;
+      flex-shrink: 0;
+    }
+
+    h1, h2, h3 {
+      font-family: var(--font-display);
+      margin-top: 0;
+      letter-spacing: -0.025em;
+    }
+
+    .section-title {
+      font-size: clamp(26px, 3.6vw, 40px);
+      font-weight: 800;
+      line-height: 1.15;
+      margin-bottom: 14px;
+    }
+
+    .section-lead {
+      font-size: 17px;
+      line-height: 1.58;
+      max-width: 640px;
+      margin: 0;
+    }
+
+    .band-dark .section-lead,
+    .band-dark-elevated .section-lead {
+      color: var(--text-on-dark-muted);
+    }
+
+    .band-ice .section-lead {
+      color: var(--text-on-light-muted);
+    }
+
+    /* Hero */
+    .hero {
+      position: relative;
+      background:
+        radial-gradient(circle at 82% 18%, rgba(16, 185, 129, 0.16), transparent 46%),
+        radial-gradient(circle at 12% 90%, rgba(16, 185, 129, 0.08), transparent 40%),
+        var(--bg-dark);
+      color: var(--text-on-dark);
+      padding-top: 40px;
+      padding-bottom: 56px;
+    }
+
+    @media (min-width: 960px) {
+      .hero {
+        padding-top: 64px;
+        padding-bottom: 76px;
+      }
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 36px;
+      align-items: center;
+    }
+
+    @media (min-width: 960px) {
+      .hero-grid {
+        grid-template-columns: 1.08fr 0.92fr;
+        gap: 48px;
+      }
+    }
+
+    .rating-chip {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 14px;
+      border-radius: var(--radius-pill);
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid var(--emerald-border-dark);
+      color: #D1FAE5;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 20px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .rating-chip svg {
+      color: var(--emerald-bright);
+      flex-shrink: 0;
+    }
+
+    .hero-title {
+      font-size: clamp(32px, 5vw, 52px);
+      font-weight: 800;
+      line-height: 1.09;
+      color: #FFFFFF;
+      margin-bottom: 18px;
+    }
+
+    .hero-title span {
+      color: var(--emerald-bright);
+    }
+
+    .hero-subtitle {
+      font-size: 17px;
+      line-height: 1.6;
+      color: var(--text-on-dark-muted);
+      max-width: 540px;
+      margin: 0 0 28px;
+    }
+
+    .hero-cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 32px;
+    }
+
+    .hero-metrics {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border-dark);
+    }
+
+    @media (min-width: 600px) {
+      .hero-metrics {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+    }
+
+    .metric-item__val {
+      font-family: var(--font-display);
+      font-size: 20px;
+      font-weight: 800;
+      color: #FFFFFF;
+      line-height: 1.2;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .metric-item__val--emerald {
+      color: var(--emerald-bright);
+    }
+
+    .metric-item__label {
+      font-size: 12.5px;
+      color: var(--text-on-dark-subtle);
+      margin-top: 3px;
+      line-height: 1.35;
+    }
+
+    /* Clean photography frames with caption strictly BELOW image */
+    .photo-figure {
+      margin: 0;
+      background: var(--bg-dark-card);
+      border: 1px solid var(--border-dark);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-card-dark);
+    }
+
+    .photo-figure--light {
+      background: var(--surface-white);
+      border: 1px solid var(--border-light-subtle);
+      box-shadow: var(--shadow-card-light);
+    }
+
+    .photo-figure__img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+    }
+
+    .photo-figure__caption {
+      padding: 13px 18px;
+      font-size: 13.5px;
+      line-height: 1.45;
+      color: var(--text-on-dark-muted);
+      border-top: 1px solid var(--border-dark);
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+    }
+
+    .photo-figure--light .photo-figure__caption {
+      color: var(--text-on-light-subtle);
+      border-top-color: var(--border-light-subtle);
+    }
+
+    .photo-figure__idx {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 12px;
+      color: var(--emerald-bright);
+      flex-shrink: 0;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .photo-figure--light .photo-figure__idx {
+      color: var(--emerald-dark-text);
+    }
+
+    /* Services 2x2 Matrix (Light Ice band) */
+    .section-head {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-bottom: 36px;
+    }
+
+    @media (min-width: 900px) {
+      .section-head--split {
+        flex-direction: row;
+        align-items: flex-end;
+        justify-content: space-between;
+      }
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+
+    @media (min-width: 760px) {
+      .services-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 22px;
+      }
+    }
+
+    .service-card {
+      background: var(--surface-white);
+      border: 1px solid var(--border-light-subtle);
+      border-radius: var(--radius-md);
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      box-shadow: var(--shadow-card-light);
+      transition: border-color 0.18s ease, transform 0.18s ease;
+    }
+
+    .service-card:hover {
+      border-color: var(--emerald);
+      transform: translateY(-2px);
+    }
+
+    .service-card__top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .service-card__num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 38px;
+      height: 30px;
+      padding-inline: 10px;
+      border-radius: var(--radius-pill);
+      background: var(--emerald-soft-light);
+      color: var(--emerald-dark-text);
+      font-family: var(--font-display);
+      font-size: 13px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .service-card__icon {
+      width: 24px;
+      height: 24px;
+      color: var(--emerald-dark-text);
+      flex-shrink: 0;
+    }
+
+    .service-card__title {
+      font-size: 20px;
+      font-weight: 700;
+      line-height: 1.25;
+      color: var(--text-on-light);
+      margin: 0;
+    }
+
+    .service-card__desc {
+      margin: 0;
+      font-size: 15.5px;
+      line-height: 1.55;
+      color: var(--text-on-light-muted);
+    }
+
+    .service-card__meta {
+      margin-top: auto;
+      padding-top: 14px;
+      border-top: 1px dashed var(--border-light);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 13.5px;
+    }
+
+    .service-card__price-note {
+      font-weight: 700;
+      color: var(--text-on-light-subtle);
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .service-card__pick {
+      background: none;
+      border: none;
+      padding: 0;
+      color: var(--emerald-dark-text);
+      font-family: var(--font-display);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .service-card__pick:hover {
+      color: var(--bg-dark);
+    }
+
+    .pricing-notice {
+      margin-top: 24px;
+      padding: 16px 20px;
+      background: var(--bg-ice-alt);
+      border-left: 4px solid var(--emerald-dark-text);
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      font-size: 14.5px;
+      color: var(--text-on-light-muted);
+    }
+
+    /* Interactive Booking Selector (Dark band) */
+    .booking-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    @media (min-width: 960px) {
+      .booking-grid {
+        grid-template-columns: 1.2fr 0.8fr;
+        gap: 32px;
+      }
+    }
+
+    .booking-panel {
+      background: var(--bg-dark-elevated);
+      border: 1px solid var(--border-dark);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+    }
+
+    @media (min-width: 640px) {
+      .booking-panel {
+        padding: 30px;
+      }
+    }
+
+    .field-group {
+      margin-bottom: 24px;
+    }
+
+    .field-group:last-child {
+      margin-bottom: 0;
+    }
+
+    .field-label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-family: var(--font-display);
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--emerald-bright);
+      margin-bottom: 12px;
+    }
+
+    .field-hint {
+      font-family: var(--font-body);
+      font-size: 12.5px;
+      font-weight: 600;
+      text-transform: none;
+      letter-spacing: 0;
+      color: var(--text-on-dark-subtle);
+    }
+
+    .task-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    @media (min-width: 600px) {
+      .task-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .task-option {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      text-align: left;
+      width: 100%;
+      padding: 14px 16px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-dark-card);
+      border: 1.5px solid var(--border-dark);
+      color: var(--text-on-dark);
+      cursor: pointer;
+      transition: border-color 0.16s ease, background 0.16s ease;
+    }
+
+    .task-option:hover {
+      border-color: rgba(52, 211, 153, 0.55);
+    }
+
+    .task-option:focus-visible {
+      outline: 3px solid var(--emerald-bright);
+      outline-offset: 2px;
+    }
+
+    .task-option.is-active {
+      background: rgba(16, 185, 129, 0.14);
+      border-color: var(--emerald-bright);
+    }
+
+    .task-check {
+      width: 20px;
+      height: 20px;
+      border-radius: 6px;
+      border: 1.5px solid var(--text-on-dark-subtle);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+      color: var(--emerald-ink);
+      background: transparent;
+      transition: background 0.16s ease, border-color 0.16s ease;
+    }
+
+    .task-option.is-active .task-check {
+      background: var(--emerald-bright);
+      border-color: var(--emerald-bright);
+    }
+
+    .task-check svg {
+      opacity: 0;
+      transition: opacity 0.14s ease;
+    }
+
+    .task-option.is-active .task-check svg {
+      opacity: 1;
+    }
+
+    .task-title {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 14px;
+      font-weight: 700;
+      line-height: 1.3;
+      color: #FFFFFF;
+    }
+
+    .task-sub {
+      display: block;
+      font-size: 12.5px;
+      color: var(--text-on-dark-subtle);
+      margin-top: 3px;
+      line-height: 1.35;
+    }
+
+    .input-row {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    @media (min-width: 600px) {
+      .input-row {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .dark-input {
+      width: 100%;
+      min-height: 48px;
+      padding: 12px 15px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border-dark);
+      background: var(--bg-dark-deep);
+      color: #FFFFFF;
+      font-size: 15px;
+      transition: border-color 0.16s ease;
+    }
+
+    .dark-input::placeholder {
+      color: #7D90A8;
+    }
+
+    .dark-input:focus {
+      outline: none;
+      border-color: var(--emerald-bright);
+    }
+
+    .slot-group {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    @media (max-width: 440px) {
+      .slot-group {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .slot-btn {
+      padding: 12px 10px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border-dark);
+      background: var(--bg-dark-card);
+      color: var(--text-on-dark-muted);
+      cursor: pointer;
+      text-align: center;
+      font-family: var(--font-display);
+      font-size: 13.5px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      transition: all 0.16s ease;
+    }
+
+    .slot-btn:hover {
+      border-color: rgba(52, 211, 153, 0.55);
+      color: #FFFFFF;
+    }
+
+    .slot-btn:focus-visible {
+      outline: 3px solid var(--emerald-bright);
+      outline-offset: 2px;
+    }
+
+    .slot-btn.is-active {
+      background: var(--emerald);
+      border-color: var(--emerald);
+      color: var(--emerald-ink);
+    }
+
+    .slot-btn__hours {
+      display: block;
+      font-family: var(--font-body);
+      font-size: 12.5px;
+      font-weight: 600;
+      margin-top: 2px;
+      opacity: 0.92;
+    }
+
+    /* Summary Ticket */
+    .summary-card {
+      background: linear-gradient(165deg, #132539 0%, #0E1B2B 100%);
+      border: 1.5px solid var(--emerald-border-dark);
+      border-radius: var(--radius-lg);
+      padding: 26px;
+      box-shadow: var(--shadow-card-dark);
+    }
+
+    @media (min-width: 960px) {
+      .summary-card {
+        position: sticky;
+        top: 90px;
+      }
+    }
+
+    .summary-card__head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border-dark);
+      margin-bottom: 18px;
+    }
+
+    .summary-card__title {
+      font-family: var(--font-display);
+      font-size: 18px;
+      font-weight: 800;
+      color: #FFFFFF;
+      margin: 0;
+    }
+
+    .summary-card__badge {
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      background: rgba(16, 185, 129, 0.16);
+      color: var(--emerald-bright);
+      font-family: var(--font-display);
+      font-size: 12px;
+      font-weight: 700;
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .summary-rows {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    .summary-row__k {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-on-dark-subtle);
+      margin-bottom: 3px;
+    }
+
+    .summary-row__v {
+      font-size: 15px;
+      font-weight: 600;
+      color: #FFFFFF;
+      line-height: 1.45;
+      margin: 0;
+      word-break: break-word;
+    }
+
+    .summary-note {
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      background: rgba(11, 18, 32, 0.65);
+      border: 1px solid var(--border-dark);
+      font-size: 13px;
+      color: var(--text-on-dark-muted);
+      margin-bottom: 20px;
+      line-height: 1.45;
+    }
+
+    .summary-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .summary-actions .btn {
+      width: 100%;
+    }
+
+    .copy-feedback {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--emerald-bright);
+      text-align: center;
+      min-height: 18px;
+      margin: 4px 0 0;
+    }
+
+    /* Workshop Detail & Workflow (Ice band) */
+    .split-feature {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 32px;
+      align-items: center;
+    }
+
+    @media (min-width: 960px) {
+      .split-feature {
+        grid-template-columns: 0.96fr 1.04fr;
+        gap: 52px;
+      }
+    }
+
+    .steps-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      margin-top: 26px;
+    }
+
+    .step-item {
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+      padding: 18px 20px;
+      background: var(--surface-white);
+      border: 1px solid var(--border-light-subtle);
+      border-radius: var(--radius-md);
+    }
+
+    .step-item__num {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--bg-dark);
+      color: var(--emerald-bright);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-display);
+      font-size: 13px;
+      font-weight: 800;
+      flex-shrink: 0;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .step-item__title {
+      font-family: var(--font-display);
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text-on-light);
+      margin: 0 0 4px;
+    }
+
+    .step-item__desc {
+      margin: 0;
+      font-size: 14.5px;
+      color: var(--text-on-light-muted);
+      line-height: 1.5;
+    }
+
+    /* Trust / Rating Band */
+    .trust-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+      align-items: center;
+    }
+
+    @media (min-width: 900px) {
+      .trust-grid {
+        grid-template-columns: auto 1fr auto;
+        gap: 40px;
+      }
+    }
+
+    .trust-score {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+    }
+
+    .trust-score__big {
+      font-family: var(--font-display);
+      font-size: clamp(46px, 6vw, 64px);
+      font-weight: 800;
+      line-height: 1;
+      color: var(--emerald-bright);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .trust-score__out {
+      font-family: var(--font-display);
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--text-on-dark-subtle);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .trust-body h2 {
+      font-size: 22px;
+      color: #FFFFFF;
+      margin-bottom: 6px;
+    }
+
+    .trust-body p {
+      margin: 0;
+      font-size: 15px;
+      color: var(--text-on-dark-muted);
+      max-width: 560px;
+    }
+
+    .trust-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .trust-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border-dark);
+      color: #E2E8F0;
+      font-size: 13px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Contacts & Arrival */
+    .contacts-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+
+    @media (min-width: 900px) {
+      .contacts-grid {
+        grid-template-columns: 1.05fr 0.95fr;
+        gap: 32px;
+      }
+    }
+
+    .contact-card {
+      background: var(--surface-white);
+      border: 1px solid var(--border-light-subtle);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      box-shadow: var(--shadow-card-light);
+    }
+
+    .contact-list {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      margin-bottom: 26px;
+    }
+
+    .contact-item__label {
+      font-family: var(--font-display);
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--emerald-dark-text);
+      margin-bottom: 4px;
+    }
+
+    .contact-item__value {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--text-on-light);
+      line-height: 1.4;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .contact-item__sub {
+      font-size: 14px;
+      color: var(--text-on-light-subtle);
+      margin-top: 2px;
+    }
+
+    .contact-cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .route-card {
+      background: var(--bg-dark);
+      color: var(--text-on-dark);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 22px;
+      border: 1px solid var(--border-dark);
+    }
+
+    .route-card__graphic {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: var(--radius-md);
+      background: #0E1729;
+      border: 1px solid var(--border-dark);
+    }
+
+    .route-card__info {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .route-card__title {
+      font-family: var(--font-display);
+      font-size: 17px;
+      font-weight: 700;
+      color: #FFFFFF;
+      margin: 0;
+    }
+
+    .route-card__text {
+      margin: 0;
+      font-size: 14px;
+      color: var(--text-on-dark-muted);
+      line-height: 1.5;
+    }
+
+    /* Footer */
+    .site-footer {
+      background: var(--bg-dark-deep);
+      color: var(--text-on-dark-subtle);
+      border-top: 1px solid var(--border-dark);
+      padding-block: 32px;
+      font-size: 13.5px;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    @media (min-width: 768px) {
+      .footer-inner {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+    }
+
+    .footer-inner p {
+      margin: 0;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+    }
+
+    .footer-links a:hover {
+      color: var(--emerald-bright);
+    }
+
+    /* Mobile fixed bottom action bar */
+    .mobile-bar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 70;
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 10px;
+      padding: 10px 14px calc(10px + env(safe-area-inset-bottom, 0px));
+      background: rgba(11, 18, 32, 0.97);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-top: 1px solid var(--emerald-border-dark);
+    }
+
+    @media (min-width: 769px) {
+      .mobile-bar {
+        display: none;
+      }
+    }
+
+    .mobile-bar .btn {
+      min-height: 46px;
+      width: 100%;
+      padding-inline: 12px;
+      font-size: 13.5px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Removable demo banner -->
+  <div class="demo-strip" id="demoStrip" role="region" aria-label="Уведомление о демонстрационной версии">
+    <div class="container demo-strip__inner">
+      <p class="demo-strip__text">Демо-версия сайта для РасКарс (Щербинка). Данные собраны из открытой карточки Яндекс Карт; цены не указаны и уточняются при обращении.</p>
+      <button type="button" class="demo-strip__close" id="demoStripClose" aria-label="Скрыть уведомление">Скрыть</button>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="РасКарс — на главную">
+        <svg class="brand__mark" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+          <rect width="40" height="40" rx="10" fill="#152238" stroke="#10B981" stroke-width="1.5"/>
+          <path d="M11 28L18.5 11H29L24.5 19.5H30L16 30.5L19.5 22.5H11V28Z" fill="#10B981"/>
+        </svg>
+        <span class="brand__text">
+          <span class="brand__name">РасКарс</span>
+          <span class="brand__sub">RasCars · Щербинка</span>
+        </span>
+      </a>
+
+      <nav class="nav" aria-label="Основная навигация">
+        <a href="#services">Услуги</a>
+        <a href="#booking">Подбор записи</a>
+        <a href="#process">Подход</a>
+        <a href="#contacts">Контакты</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="tel:+79692011111" class="header-phone">+7 (969) 201-11-11</a>
+        <a href="#booking" class="btn btn-primary btn-sm">Записаться</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero (Dark Midnight) -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="rating-chip">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/>
+            </svg>
+            <span>5.0 на Яндекс Картах · 72 оценки · «Хорошее место»</span>
+          </div>
+
+          <h1 class="hero-title">Точная диагностика и ремонт авто в <span>Щербинке</span></h1>
+
+          <p class="hero-subtitle">Компьютерная диагностика и автоэлектрика, ремонт выхлопной системы, плановое ТО, диагностика и ремонт ДВС и подвески. Работаем ежедневно на Железнодорожной ул., 51А.</p>
+
+          <div class="hero-cta-row">
+            <a href="#booking" class="btn btn-primary">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="4" width="18" height="18" rx="3"/>
+                <line x1="16" y1="2" x2="16" y2="6"/>
+                <line x1="8" y1="2" x2="8" y2="6"/>
+                <line x1="3" y1="10" x2="21" y2="10"/>
+              </svg>
+              <span>Подобрать запись</span>
+            </a>
+            <a href="tel:+79692011111" class="btn btn-outline-dark tabular">+7 (969) 201-11-11</a>
+          </div>
+
+          <div class="hero-metrics" aria-label="Ключевые показатели сервиса">
+            <div>
+              <div class="metric-item__val metric-item__val--emerald">5.0</div>
+              <div class="metric-item__label">рейтинг на Яндекс Картах</div>
+            </div>
+            <div>
+              <div class="metric-item__val">72</div>
+              <div class="metric-item__label">проверенные оценки</div>
+            </div>
+            <div>
+              <div class="metric-item__val">10–21</div>
+              <div class="metric-item__label">ежедневно без выходных</div>
+            </div>
+            <div>
+              <div class="metric-item__val">51А</div>
+              <div class="metric-item__label">Железнодорожная ул.</div>
+            </div>
+          </div>
+        </div>
+
+        <figure class="photo-figure">
+          <img
+            src="./assets/hero.jpg"
+            alt="Современный диагностический пост автосервиса РасКарс в Щербинке"
+            class="photo-figure__img"
+            width="960"
+            height="720"
+            fetchpriority="high"
+          >
+          <figcaption class="photo-figure__caption">
+            <span class="photo-figure__idx">01</span>
+            <span>Диагностический бокс: проверка электроники, систем двигателя и ходовой части перед началом ремонта.</span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Services Matrix (Crisp Ice) -->
+    <section id="services" class="band-ice section">
+      <div class="container">
+        <div class="section-head section-head--split">
+          <div>
+            <div class="eyebrow eyebrow--light">
+              <span class="eyebrow-dot" aria-hidden="true"></span>
+              <span>Профиль работ</span>
+            </div>
+            <h2 class="section-title">Основные направления РасКарс</h2>
+            <p class="section-lead">Фокусируемся на понятном поиске неисправности и аккуратном ремонте — без лишних замен и навязанных позиций.</p>
+          </div>
+          <a href="#booking" class="btn btn-dark-solid btn-sm">Собрать заявку в WhatsApp</a>
+        </div>
+
+        <div class="services-grid">
+          <article class="service-card">
+            <div class="service-card__top">
+              <span class="service-card__num">01</span>
+              <svg class="service-card__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>
+              </svg>
+            </div>
+            <h3 class="service-card__title">Компьютерная диагностика и автоэлектрика</h3>
+            <p class="service-card__desc">Чтение и разбор ошибок блоков управления, проверка датчиков, цепей питания и проводки, поиск плавающих сбоев и неисправностей электрооборудования.</p>
+            <div class="service-card__meta">
+              <span class="service-card__price-note">Расчёт после осмотра</span>
+              <button type="button" class="service-card__pick" data-quick-task="Компьютерная диагностика и автоэлектрика">
+                <span class="text-link-underline">Выбрать в заявку</span>
+                <span aria-hidden="true">→</span>
+              </button>
+            </div>
+          </article>
+
+          <article class="service-card">
+            <div class="service-card__top">
+              <span class="service-card__num">02</span>
+              <svg class="service-card__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M3 12h6l2-3h4l2 3h4"/>
+                <circle cx="7" cy="17" r="2"/>
+                <circle cx="17" cy="17" r="2"/>
+              </svg>
+            </div>
+            <h3 class="service-card__title">Ремонт выхлопной системы</h3>
+            <p class="service-card__desc">Диагностика герметичности тракта, замена гофр, соединений и изношенных элементов, восстановление креплений и устранение постороннего шума выхлопа.</p>
+            <div class="service-card__meta">
+              <span class="service-card__price-note">Расчёт после осмотра</span>
+              <button type="button" class="service-card__pick" data-quick-task="Ремонт выхлопной системы">
+                <span class="text-link-underline">Выбрать в заявку</span>
+                <span aria-hidden="true">→</span>
+              </button>
+            </div>
+          </article>
+
+          <article class="service-card">
+            <div class="service-card__top">
+              <span class="service-card__num">03</span>
+              <svg class="service-card__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                <path d="M9 12l2 2 4-4"/>
+              </svg>
+            </div>
+            <h3 class="service-card__title">Плановое ТО и замена расходников</h3>
+            <p class="service-card__desc">Регламентное обслуживание: замена масел, фильтров, свечей, колодок и технических жидкостей с осмотром состояния основных узлов автомобиля.</p>
+            <div class="service-card__meta">
+              <span class="service-card__price-note">Расчёт под марку авто</span>
+              <button type="button" class="service-card__pick" data-quick-task="Плановое ТО и замена расходников">
+                <span class="text-link-underline">Выбрать в заявку</span>
+                <span aria-hidden="true">→</span>
+              </button>
+            </div>
+          </article>
+
+          <article class="service-card">
+            <div class="service-card__top">
+              <span class="service-card__num">04</span>
+              <svg class="service-card__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="3"/>
+                <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h.01a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+              </svg>
+            </div>
+            <h3 class="service-card__title">Диагностика и ремонт ДВС и подвески</h3>
+            <p class="service-card__desc">Выявление причин стуков, вибраций, потери тяги и течей. Устранение неисправностей ходовой части и силового агрегата по согласованному списку работ.</p>
+            <div class="service-card__meta">
+              <span class="service-card__price-note">Расчёт после осмотра</span>
+              <button type="button" class="service-card__pick" data-quick-task="Диагностика и ремонт ДВС и подвески">
+                <span class="text-link-underline">Выбрать в заявку</span>
+                <span aria-hidden="true">→</span>
+              </button>
+            </div>
+          </article>
+        </div>
+
+        <p class="pricing-notice"><strong>Прозрачность без шаблонных ценников:</strong> на сайте нет вымышленных фиксированных цен. Точная стоимость работ и запчастей зависит от марки автомобиля и результата первичного осмотра — согласовываем её с вами до начала ремонта.</p>
+      </div>
+    </section>
+
+    <!-- Interactive Booking Selector (Dark Midnight) -->
+    <section id="booking" class="band-dark section">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow eyebrow--dark">
+            <span class="eyebrow-dot" aria-hidden="true"></span>
+            <span>Подбор записи</span>
+          </div>
+          <h2 class="section-title">Соберите заявку за 30 секунд</h2>
+          <p class="section-lead">Отметьте нужные работы, укажите марку автомобиля и удобное время визита — готовое сообщение сразу откроется в WhatsApp сервиса РасКарс.</p>
+        </div>
+
+        <div class="booking-grid">
+          <div class="booking-panel">
+            <div class="field-group">
+              <div class="field-label">
+                <span>1. Выберите работы</span>
+                <span class="field-hint">можно несколько</span>
+              </div>
+              <div class="task-grid" id="taskList">
+                <button type="button" class="task-option is-active" data-task="Компьютерная диагностика и автоэлектрика" aria-pressed="true">
+                  <span class="task-check" aria-hidden="true">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                  </span>
+                  <span>
+                    <span class="task-title">Компьютерная диагностика / автоэлектрика</span>
+                    <span class="task-sub">Ошибки ЭБУ, проводка, датчики</span>
+                  </span>
+                </button>
+
+                <button type="button" class="task-option" data-task="Ремонт выхлопной системы" aria-pressed="false">
+                  <span class="task-check" aria-hidden="true">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                  </span>
+                  <span>
+                    <span class="task-title">Выхлопная система</span>
+                    <span class="task-sub">Герметичность, гофры, шум выхлопа</span>
+                  </span>
+                </button>
+
+                <button type="button" class="task-option" data-task="Плановое ТО и замена расходников" aria-pressed="false">
+                  <span class="task-check" aria-hidden="true">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                  </span>
+                  <span>
+                    <span class="task-title">Плановое ТО</span>
+                    <span class="task-sub">Масло, фильтры, свечи, расходники</span>
+                  </span>
+                </button>
+
+                <button type="button" class="task-option" data-task="Диагностика и ремонт ДВС и подвески" aria-pressed="false">
+                  <span class="task-check" aria-hidden="true">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                  </span>
+                  <span>
+                    <span class="task-title">Ремонт ДВС и подвески</span>
+                    <span class="task-sub">Ходовая часть, стуки, мотор</span>
+                  </span>
+                </button>
+              </div>
+            </div>
+
+            <div class="field-group">
+              <div class="field-label">
+                <label for="carInput">2. Автомобиль и детали</label>
+                <span class="field-hint">необязательно</span>
+              </div>
+              <div class="input-row">
+                <input id="carInput" type="text" class="dark-input" placeholder="Например: Skoda Octavia 1.8" autocomplete="off">
+                <input id="noteInput" type="text" class="dark-input" placeholder="Кратко о задаче или симптоме" autocomplete="off">
+              </div>
+            </div>
+
+            <div class="field-group">
+              <div class="field-label">
+                <span>3. Удобное время визита</span>
+                <span class="field-hint tabular">ежедневно 10:00–21:00</span>
+              </div>
+              <div class="slot-group" id="slotList" role="group" aria-label="Выбор времени визита">
+                <button type="button" class="slot-btn" data-slot="Утро 10–13" aria-pressed="false">
+                  Утро
+                  <span class="slot-btn__hours">10:00–13:00</span>
+                </button>
+                <button type="button" class="slot-btn is-active" data-slot="День 13–17" aria-pressed="true">
+                  День
+                  <span class="slot-btn__hours">13:00–17:00</span>
+                </button>
+                <button type="button" class="slot-btn" data-slot="Вечер 17–21" aria-pressed="false">
+                  Вечер
+                  <span class="slot-btn__hours">17:00–21:00</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <aside class="summary-card" aria-live="polite" aria-label="Итог заявки">
+            <div class="summary-card__head">
+              <h3 class="summary-card__title">Ваша заявка</h3>
+              <span class="summary-card__badge" id="summaryCount">1 работа</span>
+            </div>
+
+            <div class="summary-rows">
+              <div>
+                <div class="summary-row__k">Выбранные работы</div>
+                <p class="summary-row__v" id="summaryTasks">Компьютерная диагностика и автоэлектрика</p>
+              </div>
+              <div>
+                <div class="summary-row__k">Автомобиль</div>
+                <p class="summary-row__v" id="summaryCar">Не указан (уточним в переписке)</p>
+              </div>
+              <div>
+                <div class="summary-row__k">Предпочтительное время</div>
+                <p class="summary-row__v tabular" id="summarySlot">День 13–17</p>
+              </div>
+              <div>
+                <div class="summary-row__k">Дополнительно</div>
+                <p class="summary-row__v" id="summaryNote">Без примечания</p>
+              </div>
+            </div>
+
+            <div class="summary-note">
+              Стоимость уточняется после осмотра и диагностики — в WhatsApp сориентируем по свободному окну и порядку работ.
+            </div>
+
+            <div class="summary-actions">
+              <a href="https://wa.me/79692011111" id="waLink" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.87 9.87 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2zm5.79 14.12c-.24.68-1.42 1.3-1.95 1.38-.5.07-1.13.1-1.82-.12-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.18-4.94-4.38-.15-.2-1.18-1.57-1.18-2.99s.75-2.12 1.01-2.41c.26-.29.58-.36.77-.36.19 0 .38 0 .55.01.18.01.42-.07.65.49.24.58.82 2 .89 2.15.07.15.12.32.02.51-.1.2-.15.32-.29.49-.15.17-.31.38-.44.51-.15.15-.3.31-.13.6.17.29.75 1.24 1.62 2.01 1.11.99 2.05 1.3 2.34 1.44.29.15.46.12.63-.07.17-.2.72-.84.91-1.13.19-.29.38-.24.65-.15.26.1 1.68.79 1.97.94.29.14.48.22.55.34.07.12.07.7-.17 1.38z"/>
+                </svg>
+                <span>Отправить в WhatsApp</span>
+              </a>
+              <button type="button" id="copyBtn" class="btn btn-outline-dark">Скопировать текст заявки</button>
+              <a href="tel:+79692011111" class="btn btn-outline-dark tabular">Позвонить +7 (969) 201-11-11</a>
+              <p class="copy-feedback" id="copyFeedback" role="status"></p>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Workshop Detail & Workflow (Crisp Ice) -->
+    <section id="process" class="band-ice section">
+      <div class="container split-feature">
+        <figure class="photo-figure photo-figure--light">
+          <img
+            src="./assets/detail.jpg"
+            alt="Детальная проверка электроники и узлов автомобиля в сервисе РасКарс"
+            class="photo-figure__img"
+            width="960"
+            height="720"
+            loading="lazy"
+          >
+          <figcaption class="photo-figure__caption">
+            <span class="photo-figure__idx">02</span>
+            <span>Инструментальная проверка систем автомобиля перед согласованием объёма и перечня работ.</span>
+          </figcaption>
+        </figure>
+
+        <div>
+          <div class="eyebrow eyebrow--light">
+            <span class="eyebrow-dot" aria-hidden="true"></span>
+            <span>Как проходит визит</span>
+          </div>
+          <h2 class="section-title">Понятный порядок без сюрпризов при выдаче</h2>
+          <p class="section-lead">На каждом этапе вы понимаете, что именно проверяется, какая причина найдена и какие работы действительно нужны.</p>
+
+          <div class="steps-list">
+            <div class="step-item">
+              <div class="step-item__num">01</div>
+              <div>
+                <h3 class="step-item__title">Приёмка и диагностика</h3>
+                <p class="step-item__desc">Фиксируем симптомы с ваших слов, подключаем оборудование и осматриваем узел на подъёмнике или на посту автоэлектрики.</p>
+              </div>
+            </div>
+
+            <div class="step-item">
+              <div class="step-item__num">02</div>
+              <div>
+                <h3 class="step-item__title">Согласование до начала ремонта</h3>
+                <p class="step-item__desc">Объясняем причину неисправности, называем состав работ и ориентир по срокам. К ремонту приступаем только после вашего подтверждения.</p>
+              </div>
+            </div>
+
+            <div class="step-item">
+              <div class="step-item__num">03</div>
+              <div>
+                <h3 class="step-item__title">Выполнение и проверка</h3>
+                <p class="step-item__desc">Устраняем неисправность, проверяем отсутствие повторных ошибок и работоспособность системы перед выдачей автомобиля.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Verified Rating Band (Dark Elevated) -->
+    <section class="band-dark-elevated section" aria-label="Рейтинг сервиса">
+      <div class="container trust-grid">
+        <div class="trust-score">
+          <span class="trust-score__big">5.0</span>
+          <span class="trust-score__out">/ 5</span>
+        </div>
+        <div class="trust-body">
+          <h2>Отметка «Хорошее место» на Яндекс Картах</h2>
+          <p>Высокая оценка основана на 72 отметках автомобилистов на Яндекс Картах. Мы не размещаем на демо-странице вымышленные цитаты клиентов — все живые отзывы доступны напрямую в карточке сервиса.</p>
+          <div class="trust-badges">
+            <span class="trust-pill">72 оценки</span>
+            <span class="trust-pill">«Хорошее место»</span>
+            <span class="trust-pill">Ежедневно 10:00–21:00</span>
+          </div>
+        </div>
+        <div>
+          <a href="https://yandex.ru/maps/?text=%D0%A9%D0%B5%D1%80%D0%B1%D0%B8%D0%BD%D0%BA%D0%B0%2C%20%D0%96%D0%B5%D0%BB%D0%B5%D0%B7%D0%BD%D0%BE%D0%B4%D0%BE%D1%80%D0%BE%D0%B6%D0%BD%D0%B0%D1%8F%20%D1%83%D0%BB.%2C%2051%D0%90%20%D0%A0%D0%B0%D1%81%D0%9A%D0%B0%D1%80%D1%81" target="_blank" rel="noopener noreferrer" class="btn btn-outline-dark">
+            <span>Открыть Яндекс Карты</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contacts (Crisp Ice) -->
+    <section id="contacts" class="band-ice section">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow eyebrow--light">
+            <span class="eyebrow-dot" aria-hidden="true"></span>
+            <span>Контакты и адрес</span>
+          </div>
+          <h2 class="section-title">Как нас найти в Щербинке</h2>
+          <p class="section-lead">Напишите в WhatsApp или позвоните — подскажем ближайшее свободное окно и удобный подъезд к сервису.</p>
+        </div>
+
+        <div class="contacts-grid">
+          <div class="contact-card">
+            <div class="contact-list">
+              <div>
+                <div class="contact-item__label">Адрес</div>
+                <div class="contact-item__value">Щербинка, Железнодорожная ул., 51А</div>
+                <div class="contact-item__sub">Удобный подъезд с Железнодорожной улицы</div>
+              </div>
+
+              <div>
+                <div class="contact-item__label">Режим работы</div>
+                <div class="contact-item__value">Ежедневно, 10:00–21:00</div>
+                <div class="contact-item__sub">Предварительная запись по телефону или в WhatsApp</div>
+              </div>
+
+              <div>
+                <div class="contact-item__label">Основной телефон и WhatsApp</div>
+                <div class="contact-item__value">
+                  <a href="tel:+79692011111" class="text-link-underline">+7 (969) 201-11-11</a>
+                </div>
+              </div>
+
+              <div>
+                <div class="contact-item__label">Дополнительный телефон</div>
+                <div class="contact-item__value">
+                  <a href="tel:+79325053198" class="text-link-underline">+7 (932) 505-31-98</a>
+                </div>
+              </div>
+            </div>
+
+            <div class="contact-cta-row">
+              <a href="https://wa.me/79692011111" id="contactWaLink" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Написать в WhatsApp</a>
+              <a href="https://yandex.ru/maps/?text=%D0%A9%D0%B5%D1%80%D0%B1%D0%B8%D0%BD%D0%BA%D0%B0%2C%20%D0%96%D0%B5%D0%BB%D0%B5%D0%B7%D0%BD%D0%BE%D0%B4%D0%BE%D1%80%D0%BE%D0%B6%D0%BD%D0%B0%D1%8F%20%D1%83%D0%BB.%2C%2051%D0%90" target="_blank" rel="noopener noreferrer" class="btn btn-outline-light">Маршрут в Навигаторе</a>
+            </div>
+          </div>
+
+          <div class="route-card">
+            <svg class="route-card__graphic" viewBox="0 0 460 230" fill="none" role="img" aria-label="Схематичный ориентир: Железнодорожная улица, дом 51А, Щербинка">
+              <rect width="460" height="230" fill="#0E1729"/>
+              <path d="M0 175 L460 155" stroke="#1E2D45" stroke-width="26"/>
+              <path d="M0 175 L460 155" stroke="#334866" stroke-width="2" stroke-dasharray="10 10"/>
+              <path d="M120 0 L150 230" stroke="#1E2D45" stroke-width="14"/>
+              <path d="M310 0 L285 230" stroke="#18253A" stroke-width="10"/>
+              <rect x="195" y="64" width="112" height="58" rx="10" fill="#152238" stroke="#10B981" stroke-width="2"/>
+              <circle cx="251" cy="93" r="14" fill="rgba(16,185,129,0.2)"/>
+              <circle cx="251" cy="93" r="6" fill="#34D399"/>
+              <path d="M251 122 L251 163" stroke="#10B981" stroke-width="2.5" stroke-dasharray="5 4"/>
+              <text x="206" y="48" fill="#E2E8F0" font-family="Montserrat, sans-serif" font-size="13" font-weight="700">РасКарс · 51А</text>
+              <text x="26" y="180" fill="#94A3B8" font-family="Nunito, sans-serif" font-size="12" font-weight="700">Железнодорожная ул.</text>
+              <text x="342" y="159" fill="#34D399" font-family="Montserrat, sans-serif" font-size="11" font-weight="700">Щербинка</text>
+            </svg>
+            <div class="route-card__info">
+              <h3 class="route-card__title">Схема ориентира — не заменяет навигатор</h3>
+              <p class="route-card__text">Для точного маршрута откройте карточку на Яндекс Картах или напишите в WhatsApp — отправим точку и встретим на заезде.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© РасКарс (RasCars) · Щербинка, Железнодорожная ул., 51А · <span class="tabular">10:00–21:00</span></p>
+      <div class="footer-links">
+        <a href="#services">Услуги</a>
+        <a href="#booking">Запись</a>
+        <a href="tel:+79692011111" class="tabular">+7 (969) 201-11-11</a>
+        <a href="tel:+79325053198" class="tabular">+7 (932) 505-31-98</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Fixed mobile action bar -->
+  <div class="mobile-bar" role="region" aria-label="Быстрые действия">
+    <a href="tel:+79692011111" class="btn btn-outline-dark">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.9.34 1.78.65 2.62a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.46-1.22a2 2 0 0 1 2.11-.45c.84.31 1.72.53 2.62.65A2 2 0 0 1 22 16.92z"/>
+      </svg>
+      <span>Позвонить</span>
+    </a>
+    <a href="https://wa.me/79692011111" id="mobileWaLink" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.87 9.87 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2zm5.79 14.12c-.24.68-1.42 1.3-1.95 1.38-.5.07-1.13.1-1.82-.12-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.18-4.94-4.38-.15-.2-1.18-1.57-1.18-2.99s.75-2.12 1.01-2.41c.26-.29.58-.36.77-.36.19 0 .38 0 .55.01.18.01.42-.07.65.49.24.58.82 2 .89 2.15.07.15.12.32.02.51-.1.2-.15.32-.29.49-.15.17-.31.38-.44.51-.15.15-.3.31-.13.6.17.29.75 1.24 1.62 2.01 1.11.99 2.05 1.3 2.34 1.44.29.15.46.12.63-.07.17-.2.72-.84.91-1.13.19-.29.38-.24.65-.15.26.1 1.68.79 1.97.94.29.14.48.22.55.34.07.12.07.7-.17 1.38z"/>
+      </svg>
+      <span>WhatsApp</span>
+    </a>
+  </div>
+
+  <script>
+    (function () {
+      const demoStrip = document.getElementById('demoStrip');
+      const demoStripClose = document.getElementById('demoStripClose');
+      if (demoStrip && demoStripClose) {
+        demoStripClose.addEventListener('click', function () {
+          demoStrip.classList.add('is-hidden');
+        });
+      }
+
+      const taskButtons = Array.from(document.querySelectorAll('.task-option'));
+      const slotButtons = Array.from(document.querySelectorAll('.slot-btn'));
+      const quickPickButtons = Array.from(document.querySelectorAll('[data-quick-task]'));
+      const carInput = document.getElementById('carInput');
+      const noteInput = document.getElementById('noteInput');
+
+      const summaryCount = document.getElementById('summaryCount');
+      const summaryTasks = document.getElementById('summaryTasks');
+      const summaryCar = document.getElementById('summaryCar');
+      const summarySlot = document.getElementById('summarySlot');
+      const summaryNote = document.getElementById('summaryNote');
+      const waLink = document.getElementById('waLink');
+      const contactWaLink = document.getElementById('contactWaLink');
+      const mobileWaLink = document.getElementById('mobileWaLink');
+      const copyBtn = document.getElementById('copyBtn');
+      const copyFeedback = document.getElementById('copyFeedback');
+
+      const WA_NUMBER = '79692011111';
+      let currentMessage = '';
+
+      function pluralWorks(n) {
+        const mod10 = n % 10;
+        const mod100 = n % 100;
+        if (mod10 === 1 && mod100 !== 11) return n + ' работа';
+        if (mod10 >= 2 && mod10 <= 4 && (mod100 < 12 || mod100 > 14)) return n + ' работы';
+        return n + ' работ';
+      }
+
+      function getSelectedTasks() {
+        return taskButtons
+          .filter(function (btn) { return btn.classList.contains('is-active'); })
+          .map(function (btn) { return btn.getAttribute('data-task'); });
+      }
+
+      function getSelectedSlot() {
+        const active = slotButtons.find(function (btn) { return btn.classList.contains('is-active'); });
+        return active ? active.getAttribute('data-slot') : 'Любое время 10–21';
+      }
+
+      function updateBooking() {
+        const tasks = getSelectedTasks();
+        const slot = getSelectedSlot();
+        const car = carInput.value.trim();
+        const note = noteInput.value.trim();
+
+        const tasksText = tasks.length > 0 ? tasks.join('; ') : 'Нужна консультация и осмотр';
+        summaryCount.textContent = tasks.length > 0 ? pluralWorks(tasks.length) : 'Консультация';
+        summaryTasks.textContent = tasksText;
+        summaryCar.textContent = car || 'Не указан (уточним в переписке)';
+        summarySlot.textContent = slot;
+        summaryNote.textContent = note || 'Без примечания';
+
+        const lines = [
+          'Здравствуйте! Хочу записаться в РасКарс (Щербинка, Железнодорожная ул., 51А).',
+          'Работы: ' + tasksText + '.',
+          'Удобное время: ' + slot + '.'
+        ];
+        if (car) lines.push('Автомобиль: ' + car + '.');
+        if (note) lines.push('Комментарий: ' + note + '.');
+        lines.push('Подскажите, пожалуйста, ближайшее свободное окно и порядок работ.');
+
+        currentMessage = lines.join('\n');
+        const href = 'https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(currentMessage);
+        waLink.href = href;
+        contactWaLink.href = href;
+        mobileWaLink.href = href;
+      }
+
+      taskButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const isActive = btn.classList.toggle('is-active');
+          btn.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+          updateBooking();
+        });
+      });
+
+      slotButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          slotButtons.forEach(function (other) {
+            other.classList.remove('is-active');
+            other.setAttribute('aria-pressed', 'false');
+          });
+          btn.classList.add('is-active');
+          btn.setAttribute('aria-pressed', 'true');
+          updateBooking();
+        });
+      });
+
+      quickPickButtons.forEach(function (trigger) {
+        trigger.addEventListener('click', function () {
+          const targetTask = trigger.getAttribute('data-quick-task');
+          const match = taskButtons.find(function (btn) {
+            return btn.getAttribute('data-task') === targetTask;
+          });
+          if (match) {
+            match.classList.add('is-active');
+            match.setAttribute('aria-pressed', 'true');
+            updateBooking();
+          }
+          const bookingSection = document.getElementById('booking');
+          if (bookingSection) {
+            bookingSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+        });
+      });
+
+      carInput.addEventListener('input', updateBooking);
+      noteInput.addEventListener('input', updateBooking);
+
+      copyBtn.addEventListener('click', function () {
+        if (!navigator.clipboard || !navigator.clipboard.writeText) {
+          copyFeedback.textContent = 'Нажмите «Отправить в WhatsApp» — текст уже подставлен.';
+          return;
+        }
+        navigator.clipboard.writeText(currentMessage).then(function () {
+          copyFeedback.textContent = 'Текст заявки скопирован.';
+          window.setTimeout(function () {
+            copyFeedback.textContent = '';
+          }, 2600);
+        }).catch(function () {
+          copyFeedback.textContent = 'Не удалось скопировать — используйте кнопку WhatsApp.';
+        });
+      });
+
+      updateBooking();
+    })();
+  </script>
+</body>
+</html>

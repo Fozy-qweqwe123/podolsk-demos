@@ -1,0 +1,1370 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>АС-Сервис 007 — ассенизатор и илосос в Подольске и на юге МО</title>
+  <meta name="description" content="Собственный автопарк ассенизаторских машин и илососов 5–12 м³. Откачка септиков, выгребных ям, колодцев, размыв ила и биотуалеты. Подольск, Чехов, Домодедово, Видное, Новая Москва.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230C2340'/%3E%3Cpath d='M16 6C16 6 9 14.2 9 19a7 7 0 0 0 14 0c0-4.8-7-13-7-13z' fill='%230284C7'/%3E%3Cpath d='M13.5 19.5a3 3 0 0 0 3 2.5' stroke='%23FFFFFF' stroke-width='1.8' stroke-linecap='round' fill='none'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Rubik:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #FFFFFF;
+      --ice: #F0F7FA;
+      --ice-strong: #E0F2FE;
+      --navy: #0C2340;
+      --navy-mid: #16375E;
+      --text: #2B4257;
+      --muted: #587088;
+      --cyan: #0284C7;
+      --cyan-dark: #0369A1;
+      --line: #CBDCE8;
+      --radius: 14px;
+      --shadow: 0 14px 36px rgba(12, 35, 64, 0.08);
+      --font-head: 'Rubik', 'Inter', sans-serif;
+      --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      overflow-x: clip;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.55;
+      overflow-x: clip;
+      -webkit-font-smoothing: antialiased;
+      padding-bottom: 78px;
+    }
+
+    @media (min-width: 900px) {
+      body {
+        padding-bottom: 0;
+      }
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+      height: auto;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .container {
+      width: min(1180px, calc(100% - 32px));
+      margin-inline: auto;
+    }
+
+    @media (min-width: 768px) {
+      .container {
+        width: min(1180px, calc(100% - 64px));
+      }
+    }
+
+    /* Demo banner */
+    .demo-strip {
+      background: var(--ice);
+      border-bottom: 1px solid var(--line);
+      color: var(--navy);
+      font-size: 13px;
+    }
+
+    .demo-strip.is-hidden {
+      display: none;
+    }
+
+    .demo-strip__inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 8px 0;
+    }
+
+    .demo-strip__text {
+      margin: 0;
+    }
+
+    .demo-strip__close {
+      flex-shrink: 0;
+      background: var(--bg);
+      color: var(--navy);
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: 4px 11px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .demo-strip__close:hover {
+      border-color: var(--cyan);
+      color: var(--cyan);
+    }
+
+    /* Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .header__inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      min-height: 70px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .brand__badge {
+      width: 36px;
+      height: 36px;
+      border-radius: 9px;
+      background: var(--navy);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .brand__name {
+      font-family: var(--font-head);
+      font-size: 16.5px;
+      font-weight: 700;
+      color: var(--navy);
+      line-height: 1.05;
+      white-space: nowrap;
+    }
+
+    @media (min-width: 520px) {
+      .brand__name {
+        font-size: 19px;
+      }
+    }
+
+    .brand__sub {
+      display: none;
+      font-size: 10.5px;
+      font-weight: 600;
+      color: var(--cyan);
+      margin-top: 2px;
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+    }
+
+    @media (min-width: 440px) {
+      .brand__sub {
+        display: block;
+      }
+    }
+
+    @media (min-width: 520px) {
+      .brand__sub {
+        font-size: 11px;
+      }
+    }
+
+    .nav {
+      display: none;
+      align-items: center;
+      gap: 24px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .nav a:hover {
+      color: var(--cyan);
+    }
+
+    @media (min-width: 980px) {
+      .nav {
+        display: flex;
+      }
+    }
+
+    .header__right {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .header__phone-wrap {
+      display: none;
+      text-align: right;
+    }
+
+    @media (min-width: 680px) {
+      .header__phone-wrap {
+        display: block;
+      }
+    }
+
+    .header__phone {
+      display: block;
+      font-family: var(--font-head);
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--navy);
+    }
+
+    .header__hours {
+      display: block;
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border-radius: 8px;
+      padding: 13px 22px;
+      font-size: 14px;
+      font-weight: 700;
+      line-height: 1.1;
+      border: 1.5px solid transparent;
+      transition: background 0.16s ease, border-color 0.16s ease, transform 0.14s ease;
+      white-space: nowrap;
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn--sm {
+      padding: 9px 12px;
+      font-size: 12.5px;
+    }
+
+    @media (min-width: 520px) {
+      .btn--sm {
+        padding: 10px 16px;
+        font-size: 13px;
+      }
+    }
+
+    .btn--cyan {
+      background: var(--cyan);
+      color: #FFFFFF;
+    }
+
+    .btn--cyan:hover {
+      background: var(--cyan-dark);
+    }
+
+    .btn--navy {
+      background: var(--navy);
+      color: #FFFFFF;
+    }
+
+    .btn--navy:hover {
+      background: var(--navy-mid);
+    }
+
+    .btn--outline {
+      background: var(--bg);
+      color: var(--navy);
+      border-color: var(--line);
+    }
+
+    .btn--outline:hover {
+      border-color: var(--cyan);
+      color: var(--cyan);
+    }
+
+    .btn--outline-light {
+      background: transparent;
+      color: #FFFFFF;
+      border-color: rgba(255, 255, 255, 0.34);
+    }
+
+    .btn--outline-light:hover {
+      background: rgba(255, 255, 255, 0.1);
+      border-color: #FFFFFF;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 36px 0 46px;
+      background: linear-gradient(180deg, #FFFFFF 0%, #F7FBFD 100%);
+    }
+
+    @media (min-width: 960px) {
+      .hero {
+        padding: 54px 0 64px;
+      }
+    }
+
+    .hero__grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 32px;
+      align-items: center;
+    }
+
+    @media (min-width: 960px) {
+      .hero__grid {
+        grid-template-columns: 1.15fr 0.85fr;
+        gap: 48px;
+      }
+    }
+
+    .status-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--ice-strong);
+      color: var(--cyan-dark);
+      border-radius: 999px;
+      padding: 6px 13px;
+      font-size: 12.5px;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--cyan);
+      flex-shrink: 0;
+    }
+
+    h1 {
+      font-family: var(--font-head);
+      font-size: clamp(2rem, 3.8vw, 3.1rem);
+      font-weight: 700;
+      line-height: 1.12;
+      letter-spacing: -0.02em;
+      color: var(--navy);
+      margin: 0 0 16px;
+    }
+
+    .hero__lead {
+      font-size: 16.5px;
+      color: var(--muted);
+      margin: 0 0 22px;
+      max-width: 54ch;
+    }
+
+    .hero__checks {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 26px;
+      display: grid;
+      gap: 10px;
+    }
+
+    .hero__checks li {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--navy);
+    }
+
+    .check-ico {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: var(--ice-strong);
+      color: var(--cyan);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .hero__actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    .hero__rating {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px 18px;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+
+    .hero__rating strong {
+      color: var(--navy);
+    }
+
+    .photo-card {
+      margin: 0;
+    }
+
+    .photo-card__frame {
+      border-radius: var(--radius);
+      overflow: hidden;
+      border: 1px solid var(--line);
+      background: var(--ice);
+      box-shadow: var(--shadow);
+    }
+
+    .photo-card__frame img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+    }
+
+    .photo-caption {
+      margin-top: 9px;
+      font-size: 12.5px;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+
+    /* Coverage bar */
+    .coverage-bar {
+      background: var(--navy);
+      color: #FFFFFF;
+      padding: 18px 0;
+    }
+
+    .coverage-bar__inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px 24px;
+    }
+
+    .coverage-label {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #7DD3FC;
+    }
+
+    .coverage-cities {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .city-tag {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 6px;
+      padding: 5px 11px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #F0F7FA;
+    }
+
+    /* Sections */
+    .section {
+      padding: 58px 0;
+    }
+
+    @media (min-width: 960px) {
+      .section {
+        padding: 76px 0;
+      }
+    }
+
+    .section--ice {
+      background: var(--ice);
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .section-head {
+      max-width: 660px;
+      margin-bottom: 32px;
+    }
+
+    .kicker {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--cyan);
+      margin-bottom: 8px;
+    }
+
+    h2 {
+      font-family: var(--font-head);
+      font-size: clamp(1.65rem, 2.9vw, 2.25rem);
+      font-weight: 700;
+      line-height: 1.16;
+      color: var(--navy);
+      margin: 0 0 10px;
+    }
+
+    .section-sub {
+      margin: 0;
+      color: var(--muted);
+      font-size: 15.5px;
+    }
+
+    /* Dispatch Calculator */
+    .dispatch-board {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 22px;
+      align-items: start;
+    }
+
+    @media (min-width: 960px) {
+      .dispatch-board {
+        grid-template-columns: 1.32fr 0.68fr;
+        gap: 26px;
+      }
+    }
+
+    .calc-panel {
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 22px;
+      display: grid;
+      gap: 22px;
+    }
+
+    @media (min-width: 768px) {
+      .calc-panel {
+        padding: 30px;
+      }
+    }
+
+    .field-label {
+      display: block;
+      font-family: var(--font-head);
+      font-size: 14.5px;
+      font-weight: 600;
+      color: var(--navy);
+      margin-bottom: 10px;
+    }
+
+    .chip-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+    }
+
+    .chip-btn {
+      background: var(--ice);
+      border: 1.5px solid var(--line);
+      color: var(--navy);
+      border-radius: 8px;
+      padding: 10px 14px;
+      font-size: 14px;
+      font-weight: 600;
+      line-height: 1.15;
+      transition: all 0.15s ease;
+    }
+
+    .chip-btn:hover {
+      border-color: var(--cyan);
+    }
+
+    .chip-btn[aria-pressed="true"] {
+      background: var(--cyan);
+      border-color: var(--cyan);
+      color: #FFFFFF;
+    }
+
+    .city-select {
+      width: 100%;
+      max-width: 340px;
+      padding: 12px 14px;
+      border-radius: 8px;
+      border: 1.5px solid var(--line);
+      background: var(--bg);
+      color: var(--navy);
+      font-family: var(--font-body);
+      font-size: 15px;
+      font-weight: 600;
+    }
+
+    .order-card {
+      background: var(--navy);
+      color: #FFFFFF;
+      border-radius: var(--radius);
+      padding: 26px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .order-card__kicker {
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #7DD3FC;
+      margin: 0;
+    }
+
+    .order-card__title {
+      font-family: var(--font-head);
+      font-size: 22px;
+      font-weight: 700;
+      line-height: 1.22;
+      margin: 0;
+    }
+
+    .order-specs {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      border-top: 1px solid rgba(255, 255, 255, 0.15);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+    }
+
+    .order-specs li {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      padding: 10px 0;
+      font-size: 14px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .order-specs li:last-child {
+      border-bottom: none;
+    }
+
+    .order-specs span {
+      color: #B4C8DC;
+    }
+
+    .order-specs strong {
+      text-align: right;
+      color: #FFFFFF;
+    }
+
+    .order-note {
+      margin: 0;
+      font-size: 13px;
+      color: #C7D8E8;
+      line-height: 1.5;
+    }
+
+    .order-actions {
+      display: grid;
+      gap: 10px;
+    }
+
+    .order-actions .btn {
+      width: 100%;
+    }
+
+    /* Services grid */
+    .services-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    @media (min-width: 680px) {
+      .services-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .services-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .service-card {
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .service-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 9px;
+      background: var(--ice-strong);
+      color: var(--cyan-dark);
+      display: grid;
+      place-items: center;
+    }
+
+    .service-card h3 {
+      font-family: var(--font-head);
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--navy);
+      margin: 0;
+      line-height: 1.25;
+    }
+
+    .service-card p {
+      margin: 0;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    /* Fleet / Process split */
+    .split-info {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 32px;
+      align-items: center;
+    }
+
+    @media (min-width: 960px) {
+      .split-info {
+        grid-template-columns: 0.92fr 1.08fr;
+        gap: 52px;
+      }
+    }
+
+    .steps {
+      display: grid;
+      gap: 14px;
+      margin-top: 22px;
+    }
+
+    .step-row {
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 16px 18px;
+      display: grid;
+      grid-template-columns: 42px 1fr;
+      gap: 14px;
+      align-items: start;
+    }
+
+    .step-num {
+      font-family: var(--font-head);
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--cyan-dark);
+      background: var(--ice-strong);
+      border-radius: 7px;
+      padding: 7px 0;
+      text-align: center;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .step-row strong {
+      display: block;
+      color: var(--navy);
+      font-size: 15px;
+      margin-bottom: 3px;
+    }
+
+    .step-row span {
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+
+    /* Contacts & legal */
+    .contacts-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+
+    @media (min-width: 900px) {
+      .contacts-grid {
+        grid-template-columns: 1.25fr 0.75fr;
+      }
+    }
+
+    .info-box {
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 26px;
+    }
+
+    .info-table {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+      margin-top: 16px;
+    }
+
+    @media (min-width: 580px) {
+      .info-table {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .info-cell {
+      padding: 14px;
+      border-radius: 10px;
+      background: var(--ice);
+    }
+
+    .info-cell__label {
+      display: block;
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .info-cell__val {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .rating-card {
+      background: var(--ice);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .rating-card__score {
+      font-family: var(--font-head);
+      font-size: 52px;
+      font-weight: 700;
+      color: var(--navy);
+      line-height: 1;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Footer */
+    .site-footer {
+      background: var(--navy);
+      color: #C7D8E8;
+      padding: 26px 0 30px;
+      font-size: 13.5px;
+    }
+
+    .footer__inner {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    @media (min-width: 768px) {
+      .footer__inner {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+      }
+    }
+
+    /* Mobile bottom bar */
+    .mobile-bar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.97);
+      backdrop-filter: blur(10px);
+      border-top: 1px solid var(--line);
+      padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 8px;
+    }
+
+    @media (min-width: 900px) {
+      .mobile-bar {
+        display: none;
+      }
+    }
+
+    .mobile-bar a {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 11px 6px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .mobile-bar__call {
+      background: var(--navy);
+      color: #FFFFFF;
+    }
+
+    .mobile-bar__wa {
+      background: var(--cyan);
+      color: #FFFFFF;
+    }
+
+    .mobile-bar__calc {
+      background: var(--ice);
+      color: var(--navy);
+      border: 1px solid var(--line);
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--cyan);
+      outline-offset: 2px;
+    }
+  </style>
+</head>
+<body>
+  <div class="demo-strip" id="demoStrip" role="region" aria-label="Уведомление о демонстрационной версии">
+    <div class="container demo-strip__inner">
+      <p class="demo-strip__text">Демо-концепт сайта для ООО «АС-Сервис 007». Данные из открытых источников, цены рассчитываются по заявке.</p>
+      <button type="button" class="demo-strip__close" id="hideDemoStrip">Скрыть</button>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container header__inner">
+      <a href="#top" class="brand" aria-label="АС-Сервис 007 — на главную">
+        <span class="brand__badge" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <path d="M12 3.5C12 3.5 6.5 10.2 6.5 14.3a5.5 5.5 0 0 0 11 0c0-4.1-5.5-10.8-5.5-10.8z" fill="#0284C7"/>
+            <path d="M10 14.8a2.5 2.5 0 0 0 2.5 2" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span>
+          <span class="brand__name">АС-Сервис 007</span>
+          <span class="brand__sub">Ассенизатор и илосос · 5–12 м³</span>
+        </span>
+      </a>
+
+      <nav class="nav" aria-label="Навигация">
+        <a href="#dispatch">Заявка</a>
+        <a href="#services">Услуги</a>
+        <a href="#how">Порядок работы</a>
+        <a href="#contacts">Контакты</a>
+      </nav>
+
+      <div class="header__right">
+        <div class="header__phone-wrap">
+          <a href="tel:+79100021007" class="header__phone tabular">+7&nbsp;(910)&nbsp;002&#8209;10&#8209;07</a>
+          <span class="header__hours">Ежедневно <span class="tabular">09:00–20:00</span></span>
+        </div>
+        <a href="#dispatch" class="btn btn--cyan btn--sm">Вызвать машину</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero__grid">
+        <div>
+          <div class="status-tag">
+            <span class="status-dot" aria-hidden="true"></span>
+            Собственный автопарк <span class="tabular">5–12&nbsp;м³</span> · Подольск и юг МО
+          </div>
+          <h1>Откачка септиков, ям и услуги илососа точно по графику</h1>
+          <p class="hero__lead">ООО «АС-Сервис 007»: чистая откачка канализаций, колодцев и иловых отложений, а также аренда и обслуживание биотуалетов. Подберём нужный объём цистерны и длину рукава до выезда.</p>
+          <ul class="hero__checks">
+            <li>
+              <span class="check-ico" aria-hidden="true">
+                <svg width="12" height="12" viewBox="0 0 16 16" fill="none"><path d="M3 8.5L6.5 12L13 4.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+              Ассенизаторские машины и мощные илососы <span class="tabular">5–12&nbsp;м³</span>
+            </li>
+            <li>
+              <span class="check-ico" aria-hidden="true">
+                <svg width="12" height="12" viewBox="0 0 16 16" fill="none"><path d="M3 8.5L6.5 12L13 4.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+              Размыв слежавшегося ила и работа с длинным рукавом
+            </li>
+            <li>
+              <span class="check-ico" aria-hidden="true">
+                <svg width="12" height="12" viewBox="0 0 16 16" fill="none"><path d="M3 8.5L6.5 12L13 4.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+              Выезд в Подольск, Чехов, Домодедово, Видное и Новую Москву
+            </li>
+          </ul>
+          <div class="hero__actions">
+            <a href="#dispatch" class="btn btn--cyan">Рассчитать заявку</a>
+            <a href="tel:+79100021007" class="btn btn--outline tabular">Позвонить: +7&nbsp;(910)&nbsp;002&#8209;10&#8209;07</a>
+          </div>
+          <div class="hero__rating">
+            <span><strong>★ <span class="tabular">5.0</span></strong> на Яндекс Картах (~<span class="tabular">30</span> оценок и отзывов)</span>
+            <span>График: ежедневно <span class="tabular">09:00–20:00</span></span>
+          </div>
+        </div>
+
+        <figure class="photo-card">
+          <div class="photo-card__frame">
+            <img src="./assets/hero.jpg" alt="Спецтехника для откачки и обслуживания инженерных систем" width="800" height="600" fetchpriority="high">
+          </div>
+          <figcaption class="photo-caption">Современный спецтранспорт для обслуживания частных домов, СНТ и коммерческих объектов</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <div class="coverage-bar" aria-label="Районы выезда">
+      <div class="container coverage-bar__inner">
+        <span class="coverage-label">География выезда</span>
+        <div class="coverage-cities">
+          <span class="city-tag">Подольск</span>
+          <span class="city-tag">Чехов</span>
+          <span class="city-tag">Домодедово</span>
+          <span class="city-tag">Видное</span>
+          <span class="city-tag">Новая Москва</span>
+        </div>
+      </div>
+    </div>
+
+    <section class="section section--ice" id="dispatch">
+      <div class="container">
+        <div class="section-head">
+          <div class="kicker">Диспетчерская</div>
+          <h2>Подбор машины и расчёт заявки</h2>
+          <p class="section-sub">Выберите параметры объекта — диспетчер получит готовую карточку заявки в WhatsApp и сразу назовёт стоимость выезда.</p>
+        </div>
+
+        <div class="dispatch-board">
+          <div class="calc-panel">
+            <div>
+              <span class="field-label">1. Объём цистерны</span>
+              <div class="chip-group" data-group="volume" role="group" aria-label="Объём цистерны">
+                <button type="button" class="chip-btn tabular" aria-pressed="true" data-value="5 м³">5&nbsp;м³</button>
+                <button type="button" class="chip-btn tabular" aria-pressed="false" data-value="7–8 м³">7–8&nbsp;м³</button>
+                <button type="button" class="chip-btn" aria-pressed="false" data-value="10–12 м³ илосос"><span class="tabular">10–12&nbsp;м³</span> илосос</button>
+              </div>
+            </div>
+
+            <div>
+              <span class="field-label">2. Задача на объекте</span>
+              <div class="chip-group" data-group="task" role="group" aria-label="Задача на объекте">
+                <button type="button" class="chip-btn" aria-pressed="true" data-value="Септик">Септик</button>
+                <button type="button" class="chip-btn" aria-pressed="false" data-value="Выгребная яма">Выгребная яма</button>
+                <button type="button" class="chip-btn" aria-pressed="false" data-value="Колодец">Колодец</button>
+                <button type="button" class="chip-btn" aria-pressed="false" data-value="Размыв ила">Размыв ила</button>
+                <button type="button" class="chip-btn" aria-pressed="false" data-value="Биотуалет">Биотуалет</button>
+              </div>
+            </div>
+
+            <div>
+              <span class="field-label">3. Расстояние от подъезда (длина рукава)</span>
+              <div class="chip-group" data-group="hose" role="group" aria-label="Длина рукава">
+                <button type="button" class="chip-btn tabular" aria-pressed="true" data-value="до 15 м">до 15&nbsp;м</button>
+                <button type="button" class="chip-btn tabular" aria-pressed="false" data-value="до 30 м">до 30&nbsp;м</button>
+                <button type="button" class="chip-btn tabular" aria-pressed="false" data-value="30+ м">30+&nbsp;м</button>
+              </div>
+            </div>
+
+            <div>
+              <label for="citySelect" class="field-label">4. Город или район выезда</label>
+              <select id="citySelect" class="city-select">
+                <option value="Подольск">Подольск</option>
+                <option value="Чехов">Чехов</option>
+                <option value="Домодедово">Домодедово</option>
+                <option value="Видное">Видное</option>
+                <option value="Новая Москва">Новая Москва</option>
+              </select>
+            </div>
+          </div>
+
+          <aside class="order-card" aria-live="polite">
+            <p class="order-card__kicker">Предварительная заявка</p>
+            <h3 class="order-card__title" id="orderTitle">Септик · 5&nbsp;м³</h3>
+            <ul class="order-specs">
+              <li><span>Техника</span><strong id="sumVolume" class="tabular">5&nbsp;м³</strong></li>
+              <li><span>Услуга</span><strong id="sumTask">Септик</strong></li>
+              <li><span>Длина рукава</span><strong id="sumHose" class="tabular">до 15&nbsp;м</strong></li>
+              <li><span>Район</span><strong id="sumCity">Подольск</strong></li>
+              <li><span>Расчёт</span><strong>До выезда</strong></li>
+            </ul>
+            <p class="order-note" id="orderNote">Уточним подъездные пути и подтвердим время подачи машины. Фиксированные выдуманные тарифы на сайте не указываем — назовём точную цену по вашему адресу.</p>
+            <div class="order-actions">
+              <a href="https://wa.me/79100021007" id="waDispatchLink" class="btn btn--cyan" target="_blank" rel="noopener">Заявка в WhatsApp</a>
+              <a href="tel:+79100021007" class="btn btn--outline-light tabular">+7&nbsp;(910)&nbsp;002&#8209;10&#8209;07</a>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="services">
+      <div class="container">
+        <div class="section-head">
+          <div class="kicker">Услуги автопарка</div>
+          <h2>Полный цикл обслуживания автономных систем</h2>
+          <p class="section-sub">Работаем с частными домами, дачами, СНТ, стройплощадками и организациями по южному направлению Московской области.</p>
+        </div>
+
+        <div class="services-grid">
+          <article class="service-card">
+            <div class="service-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="8" width="13" height="8" rx="2"/><path d="M15 10h4l3 3v3h-7"/><circle cx="7" cy="18" r="2"/><circle cx="18" cy="18" r="2"/></svg>
+            </div>
+            <h3>Ассенизаторы и илососы (<span class="tabular">5–12&nbsp;м³</span>)</h3>
+            <p>Собственный автопарк позволяет подобрать оптимальную по объёму и габаритам машину без посредников.</p>
+          </article>
+
+          <article class="service-card">
+            <div class="service-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3s6 6.8 6 11a6 6 0 0 1-12 0c0-4.2 6-11 6-11z"/></svg>
+            </div>
+            <h3>Откачка и очистка септиков</h3>
+            <p>Плановое и срочное обслуживание станций и септиков с аккуратной прокладкой рукавов по участку.</p>
+          </article>
+
+          <article class="service-card">
+            <div class="service-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 12h16M8 16h8"/></svg>
+            </div>
+            <h3>Выгребные ямы и канализации</h3>
+            <p>Полная откачка жидких бытовых отходов, оперативная подача машины в удобное для вас окно.</p>
+          </article>
+
+          <article class="service-card">
+            <div class="service-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="8"/><path d="M12 8v8M8 12h8"/></svg>
+            </div>
+            <h3>Колодцы и дренажные ёмкости</h3>
+            <p>Откачка воды и осадков из технических, дренажных и канализационных колодцев.</p>
+          </article>
+
+          <article class="service-card">
+            <div class="service-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 12c2.5-3 5-3 7.5 0s5 3 7.5 0 2.5-2 3-2"/><path d="M3 17c2.5-3 5-3 7.5 0s5 3 7.5 0 2.5-2 3-2"/></svg>
+            </div>
+            <h3>Размыв и откачка ила</h3>
+            <p>Мощные илососы размывают плотные иловые отложения и восстанавливают рабочий объём резервуара.</p>
+          </article>
+
+          <article class="service-card">
+            <div class="service-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 21V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v16"/><path d="M5 21h14M10 12h1"/></svg>
+            </div>
+            <h3>Аренда и обслуживание биотуалетов</h3>
+            <p>Предоставление мобильных кабин на объекты и мероприятия, регулярная откачка и заправка реагентами.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--ice" id="how">
+      <div class="container split-info">
+        <figure class="photo-card">
+          <div class="photo-card__frame">
+            <img src="./assets/detail.jpg" alt="Чистая работа вакуумного оборудования и рукава на объекте" width="800" height="600" loading="lazy">
+          </div>
+          <figcaption class="photo-caption">Оборудование для аккуратной откачки и работы на удалении от подъезда</figcaption>
+        </figure>
+
+        <div>
+          <div class="kicker">Регламент выезда</div>
+          <h2>Чёткий порядок без лишней суеты</h2>
+          <p class="section-sub">Мы ценим ваше время и участок: согласовываем подъезд и объём заранее, чтобы машина сразу приехала с нужной длиной рукава.</p>
+
+          <div class="steps">
+            <div class="step-row">
+              <span class="step-num">01</span>
+              <div>
+                <strong>Короткая заявка</strong>
+                <span>Отправьте параметры через форму диспетчерской или позвоните по номеру <span class="tabular">+7&nbsp;(910)&nbsp;002&#8209;10&#8209;07</span>.</span>
+              </div>
+            </div>
+            <div class="step-row">
+              <span class="step-num">02</span>
+              <div>
+                <strong>Подбор машины и цены</strong>
+                <span>Уточняем глубину, наличие ила и расстояние от дороги — сразу сообщаем итоговые условия выезда.</span>
+              </div>
+            </div>
+            <div class="step-row">
+              <span class="step-num">03</span>
+              <div>
+                <strong>Выезд и чистая работа</strong>
+                <span>Водитель-оператор приезжает в согласованный интервал и аккуратно выполняет откачку или размыв.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="contacts">
+      <div class="container contacts-grid">
+        <div class="info-box">
+          <div class="kicker">Реквизиты и контакты</div>
+          <h2>ООО «АС-Сервис 007»</h2>
+          <p class="section-sub">Работаем ежедневно без выходных по Подольску и южным районам Подмосковья.</p>
+
+          <div class="info-table">
+            <div class="info-cell">
+              <span class="info-cell__label">Телефон диспетчера</span>
+              <a href="tel:+79100021007" class="info-cell__val tabular">+7&nbsp;(910)&nbsp;002&#8209;10&#8209;07</a>
+            </div>
+            <div class="info-cell">
+              <span class="info-cell__label">Часы работы</span>
+              <span class="info-cell__val">Ежедневно <span class="tabular">09:00–20:00</span></span>
+            </div>
+            <div class="info-cell">
+              <span class="info-cell__label">Адрес базы</span>
+              <span class="info-cell__val">Подольск, ул. Лобачёва, 23, стр.&nbsp;4</span>
+            </div>
+            <div class="info-cell">
+              <span class="info-cell__label">Зоны выезда</span>
+              <span class="info-cell__val">Подольск, Чехов, Домодедово, Видное, Новая Москва</span>
+            </div>
+          </div>
+        </div>
+
+        <aside class="rating-card">
+          <div>
+            <div class="kicker">Оценка клиентов</div>
+            <div class="rating-card__score">5.0</div>
+            <p style="margin: 8px 0 6px; font-weight: 700; color: var(--navy);">Яндекс Карты · ~<span class="tabular">30</span> оценок и отзывов</p>
+            <p style="margin: 0; font-size: 14px; color: var(--muted);">Не публикуем придуманные цитаты — ориентируемся на реальную оценку на картах и прямые обращения.</p>
+          </div>
+          <a href="#dispatch" class="btn btn--navy" style="width: 100%;">Собрать заявку в WhatsApp</a>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer__inner">
+      <div><strong>ООО «АС-Сервис 007»</strong> · Подольск, ул. Лобачёва, 23, стр.&nbsp;4</div>
+      <div>Ежедневно <span class="tabular">09:00–20:00</span> · <a href="tel:+79100021007" class="tabular">+7&nbsp;(910)&nbsp;002&#8209;10&#8209;07</a></div>
+    </div>
+  </footer>
+
+  <div class="mobile-bar" role="navigation" aria-label="Быстрые действия">
+    <a href="tel:+79100021007" class="mobile-bar__call">Позвонить</a>
+    <a href="https://wa.me/79100021007" id="waMobileLink" class="mobile-bar__wa" target="_blank" rel="noopener">WhatsApp</a>
+    <a href="#dispatch" class="mobile-bar__calc">Расчёт</a>
+  </div>
+
+  <script>
+    (function () {
+      const strip = document.getElementById('demoStrip');
+      const hideBtn = document.getElementById('hideDemoStrip');
+      if (hideBtn && strip) {
+        hideBtn.addEventListener('click', function () {
+          strip.classList.add('is-hidden');
+        });
+      }
+
+      const state = {
+        volume: '5 м³',
+        task: 'Септик',
+        hose: 'до 15 м',
+        city: 'Подольск'
+      };
+
+      const citySelect = document.getElementById('citySelect');
+      const orderTitle = document.getElementById('orderTitle');
+      const sumVolume = document.getElementById('sumVolume');
+      const sumTask = document.getElementById('sumTask');
+      const sumHose = document.getElementById('sumHose');
+      const sumCity = document.getElementById('sumCity');
+      const orderNote = document.getElementById('orderNote');
+      const waDispatchLink = document.getElementById('waDispatchLink');
+      const waMobileLink = document.getElementById('waMobileLink');
+
+      function nbsp(str) {
+        return str.replace(/ /g, '\u00A0');
+      }
+
+      function updateOrder() {
+        orderTitle.textContent = state.task + ' · ' + nbsp(state.volume);
+        sumVolume.textContent = nbsp(state.volume);
+        sumTask.textContent = state.task;
+        sumHose.textContent = nbsp(state.hose);
+        sumCity.textContent = state.city;
+
+        if (state.task === 'Размыв ила') {
+          orderNote.textContent = 'Для размыва и откачки плотного ила рекомендуем уточнить глубину резервуара — диспетчер подтвердит подачу илососа.';
+        } else if (state.task === 'Биотуалет') {
+          orderNote.textContent = 'Укажите количество кабин и нужную периодичность обслуживания — подготовим расчёт под ваш объект.';
+        } else {
+          orderNote.textContent = 'Уточним подъездные пути и подтвердим время подачи машины. Точную стоимость назовём до выезда.';
+        }
+
+        const msg = 'Здравствуйте! Заявка в АС-Сервис 007:\n'
+          + '• Район: ' + state.city + '\n'
+          + '• Объём / машина: ' + state.volume + '\n'
+          + '• Задача: ' + state.task + '\n'
+          + '• Длина рукава: ' + state.hose + '\n'
+          + 'Подскажите стоимость и ближайшее время выезда?';
+        const href = 'https://wa.me/79100021007?text=' + encodeURIComponent(msg);
+        if (waDispatchLink) waDispatchLink.href = href;
+        if (waMobileLink) waMobileLink.href = href;
+      }
+
+      document.querySelectorAll('.chip-group[data-group]').forEach(function (group) {
+        const key = group.getAttribute('data-group');
+        const buttons = group.querySelectorAll('.chip-btn');
+        buttons.forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            buttons.forEach(function (b) { b.setAttribute('aria-pressed', 'false'); });
+            btn.setAttribute('aria-pressed', 'true');
+            state[key] = btn.getAttribute('data-value');
+            updateOrder();
+          });
+        });
+      });
+
+      if (citySelect) {
+        citySelect.addEventListener('change', function () {
+          state.city = citySelect.value;
+          updateOrder();
+        });
+      }
+
+      updateOrder();
+    })();
+  </script>
+</body>
+</html>

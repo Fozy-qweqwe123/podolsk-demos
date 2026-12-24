@@ -1,0 +1,1686 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Автоэлектрик (ГСК «Химик») — Видное, точная диагностика и ремонт</title>
+  <meta name="description" content="Автоэлектрик в Видном, ГСК «Химик», с56. Рейтинг 5.0 на Яндекс Картах (31 оценка, 30 отзывов, «Хорошее место»). Ремонт автоэлектрики любой сложности, видеоэндоскопия двигателя, чип-тюнинг, плановое обслуживание, подвеска.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23FBF9F5'/%3E%3Crect x='4' y='4' width='56' height='56' fill='none' stroke='%239F1239' stroke-width='4'/%3E%3Cpath d='M10 34h12l5-14 8 24 5-10h14' fill='none' stroke='%231C1917' stroke-width='4' stroke-linecap='square' stroke-linejoin='miter'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=Unbounded:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --paper: #FBF9F5;
+      --paper-alt: #F2EDE4;
+      --surface: #FFFFFF;
+      --ink: #1C1917;
+      --ink-soft: #292524;
+      --slate: #44403C;
+      --slate-muted: #57534E;
+      --rule: #D6D0C4;
+      --rule-strong: #44403C;
+
+      --burgundy: #9F1239;
+      --burgundy-deep: #881337;
+      --burgundy-soft: #FCE7EC;
+      --burgundy-on-dark: #FDA4AF;
+
+      --font-display: 'Unbounded', system-ui, -apple-system, 'Segoe UI', sans-serif;
+      --font-body: 'Golos Text', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+      --container: 1220px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      overflow-x: clip;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.56;
+      background: var(--paper);
+      color: var(--ink);
+      overflow-x: clip;
+      padding-bottom: 0;
+    }
+
+    @media (max-width: 768px) {
+      body {
+        padding-bottom: 80px;
+      }
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+      height: auto;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, input, textarea {
+      font-family: inherit;
+      font-size: inherit;
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .price-nowrap {
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .underline-text {
+      text-decoration: underline;
+      text-underline-offset: 4px;
+      text-decoration-thickness: 1.5px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--container);
+      margin-inline: auto;
+      padding-inline: 20px;
+    }
+
+    @media (min-width: 960px) {
+      .container {
+        padding-inline: 36px;
+      }
+    }
+
+    /* Demo disclaimer strip */
+    .demo-strip {
+      background: var(--ink);
+      color: #F5F2EC;
+      font-size: 13px;
+      line-height: 1.4;
+      position: relative;
+      z-index: 60;
+      border-bottom: 2px solid var(--burgundy);
+    }
+
+    .demo-strip.is-hidden {
+      display: none;
+    }
+
+    .demo-strip__inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding-block: 8px;
+    }
+
+    .demo-strip__text {
+      margin: 0;
+      color: #F5F2EC;
+    }
+
+    .demo-strip__close {
+      flex-shrink: 0;
+      background: transparent;
+      color: #FFFFFF;
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      padding: 4px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.16s ease, border-color 0.16s ease;
+    }
+
+    .demo-strip__close:hover,
+    .demo-strip__close:focus-visible {
+      background: var(--burgundy);
+      border-color: var(--burgundy);
+      outline: none;
+    }
+
+    /* Editorial Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(251, 249, 245, 0.96);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 68px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      flex-shrink: 0;
+    }
+
+    .brand__mark {
+      width: 34px;
+      height: 34px;
+      flex-shrink: 0;
+    }
+
+    .brand__copy {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.15;
+    }
+
+    .brand__name {
+      font-family: var(--font-display);
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+
+    .brand__sub {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--burgundy);
+      margin-top: 2px;
+    }
+
+    .nav {
+      display: none;
+      align-items: center;
+      gap: 26px;
+    }
+
+    @media (min-width: 960px) {
+      .nav {
+        display: flex;
+      }
+    }
+
+    .nav a {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--slate);
+      transition: color 0.16s ease;
+    }
+
+    .nav a:hover,
+    .nav a:focus-visible {
+      color: var(--burgundy);
+      outline: none;
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-shrink: 0;
+    }
+
+    .header-phone {
+      display: none;
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--ink);
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+
+    @media (min-width: 640px) {
+      .header-phone {
+        display: inline-flex;
+      }
+    }
+
+    .header-phone:hover {
+      color: var(--burgundy);
+    }
+
+    /* Buttons (sharp architectural precision) */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 46px;
+      padding: 10px 22px;
+      border-radius: 2px;
+      border: 1.5px solid transparent;
+      font-size: 14px;
+      font-weight: 700;
+      line-height: 1.2;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+    }
+
+    .btn:focus-visible {
+      outline: 3px solid var(--burgundy);
+      outline-offset: 2px;
+    }
+
+    .btn-sm {
+      min-height: 38px;
+      padding: 8px 16px;
+      font-size: 13px;
+    }
+
+    .btn-burgundy {
+      background: var(--burgundy);
+      color: #FFFFFF;
+    }
+
+    .btn-burgundy:hover {
+      background: var(--burgundy-deep);
+    }
+
+    .btn-ink {
+      background: var(--ink);
+      color: #FFFFFF;
+    }
+
+    .btn-ink:hover {
+      background: var(--slate);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--ink);
+      border-color: var(--rule-strong);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--burgundy);
+      color: var(--burgundy);
+    }
+
+    .btn-outline-on-dark {
+      background: transparent;
+      color: #FFFFFF;
+      border-color: rgba(255, 255, 255, 0.35);
+    }
+
+    .btn-outline-on-dark:hover {
+      border-color: #FFFFFF;
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    /* Editorial Masthead Hero */
+    .hero {
+      padding-top: 28px;
+      padding-bottom: 52px;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    @media (min-width: 960px) {
+      .hero {
+        padding-top: 38px;
+        padding-bottom: 72px;
+      }
+    }
+
+    .hero-meta-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px 24px;
+      padding-bottom: 18px;
+      margin-bottom: 28px;
+      border-bottom: 1px solid var(--rule);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--slate);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .hero-meta-bar__badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      color: var(--burgundy);
+      font-weight: 700;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 32px;
+      align-items: end;
+    }
+
+    @media (min-width: 980px) {
+      .hero-grid {
+        grid-template-columns: 1.06fr 0.94fr;
+        gap: 48px;
+      }
+    }
+
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(27px, 4.1vw, 46px);
+      font-weight: 700;
+      line-height: 1.13;
+      letter-spacing: -0.03em;
+      color: var(--ink);
+      margin: 0 0 20px;
+    }
+
+    .hero-title em {
+      font-style: normal;
+      color: var(--burgundy);
+    }
+
+    .hero-lead {
+      font-size: 17px;
+      line-height: 1.62;
+      color: var(--slate);
+      max-width: 560px;
+      margin: 0 0 28px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 30px;
+    }
+
+    .hero-specs {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      border-top: 1px solid var(--rule-strong);
+      padding-top: 16px;
+      gap: 16px;
+    }
+
+    @media (min-width: 560px) {
+      .hero-specs {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    .spec-k {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--slate-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .spec-v {
+      font-family: var(--font-display);
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-top: 4px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .spec-v--burgundy {
+      color: var(--burgundy);
+    }
+
+    /* Editorial figure with caption strictly BELOW image */
+    .plate {
+      margin: 0;
+      background: var(--surface);
+      border: 1px solid var(--rule);
+      padding: 10px;
+    }
+
+    .plate__img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+    }
+
+    .plate__cap {
+      padding: 12px 4px 2px;
+      font-size: 13px;
+      line-height: 1.45;
+      color: var(--slate);
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      border-top: 1px solid var(--rule);
+      margin-top: 10px;
+    }
+
+    .plate__fig {
+      font-family: var(--font-display);
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--burgundy);
+      white-space: nowrap;
+      flex-shrink: 0;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Section utility */
+    .section {
+      padding-block: 56px;
+    }
+
+    @media (min-width: 960px) {
+      .section {
+        padding-block: 80px;
+      }
+    }
+
+    .section--paper-alt {
+      background: var(--paper-alt);
+      border-top: 1px solid var(--rule);
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .kicker {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--burgundy);
+      margin-bottom: 12px;
+      display: block;
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(22px, 3vw, 34px);
+      font-weight: 700;
+      line-height: 1.2;
+      letter-spacing: -0.025em;
+      margin: 0 0 12px;
+      color: var(--ink);
+    }
+
+    .section-lead {
+      font-size: 16.5px;
+      line-height: 1.6;
+      color: var(--slate);
+      max-width: 660px;
+      margin: 0;
+    }
+
+    .section-top {
+      margin-bottom: 34px;
+    }
+
+    /* Editorial Horizontal Capabilities Ledger (5 verified services) */
+    .ledger {
+      border-top: 2px solid var(--ink);
+    }
+
+    .ledger-row {
+      display: grid;
+      grid-template-columns: 44px 1fr;
+      gap: 12px 20px;
+      padding-block: 22px;
+      border-bottom: 1px solid var(--rule);
+      align-items: start;
+      transition: background 0.16s ease;
+    }
+
+    @media (min-width: 900px) {
+      .ledger-row {
+        grid-template-columns: 60px 1.05fr 1.35fr auto;
+        gap: 24px;
+        align-items: baseline;
+      }
+    }
+
+    .ledger-row__num {
+      font-family: var(--font-display);
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--burgundy);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .ledger-row__title {
+      font-family: var(--font-display);
+      font-size: 17px;
+      font-weight: 600;
+      line-height: 1.32;
+      color: var(--ink);
+      margin: 0;
+    }
+
+    .ledger-row__desc {
+      grid-column: 2 / -1;
+      margin: 0;
+      font-size: 15px;
+      line-height: 1.55;
+      color: var(--slate);
+    }
+
+    @media (min-width: 900px) {
+      .ledger-row__desc {
+        grid-column: auto;
+      }
+    }
+
+    .ledger-row__action {
+      grid-column: 2 / -1;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    @media (min-width: 900px) {
+      .ledger-row__action {
+        grid-column: auto;
+        flex-direction: column;
+        align-items: flex-end;
+        gap: 6px;
+        white-space: nowrap;
+      }
+    }
+
+    .ledger-row__rate {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--slate-muted);
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .ledger-pick {
+      background: none;
+      border: none;
+      padding: 0;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--burgundy);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .ledger-pick:hover {
+      color: var(--ink);
+    }
+
+    .ledger-footnote {
+      margin-top: 20px;
+      font-size: 14px;
+      color: var(--slate);
+      line-height: 1.55;
+      border-left: 3px solid var(--burgundy);
+      padding-left: 14px;
+    }
+
+    /* Symptom Diagnostic Picker Dossier */
+    .dossier {
+      border: 1.5px solid var(--ink);
+      background: var(--surface);
+      display: grid;
+      grid-template-columns: 1fr;
+    }
+
+    @media (min-width: 960px) {
+      .dossier {
+        grid-template-columns: 1.18fr 0.82fr;
+      }
+    }
+
+    .dossier__left {
+      padding: 24px;
+      border-bottom: 1.5px solid var(--ink);
+    }
+
+    @media (min-width: 640px) {
+      .dossier__left {
+        padding: 32px;
+      }
+    }
+
+    @media (min-width: 960px) {
+      .dossier__left {
+        border-bottom: 0;
+        border-right: 1.5px solid var(--ink);
+      }
+    }
+
+    .dossier__step {
+      margin-bottom: 26px;
+    }
+
+    .dossier__step:last-child {
+      margin-bottom: 0;
+    }
+
+    .dossier__label {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+      font-family: var(--font-display);
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink);
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--rule);
+      margin-bottom: 14px;
+    }
+
+    .dossier__hint {
+      font-family: var(--font-body);
+      font-size: 12.5px;
+      font-weight: 500;
+      text-transform: none;
+      letter-spacing: 0;
+      color: var(--slate-muted);
+    }
+
+    .symptom-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .symptom-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 13px;
+      width: 100%;
+      text-align: left;
+      padding: 13px 15px;
+      border: 1.5px solid var(--rule);
+      background: var(--paper);
+      color: var(--ink);
+      cursor: pointer;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .symptom-item:hover {
+      border-color: var(--slate);
+    }
+
+    .symptom-item:focus-visible {
+      outline: 3px solid var(--burgundy);
+      outline-offset: 2px;
+    }
+
+    .symptom-item.is-selected {
+      background: var(--burgundy-soft);
+      border-color: var(--burgundy);
+    }
+
+    .symptom-box {
+      width: 20px;
+      height: 20px;
+      border: 1.5px solid var(--slate);
+      background: #FFFFFF;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+      color: #FFFFFF;
+    }
+
+    .symptom-item.is-selected .symptom-box {
+      background: var(--burgundy);
+      border-color: var(--burgundy);
+    }
+
+    .symptom-box svg {
+      opacity: 0;
+    }
+
+    .symptom-item.is-selected .symptom-box svg {
+      opacity: 1;
+    }
+
+    .symptom-item__title {
+      display: block;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.3;
+    }
+
+    .symptom-item__sub {
+      display: block;
+      font-size: 13px;
+      color: var(--slate-muted);
+      margin-top: 2px;
+    }
+
+    .field-stack {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    .paper-input {
+      width: 100%;
+      min-height: 46px;
+      padding: 11px 14px;
+      border: 1.5px solid var(--rule-strong);
+      background: var(--paper);
+      color: var(--ink);
+      font-size: 15px;
+      border-radius: 0;
+    }
+
+    .paper-input::placeholder {
+      color: #6B655E;
+    }
+
+    .paper-input:focus {
+      outline: none;
+      border-color: var(--burgundy);
+      background: #FFFFFF;
+    }
+
+    .dossier__right {
+      background: var(--ink);
+      color: #F5F2EC;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    @media (min-width: 640px) {
+      .dossier__right {
+        padding: 32px;
+      }
+    }
+
+    .sheet-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+      margin-bottom: 20px;
+    }
+
+    .sheet-head__title {
+      font-family: var(--font-display);
+      font-size: 15px;
+      font-weight: 700;
+      color: #FFFFFF;
+      margin: 0;
+    }
+
+    .sheet-head__count {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--burgundy-on-dark);
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .sheet-rows {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .sheet-k {
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #C7C1B8;
+      margin-bottom: 4px;
+    }
+
+    .sheet-v {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 500;
+      color: #FFFFFF;
+      line-height: 1.48;
+      word-break: break-word;
+    }
+
+    .sheet-focus {
+      margin-top: 20px;
+      padding: 13px 15px;
+      border-left: 3px solid var(--burgundy-on-dark);
+      background: rgba(255, 255, 255, 0.05);
+      font-size: 13.5px;
+      line-height: 1.48;
+      color: #E7E2D9;
+    }
+
+    .sheet-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .sheet-actions .btn {
+      width: 100%;
+    }
+
+    .copy-status {
+      min-height: 18px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--burgundy-on-dark);
+      text-align: center;
+      margin: 2px 0 0;
+    }
+
+    /* Craft & Detail split */
+    .craft-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 32px;
+      align-items: center;
+    }
+
+    @media (min-width: 960px) {
+      .craft-grid {
+        grid-template-columns: 1.02fr 0.98fr;
+        gap: 52px;
+      }
+    }
+
+    .principles {
+      margin-top: 24px;
+      border-top: 1px solid var(--rule);
+    }
+
+    .principle {
+      padding-block: 16px;
+      border-bottom: 1px solid var(--rule);
+      display: grid;
+      grid-template-columns: 36px 1fr;
+      gap: 12px;
+    }
+
+    .principle__idx {
+      font-family: var(--font-display);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--burgundy);
+      font-variant-numeric: tabular-nums;
+      padding-top: 2px;
+    }
+
+    .principle__title {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--ink);
+      margin: 0 0 3px;
+    }
+
+    .principle__desc {
+      margin: 0;
+      font-size: 14.5px;
+      color: var(--slate);
+      line-height: 1.5;
+    }
+
+    /* Reputation band */
+    .rep-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+      align-items: center;
+    }
+
+    @media (min-width: 900px) {
+      .rep-grid {
+        grid-template-columns: auto 1fr auto;
+        gap: 44px;
+      }
+    }
+
+    .rep-big {
+      font-family: var(--font-display);
+      font-size: clamp(48px, 6.5vw, 72px);
+      font-weight: 700;
+      line-height: 0.95;
+      color: var(--burgundy);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .rep-caption {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--slate);
+      margin-top: 6px;
+    }
+
+    .rep-copy h2 {
+      font-family: var(--font-display);
+      font-size: clamp(20px, 2.5vw, 26px);
+      font-weight: 700;
+      line-height: 1.25;
+      margin: 0 0 10px;
+      color: var(--ink);
+    }
+
+    .rep-copy p {
+      margin: 0;
+      font-size: 15px;
+      color: var(--slate);
+      max-width: 560px;
+      line-height: 1.58;
+    }
+
+    .rep-facts {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .rep-tag {
+      padding: 4px 11px;
+      border: 1px solid var(--rule-strong);
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--ink);
+      background: var(--paper);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Dark editorial contact & footer */
+    .contact-footer {
+      background: var(--ink);
+      color: #F5F2EC;
+      padding-top: 56px;
+      padding-bottom: 36px;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 28px;
+      padding-bottom: 40px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+    }
+
+    @media (min-width: 860px) {
+      .contact-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 36px;
+      }
+    }
+
+    .contact-col__label {
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: var(--burgundy-on-dark);
+      margin-bottom: 10px;
+    }
+
+    .contact-col__value {
+      font-family: var(--font-display);
+      font-size: 17px;
+      font-weight: 600;
+      line-height: 1.35;
+      color: #FFFFFF;
+      margin: 0 0 8px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .contact-col__note {
+      margin: 0;
+      font-size: 14.5px;
+      line-height: 1.55;
+      color: #D6D0C4;
+    }
+
+    .contact-col__actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .footer-bottom {
+      padding-top: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 13px;
+      color: #C7C1B8;
+    }
+
+    @media (min-width: 768px) {
+      .footer-bottom {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+    }
+
+    .footer-bottom p {
+      margin: 0;
+    }
+
+    /* Fixed mobile bottom bar */
+    .mobile-bar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 70;
+      display: grid;
+      grid-template-columns: 1fr 1.18fr;
+      gap: 8px;
+      padding: 10px 14px calc(10px + env(safe-area-inset-bottom, 0px));
+      background: var(--paper);
+      border-top: 2px solid var(--ink);
+    }
+
+    @media (min-width: 769px) {
+      .mobile-bar {
+        display: none;
+      }
+    }
+
+    .mobile-bar .btn {
+      width: 100%;
+      min-height: 44px;
+      padding-inline: 10px;
+      font-size: 13.5px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Removable demo banner -->
+  <div class="demo-strip" id="demoStrip" role="region" aria-label="Уведомление о демонстрационной версии">
+    <div class="container demo-strip__inner">
+      <p class="demo-strip__text">Демо-версия страницы для мастерской Автоэлектрик (ГСК «Химик», Видное). Цены не указаны и уточняются по диагностике.</p>
+      <button type="button" class="demo-strip__close" id="demoStripClose" aria-label="Скрыть уведомление">Скрыть</button>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="Автоэлектрик ГСК Химик — на главную">
+        <svg class="brand__mark" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+          <rect x="1.5" y="1.5" width="33" height="33" fill="#FFFFFF" stroke="#1C1917" stroke-width="2"/>
+          <path d="M4 19H11L14.5 9L19.5 27L23 19H32" stroke="#9F1239" stroke-width="2.4" stroke-linejoin="miter"/>
+        </svg>
+        <span class="brand__copy">
+          <span class="brand__name">Автоэлектрик</span>
+          <span class="brand__sub">ГСК «Химик» · Видное</span>
+        </span>
+      </a>
+
+      <nav class="nav" aria-label="Разделы сайта">
+        <a href="#services">Работы</a>
+        <a href="#diagnostic">Подбор симптома</a>
+        <a href="#approach">Принцип</a>
+        <a href="#contacts">Контакты</a>
+      </nav>
+
+      <div class="header-right">
+        <a href="tel:+79936360552" class="header-phone">+7 (993) 636-05-52</a>
+        <a href="#diagnostic" class="btn btn-burgundy btn-sm">Диагностика</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Editorial Masthead Hero -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-meta-bar">
+          <span>Видное, ГСК «Химик», с56</span>
+          <span class="hero-meta-bar__badge">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/>
+            </svg>
+            <span>5.0 · 31 оценка · 30 отзывов · «Хорошее место»</span>
+          </span>
+        </div>
+
+        <div class="hero-grid">
+          <div>
+            <h1 class="hero-title">Ремонт <em>автоэлектрики</em> и точная диагностика в Видном</h1>
+            <p class="hero-lead">Разбираем сложные электрические неисправности, выполняем видеоэндоскопию двигателя, чип-тюнинг, плановое обслуживание и ремонт подвески. Приём по предварительной записи в ГСК «Химик», с56.</p>
+
+            <div class="hero-actions">
+              <a href="#diagnostic" class="btn btn-burgundy">Описать симптом</a>
+              <a href="tel:+79936360552" class="btn btn-outline tabular">+7 (993) 636-05-52</a>
+            </div>
+
+            <div class="hero-specs" aria-label="Сведения о мастерской">
+              <div>
+                <div class="spec-k">Яндекс Карты</div>
+                <div class="spec-v spec-v--burgundy">5.0 / 5</div>
+              </div>
+              <div>
+                <div class="spec-k">Отзывы</div>
+                <div class="spec-v">30 шт.</div>
+              </div>
+              <div>
+                <div class="spec-k">Профиль</div>
+                <div class="spec-v">с56</div>
+              </div>
+            </div>
+          </div>
+
+          <figure class="plate">
+            <img
+              src="./assets/hero.jpg"
+              alt="Диагностика электронных систем автомобиля в мастерской Автоэлектрик, ГСК Химик"
+              class="plate__img"
+              width="960"
+              height="720"
+              fetchpriority="high"
+            >
+            <figcaption class="plate__cap">
+              <span class="plate__fig">Рис. 01</span>
+              <span>Рабочий пост автоэлектрика: проверка цепей, блоков управления и электрооборудования.</span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services Editorial Ledger -->
+    <section id="services" class="section section--paper-alt">
+      <div class="container">
+        <div class="section-top">
+          <span class="kicker">Реестр работ</span>
+          <h2 class="section-title">Пять ключевых направлений мастерской</h2>
+          <p class="section-lead">Работаем без спешки и без замены исправных деталей наугад: сначала измерения и проверка фактов, затем согласованный ремонт.</p>
+        </div>
+
+        <div class="ledger">
+          <article class="ledger-row">
+            <span class="ledger-row__num">01</span>
+            <h3 class="ledger-row__title">Ремонт автоэлектрики любой сложности</h3>
+            <p class="ledger-row__desc">Поиск обрывов, замыканий и утечек тока, восстановление проводки, разъёмов и блоков управления, устранение ошибок ЭБУ и нестабильного запуска.</p>
+            <div class="ledger-row__action">
+              <span class="ledger-row__rate">По диагностике</span>
+              <button type="button" class="ledger-pick" data-pick-symptom="Ошибки ЭБУ / Check Engine">
+                <span class="underline-text">В лист заявки</span>
+                <span aria-hidden="true">→</span>
+              </button>
+            </div>
+          </article>
+
+          <article class="ledger-row">
+            <span class="ledger-row__num">02</span>
+            <h3 class="ledger-row__title">Видеоэндоскопия двигателя</h3>
+            <p class="ledger-row__desc">Визуальный осмотр цилиндров, поршней и клапанов эндоскопом без разборки двигателя — при потере компрессии, расходе масла или проверке перед покупкой.</p>
+            <div class="ledger-row__action">
+              <span class="ledger-row__rate">По запросу</span>
+              <button type="button" class="ledger-pick" data-pick-symptom="Видеоэндоскопия двигателя">
+                <span class="underline-text">В лист заявки</span>
+                <span aria-hidden="true">→</span>
+              </button>
+            </div>
+          </article>
+
+          <article class="ledger-row">
+            <span class="ledger-row__num">03</span>
+            <h3 class="ledger-row__title">Чип-тюнинг</h3>
+            <p class="ledger-row__desc">Работа с программным обеспечением блока управления двигателем после проверки технического состояния автомобиля и отсутствия активных неисправностей.</p>
+            <div class="ledger-row__action">
+              <span class="ledger-row__rate">Под ЭБУ и авто</span>
+              <button type="button" class="ledger-pick" data-pick-symptom="Чип-тюнинг">
+                <span class="underline-text">В лист заявки</span>
+                <span aria-hidden="true">→</span>
+              </button>
+            </div>
+          </article>
+
+          <article class="ledger-row">
+            <span class="ledger-row__num">04</span>
+            <h3 class="ledger-row__title">Плановое обслуживание</h3>
+            <p class="ledger-row__desc">Замена технических жидкостей, фильтров, свечей зажигания и расходников с сопутствующим контролем электрооборудования и узлов автомобиля.</p>
+            <div class="ledger-row__action">
+              <span class="ledger-row__rate">Расчёт по авто</span>
+              <button type="button" class="ledger-pick" data-pick-symptom="Подвеска / плановое ТО">
+                <span class="underline-text">В лист заявки</span>
+                <span aria-hidden="true">→</span>
+              </button>
+            </div>
+          </article>
+
+          <article class="ledger-row">
+            <span class="ledger-row__num">05</span>
+            <h3 class="ledger-row__title">Диагностика и ремонт подвески</h3>
+            <p class="ledger-row__desc">Поиск источников стуков, люфтов и неравномерного износа, замена изношенных элементов ходовой части по согласованной ведомости.</p>
+            <div class="ledger-row__action">
+              <span class="ledger-row__rate">По осмотру</span>
+              <button type="button" class="ledger-pick" data-pick-symptom="Подвеска / плановое ТО">
+                <span class="underline-text">В лист заявки</span>
+                <span aria-hidden="true">→</span>
+              </button>
+            </div>
+          </article>
+        </div>
+
+        <p class="ledger-footnote">Фиксированных прайс-строк на сайте нет: объём работ по автоэлектрике и диагностике зависит от конкретной модели и характера неисправности. Ориентир по стоимости согласовываем после описания задачи или первичной проверки.</p>
+      </div>
+    </section>
+
+    <!-- Symptom Diagnostic Picker Dossier -->
+    <section id="diagnostic" class="section">
+      <div class="container">
+        <div class="section-top">
+          <span class="kicker">Лист предварительной заявки</span>
+          <h2 class="section-title">Подбор диагностики по симптомам</h2>
+          <p class="section-lead">Отметьте, что беспокоит автомобиль, и укажите модель с годом выпуска. Сформированное описание можно одним нажатием отправить в WhatsApp.</p>
+        </div>
+
+        <div class="dossier">
+          <div class="dossier__left">
+            <div class="dossier__step">
+              <div class="dossier__label">
+                <span>А. Симптом или задача</span>
+                <span class="dossier__hint">можно выбрать несколько</span>
+              </div>
+
+              <div class="symptom-list" id="symptomList">
+                <button type="button" class="symptom-item is-selected" data-symptom="Ошибки ЭБУ / Check Engine" data-focus="Первичная компьютерная диагностика, разбор сохранённых и текущих ошибок, проверка данных датчиков." aria-pressed="true">
+                  <span class="symptom-box" aria-hidden="true">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="square"><polyline points="20 6 9 17 4 12"/></svg>
+                  </span>
+                  <span>
+                    <span class="symptom-item__title">Ошибки ЭБУ / Check Engine</span>
+                    <span class="symptom-item__sub">Горит индикатор, сбои в работе датчиков или блоков</span>
+                  </span>
+                </button>
+
+                <button type="button" class="symptom-item" data-symptom="Не заводится / утечка тока" data-focus="Проверка цепей запуска, питания, масс, АКБ и поиск паразитного потребления тока." aria-pressed="false">
+                  <span class="symptom-box" aria-hidden="true">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="square"><polyline points="20 6 9 17 4 12"/></svg>
+                  </span>
+                  <span>
+                    <span class="symptom-item__title">Не заводится / утечка тока</span>
+                    <span class="symptom-item__sub">Разряжается аккумулятор, не крутит стартер, пропадает контакт</span>
+                  </span>
+                </button>
+
+                <button type="button" class="symptom-item" data-symptom="Видеоэндоскопия двигателя" data-focus="Осмотр цилиндропоршневой группы и клапанов эндоскопом без разборки двигателя." aria-pressed="false">
+                  <span class="symptom-box" aria-hidden="true">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="square"><polyline points="20 6 9 17 4 12"/></svg>
+                  </span>
+                  <span>
+                    <span class="symptom-item__title">Видеоэндоскопия двигателя</span>
+                    <span class="symptom-item__sub">Проверка состояния цилиндров перед ремонтом или покупкой</span>
+                  </span>
+                </button>
+
+                <button type="button" class="symptom-item" data-symptom="Чип-тюнинг" data-focus="Уточнение типа ЭБУ, проверка состояния двигателя перед программной настройкой." aria-pressed="false">
+                  <span class="symptom-box" aria-hidden="true">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="square"><polyline points="20 6 9 17 4 12"/></svg>
+                  </span>
+                  <span>
+                    <span class="symptom-item__title">Чип-тюнинг</span>
+                    <span class="symptom-item__sub">Консультация по прошивке и возможностям конкретного ЭБУ</span>
+                  </span>
+                </button>
+
+                <button type="button" class="symptom-item" data-symptom="Подвеска / плановое ТО" data-focus="Осмотр ходовой части, проверка расходников и составление перечня работ." aria-pressed="false">
+                  <span class="symptom-box" aria-hidden="true">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="square"><polyline points="20 6 9 17 4 12"/></svg>
+                  </span>
+                  <span>
+                    <span class="symptom-item__title">Подвеска / плановое ТО</span>
+                    <span class="symptom-item__sub">Стуки при езде, замена масел, фильтров и расходников</span>
+                  </span>
+                </button>
+              </div>
+            </div>
+
+            <div class="dossier__step">
+              <div class="dossier__label">
+                <label for="vehicleInput">Б. Автомобиль</label>
+                <span class="dossier__hint">марка, модель, год выпуска</span>
+              </div>
+              <div class="field-stack">
+                <input id="vehicleInput" type="text" class="paper-input" placeholder="Например: Kia Ceed, 2015" autocomplete="off">
+                <input id="symptomNote" type="text" class="paper-input" placeholder="Когда проявляется проблема (необязательно)" autocomplete="off">
+              </div>
+            </div>
+          </div>
+
+          <aside class="dossier__right" aria-live="polite" aria-label="Сформированный лист заявки">
+            <div>
+              <div class="sheet-head">
+                <h3 class="sheet-head__title">Лист заявки</h3>
+                <span class="sheet-head__count" id="sheetCount">1 пункт</span>
+              </div>
+
+              <div class="sheet-rows">
+                <div>
+                  <div class="sheet-k">Выбранные симптомы и задачи</div>
+                  <p class="sheet-v" id="sheetSymptoms">Ошибки ЭБУ / Check Engine</p>
+                </div>
+
+                <div>
+                  <div class="sheet-k">Автомобиль</div>
+                  <p class="sheet-v" id="sheetVehicle">Не указан — можно написать в чате</p>
+                </div>
+
+                <div>
+                  <div class="sheet-k">Примечание</div>
+                  <p class="sheet-v" id="sheetNote">Без дополнительного описания</p>
+                </div>
+
+                <div>
+                  <div class="sheet-k">Стоимость</div>
+                  <p class="sheet-v">Определяется после диагностики и осмотра</p>
+                </div>
+              </div>
+
+              <div class="sheet-focus" id="sheetFocus">
+                На что обратим внимание: первичная компьютерная диагностика, разбор сохранённых и текущих ошибок, проверка данных датчиков.
+              </div>
+            </div>
+
+            <div class="sheet-actions">
+              <a href="https://wa.me/79936360552" id="waLink" target="_blank" rel="noopener noreferrer" class="btn btn-burgundy">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.87 9.87 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2zm5.79 14.12c-.24.68-1.42 1.3-1.95 1.38-.5.07-1.13.1-1.82-.12-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.18-4.94-4.38-.15-.2-1.18-1.57-1.18-2.99s.75-2.12 1.01-2.41c.26-.29.58-.36.77-.36.19 0 .38 0 .55.01.18.01.42-.07.65.49.24.58.82 2 .89 2.15.07.15.12.32.02.51-.1.2-.15.32-.29.49-.15.17-.31.38-.44.51-.15.15-.3.31-.13.6.17.29.75 1.24 1.62 2.01 1.11.99 2.05 1.3 2.34 1.44.29.15.46.12.63-.07.17-.2.72-.84.91-1.13.19-.29.38-.24.65-.15.26.1 1.68.79 1.97.94.29.14.48.22.55.34.07.12.07.7-.17 1.38z"/>
+                </svg>
+                <span>Отправить в WhatsApp</span>
+              </a>
+              <button type="button" id="copyBtn" class="btn btn-outline-on-dark">Скопировать лист заявки</button>
+              <a href="tel:+79936360552" class="btn btn-outline-on-dark tabular">Позвонить +7 (993) 636-05-52</a>
+              <p class="copy-status" id="copyStatus" role="status"></p>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Craft & Detail Split -->
+    <section id="approach" class="section section--paper-alt">
+      <div class="container craft-grid">
+        <div>
+          <span class="kicker">Принцип работы</span>
+          <h2 class="section-title">Диагностика по фактам, а не методом замены</h2>
+          <p class="section-lead">Электрика не прощает догадок. Вместо того чтобы просто сбросить ошибку или поменять датчик по коду, проверяем саму цепь, питание и реальную причину сбоя.</p>
+
+          <div class="principles">
+            <div class="principle">
+              <span class="principle__idx">I</span>
+              <div>
+                <h3 class="principle__title">Поиск первопричины</h3>
+                <p class="principle__desc">Измерение сигналов и проверка соединений позволяют устранить источник проблемы, а не её временное проявление.</p>
+              </div>
+            </div>
+
+            <div class="principle">
+              <span class="principle__idx">II</span>
+              <div>
+                <h3 class="principle__title">Видеоэндоскопия без лишней разборки</h3>
+                <p class="principle__desc">Визуальный контроль цилиндров и клапанов даёт объективную картину состояния двигателя до серьёзных вложений.</p>
+              </div>
+            </div>
+
+            <div class="principle">
+              <span class="principle__idx">III</span>
+              <div>
+                <h3 class="principle__title">Прямой диалог с мастером</h3>
+                <p class="principle__desc">Обсуждаете задачу напрямую с тем, кто проводит диагностику и ремонт, с согласованием работ до начала вмешательства.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <figure class="plate">
+          <img
+            src="./assets/detail.jpg"
+            alt="Детальная проверка узлов, проводки и двигателя в мастерской Автоэлектрик"
+            class="plate__img"
+            width="960"
+            height="720"
+            loading="lazy"
+          >
+          <figcaption class="plate__cap">
+            <span class="plate__fig">Рис. 02</span>
+            <span>Инструментальная диагностика проводки, разъёмов и узлов двигателя перед согласованием ремонта.</span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Verified Reputation Band -->
+    <section class="section" aria-label="Рейтинг на Яндекс Картах">
+      <div class="container rep-grid">
+        <div>
+          <div class="rep-big">5.0</div>
+          <div class="rep-caption">Яндекс Карты</div>
+        </div>
+
+        <div class="rep-copy">
+          <h2>Отметка «Хорошее место» по 31 оценке</h2>
+          <p>В карточке мастерской на Яндекс Картах собрано 30 отзывов автомобилистов. Чтобы не публиковать вымышленные цитаты на демо-странице, все реальные отзывы доступны по прямой ссылке ниже.</p>
+          <div class="rep-facts">
+            <span class="rep-tag">31 оценка</span>
+            <span class="rep-tag">30 отзывов</span>
+            <span class="rep-tag">«Хорошее место»</span>
+          </div>
+        </div>
+
+        <div>
+          <a href="https://yandex.ru/maps/?text=%D0%92%D0%B8%D0%B4%D0%BD%D0%BE%D0%B5%2C%20%D0%93%D0%A1%D0%9A%20%D0%A5%D0%B8%D0%BC%D0%B8%D0%BA%2C%20%D1%8156%20%D0%90%D0%B2%D1%82%D0%BE%D1%8D%D0%BB%D0%B5%D0%BA%D1%82%D1%80%D0%B8%D0%BA" target="_blank" rel="noopener noreferrer" class="btn btn-outline">
+            <span>Читать отзывы</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Editorial Contact Footer -->
+  <footer id="contacts" class="contact-footer">
+    <div class="container">
+      <div class="contact-grid">
+        <div>
+          <div class="contact-col__label">Адрес мастерской</div>
+          <p class="contact-col__value">Видное, ГСК «Химик», с56</p>
+          <p class="contact-col__note">Перед выездом напишите в WhatsApp или позвоните — сориентируем по заезду на территорию ГСК.</p>
+          <div class="contact-col__actions">
+            <a href="https://yandex.ru/maps/?text=%D0%92%D0%B8%D0%B4%D0%BD%D0%BE%D0%B5%2C%20%D0%93%D0%A1%D0%9A%20%D0%A5%D0%B8%D0%BC%D0%B8%D0%BA%2C%20%D1%8156" target="_blank" rel="noopener noreferrer" class="btn btn-outline-on-dark btn-sm">Открыть на карте ↗</a>
+          </div>
+        </div>
+
+        <div>
+          <div class="contact-col__label">Прямая связь</div>
+          <p class="contact-col__value">
+            <a href="tel:+79936360552" class="underline-text">+7 (993) 636-05-52</a>
+          </p>
+          <p class="contact-col__note">Телефон и WhatsApp для записи на диагностику, эндоскопию, чип-тюнинг и ремонт.</p>
+          <div class="contact-col__actions">
+            <a href="https://wa.me/79936360552" id="footerWaLink" target="_blank" rel="noopener noreferrer" class="btn btn-burgundy btn-sm">Написать в WhatsApp</a>
+          </div>
+        </div>
+
+        <div>
+          <div class="contact-col__label">Приём и запись</div>
+          <p class="contact-col__value">По предварительной записи</p>
+          <p class="contact-col__note">Время приёма уточняйте по телефону или в сообщении — укажите марку, год выпуска и симптом в листе заявки выше.</p>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>© Автоэлектрик (ГСК «Химик», с56) · Видное</p>
+        <p>Рейтинг Яндекс Карт: <span class="tabular">5.0</span> (<span class="tabular">31</span> оценка, <span class="tabular">30</span> отзывов)</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Fixed mobile action bar -->
+  <div class="mobile-bar" role="region" aria-label="Быстрые контакты">
+    <a href="tel:+79936360552" class="btn btn-outline">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.9.34 1.78.65 2.62a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.46-1.22a2 2 0 0 1 2.11-.45c.84.31 1.72.53 2.62.65A2 2 0 0 1 22 16.92z"/>
+      </svg>
+      <span>Позвонить</span>
+    </a>
+    <a href="https://wa.me/79936360552" id="mobileWaLink" target="_blank" rel="noopener noreferrer" class="btn btn-burgundy">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.87 9.87 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2zm5.79 14.12c-.24.68-1.42 1.3-1.95 1.38-.5.07-1.13.1-1.82-.12-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.18-4.94-4.38-.15-.2-1.18-1.57-1.18-2.99s.75-2.12 1.01-2.41c.26-.29.58-.36.77-.36.19 0 .38 0 .55.01.18.01.42-.07.65.49.24.58.82 2 .89 2.15.07.15.12.32.02.51-.1.2-.15.32-.29.49-.15.17-.31.38-.44.51-.15.15-.3.31-.13.6.17.29.75 1.24 1.62 2.01 1.11.99 2.05 1.3 2.34 1.44.29.15.46.12.63-.07.17-.2.72-.84.91-1.13.19-.29.38-.24.65-.15.26.1 1.68.79 1.97.94.29.14.48.22.55.34.07.12.07.7-.17 1.38z"/>
+      </svg>
+      <span>WhatsApp</span>
+    </a>
+  </div>
+
+  <script>
+    (function () {
+      const demoStrip = document.getElementById('demoStrip');
+      const demoStripClose = document.getElementById('demoStripClose');
+      if (demoStrip && demoStripClose) {
+        demoStripClose.addEventListener('click', function () {
+          demoStrip.classList.add('is-hidden');
+        });
+      }
+
+      const symptomButtons = Array.from(document.querySelectorAll('.symptom-item'));
+      const quickPickButtons = Array.from(document.querySelectorAll('[data-pick-symptom]'));
+      const vehicleInput = document.getElementById('vehicleInput');
+      const symptomNote = document.getElementById('symptomNote');
+
+      const sheetCount = document.getElementById('sheetCount');
+      const sheetSymptoms = document.getElementById('sheetSymptoms');
+      const sheetVehicle = document.getElementById('sheetVehicle');
+      const sheetNote = document.getElementById('sheetNote');
+      const sheetFocus = document.getElementById('sheetFocus');
+
+      const waLink = document.getElementById('waLink');
+      const footerWaLink = document.getElementById('footerWaLink');
+      const mobileWaLink = document.getElementById('mobileWaLink');
+      const copyBtn = document.getElementById('copyBtn');
+      const copyStatus = document.getElementById('copyStatus');
+
+      const WA_NUMBER = '79936360552';
+      let currentMessage = '';
+
+      function pluralItems(n) {
+        const mod10 = n % 10;
+        const mod100 = n % 100;
+        if (mod10 === 1 && mod100 !== 11) return n + ' пункт';
+        if (mod10 >= 2 && mod10 <= 4 && (mod100 < 12 || mod100 > 14)) return n + ' пункта';
+        return n + ' пунктов';
+      }
+
+      function getSelectedButtons() {
+        return symptomButtons.filter(function (btn) {
+          return btn.classList.contains('is-selected');
+        });
+      }
+
+      function updateSheet() {
+        const selected = getSelectedButtons();
+        const names = selected.map(function (btn) { return btn.getAttribute('data-symptom'); });
+        const vehicle = vehicleInput.value.trim();
+        const note = symptomNote.value.trim();
+
+        const symptomsText = names.length > 0 ? names.join('; ') : 'Первичная консультация';
+        sheetCount.textContent = names.length > 0 ? pluralItems(names.length) : 'Консультация';
+        sheetSymptoms.textContent = symptomsText;
+        sheetVehicle.textContent = vehicle || 'Не указан — можно написать в чате';
+        sheetNote.textContent = note || 'Без дополнительного описания';
+
+        if (selected.length === 1) {
+          sheetFocus.textContent = 'На что обратим внимание: ' + selected[0].getAttribute('data-focus');
+        } else if (selected.length > 1) {
+          sheetFocus.textContent = 'Комплексный запрос: начнём с проверки перечисленных пунктов (' + selected.length + '), затем согласуем порядок и стоимость работ.';
+        } else {
+          sheetFocus.textContent = 'Выберите один или несколько симптомов слева — или сразу опишите проблему в WhatsApp.';
+        }
+
+        const lines = [
+          'Здравствуйте! Хочу обратиться в мастерскую Автоэлектрик (Видное, ГСК «Химик», с56).',
+          'Задача / симптомы: ' + symptomsText + '.'
+        ];
+        if (vehicle) lines.push('Автомобиль: ' + vehicle + '.');
+        if (note) lines.push('Описание: ' + note + '.');
+        lines.push('Подскажите, пожалуйста, когда можно подъехать на диагностику.');
+
+        currentMessage = lines.join('\n');
+        const href = 'https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(currentMessage);
+        waLink.href = href;
+        footerWaLink.href = href;
+        mobileWaLink.href = href;
+      }
+
+      symptomButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const isSelected = btn.classList.toggle('is-selected');
+          btn.setAttribute('aria-pressed', isSelected ? 'true' : 'false');
+          updateSheet();
+        });
+      });
+
+      quickPickButtons.forEach(function (trigger) {
+        trigger.addEventListener('click', function () {
+          const target = trigger.getAttribute('data-pick-symptom');
+          const match = symptomButtons.find(function (btn) {
+            return btn.getAttribute('data-symptom') === target;
+          });
+          if (match) {
+            match.classList.add('is-selected');
+            match.setAttribute('aria-pressed', 'true');
+            updateSheet();
+          }
+          const section = document.getElementById('diagnostic');
+          if (section) {
+            section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+        });
+      });
+
+      vehicleInput.addEventListener('input', updateSheet);
+      symptomNote.addEventListener('input', updateSheet);
+
+      copyBtn.addEventListener('click', function () {
+        if (!navigator.clipboard || !navigator.clipboard.writeText) {
+          copyStatus.textContent = 'Нажмите «Отправить в WhatsApp» — текст уже готов.';
+          return;
+        }
+        navigator.clipboard.writeText(currentMessage).then(function () {
+          copyStatus.textContent = 'Лист заявки скопирован.';
+          window.setTimeout(function () {
+            copyStatus.textContent = '';
+          }, 2600);
+        }).catch(function () {
+          copyStatus.textContent = 'Не удалось скопировать — используйте кнопку WhatsApp.';
+        });
+      });
+
+      updateSheet();
+    })();
+  </script>
+</body>
+</html>

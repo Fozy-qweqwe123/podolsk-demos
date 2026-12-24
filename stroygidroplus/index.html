@@ -1,0 +1,1817 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>СтройГидроПлюс — инженерные системы и строительство в Чехове</title>
+  <meta name="description" content="СтройГидроПлюс — сборка котельных, отопление, бурение скважин, водоснабжение, септики, фундаменты и дома под ключ в Чехове. Мастер Валерий. Рейтинг 5.0 на Авито и Домклик." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23133A2E'/%3E%3Cpath d='M14 34L32 17L50 34' fill='none' stroke='%23F7F5F0' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M21 33V48H43V33' fill='none' stroke='%23F7F5F0' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M24 41C27.5 38.5 30 43.5 33.5 41C36.5 38.8 38.5 42.2 40 41' fill='none' stroke='%23B85D38' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Golos+Text:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --sand: #F7F5F0;
+      --sand-deep: #ECE8DE;
+      --paper: #FFFFFF;
+      --pine: #133A2E;
+      --pine-dark: #0D2A21;
+      --pine-soft: #1F5142;
+      --terracotta: #B85D38;
+      --terracotta-dark: #994929;
+      --terracotta-soft: #F3E6DF;
+      --ink: #222B27;
+      --muted: #56625C;
+      --line: #DCD5C7;
+      --line-strong: #C9C0AE;
+      --serif: "Cormorant Garamond", Georgia, serif;
+      --sans: "Golos Text", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --radius: 6px;
+      --container: 1200px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      overflow-x: clip;
+    }
+
+    body {
+      margin: 0;
+      background-color: var(--sand);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 16px;
+      line-height: 1.58;
+      overflow-x: clip;
+      -webkit-font-smoothing: antialiased;
+      font-variant-numeric: tabular-nums;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+      height: auto;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, input {
+      font-family: inherit;
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .price-label {
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .text-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--pine);
+      font-weight: 500;
+    }
+
+    .text-link .link-label {
+      text-decoration: underline;
+      text-decoration-color: rgba(19, 58, 46, 0.35);
+      text-underline-offset: 4px;
+      transition: text-decoration-color 0.2s ease, color 0.2s ease;
+    }
+
+    .text-link:hover .link-label {
+      color: var(--terracotta);
+      text-decoration-color: var(--terracotta);
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--container);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Demo Disclaimer Banner */
+    .demo-strip {
+      background-color: var(--pine-dark);
+      color: #EAE5DA;
+      font-size: 13px;
+      line-height: 1.4;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .demo-strip.is-hidden {
+      display: none;
+    }
+
+    .demo-strip__inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 9px 0;
+    }
+
+    .demo-strip__text {
+      margin: 0;
+    }
+
+    .demo-strip__close {
+      background: transparent;
+      border: 1px solid rgba(234, 229, 218, 0.38);
+      color: #EAE5DA;
+      padding: 4px 12px;
+      border-radius: 4px;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .demo-strip__close:hover {
+      background-color: rgba(255, 255, 255, 0.12);
+      border-color: #EAE5DA;
+    }
+
+    /* Header */
+    .site-header {
+      background-color: var(--sand);
+      border-bottom: 1px solid var(--line);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      padding: 16px 0;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .brand__mark {
+      width: 40px;
+      height: 40px;
+      flex-shrink: 0;
+    }
+
+    .brand__text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.15;
+    }
+
+    .brand__name {
+      font-family: var(--serif);
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--pine);
+      letter-spacing: -0.01em;
+    }
+
+    .brand__sub {
+      font-size: 12px;
+      color: var(--muted);
+      letter-spacing: 0.02em;
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 26px;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--ink);
+    }
+
+    .nav a {
+      transition: color 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .nav a:hover {
+      color: var(--terracotta);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-shrink: 0;
+    }
+
+    .header-phone {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--pine);
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .header-phone:hover {
+      color: var(--terracotta);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      padding: 13px 22px;
+      border-radius: var(--radius);
+      font-size: 15px;
+      font-weight: 600;
+      line-height: 1.2;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn--sm {
+      padding: 10px 16px;
+      font-size: 14px;
+    }
+
+    .btn--pine {
+      background-color: var(--pine);
+      color: #F7F5F0;
+    }
+
+    .btn--pine:hover {
+      background-color: var(--pine-soft);
+    }
+
+    .btn--terracotta {
+      background-color: var(--terracotta);
+      color: #FFFFFF;
+    }
+
+    .btn--terracotta:hover {
+      background-color: var(--terracotta-dark);
+    }
+
+    .btn--outline {
+      background-color: transparent;
+      border-color: var(--pine);
+      color: var(--pine);
+    }
+
+    .btn--outline:hover {
+      background-color: var(--pine);
+      color: #F7F5F0;
+    }
+
+    .btn--light-outline {
+      background-color: transparent;
+      border-color: rgba(247, 245, 240, 0.45);
+      color: #F7F5F0;
+    }
+
+    .btn--light-outline:hover {
+      background-color: rgba(247, 245, 240, 0.12);
+      border-color: #F7F5F0;
+    }
+
+    /* Eyebrow */
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--terracotta);
+      margin-bottom: 16px;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 24px;
+      height: 1px;
+      background-color: var(--terracotta);
+      flex-shrink: 0;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 56px 0 48px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.06fr) minmax(0, 0.94fr);
+      gap: 48px;
+      align-items: center;
+    }
+
+    .hero__title {
+      font-family: var(--serif);
+      font-size: clamp(40px, 5.2vw, 64px);
+      font-weight: 600;
+      line-height: 1.03;
+      color: var(--pine);
+      margin: 0 0 22px;
+      letter-spacing: -0.015em;
+    }
+
+    .hero__title em {
+      font-style: italic;
+      color: var(--terracotta);
+      font-weight: 500;
+    }
+
+    .hero__lead {
+      font-size: 17px;
+      line-height: 1.62;
+      color: var(--muted);
+      margin: 0 0 28px;
+      max-width: 540px;
+    }
+
+    .hero__actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+
+    .hero__meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 24px;
+      padding-top: 22px;
+      border-top: 1px solid var(--line);
+      font-size: 14px;
+      color: var(--ink);
+    }
+
+    .hero__meta-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .hero__meta-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background-color: var(--terracotta);
+      flex-shrink: 0;
+    }
+
+    /* Figure (captions strictly BELOW img) */
+    .editorial-figure {
+      margin: 0;
+      background-color: var(--paper);
+      border: 1px solid var(--line);
+      padding: 12px;
+      border-radius: var(--radius);
+    }
+
+    .editorial-figure__frame {
+      overflow: hidden;
+      border-radius: 3px;
+      background-color: var(--sand-deep);
+      aspect-ratio: 4 / 3;
+    }
+
+    .editorial-figure__frame--detail {
+      aspect-ratio: 5 / 4;
+    }
+
+    .editorial-figure__img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .editorial-figure__caption {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 4px 2px;
+      font-size: 13px;
+      line-height: 1.45;
+      color: var(--muted);
+    }
+
+    .editorial-figure__index {
+      color: var(--terracotta);
+      font-weight: 600;
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Fact Strip */
+    .fact-band {
+      background-color: var(--pine);
+      color: #F7F5F0;
+      padding: 28px 0;
+    }
+
+    .fact-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 24px;
+    }
+
+    .fact-item {
+      border-left: 1px solid rgba(247, 245, 240, 0.22);
+      padding-left: 20px;
+    }
+
+    .fact-item:first-child {
+      border-left: none;
+      padding-left: 0;
+    }
+
+    .fact-value {
+      font-family: var(--serif);
+      font-size: 36px;
+      font-weight: 600;
+      line-height: 1.05;
+      color: #F7F5F0;
+      margin-bottom: 4px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .fact-value--accent {
+      color: #E79B7A;
+    }
+
+    .fact-label {
+      font-size: 13px;
+      color: rgba(247, 245, 240, 0.78);
+      line-height: 1.4;
+    }
+
+    /* Sections */
+    .section {
+      padding: 80px 0;
+    }
+
+    .section--paper {
+      background-color: var(--paper);
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .section-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 28px;
+      margin-bottom: 40px;
+    }
+
+    .section-title {
+      font-family: var(--serif);
+      font-size: clamp(32px, 3.8vw, 46px);
+      font-weight: 600;
+      line-height: 1.08;
+      color: var(--pine);
+      margin: 0;
+      letter-spacing: -0.01em;
+    }
+
+    .section-note {
+      max-width: 390px;
+      margin: 0;
+      font-size: 15px;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    /* Services */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .service-card {
+      background-color: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .service-card:hover {
+      border-color: var(--line-strong);
+      box-shadow: 0 12px 30px rgba(19, 58, 46, 0.06);
+    }
+
+    .service-card--wide {
+      grid-column: 1 / -1;
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.65fr);
+      gap: 28px;
+      align-items: center;
+      background-color: #FCFBF8;
+    }
+
+    .service-card__top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .service-card__num {
+      font-family: var(--serif);
+      font-size: 28px;
+      font-weight: 600;
+      color: var(--terracotta);
+      line-height: 1;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .service-card__tag {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--pine);
+      background-color: var(--sand-deep);
+      padding: 5px 10px;
+      border-radius: 3px;
+      white-space: nowrap;
+    }
+
+    .service-card__title {
+      font-family: var(--serif);
+      font-size: 28px;
+      font-weight: 600;
+      line-height: 1.15;
+      color: var(--pine);
+      margin: 0;
+    }
+
+    .service-card__desc {
+      margin: 0;
+      font-size: 15px;
+      color: var(--muted);
+      line-height: 1.58;
+    }
+
+    .service-card__list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      gap: 7px;
+      font-size: 14px;
+      color: var(--ink);
+    }
+
+    .service-card__list li {
+      position: relative;
+      padding-left: 16px;
+    }
+
+    .service-card__list li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 9px;
+      width: 6px;
+      height: 1.5px;
+      background-color: var(--terracotta);
+    }
+
+    .service-card__foot {
+      margin-top: auto;
+      padding-top: 16px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .service-card__estimate {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--pine);
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Horizontal Process Strip */
+    .process-band {
+      background-color: var(--pine);
+      color: #F7F5F0;
+      padding: 72px 0;
+    }
+
+    .process-band .eyebrow {
+      color: #E79B7A;
+    }
+
+    .process-band .eyebrow::before {
+      background-color: #E79B7A;
+    }
+
+    .process-band .section-title {
+      color: #F7F5F0;
+    }
+
+    .process-band .section-note {
+      color: rgba(247, 245, 240, 0.78);
+    }
+
+    .process-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0;
+      border-top: 1px solid rgba(247, 245, 240, 0.24);
+      margin-top: 36px;
+    }
+
+    .process-step {
+      padding: 28px 24px 8px 0;
+      position: relative;
+    }
+
+    .process-step + .process-step {
+      border-left: 1px solid rgba(247, 245, 240, 0.16);
+      padding-left: 24px;
+    }
+
+    .process-step__num {
+      font-family: var(--serif);
+      font-size: 40px;
+      font-weight: 600;
+      line-height: 1;
+      color: #E79B7A;
+      margin-bottom: 14px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .process-step__title {
+      font-size: 17px;
+      font-weight: 600;
+      margin: 0 0 8px;
+      color: #F7F5F0;
+    }
+
+    .process-step__text {
+      margin: 0;
+      font-size: 14px;
+      line-height: 1.55;
+      color: rgba(247, 245, 240, 0.78);
+    }
+
+    /* Editorial Master Approach Split */
+    .monograph-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 0.96fr) minmax(0, 1.04fr);
+      gap: 52px;
+      align-items: center;
+    }
+
+    .monograph-quote {
+      font-family: var(--serif);
+      font-size: clamp(26px, 2.8vw, 34px);
+      font-weight: 500;
+      font-style: italic;
+      line-height: 1.28;
+      color: var(--pine);
+      margin: 0 0 22px;
+      padding-left: 22px;
+      border-left: 2px solid var(--terracotta);
+    }
+
+    .monograph-text {
+      margin: 0 0 22px;
+      font-size: 15px;
+      line-height: 1.66;
+      color: var(--muted);
+    }
+
+    .rating-card {
+      background-color: var(--sand);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .rating-card__score {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+    }
+
+    .rating-card__num {
+      font-family: var(--serif);
+      font-size: 40px;
+      font-weight: 700;
+      line-height: 1;
+      color: var(--pine);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .rating-card__sources {
+      font-size: 14px;
+      color: var(--ink);
+      font-weight: 500;
+    }
+
+    .rating-card__note {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    /* Interactive Scope Builder */
+    .calc-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: 28px;
+      align-items: start;
+    }
+
+    .calc-panel {
+      background-color: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 32px;
+    }
+
+    .calc-group + .calc-group {
+      margin-top: 28px;
+      padding-top: 24px;
+      border-top: 1px solid var(--line);
+    }
+
+    .calc-label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--pine);
+      margin-bottom: 14px;
+    }
+
+    .task-options {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .task-toggle {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 15px 16px;
+      background-color: var(--sand);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      cursor: pointer;
+      text-align: left;
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .task-toggle:hover {
+      border-color: var(--pine);
+    }
+
+    .task-toggle.is-selected {
+      background-color: var(--terracotta-soft);
+      border-color: var(--terracotta);
+    }
+
+    .task-toggle__box {
+      width: 20px;
+      height: 20px;
+      border-radius: 3px;
+      border: 1.5px solid var(--pine);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+      background-color: var(--paper);
+      color: #FFFFFF;
+      transition: background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .task-toggle.is-selected .task-toggle__box {
+      background-color: var(--terracotta);
+      border-color: var(--terracotta);
+    }
+
+    .task-toggle__text {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .task-toggle__title {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--pine);
+      line-height: 1.25;
+    }
+
+    .task-toggle__sub {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.35;
+    }
+
+    .area-options {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .area-btn {
+      padding: 11px 18px;
+      border-radius: var(--radius);
+      border: 1px solid var(--line-strong);
+      background-color: var(--sand);
+      color: var(--ink);
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+      transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+    }
+
+    .area-btn:hover {
+      border-color: var(--pine);
+    }
+
+    .area-btn.is-selected {
+      background-color: var(--pine);
+      border-color: var(--pine);
+      color: #F7F5F0;
+    }
+
+    .field-input {
+      width: 100%;
+      padding: 13px 16px;
+      border: 1px solid var(--line-strong);
+      border-radius: var(--radius);
+      background-color: var(--sand);
+      color: var(--ink);
+      font-size: 15px;
+      outline: none;
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .field-input:focus {
+      border-color: var(--pine);
+      background-color: var(--paper);
+    }
+
+    .field-hint {
+      margin: 8px 0 0;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    /* Summary Panel */
+    .summary-panel {
+      background-color: var(--pine);
+      color: #F7F5F0;
+      border-radius: var(--radius);
+      padding: 32px;
+      border: 1px solid var(--pine-dark);
+    }
+
+    .summary-panel__kicker {
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: #E79B7A;
+      margin: 0 0 10px;
+    }
+
+    .summary-panel__title {
+      font-family: var(--serif);
+      font-size: 30px;
+      font-weight: 600;
+      line-height: 1.12;
+      margin: 0 0 22px;
+      color: #F7F5F0;
+    }
+
+    .summary-rows {
+      display: grid;
+      gap: 14px;
+      padding: 18px 0;
+      border-top: 1px solid rgba(247, 245, 240, 0.2);
+      border-bottom: 1px solid rgba(247, 245, 240, 0.2);
+      margin-bottom: 22px;
+    }
+
+    .summary-row {
+      display: grid;
+      gap: 4px;
+    }
+
+    .summary-row__label {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: rgba(247, 245, 240, 0.65);
+    }
+
+    .summary-row__value {
+      font-size: 15px;
+      font-weight: 500;
+      color: #F7F5F0;
+      line-height: 1.45;
+    }
+
+    .summary-estimate {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 22px;
+    }
+
+    .summary-estimate__label {
+      font-size: 13px;
+      color: rgba(247, 245, 240, 0.72);
+    }
+
+    .summary-estimate__value {
+      font-size: 14px;
+      font-weight: 600;
+      color: #E79B7A;
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .summary-actions {
+      display: grid;
+      gap: 10px;
+    }
+
+    .summary-actions .btn {
+      width: 100%;
+    }
+
+    .summary-note {
+      margin: 14px 0 0;
+      font-size: 12px;
+      line-height: 1.5;
+      color: rgba(247, 245, 240, 0.7);
+    }
+
+    /* Contacts & Footer */
+    .contacts-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+      gap: 32px;
+      align-items: start;
+    }
+
+    .contact-sheet {
+      background-color: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 32px;
+    }
+
+    .contact-list {
+      display: grid;
+      gap: 20px;
+      margin-top: 24px;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .contact-item:last-child {
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+
+    .contact-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background-color: var(--sand);
+      border: 1px solid var(--line);
+      color: var(--pine);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .contact-label {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      margin-bottom: 3px;
+    }
+
+    .contact-value {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--pine);
+      line-height: 1.35;
+    }
+
+    .contact-cta-box {
+      background-color: var(--sand-deep);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 32px;
+    }
+
+    .contact-cta-box__title {
+      font-family: var(--serif);
+      font-size: 30px;
+      font-weight: 600;
+      color: var(--pine);
+      margin: 0 0 12px;
+      line-height: 1.15;
+    }
+
+    .contact-cta-box__text {
+      margin: 0 0 24px;
+      font-size: 15px;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    .contact-cta-box__buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .site-footer {
+      border-top: 1px solid var(--line);
+      padding: 28px 0 36px;
+      background-color: var(--sand);
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    /* Mobile Bottom Bar */
+    .mobile-bar {
+      display: none;
+    }
+
+    @media (max-width: 1024px) {
+      .nav {
+        display: none;
+      }
+
+      .hero-grid,
+      .monograph-grid,
+      .calc-grid,
+      .contacts-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .fact-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .fact-item:nth-child(3) {
+        border-left: none;
+        padding-left: 0;
+      }
+
+      .process-strip {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .process-step:nth-child(3) {
+        border-left: none;
+        padding-left: 0;
+      }
+
+      .service-card--wide {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 768px) {
+      body {
+        padding-bottom: 78px;
+      }
+
+      .container {
+        padding: 0 18px;
+      }
+
+      .header-inner {
+        padding: 12px 0;
+        gap: 12px;
+      }
+
+      .brand__name {
+        font-size: 21px;
+      }
+
+      .header-actions .btn {
+        display: none;
+      }
+
+      .header-phone {
+        font-size: 14px;
+      }
+
+      .demo-strip__inner {
+        align-items: flex-start;
+        padding: 8px 0;
+      }
+
+      .hero {
+        padding: 34px 0 36px;
+      }
+
+      .hero-grid {
+        gap: 28px;
+      }
+
+      .hero__lead {
+        font-size: 16px;
+      }
+
+      .section {
+        padding: 56px 0;
+      }
+
+      .section-head {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+        margin-bottom: 28px;
+      }
+
+      .services-grid,
+      .task-options,
+      .process-strip {
+        grid-template-columns: 1fr;
+      }
+
+      .process-step {
+        border-left: none !important;
+        padding: 20px 0 !important;
+        border-bottom: 1px solid rgba(247, 245, 240, 0.16);
+      }
+
+      .process-step:last-child {
+        border-bottom: none;
+      }
+
+      .fact-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 18px;
+      }
+
+      .fact-value {
+        font-size: 30px;
+      }
+
+      .service-card,
+      .calc-panel,
+      .summary-panel,
+      .contact-sheet,
+      .contact-cta-box {
+        padding: 22px;
+      }
+
+      .editorial-figure__caption {
+        flex-direction: column;
+        gap: 4px;
+      }
+
+      .mobile-bar {
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 50;
+        display: grid;
+        grid-template-columns: 1fr 1.2fr;
+        gap: 10px;
+        padding: 10px 16px calc(10px + env(safe-area-inset-bottom, 0px));
+        background-color: rgba(247, 245, 240, 0.96);
+        border-top: 1px solid var(--line-strong);
+        backdrop-filter: blur(8px);
+      }
+
+      .mobile-bar .btn {
+        padding: 12px 14px;
+        font-size: 14px;
+      }
+    }
+
+    @media (max-width: 420px) {
+      .hero__actions .btn {
+        width: 100%;
+      }
+
+      .area-options {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 8px;
+      }
+
+      .area-btn {
+        padding: 10px 8px;
+        font-size: 13px;
+        text-align: center;
+      }
+
+      .service-card__top {
+        flex-wrap: wrap;
+      }
+
+      .contact-cta-box__buttons .btn {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="demo-strip" id="demoStrip" role="region" aria-label="Демо-уведомление">
+    <div class="container demo-strip__inner">
+      <p class="demo-strip__text">Демо-страница для «СтройГидроПлюс» (Чехов): собрана на открытых данных без выдуманных цен и отзывов.</p>
+      <button type="button" class="demo-strip__close" id="demoStripClose">Скрыть</button>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="СтройГидроПлюс — наверх">
+        <svg class="brand__mark" viewBox="0 0 44 44" aria-hidden="true">
+          <rect width="44" height="44" rx="6" fill="#133A2E" />
+          <path d="M9.5 23L22 11.5L34.5 23" fill="none" stroke="#F7F5F0" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M14.5 22.5V33H29.5V22.5" fill="none" stroke="#F7F5F0" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M16.5 28C19 26.2 20.8 29.8 23.3 28C25.3 26.5 26.5 28.9 27.5 28" fill="none" stroke="#B85D38" stroke-width="2.2" stroke-linecap="round" />
+        </svg>
+        <span class="brand__text">
+          <span class="brand__name">СтройГидроПлюс</span>
+          <span class="brand__sub">Чехов · мастер Валерий</span>
+        </span>
+      </a>
+
+      <nav class="nav" aria-label="Основная навигация">
+        <a href="#services">Услуги</a>
+        <a href="#process">Этапы работы</a>
+        <a href="#approach">О подходе</a>
+        <a href="#calculator">Состав работ</a>
+        <a href="#contacts">Контакты</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="tel:+79771011888" class="header-phone">+7&nbsp;(977)&nbsp;101-18-88</a>
+        <a href="https://wa.me/79771011888?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%2C%20%D0%92%D0%B0%D0%BB%D0%B5%D1%80%D0%B8%D0%B9!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BE%D0%B1%D1%81%D1%83%D0%B4%D0%B8%D1%82%D1%8C%20%D0%B8%D0%BD%D0%B6%D0%B5%D0%BD%D0%B5%D1%80%D0%BD%D1%8B%D0%B5%20%D1%80%D0%B0%D0%B1%D0%BE%D1%82%D1%8B%20%D0%B2%20%C2%AB%D0%A1%D1%82%D1%80%D0%BE%D0%B9%D0%93%D0%B8%D0%B4%D1%80%D0%BE%D0%9F%D0%BB%D1%8E%D1%81%C2%BB." class="btn btn--pine btn--sm" target="_blank" rel="noopener noreferrer">Написать в&nbsp;WhatsApp</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow">Загородная инженерия · Чехов</span>
+          <h1 class="hero__title">Инженерия и&nbsp;дом <em>в&nbsp;одних руках</em> — от&nbsp;скважины до&nbsp;котельной</h1>
+          <p class="hero__lead">Мастер Валерий и&nbsp;команда «СтройГидроПлюс» выполняют полный цикл работ на&nbsp;частных участках в&nbsp;Чехове и&nbsp;округе: котельные и&nbsp;отопление, бурение скважин, септики, фундаменты и&nbsp;строительство домов под ключ.</p>
+          <div class="hero__actions">
+            <a href="#calculator" class="btn btn--pine">Собрать состав работ</a>
+            <a href="tel:+79771011888" class="btn btn--outline">Позвонить +7&nbsp;(977)&nbsp;101-18-88</a>
+          </div>
+          <div class="hero__meta">
+            <span class="hero__meta-item"><span class="hero__meta-dot" aria-hidden="true"></span><span>Рейтинг&nbsp;<strong>5.0</strong> на&nbsp;Авито и&nbsp;Домклик</span></span>
+            <span class="hero__meta-item"><span class="hero__meta-dot" aria-hidden="true"></span><span>Промышленная ул.,&nbsp;63 (промзона «Энергомаш»)</span></span>
+          </div>
+        </div>
+
+        <figure class="editorial-figure">
+          <div class="editorial-figure__frame">
+            <img class="editorial-figure__img" src="./assets/hero.jpg" alt="Инженерное оснащение и котельная частного дома — СтройГидроПлюс" width="800" height="600" />
+          </div>
+          <figcaption class="editorial-figure__caption">
+            <span>Котельные, водоснабжение и&nbsp;подготовка участка под ключ в&nbsp;Чехове</span>
+            <span class="editorial-figure__index">Рис. 01</span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="fact-band" aria-label="Ключевые показатели">
+      <div class="container fact-grid">
+        <div class="fact-item">
+          <div class="fact-value fact-value--accent">5.0</div>
+          <div class="fact-label">Средняя оценка заказчиков на&nbsp;Авито и&nbsp;Домклик</div>
+        </div>
+        <div class="fact-item">
+          <div class="fact-value">5</div>
+          <div class="fact-label">Профильных направлений: от&nbsp;земляных работ до&nbsp;котельной</div>
+        </div>
+        <div class="fact-item">
+          <div class="fact-value">Чехов</div>
+          <div class="fact-label">Промышленная ул.,&nbsp;63 · промзона «Энергомаш»</div>
+        </div>
+        <div class="fact-item">
+          <div class="fact-value">Смета</div>
+          <div class="fact-label">Прозрачный расчёт после осмотра участка или проекта</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="services">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Направления работ</span>
+            <h2 class="section-title">Пять инженерных и&nbsp;строительных задач</h2>
+          </div>
+          <p class="section-note">Фиксированные прайсы вслепую не&nbsp;публикуем: объём и&nbsp;стоимость всегда зависят от&nbsp;участка, грунта и&nbsp;проекта.</p>
+        </div>
+
+        <div class="services-grid">
+          <article class="service-card">
+            <div class="service-card__top">
+              <span class="service-card__num">01</span>
+              <span class="service-card__tag">Тепло и&nbsp;котельная</span>
+            </div>
+            <h3 class="service-card__title">Сборка котельных и&nbsp;монтаж отопления под ключ</h3>
+            <p class="service-card__desc">Компоновка котельной с&nbsp;учётом удобного обслуживания, разводка радиаторов и&nbsp;контуров тёплого пола, запуск и&nbsp;опрессовка системы.</p>
+            <ul class="service-card__list">
+              <li>Обвязка котла, коллекторов и&nbsp;насосных групп</li>
+              <li>Монтаж систем отопления в&nbsp;частных домах</li>
+              <li>Проверка герметичности и&nbsp;ввод в&nbsp;работу</li>
+            </ul>
+            <div class="service-card__foot">
+              <span class="service-card__estimate">Смета после осмотра&nbsp;/&nbsp;проекта</span>
+              <a href="#calculator" class="text-link"><span class="link-label">Включить в&nbsp;запрос</span></a>
+            </div>
+          </article>
+
+          <article class="service-card">
+            <div class="service-card__top">
+              <span class="service-card__num">02</span>
+              <span class="service-card__tag">Вода на&nbsp;участке</span>
+            </div>
+            <h3 class="service-card__title">Бурение скважин и&nbsp;обустройство водоснабжения</h3>
+            <p class="service-card__desc">Обеспечиваем дом стабильной водой: от&nbsp;бурения скважины до&nbsp;ввода магистрали в&nbsp;здание и&nbsp;настройки автоматики подачи.</p>
+            <ul class="service-card__list">
+              <li>Бурение скважины под задачи участка</li>
+              <li>Обустройство и&nbsp;защита от&nbsp;промерзания</li>
+              <li>Разводка водоснабжения по&nbsp;точкам дома</li>
+            </ul>
+            <div class="service-card__foot">
+              <span class="service-card__estimate">Смета после осмотра&nbsp;/&nbsp;проекта</span>
+              <a href="#calculator" class="text-link"><span class="link-label">Включить в&nbsp;запрос</span></a>
+            </div>
+          </article>
+
+          <article class="service-card">
+            <div class="service-card__top">
+              <span class="service-card__num">03</span>
+              <span class="service-card__tag">Водоотведение</span>
+            </div>
+            <h3 class="service-card__title">Монтаж септиков и&nbsp;канализации</h3>
+            <p class="service-card__desc">Подбор и&nbsp;установка локальных очистных систем с&nbsp;правильными уклонами, выводом магистралей и&nbsp;аккуратной обратной засыпкой.</p>
+            <ul class="service-card__list">
+              <li>Разметка трасс и&nbsp;подготовка котлована</li>
+              <li>Установка септика и&nbsp;подключение к&nbsp;дому</li>
+              <li>Организация отвода очищенной воды</li>
+            </ul>
+            <div class="service-card__foot">
+              <span class="service-card__estimate">Смета после осмотра&nbsp;/&nbsp;проекта</span>
+              <a href="#calculator" class="text-link"><span class="link-label">Включить в&nbsp;запрос</span></a>
+            </div>
+          </article>
+
+          <article class="service-card">
+            <div class="service-card__top">
+              <span class="service-card__num">04</span>
+              <span class="service-card__tag">Основание</span>
+            </div>
+            <h3 class="service-card__title">Устройство фундаментов</h3>
+            <p class="service-card__desc">Подготовка основания под жилой дом, баню или хозяйственную постройку с&nbsp;учётом рельефа участка и&nbsp;выводов инженерных коммуникаций.</p>
+            <ul class="service-card__list">
+              <li>Вынос осей и&nbsp;земляные работы на&nbsp;участке</li>
+              <li>Закладка гильз под воду и&nbsp;канализацию заранее</li>
+              <li>Контроль геометрии и&nbsp;этапов заливки</li>
+            </ul>
+            <div class="service-card__foot">
+              <span class="service-card__estimate">Смета после осмотра&nbsp;/&nbsp;проекта</span>
+              <a href="#calculator" class="text-link"><span class="link-label">Включить в&nbsp;запрос</span></a>
+            </div>
+          </article>
+
+          <article class="service-card service-card--wide">
+            <div>
+              <div class="service-card__top" style="margin-bottom: 12px;">
+                <span class="service-card__num">05</span>
+                <span class="service-card__tag">Комплексное строительство</span>
+              </div>
+              <h3 class="service-card__title" style="margin-bottom: 12px;">Строительство загородных домов и&nbsp;коттеджей под ключ</h3>
+              <p class="service-card__desc">Когда коробку и&nbsp;инженерию ведёт одна команда, не&nbsp;приходится стыковать разных подрядчиков: фундамент, стены, ввод воды, канализация и&nbsp;котельная планируются в&nbsp;единой логике.</p>
+            </div>
+            <div>
+              <ul class="service-card__list" style="margin-bottom: 18px;">
+                <li>Единая координация строительных и&nbsp;инженерных этапов</li>
+                <li>Поэтапное согласование решений с&nbsp;заказчиком</li>
+                <li>Смета формируется под конкретный проект и&nbsp;участок</li>
+              </ul>
+              <div class="service-card__foot" style="padding-top: 14px;">
+                <span class="service-card__estimate">Смета после осмотра&nbsp;/&nbsp;проекта</span>
+                <a href="#calculator" class="text-link"><span class="link-label">Обсудить дом</span></a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="process-band" id="process">
+      <div class="container">
+        <div class="section-head" style="margin-bottom: 10px;">
+          <div>
+            <span class="eyebrow">Порядок работы</span>
+            <h2 class="section-title">Четыре понятных этапа</h2>
+          </div>
+          <p class="section-note">Без спешки и&nbsp;сюрпризов по&nbsp;ходу объекта: каждый следующий шаг начинается после согласования предыдущего.</p>
+        </div>
+
+        <div class="process-strip">
+          <div class="process-step">
+            <div class="process-step__num">01</div>
+            <h3 class="process-step__title">Заявка и&nbsp;осмотр</h3>
+            <p class="process-step__text">Обсуждаем задачи с&nbsp;Валерием, смотрим участок, существующий проект или схему дома.</p>
+          </div>
+          <div class="process-step">
+            <div class="process-step__num">02</div>
+            <h3 class="process-step__title">Смета и&nbsp;решения</h3>
+            <p class="process-step__text">Фиксируем состав работ, узлы и&nbsp;последовательность этапов — отдельно для каждого участка.</p>
+          </div>
+          <div class="process-step">
+            <div class="process-step__num">03</div>
+            <h3 class="process-step__title">Монтаж и&nbsp;стройки</h3>
+            <p class="process-step__text">Выполняем работы аккуратно, с&nbsp;резервированием проходов и&nbsp;выводов под будущие системы.</p>
+          </div>
+          <div class="process-step">
+            <div class="process-step__num">04</div>
+            <h3 class="process-step__title">Проверка и&nbsp;запуск</h3>
+            <p class="process-step__text">Проверяем узлы, давление и&nbsp;автоматику, передаём объект готовым к&nbsp;дальнейшей жизни в&nbsp;доме.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--paper" id="approach">
+      <div class="container monograph-grid">
+        <figure class="editorial-figure" style="background-color: var(--sand);">
+          <div class="editorial-figure__frame editorial-figure__frame--detail">
+            <img class="editorial-figure__img" src="./assets/detail.jpg" alt="Аккуратный узел и коммуникации на объекте — СтройГидроПлюс" width="800" height="640" />
+          </div>
+          <figcaption class="editorial-figure__caption">
+            <span>Продуманная разводка и&nbsp;доступ к&nbsp;каждому узлу для обслуживания</span>
+            <span class="editorial-figure__index">Рис. 02</span>
+          </figcaption>
+        </figure>
+
+        <div>
+          <span class="eyebrow">О подходе мастера</span>
+          <blockquote class="monograph-quote">«Инженерные системы в&nbsp;доме должны работать тихо, понятно и&nbsp;без переделок после чистовой отделки.»</blockquote>
+          <p class="monograph-text">«СтройГидроПлюс» работает в&nbsp;Чехове с&nbsp;базой на&nbsp;Промышленной улице,&nbsp;63 (промзона «Энергомаш»). Мы&nbsp;берём на&nbsp;себя как отдельные этапы — например, сборку котельной или монтаж септика, — так и&nbsp;связку нескольких систем под ключ.</p>
+          <p class="monograph-text">Прямое общение с&nbsp;мастером Валерием помогает избежать «сломанного телефона» между сметой и&nbsp;реальной стройкой: вопросы по&nbsp;уклонам, вводам, котельной и&nbsp;фундаменту решаются сразу на&nbsp;этапе планирования.</p>
+
+          <div class="rating-card">
+            <div class="rating-card__score">
+              <span class="rating-card__num">5.0</span>
+              <span class="rating-card__sources">Авито · Домклик</span>
+            </div>
+            <span class="rating-card__note">Подтверждённая оценка на&nbsp;площадках</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="calculator">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Конструктор объёма</span>
+            <h2 class="section-title">Подготовьте запрос для расчёта сметы</h2>
+          </div>
+          <p class="section-note">Отметьте нужные задачи, площадь дома и&nbsp;населённый пункт — готовое сообщение сразу подставится в&nbsp;WhatsApp для Валерия.</p>
+        </div>
+
+        <div class="calc-grid">
+          <div class="calc-panel">
+            <div class="calc-group">
+              <span class="calc-label">1. Какие задачи планируете</span>
+              <div class="task-options" id="taskOptions">
+                <button type="button" class="task-toggle is-selected" data-task="Котельная и отопление" aria-pressed="true">
+                  <span class="task-toggle__box" aria-hidden="true">
+                    <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6.2L4.7 8.8L10 3.2" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  </span>
+                  <span class="task-toggle__text">
+                    <span class="task-toggle__title">Котельная&nbsp;/ отопление</span>
+                    <span class="task-toggle__sub">Сборка, обвязка, запуск</span>
+                  </span>
+                </button>
+
+                <button type="button" class="task-toggle" data-task="Бурение скважины и вода" aria-pressed="false">
+                  <span class="task-toggle__box" aria-hidden="true">
+                    <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6.2L4.7 8.8L10 3.2" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  </span>
+                  <span class="task-toggle__text">
+                    <span class="task-toggle__title">Бурение скважины&nbsp;/ вода</span>
+                    <span class="task-toggle__sub">Скважина, ввод в&nbsp;дом</span>
+                  </span>
+                </button>
+
+                <button type="button" class="task-toggle" data-task="Септик и канализация" aria-pressed="false">
+                  <span class="task-toggle__box" aria-hidden="true">
+                    <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6.2L4.7 8.8L10 3.2" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  </span>
+                  <span class="task-toggle__text">
+                    <span class="task-toggle__title">Септик&nbsp;/ канализация</span>
+                    <span class="task-toggle__sub">Локальная станция и&nbsp;трассы</span>
+                  </span>
+                </button>
+
+                <button type="button" class="task-toggle" data-task="Фундамент или дом под ключ" aria-pressed="false">
+                  <span class="task-toggle__box" aria-hidden="true">
+                    <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6.2L4.7 8.8L10 3.2" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  </span>
+                  <span class="task-toggle__text">
+                    <span class="task-toggle__title">Фундамент&nbsp;/ дом</span>
+                    <span class="task-toggle__sub">Основание и&nbsp;стройка под ключ</span>
+                  </span>
+                </button>
+              </div>
+            </div>
+
+            <div class="calc-group">
+              <span class="calc-label">2. Ориентировочная площадь дома</span>
+              <div class="area-options" id="areaOptions" role="group" aria-label="Площадь дома">
+                <button type="button" class="area-btn" data-area="до 100 м²" aria-pressed="false">до&nbsp;100&nbsp;м²</button>
+                <button type="button" class="area-btn is-selected" data-area="100–180 м²" aria-pressed="true">100–180&nbsp;м²</button>
+                <button type="button" class="area-btn" data-area="180+ м²" aria-pressed="false">180+&nbsp;м²</button>
+              </div>
+            </div>
+
+            <div class="calc-group">
+              <label class="calc-label" for="localityInput">3. Населённый пункт или СНТ</label>
+              <input class="field-input" id="localityInput" type="text" placeholder="Например: Чехов, Венюково, Стремилово" autocomplete="address-level2" />
+              <p class="field-hint">Поможет сразу понять логистику и&nbsp;особенности района для осмотра.</p>
+            </div>
+          </div>
+
+          <aside class="summary-panel" aria-live="polite">
+            <p class="summary-panel__kicker">Предварительный состав запроса</p>
+            <h3 class="summary-panel__title">Ваша заявка для Валерия</h3>
+
+            <div class="summary-rows">
+              <div class="summary-row">
+                <span class="summary-row__label">Выбранные задачи</span>
+                <span class="summary-row__value" id="summaryTasks">Котельная и&nbsp;отопление</span>
+              </div>
+              <div class="summary-row">
+                <span class="summary-row__label">Площадь дома</span>
+                <span class="summary-row__value tabular" id="summaryArea">100–180&nbsp;м²</span>
+              </div>
+              <div class="summary-row">
+                <span class="summary-row__label">Населённый пункт</span>
+                <span class="summary-row__value" id="summaryLocality">Не указан (Чехов и&nbsp;округ)</span>
+              </div>
+            </div>
+
+            <div class="summary-estimate">
+              <span class="summary-estimate__label">Расчёт стоимости</span>
+              <span class="summary-estimate__value">Смета после осмотра&nbsp;/&nbsp;проекта</span>
+            </div>
+
+            <div class="summary-actions">
+              <a class="btn btn--terracotta" id="waSummaryLink" href="https://wa.me/79771011888" target="_blank" rel="noopener noreferrer">Написать Валерию в&nbsp;WhatsApp</a>
+              <a class="btn btn--light-outline" href="tel:+79771011888">Позвонить +7&nbsp;(977)&nbsp;101-18-88</a>
+            </div>
+            <p class="summary-note">Нажатие откроет чат WhatsApp с&nbsp;уже заполненным текстом запроса. Отправить можно в&nbsp;один клик.</p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--paper" id="contacts">
+      <div class="container contacts-grid">
+        <div class="contact-sheet">
+          <span class="eyebrow">Контакты</span>
+          <h2 class="section-title" style="margin-bottom: 8px;">СтройГидроПлюс в&nbsp;Чехове</h2>
+          <p class="section-note" style="max-width: none;">Свяжитесь напрямую с&nbsp;мастером Валерием, чтобы обсудить участок, проект или удобное время выезда.</p>
+
+          <div class="contact-list">
+            <div class="contact-item">
+              <span class="contact-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2A19.79 19.79 0 0 1 11.19 19a19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.08 4.18 2 2 0 0 1 4.07 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              </span>
+              <div>
+                <div class="contact-label">Телефон и&nbsp;WhatsApp</div>
+                <a class="contact-value tabular" href="tel:+79771011888">+7&nbsp;(977)&nbsp;101-18-88</a>
+              </div>
+            </div>
+
+            <div class="contact-item">
+              <span class="contact-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              </span>
+              <div>
+                <div class="contact-label">Адрес базы</div>
+                <div class="contact-value">г.&nbsp;Чехов, Промышленная ул.,&nbsp;63<br /><span style="font-weight: 400; color: var(--muted); font-size: 14px;">Промзона «Энергомаш»</span></div>
+              </div>
+            </div>
+
+            <div class="contact-item">
+              <span class="contact-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              </span>
+              <div>
+                <div class="contact-label">Репутация</div>
+                <div class="contact-value tabular">Рейтинг 5.0 <span style="font-weight: 400; color: var(--muted); font-size: 14px;">(Авито, Домклик)</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="contact-cta-box">
+          <span class="eyebrow">Прямой контакт</span>
+          <h3 class="contact-cta-box__title">Есть план дома или задача по&nbsp;участку?</h3>
+          <p class="contact-cta-box__text">Отправьте в&nbsp;WhatsApp короткое описание или фото участка — Валерий сориентирует по&nbsp;этапам и&nbsp;подскажет, с&nbsp;чего правильнее начать работы.</p>
+          <div class="contact-cta-box__buttons">
+            <a class="btn btn--pine" id="waContactLink" href="https://wa.me/79771011888" target="_blank" rel="noopener noreferrer">Открыть WhatsApp</a>
+            <a class="btn btn--outline" href="tel:+79771011888">Позвонить</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>© <span class="tabular">2026</span> «СтройГидроПлюс» · г.&nbsp;Чехов, Промышленная ул.,&nbsp;63</span>
+      <span>Демонстрационная визитка · стоимость формируется после осмотра&nbsp;/&nbsp;проекта</span>
+    </div>
+  </footer>
+
+  <div class="mobile-bar" role="region" aria-label="Быстрые действия">
+    <a class="btn btn--outline" href="tel:+79771011888">Позвонить</a>
+    <a class="btn btn--terracotta" id="waMobileLink" href="https://wa.me/79771011888" target="_blank" rel="noopener noreferrer">WhatsApp · Валерий</a>
+  </div>
+
+  <script>
+    (function () {
+      var demoStrip = document.getElementById("demoStrip");
+      var demoClose = document.getElementById("demoStripClose");
+      if (demoClose && demoStrip) {
+        demoClose.addEventListener("click", function () {
+          demoStrip.classList.add("is-hidden");
+        });
+      }
+
+      var PHONE = "79771011888";
+      var taskButtons = Array.prototype.slice.call(document.querySelectorAll(".task-toggle"));
+      var areaButtons = Array.prototype.slice.call(document.querySelectorAll(".area-btn"));
+      var localityInput = document.getElementById("localityInput");
+
+      var summaryTasks = document.getElementById("summaryTasks");
+      var summaryArea = document.getElementById("summaryArea");
+      var summaryLocality = document.getElementById("summaryLocality");
+
+      var waSummaryLink = document.getElementById("waSummaryLink");
+      var waContactLink = document.getElementById("waContactLink");
+      var waMobileLink = document.getElementById("waMobileLink");
+
+      var selectedArea = "100–180 м²";
+
+      function getSelectedTasks() {
+        return taskButtons
+          .filter(function (btn) {
+            return btn.classList.contains("is-selected");
+          })
+          .map(function (btn) {
+            return btn.getAttribute("data-task");
+          });
+      }
+
+      function updateBuilder() {
+        var tasks = getSelectedTasks();
+        var tasksText = tasks.length ? tasks.join(", ") : "Уточнить состав работ";
+        var locality = localityInput.value.trim();
+        var localityDisplay = locality || "Не указан (Чехов и округ)";
+
+        summaryTasks.textContent = tasksText;
+        summaryArea.textContent = selectedArea;
+        summaryLocality.textContent = localityDisplay;
+
+        var lines = [
+          "Здравствуйте, Валерий! Хочу обсудить смету в «СтройГидроПлюс».",
+          "Задачи: " + tasksText + ".",
+          "Площадь дома: " + selectedArea + "."
+        ];
+        if (locality) {
+          lines.push("Населённый пункт: " + locality + ".");
+        } else {
+          lines.push("Район: Чехов и округ.");
+        }
+        lines.push("Подскажите, когда удобно обсудить осмотр или проект.");
+
+        var href = "https://wa.me/" + PHONE + "?text=" + encodeURIComponent(lines.join("\n"));
+        waSummaryLink.setAttribute("href", href);
+        waContactLink.setAttribute("href", href);
+        waMobileLink.setAttribute("href", href);
+      }
+
+      taskButtons.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var next = !btn.classList.contains("is-selected");
+          btn.classList.toggle("is-selected", next);
+          btn.setAttribute("aria-pressed", next ? "true" : "false");
+          updateBuilder();
+        });
+      });
+
+      areaButtons.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          areaButtons.forEach(function (other) {
+            other.classList.remove("is-selected");
+            other.setAttribute("aria-pressed", "false");
+          });
+          btn.classList.add("is-selected");
+          btn.setAttribute("aria-pressed", "true");
+          selectedArea = btn.getAttribute("data-area");
+          updateBuilder();
+        });
+      });
+
+      localityInput.addEventListener("input", updateBuilder);
+      updateBuilder();
+    })();
+  </script>
+</body>
+</html>

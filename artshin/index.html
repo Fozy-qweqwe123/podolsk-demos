@@ -1,0 +1,1673 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ArtShin (АртШин) — покраска дисков, правка, шиномонтаж и сервис в Подольске</title>
+  <meta name="description" content="ArtShin (АртШин) — два филиала в Подольске: Климовск и Сосновый Бор (5.0, 120+ оценок на Яндекс Картах). Порошковая покраска и пескоструй дисков, правка, аргон, шиномонтаж, ходовая и ТО.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23FCFCFD' stroke='%230F172A' stroke-width='4'/%3E%3Cpath d='M32 14L48 48H40L36.5 40H27.5L24 48H16L32 14ZM32 27L29.5 34H34.5L32 27Z' fill='%231D4ED8'/%3E%3Ccircle cx='49' cy='17' r='5' fill='%23B45309'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=Unbounded:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-page: #FCFCFD;
+      --bg-soft: #F3F6FA;
+      --bg-white: #FFFFFF;
+      --navy: #0F172A;
+      --navy-muted: #475569;
+      --navy-subtle: #64748B;
+      --cobalt: #1D4ED8;
+      --cobalt-dark: #1E40AF;
+      --cobalt-tint: #EFF6FF;
+      --brass: #B45309;
+      --brass-tint: #FFFBEB;
+      --border: #E2E8F0;
+      --border-strong: #CBD5E1;
+      --font-display: 'Unbounded', system-ui, -apple-system, sans-serif;
+      --font-body: 'Golos Text', system-ui, -apple-system, sans-serif;
+      --container: 1220px;
+      --radius-sm: 10px;
+      --radius-md: 16px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      overflow-x: clip;
+      background: var(--bg-page);
+      color: var(--navy);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      scroll-behavior: smooth;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+      height: auto;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, input {
+      font-family: inherit;
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .price {
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+      font-weight: 600;
+    }
+
+    .text-link {
+      text-decoration: underline;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 4px;
+      color: var(--cobalt);
+    }
+
+    .text-link:hover {
+      color: var(--cobalt-dark);
+    }
+
+    .container {
+      width: min(100% - 32px, var(--container));
+      margin-inline: auto;
+    }
+
+    /* Demo strip */
+    .demo-strip {
+      background: var(--navy);
+      color: #E2E8F0;
+      font-size: 13px;
+      line-height: 1.4;
+    }
+
+    .demo-strip.is-hidden {
+      display: none;
+    }
+
+    .demo-strip__inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 9px 0;
+    }
+
+    .demo-strip__text {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .demo-strip__dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #F59E0B;
+      flex-shrink: 0;
+    }
+
+    .demo-strip__btn {
+      background: rgba(255, 255, 255, 0.08);
+      color: #FFFFFF;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 999px;
+      padding: 4px 12px;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .demo-strip__btn:hover {
+      background: rgba(255, 255, 255, 0.16);
+    }
+
+    /* Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(252, 252, 253, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .site-header__inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      min-height: 70px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .brand__mark {
+      width: 34px;
+      height: 34px;
+      flex-shrink: 0;
+    }
+
+    .brand__title {
+      font-family: var(--font-display);
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--navy);
+      line-height: 1;
+    }
+
+    .brand__sub {
+      display: block;
+      font-size: 11px;
+      color: var(--navy-subtle);
+      margin-top: 3px;
+      white-space: nowrap;
+    }
+
+    .header-branch-pill {
+      display: none;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: var(--cobalt-tint);
+      border: 1px solid #BFDBFE;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--cobalt-dark);
+      white-space: nowrap;
+    }
+
+    .header-branch-pill__dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--brass);
+    }
+
+    .nav {
+      display: none;
+      align-items: center;
+      gap: 24px;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--navy-muted);
+    }
+
+    .nav a:hover {
+      color: var(--cobalt);
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .header-phone {
+      display: none;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--navy);
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .header-phone:hover {
+      color: var(--cobalt);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 20px;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .btn-primary {
+      background: var(--cobalt);
+      color: #FFFFFF;
+    }
+
+    .btn-primary:hover {
+      background: var(--cobalt-dark);
+    }
+
+    .btn-outline {
+      background: var(--bg-white);
+      color: var(--navy);
+      border-color: var(--border-strong);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--navy);
+    }
+
+    .btn-sm {
+      padding: 9px 14px;
+      font-size: 13px;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 36px 0 48px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .hero__grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 32px;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--brass);
+      margin-bottom: 14px;
+    }
+
+    .eyebrow__line {
+      width: 22px;
+      height: 1.5px;
+      background: var(--brass);
+    }
+
+    h1 {
+      margin: 0 0 16px;
+      font-family: var(--font-display);
+      font-size: clamp(24px, 4.4vw, 40px);
+      font-weight: 600;
+      line-height: 1.16;
+      letter-spacing: -0.025em;
+      color: var(--navy);
+      overflow-wrap: break-word;
+    }
+
+    .hero__lead {
+      margin: 0 0 22px;
+      color: var(--navy-muted);
+      font-size: 16px;
+      max-width: 540px;
+    }
+
+    /* Live branch switcher */
+    .branch-widget {
+      background: var(--bg-white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      margin-bottom: 22px;
+      box-shadow: 0 8px 30px rgba(15, 23, 42, 0.04);
+    }
+
+    .branch-widget__label {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--navy-subtle);
+      margin-bottom: 8px;
+    }
+
+    .branch-tabs {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 6px;
+      background: var(--bg-soft);
+      padding: 4px;
+      border-radius: var(--radius-sm);
+      margin-bottom: 12px;
+    }
+
+    .branch-tab {
+      background: transparent;
+      border: 1px solid transparent;
+      border-radius: 7px;
+      padding: 9px 10px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--navy-muted);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      line-height: 1.25;
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .branch-tab small {
+      font-size: 11.5px;
+      font-weight: 500;
+      color: var(--navy-subtle);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .branch-tab.is-active small {
+      color: var(--cobalt);
+    }
+
+    .branch-tab.is-active {
+      background: var(--bg-white);
+      color: var(--cobalt-dark);
+      border-color: #BFDBFE;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.06);
+    }
+
+    .branch-widget__info {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 14px;
+      padding: 2px 4px;
+    }
+
+    .branch-widget__addr {
+      font-weight: 600;
+      color: var(--navy);
+    }
+
+    .branch-widget__meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px 14px;
+      font-size: 13px;
+      color: var(--navy-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .branch-rating-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--brass-tint);
+      border: 1px solid #FDE68A;
+      color: var(--brass);
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .hero__actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    /* Clean figure — captions strictly below img */
+    .studio-figure {
+      margin: 0;
+      background: var(--bg-white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+    }
+
+    .studio-figure img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+    }
+
+    .studio-figure figcaption {
+      padding: 12px 16px;
+      border-top: 1px solid var(--border);
+      font-size: 13px;
+      color: var(--navy-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    /* Sections */
+    .section {
+      padding: 56px 0;
+    }
+
+    .section--soft {
+      background: var(--bg-soft);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-head {
+      margin-bottom: 28px;
+      max-width: 680px;
+    }
+
+    h2 {
+      margin: 0 0 10px;
+      font-family: var(--font-display);
+      font-size: clamp(20px, 3.2vw, 29px);
+      font-weight: 600;
+      line-height: 1.22;
+      letter-spacing: -0.02em;
+      color: var(--navy);
+      overflow-wrap: break-word;
+    }
+
+    .section-head p {
+      margin: 0;
+      color: var(--navy-muted);
+    }
+
+    /* Branches comparison */
+    .branches-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    .branch-card {
+      background: var(--bg-white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 24px 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .branch-card.is-active {
+      border-color: var(--cobalt);
+      box-shadow: 0 0 0 2px rgba(29, 78, 216, 0.12);
+    }
+
+    .branch-card__top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .branch-card__name {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--navy);
+    }
+
+    .branch-status {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--bg-soft);
+      color: var(--navy-subtle);
+      white-space: nowrap;
+    }
+
+    .branch-card.is-active .branch-status {
+      background: var(--cobalt-tint);
+      color: var(--cobalt-dark);
+    }
+
+    .branch-card__addr {
+      margin: 0 0 8px;
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--navy);
+    }
+
+    .branch-card__hours {
+      margin: 0 0 12px;
+      font-size: 13.5px;
+      color: var(--navy-subtle);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .branch-card__phone {
+      font-family: var(--font-display);
+      font-size: 17px;
+      font-weight: 600;
+      color: var(--navy);
+      font-variant-numeric: tabular-nums;
+      display: inline-block;
+    }
+
+    .branch-card__phone:hover {
+      color: var(--cobalt);
+    }
+
+    .branch-card__actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+
+    /* Split Services Directory */
+    .catalog-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+
+    .catalog-column {
+      background: var(--bg-white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 22px;
+    }
+
+    .catalog-column__title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin: 0 0 14px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+      font-family: var(--font-display);
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--navy);
+    }
+
+    .catalog-column__tag {
+      font-family: var(--font-body);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--brass);
+      background: var(--brass-tint);
+      padding: 3px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .service-rows {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .service-row {
+      padding: 13px 0;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .service-row:last-child {
+      border-bottom: none;
+      padding-bottom: 2px;
+    }
+
+    .service-row h3 {
+      margin: 0 0 3px;
+      font-size: 15.5px;
+      font-weight: 600;
+      color: var(--navy);
+    }
+
+    .service-row p {
+      margin: 0;
+      font-size: 13.5px;
+      color: var(--navy-muted);
+    }
+
+    .service-row__note {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--navy-subtle);
+      white-space: nowrap;
+      padding-top: 2px;
+    }
+
+    /* Configurator */
+    .studio-calc {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+
+    .calc-box {
+      background: var(--bg-white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 22px 18px;
+    }
+
+    .calc-block {
+      margin-bottom: 22px;
+    }
+
+    .calc-block:last-child {
+      margin-bottom: 0;
+    }
+
+    .calc-block__label {
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--navy-subtle);
+      margin-bottom: 10px;
+    }
+
+    .task-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .task-chip {
+      background: var(--bg-page);
+      color: var(--navy);
+      border: 1px solid var(--border-strong);
+      border-radius: 999px;
+      padding: 9px 14px;
+      font-size: 13.5px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .task-chip:hover {
+      border-color: var(--cobalt);
+    }
+
+    .task-chip.is-selected {
+      background: var(--cobalt);
+      border-color: var(--cobalt);
+      color: #FFFFFF;
+    }
+
+    .inline-fields {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    .field-select, .field-input {
+      width: 100%;
+      background: var(--bg-page);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      padding: 11px 13px;
+      font-size: 14px;
+      color: var(--navy);
+    }
+
+    .field-select:focus, .field-input:focus {
+      outline: none;
+      border-color: var(--cobalt);
+    }
+
+    .summary-panel {
+      background: var(--navy);
+      color: #FFFFFF;
+      border-radius: var(--radius-md);
+      padding: 24px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .summary-panel__eyebrow {
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #93C5FD;
+      margin-bottom: 6px;
+    }
+
+    .summary-panel__branch {
+      font-family: var(--font-display);
+      font-size: 19px;
+      font-weight: 600;
+      color: #FFFFFF;
+      margin-bottom: 4px;
+    }
+
+    .summary-panel__addr {
+      font-size: 13.5px;
+      color: #CBD5E1;
+      margin: 0 0 14px;
+    }
+
+    .summary-panel__list {
+      list-style: none;
+      margin: 0;
+      padding: 12px 0;
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+      display: grid;
+      gap: 8px;
+      font-size: 14px;
+    }
+
+    .summary-panel__meta {
+      margin: 12px 0 0;
+      font-size: 13px;
+      color: #CBD5E1;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .summary-panel__actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .btn-on-dark {
+      background: rgba(255, 255, 255, 0.08);
+      color: #FFFFFF;
+      border-color: rgba(255, 255, 255, 0.24);
+    }
+
+    .btn-on-dark:hover {
+      background: rgba(255, 255, 255, 0.15);
+    }
+
+    /* Split detail */
+    .split-detail {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 30px;
+      align-items: center;
+    }
+
+    .steps-clean {
+      display: grid;
+      gap: 16px;
+      margin-top: 22px;
+    }
+
+    .step-row {
+      display: grid;
+      grid-template-columns: 36px 1fr;
+      gap: 12px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .step-row:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .step-row__num {
+      font-family: var(--font-display);
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--brass);
+      font-variant-numeric: tabular-nums;
+      padding-top: 2px;
+    }
+
+    .step-row h3 {
+      margin: 0 0 4px;
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--navy);
+    }
+
+    .step-row p {
+      margin: 0;
+      font-size: 14px;
+      color: var(--navy-muted);
+    }
+
+    /* FAQ */
+    .faq-list {
+      display: grid;
+      gap: 10px;
+      max-width: 820px;
+    }
+
+    .faq-item {
+      background: var(--bg-white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 0 18px;
+    }
+
+    .faq-item summary {
+      padding: 15px 0;
+      font-weight: 600;
+      font-size: 15px;
+      color: var(--navy);
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .faq-item summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .faq-item summary::after {
+      content: "+";
+      font-size: 20px;
+      font-weight: 400;
+      color: var(--cobalt);
+      line-height: 1;
+      flex-shrink: 0;
+    }
+
+    .faq-item[open] summary::after {
+      content: "−";
+    }
+
+    .faq-item__body {
+      padding: 0 0 16px;
+      font-size: 14px;
+      color: var(--navy-muted);
+      border-top: 1px solid var(--border);
+      padding-top: 12px;
+    }
+
+    /* Footer */
+    .site-footer {
+      background: var(--bg-white);
+      border-top: 1px solid var(--border);
+      padding: 44px 0 32px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+      margin-bottom: 24px;
+    }
+
+    .footer-active-box {
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--cobalt);
+      border-radius: var(--radius-sm);
+      padding: 18px;
+    }
+
+    .footer-box {
+      background: var(--bg-page);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 18px;
+    }
+
+    .footer-box-label {
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--cobalt-dark);
+      margin-bottom: 6px;
+    }
+
+    .footer-box-title {
+      font-family: var(--font-display);
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--navy);
+      margin: 0 0 6px;
+    }
+
+    .footer-box-text {
+      margin: 0 0 6px;
+      font-size: 14px;
+      color: var(--navy-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .footer-bottom {
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 13px;
+      color: var(--navy-subtle);
+    }
+
+    /* Mobile Bar */
+    .mobile-bar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 50;
+      background: rgba(252, 252, 253, 0.98);
+      border-top: 1px solid var(--border-strong);
+      box-shadow: 0 -4px 20px rgba(15, 23, 42, 0.08);
+      padding: 8px 10px calc(8px + env(safe-area-inset-bottom));
+      display: grid;
+      grid-template-columns: 1fr 1.2fr 0.9fr;
+      gap: 8px;
+    }
+
+    .mobile-bar a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 42px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .mobile-bar__call {
+      background: var(--bg-soft);
+      color: var(--navy);
+      border: 1px solid var(--border-strong);
+    }
+
+    .mobile-bar__wa {
+      background: var(--cobalt);
+      color: #FFFFFF;
+    }
+
+    .mobile-bar__calc {
+      background: var(--navy);
+      color: #FFFFFF;
+    }
+
+    body {
+      padding-bottom: 66px;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--cobalt);
+      outline-offset: 2px;
+    }
+
+    @media (min-width: 640px) {
+      .branches-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .inline-fields {
+        grid-template-columns: 0.9fr 1.1fr;
+      }
+
+      .footer-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (min-width: 769px) {
+      .mobile-bar {
+        display: none;
+      }
+
+      body {
+        padding-bottom: 0;
+      }
+
+      .header-phone {
+        display: inline-block;
+      }
+
+      .header-branch-pill {
+        display: inline-flex;
+      }
+    }
+
+    @media (min-width: 980px) {
+      .nav {
+        display: flex;
+      }
+
+      .hero {
+        padding: 52px 0 64px;
+      }
+
+      .hero__grid {
+        grid-template-columns: 1.04fr 0.96fr;
+        gap: 48px;
+      }
+
+      .section {
+        padding: 74px 0;
+      }
+
+      .catalog-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 24px;
+      }
+
+      .studio-calc {
+        grid-template-columns: 1.25fr 0.75fr;
+        gap: 24px;
+        align-items: stretch;
+      }
+
+      .calc-box {
+        padding: 28px 26px;
+      }
+
+      .summary-panel {
+        padding: 28px 24px;
+      }
+
+      .split-detail {
+        grid-template-columns: 1fr 0.96fr;
+        gap: 48px;
+      }
+
+      .footer-grid {
+        grid-template-columns: 1.1fr 1fr 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="demo-strip" id="demoStrip" role="region" aria-label="Уведомление о демо-версии">
+    <div class="container demo-strip__inner">
+      <div class="demo-strip__text">
+        <span class="demo-strip__dot" aria-hidden="true"></span>
+        <span>Демо-концепт для ArtShin (АртШин) — подставим ваши реальные фото и прайс за 2 дня</span>
+      </div>
+      <button class="demo-strip__btn" type="button" id="hideDemoBtn">Скрыть</button>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="brand" href="#top" aria-label="ArtShin — на главную">
+        <svg class="brand__mark" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+          <rect x="1" y="1" width="38" height="38" rx="9" fill="#FFFFFF" stroke="#0F172A" stroke-width="2"/>
+          <path d="M20 9L30 31H24.8L22.6 25.8H17.4L15.2 31H10L20 9ZM20 17L18.5 21.5H21.5L20 17Z" fill="#1D4ED8"/>
+          <circle cx="31" cy="10" r="3" fill="#B45309"/>
+        </svg>
+        <span>
+          <span class="brand__title">ArtShin</span>
+          <span class="brand__sub">АртШин · Подольск</span>
+        </span>
+      </a>
+
+      <span class="header-branch-pill" aria-live="polite">
+        <span class="header-branch-pill__dot" aria-hidden="true"></span>
+        <span>Филиал: <strong data-bind="branch-name">Климовск</strong></span>
+      </span>
+
+      <nav class="nav" aria-label="Основная навигация">
+        <a href="#branches">Филиалы</a>
+        <a href="#services">Услуги</a>
+        <a href="#calculator">Заявка</a>
+        <a href="#faq">Вопросы</a>
+      </nav>
+
+      <div class="header-right">
+        <a class="header-phone" data-bind-href="tel" href="tel:+79163430459" data-bind="branch-phone">+7 (916) 343-04-59</a>
+        <a class="btn btn-primary btn-sm" href="#calculator">Записаться</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero__grid">
+        <div>
+          <div class="eyebrow">
+            <span class="eyebrow__line" aria-hidden="true"></span>
+            <span>2 филиала в Подольске · Колёса и сервис</span>
+          </div>
+          <h1>Покраска дисков, правка и ремонт авто</h1>
+          <p class="hero__lead">
+            Пескоструй и порошковая покраска, восстановление геометрии, аргонная сварка, шиномонтаж, ремонт ходовой части и плановое ТО. Выберите ближайший филиал — телефоны и запись сразу переключатся.
+          </p>
+
+          <div class="branch-widget" role="region" aria-label="Переключатель филиалов">
+            <div class="branch-widget__label">Активный филиал</div>
+            <div class="branch-tabs" role="tablist" aria-label="Выбор филиала ArtShin">
+              <button class="branch-tab is-active" type="button" role="tab" aria-selected="true" data-select-branch="klimovsk">Климовск</button>
+              <button class="branch-tab" type="button" role="tab" aria-selected="false" data-select-branch="sosnovy">Сосновый Бор</button>
+            </div>
+            <div class="branch-widget__info" aria-live="polite">
+              <div class="branch-widget__addr" data-bind="branch-address">Подольск, мкр. Климовск, Коммунальная ул., стр. 12 (ГСК)</div>
+              <div class="branch-widget__meta">
+                <span>Ежедневно ~09:00–20:00 (уточнить при записи)</span>
+                <span class="branch-rating-chip" id="heroRatingChip" style="display:none;">★ 5.0 · 120+ оценок (Яндекс Карты)</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero__actions">
+            <a class="btn btn-primary" href="#calculator">Рассчитать в филиал <span data-bind="branch-name">Климовск</span></a>
+            <a class="btn btn-outline" data-bind-href="tel" href="tel:+79163430459" data-bind="branch-phone">+7 (916) 343-04-59</a>
+          </div>
+        </div>
+
+        <figure class="studio-figure">
+          <img src="./assets/hero.jpg" alt="Восстановление и порошковая покраска автомобильных дисков в студии ArtShin" width="960" height="720">
+          <figcaption>
+            <span>Студия восстановления дисков и шиномонтажа</span>
+            <span>ArtShin · Подольск</span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section section--soft" id="branches">
+      <div class="container">
+        <div class="section-head">
+          <h2>Два удобных филиала в Подольске</h2>
+          <p>Выберите площадку, до которой удобнее доехать — все кнопки звонка и WhatsApp на странице автоматически подстроятся под неё.</p>
+        </div>
+
+        <div class="branches-grid">
+          <article class="branch-card is-active" data-branch-card="klimovsk">
+            <div>
+              <div class="branch-card__top">
+                <h3 class="branch-card__name">Климовск</h3>
+                <span class="branch-status" data-status-for="klimovsk">Выбран сейчас</span>
+              </div>
+              <p class="branch-card__addr">Подольск, мкр. Климовск, Коммунальная ул., стр. 12 (ГСК)</p>
+              <p class="branch-card__hours">Ежедневно ~09:00–20:00 (время лучше уточнить при записи)</p>
+              <a class="branch-card__phone" href="tel:+79163430459">+7 (916) 343-04-59</a>
+            </div>
+            <div class="branch-card__actions">
+              <button class="btn btn-primary btn-sm" type="button" data-select-branch="klimovsk">Выбрать Климовск</button>
+              <a class="btn btn-outline btn-sm" href="https://wa.me/79163430459" target="_blank" rel="noopener">WhatsApp</a>
+            </div>
+          </article>
+
+          <article class="branch-card" data-branch-card="sosnovy">
+            <div>
+              <div class="branch-card__top">
+                <h3 class="branch-card__name">Сосновый Бор</h3>
+                <span class="branch-status" data-status-for="sosnovy">Переключить</span>
+              </div>
+              <p class="branch-card__addr">г.о. Подольск, пос. Сосновый Бор, ул. Объездная Дорога (ГСК «Бородино»)</p>
+              <p class="branch-card__hours">Ежедневно ~09:00–20:00 · <strong style="color:var(--brass);">★ 5.0 (120+ оценок на Яндекс Картах)</strong></p>
+              <a class="branch-card__phone" href="tel:+79254611157">+7 (925) 461-11-57</a>
+            </div>
+            <div class="branch-card__actions">
+              <button class="btn btn-primary btn-sm" type="button" data-select-branch="sosnovy">Выбрать Сосновый Бор</button>
+              <a class="btn btn-outline btn-sm" href="https://wa.me/79254611157" target="_blank" rel="noopener">WhatsApp</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="services">
+      <div class="container">
+        <div class="section-head">
+          <h2>Направления работы</h2>
+          <p>Не фиксируем выдуманные цены на сайте: стоимость зависит от диаметра дисков, состояния металла и марки автомобиля.</p>
+        </div>
+
+        <div class="catalog-grid">
+          <div class="catalog-column">
+            <h3 class="catalog-column__title">
+              <span>Колёса и диски</span>
+              <span class="catalog-column__tag">Основной профиль</span>
+            </h3>
+            <ul class="service-rows">
+              <li class="service-row">
+                <div>
+                  <h3>Порошковая покраска и пескоструй дисков</h3>
+                  <p>Подготовка поверхности до металла и долговечное полимерное покрытие.</p>
+                </div>
+                <span class="service-row__note">По запросу</span>
+              </li>
+              <li class="service-row">
+                <div>
+                  <h3>Правка и прокатка дисков</h3>
+                  <p>Восстановление геометрии и устранение деформаций после попадания в ямы.</p>
+                </div>
+                <span class="service-row__note">После осмотра</span>
+              </li>
+              <li class="service-row">
+                <div>
+                  <h3>Аргонная сварка</h3>
+                  <p>Ремонт трещин и повреждений кромок на легкосплавных дисках.</p>
+                </div>
+                <span class="service-row__note">После осмотра</span>
+              </li>
+              <li class="service-row">
+                <div>
+                  <h3>Шиномонтаж и балансировка</h3>
+                  <p>Сезонная замена шин, сборка колёс и проверка биения на станке.</p>
+                </div>
+                <span class="service-row__note">По запросу</span>
+              </li>
+              <li class="service-row">
+                <div>
+                  <h3>Ремонт боковых порезов и грыж</h3>
+                  <p>Оцениваем безопасность восстановления и ремонтируем пригодные покрышки.</p>
+                </div>
+                <span class="service-row__note">После осмотра</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="catalog-column">
+            <h3 class="catalog-column__title">
+              <span>Слесарные работы и ТО</span>
+              <span class="catalog-column__tag">В одном визите</span>
+            </h3>
+            <ul class="service-rows">
+              <li class="service-row">
+                <div>
+                  <h3>Ремонт ходовой части и подвески</h3>
+                  <p>Диагностика стуков, замена узлов и восстановление комфортного хода автомобиля.</p>
+                </div>
+                <span class="service-row__note">По запросу</span>
+              </li>
+              <li class="service-row">
+                <div>
+                  <h3>Ремонт выхлопных систем</h3>
+                  <p>Устранение прогаров, замена элементов трассы и крепёжных соединений.</p>
+                </div>
+                <span class="service-row__note">После осмотра</span>
+              </li>
+              <li class="service-row">
+                <div>
+                  <h3>Замена масла и колодок</h3>
+                  <p>Оперативное обслуживание при сезонном визите на шиномонтаж.</p>
+                </div>
+                <span class="service-row__note">По запросу</span>
+              </li>
+            </ul>
+            <div style="margin-top: 22px; padding: 14px; background: var(--bg-soft); border-radius: var(--radius-sm); font-size: 13.5px; color: var(--navy-muted);">
+              Удобно совместить замену резины с проверкой подвески, колодок или покраской дисков — уточните свободное окно в выбранном филиале <strong data-bind="branch-name">Климовск</strong>.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--soft" id="calculator">
+      <div class="container">
+        <div class="section-head">
+          <h2>Заявка в выбранный филиал</h2>
+          <p>Отметьте нужные задачи — сообщение уйдёт прямо в WhatsApp выбранного филиала (Климовск или Сосновый Бор).</p>
+        </div>
+
+        <div class="studio-calc">
+          <div class="calc-box">
+            <div class="calc-block">
+              <div class="calc-block__label">1. Куда записаться</div>
+              <div class="branch-tabs" role="tablist" aria-label="Филиал для записи">
+                <button class="branch-tab is-active" type="button" role="tab" aria-selected="true" data-select-branch="klimovsk"><span>Климовск</span><small>+7 (916) 343-04-59</small></button>
+                <button class="branch-tab" type="button" role="tab" aria-selected="false" data-select-branch="sosnovy"><span>Сосновый Бор</span><small>+7 (925) 461-11-57</small></button>
+              </div>
+            </div>
+
+            <div class="calc-block">
+              <div class="calc-block__label">2. Выберите задачи</div>
+              <div class="task-chips" role="group" aria-label="Список задач">
+                <button class="task-chip is-selected" type="button" data-task="Покраска и пескоструй дисков" aria-pressed="true">Покраска и пескоструй</button>
+                <button class="task-chip" type="button" data-task="Правка / аргонная сварка" aria-pressed="false">Правка / аргон</button>
+                <button class="task-chip" type="button" data-task="Шиномонтаж и балансировка" aria-pressed="false">Шиномонтаж</button>
+                <button class="task-chip" type="button" data-task="Ремонт бокового пореза / грыжи" aria-pressed="false">Порез / грыжа</button>
+                <button class="task-chip" type="button" data-task="Ходовая / подвеска / выхлоп" aria-pressed="false">Ходовая / выхлоп</button>
+                <button class="task-chip" type="button" data-task="Замена масла и колодок" aria-pressed="false">Масло и колодки</button>
+              </div>
+            </div>
+
+            <div class="calc-block">
+              <div class="calc-block__label">3. Параметры (необязательно)</div>
+              <div class="inline-fields">
+                <select class="field-select" id="radiusSelect" aria-label="Радиус дисков">
+                  <option value="Не указан">Радиус: не указан</option>
+                  <option value="R13–R15">R13–R15</option>
+                  <option value="R16–R17" selected>R16–R17</option>
+                  <option value="R18–R19">R18–R19</option>
+                  <option value="R20–R22">R20–R22</option>
+                </select>
+                <input class="field-input" id="carInput" type="text" maxlength="80" placeholder="Авто или комментарий (например: Kia Rio)">
+              </div>
+            </div>
+          </div>
+
+          <aside class="summary-panel" aria-live="polite">
+            <div>
+              <div class="summary-panel__eyebrow">Заявка готова к отправке</div>
+              <div class="summary-panel__branch" data-bind="branch-name">Климовск</div>
+              <p class="summary-panel__addr" data-bind="branch-address">Подольск, мкр. Климовск, Коммунальная ул., стр. 12 (ГСК)</p>
+              <ul class="summary-panel__list" id="summaryTasks"></ul>
+              <p class="summary-panel__meta" id="summaryMeta">Радиус: R16–R17 · Часы работы уточняем при записи (~09:00–20:00).</p>
+            </div>
+
+            <div class="summary-panel__actions">
+              <a class="btn btn-primary" id="calcWaBtn" href="https://wa.me/79163430459" target="_blank" rel="noopener">
+                Отправить в WhatsApp (<span data-bind="branch-name">Климовск</span>)
+              </a>
+              <a class="btn btn-on-dark" data-bind-href="tel" href="tel:+79163430459">
+                Позвонить <span data-bind="branch-phone">+7 (916) 343-04-59</span>
+              </a>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container split-detail">
+        <div>
+          <div class="eyebrow">
+            <span class="eyebrow__line" aria-hidden="true"></span>
+            <span>Регламент студии</span>
+          </div>
+          <h2>Аккуратный цикл восстановления</h2>
+          <p style="color: var(--navy-muted); margin-top: 8px;">
+            Работаем прозрачно: до старта называем фронт работ по каждому диску или узлу автомобиля.
+          </p>
+
+          <div class="steps-clean">
+            <div class="step-row">
+              <div class="step-row__num">01</div>
+              <div>
+                <h3>Осмотр и согласование задачи</h3>
+                <p>Проверяем состояние дисков, покрышек или элементов подвески, чтобы не было лишних работ.</p>
+              </div>
+            </div>
+            <div class="step-row">
+              <div class="step-row__num">02</div>
+              <div>
+                <h3>Пескоструй, ремонт и покраска</h3>
+                <p>При необходимости правим геометрию и варим аргоном, затем наносим полимерное покрытие.</p>
+              </div>
+            </div>
+            <div class="step-row">
+              <div class="step-row__num">03</div>
+              <div>
+                <h3>Сборка и выдача в выбранном филиале</h3>
+                <p>Проверяем балансировку, давление и затяжку крепежа перед передачей автомобиля владельцу.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <figure class="studio-figure">
+          <img src="./assets/detail.jpg" alt="Подготовка и контроль качества поверхности автомобильного диска" width="960" height="720">
+          <figcaption>
+            <span>Контроль геометрии и покрытия перед выдачей</span>
+            <span>ArtShin</span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section section--soft" id="faq">
+      <div class="container">
+        <div class="section-head">
+          <h2>Частые вопросы перед визитом</h2>
+        </div>
+
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>Чем отличаются филиалы в Климовске и Сосновом Бору?</summary>
+            <div class="faq-item__body">
+              Филиалы расположены в разных частях городского округа Подольск: мкр. Климовск (Коммунальная ул., стр. 12) и пос. Сосновый Бор (ул. Объездная Дорога, ГСК «Бородино»). Наличие свободного окна под покраску или слесарные работы лучше уточнять напрямую по телефону нужного филиала.
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary>Нужно ли заранее записываться?</summary>
+            <div class="faq-item__body">
+              Ориентировочный график работы — ежедневно примерно с 09:00 до 20:00, однако лучше уточнить время при записи по телефону или в WhatsApp, особенно для покраски дисков, правки и работ по ходовой.
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary>Как рассчитывается стоимость покраски или ремонта?</summary>
+            <div class="faq-item__body">
+              Точную сумму называем после уточнения диаметра дисков, необходимости пескоструя, правки или аргонной сварки — отправьте короткий запрос через форму выше или фото в WhatsApp выбранного филиала.
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="contacts">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-active-box">
+          <div class="footer-box-label">Активный филиал</div>
+          <div class="footer-box-title" data-bind="branch-name">Климовск</div>
+          <p class="footer-box-text" data-bind="branch-address">Подольск, мкр. Климовск, Коммунальная ул., стр. 12 (ГСК)</p>
+          <p class="footer-box-text">
+            <a class="text-link" data-bind-href="tel" href="tel:+79163430459" data-bind="branch-phone">+7 (916) 343-04-59</a>
+          </p>
+        </div>
+
+        <div class="footer-box">
+          <div class="footer-box-label" style="color:var(--navy-subtle);">Филиал 1 · Климовск</div>
+          <div class="footer-box-title">Коммунальная ул., стр. 12</div>
+          <p class="footer-box-text">ГСК · Ежедневно ~09:00–20:00</p>
+          <p class="footer-box-text"><a class="text-link" href="tel:+79163430459">+7 (916) 343-04-59</a></p>
+        </div>
+
+        <div class="footer-box">
+          <div class="footer-box-label" style="color:var(--navy-subtle);">Филиал 2 · Сосновый Бор</div>
+          <div class="footer-box-title">ул. Объездная Дорога</div>
+          <p class="footer-box-text">ГСК «Бородино» · ★ 5.0 (120+ оценок)</p>
+          <p class="footer-box-text"><a class="text-link" href="tel:+79254611157">+7 (925) 461-11-57</a></p>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>ArtShin (АртШин) · Подольск</span>
+        <span>Демо-концепт сайта</span>
+      </div>
+    </div>
+  </footer>
+
+  <nav class="mobile-bar" aria-label="Быстрые действия">
+    <a class="mobile-bar__call" data-bind-href="tel" href="tel:+79163430459">Позвонить</a>
+    <a class="mobile-bar__wa" id="mobileWaBtn" href="https://wa.me/79163430459" target="_blank" rel="noopener">WhatsApp</a>
+    <a class="mobile-bar__calc" href="#calculator">Заявка</a>
+  </nav>
+
+  <script>
+    (function () {
+      const BRANCHES = {
+        klimovsk: {
+          name: 'Климовск',
+          address: 'Подольск, мкр. Климовск, Коммунальная ул., стр. 12 (ГСК)',
+          phoneDisplay: '+7 (916) 343-04-59',
+          phoneDigits: '79163430459',
+          ratingText: ''
+        },
+        sosnovy: {
+          name: 'Сосновый Бор',
+          address: 'г.о. Подольск, пос. Сосновый Бор, ул. Объездная Дорога (ГСК «Бородино»)',
+          phoneDisplay: '+7 (925) 461-11-57',
+          phoneDigits: '79254611157',
+          ratingText: '★ 5.0 · 120+ оценок (Яндекс Карты)'
+        }
+      };
+
+      const demoStrip = document.getElementById('demoStrip');
+      const hideDemoBtn = document.getElementById('hideDemoBtn');
+      const branchButtons = Array.from(document.querySelectorAll('[data-select-branch]'));
+      const branchCards = Array.from(document.querySelectorAll('[data-branch-card]'));
+      const heroRatingChip = document.getElementById('heroRatingChip');
+      const taskChips = Array.from(document.querySelectorAll('[data-task]'));
+      const radiusSelect = document.getElementById('radiusSelect');
+      const carInput = document.getElementById('carInput');
+      const summaryTasks = document.getElementById('summaryTasks');
+      const summaryMeta = document.getElementById('summaryMeta');
+      const calcWaBtn = document.getElementById('calcWaBtn');
+      const mobileWaBtn = document.getElementById('mobileWaBtn');
+
+      let activeBranchKey = 'klimovsk';
+      const selectedTasks = new Set(['Покраска и пескоструй дисков']);
+
+      if (hideDemoBtn && demoStrip) {
+        hideDemoBtn.addEventListener('click', function () {
+          demoStrip.classList.add('is-hidden');
+        });
+      }
+
+      function buildWaUrl() {
+        const branch = BRANCHES[activeBranchKey];
+        const tasks = Array.from(selectedTasks);
+        const lines = [
+          'Здравствуйте! Заявка в ArtShin (филиал ' + branch.name + ').',
+          'Задачи: ' + (tasks.length ? tasks.join(', ') : 'нужна консультация'),
+          'Радиус: ' + (radiusSelect ? radiusSelect.value : 'Не указан')
+        ];
+        const car = carInput ? carInput.value.trim() : '';
+        if (car) {
+          lines.push('Авто / комментарий: ' + car);
+        }
+        return 'https://wa.me/' + branch.phoneDigits + '?text=' + encodeURIComponent(lines.join('\n'));
+      }
+
+      function syncUI() {
+        const branch = BRANCHES[activeBranchKey];
+
+        document.querySelectorAll('[data-bind="branch-name"]').forEach(function (el) {
+          el.textContent = branch.name;
+        });
+        document.querySelectorAll('[data-bind="branch-address"]').forEach(function (el) {
+          el.textContent = branch.address;
+        });
+        document.querySelectorAll('[data-bind="branch-phone"]').forEach(function (el) {
+          el.textContent = branch.phoneDisplay;
+        });
+        document.querySelectorAll('[data-bind-href="tel"]').forEach(function (el) {
+          el.href = 'tel:+' + branch.phoneDigits;
+        });
+
+        branchButtons.forEach(function (btn) {
+          const isCurrent = btn.getAttribute('data-select-branch') === activeBranchKey;
+          if (btn.classList.contains('branch-tab')) {
+            btn.classList.toggle('is-active', isCurrent);
+            btn.setAttribute('aria-selected', isCurrent ? 'true' : 'false');
+          }
+        });
+
+        branchCards.forEach(function (card) {
+          const key = card.getAttribute('data-branch-card');
+          const isCurrent = key === activeBranchKey;
+          card.classList.toggle('is-active', isCurrent);
+          const badge = card.querySelector('[data-status-for="' + key + '"]');
+          if (badge) {
+            badge.textContent = isCurrent ? 'Выбран сейчас' : 'Переключить';
+          }
+        });
+
+        if (heroRatingChip) {
+          if (branch.ratingText) {
+            heroRatingChip.textContent = branch.ratingText;
+            heroRatingChip.style.display = 'inline-flex';
+          } else {
+            heroRatingChip.style.display = 'none';
+          }
+        }
+
+        summaryTasks.innerHTML = '';
+        const tasks = Array.from(selectedTasks);
+        if (tasks.length === 0) {
+          const li = document.createElement('li');
+          li.textContent = 'Нужна консультация мастера';
+          summaryTasks.appendChild(li);
+        } else {
+          tasks.forEach(function (t) {
+            const li = document.createElement('li');
+            li.textContent = '• ' + t;
+            summaryTasks.appendChild(li);
+          });
+        }
+
+        const rVal = radiusSelect ? radiusSelect.value : 'Не указан';
+        const carVal = carInput ? carInput.value.trim() : '';
+        summaryMeta.textContent = 'Радиус: ' + rVal + (carVal ? ' · ' + carVal : '') + ' · График ~09:00–20:00 (уточнить при записи).';
+
+        const waUrl = buildWaUrl();
+        calcWaBtn.href = waUrl;
+        mobileWaBtn.href = waUrl;
+      }
+
+      branchButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const next = btn.getAttribute('data-select-branch');
+          if (BRANCHES[next]) {
+            activeBranchKey = next;
+            syncUI();
+          }
+        });
+      });
+
+      taskChips.forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          const task = chip.getAttribute('data-task');
+          if (selectedTasks.has(task)) {
+            selectedTasks.delete(task);
+            chip.classList.remove('is-selected');
+            chip.setAttribute('aria-pressed', 'false');
+          } else {
+            selectedTasks.add(task);
+            chip.classList.add('is-selected');
+            chip.setAttribute('aria-pressed', 'true');
+          }
+          syncUI();
+        });
+      });
+
+      if (radiusSelect) radiusSelect.addEventListener('change', syncUI);
+      if (carInput) carInput.addEventListener('input', syncUI);
+
+      syncUI();
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,1380 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Виталсон — аренда JCB, самосвалов, демонтаж и доставка нерудных материалов</title>
+  <meta name="description" content="Аренда экскаваторов-погрузчиков JCB, тракторов и самосвалов, земляные работы, демонтаж, вывоз мусора и доставка песка, щебня, грунта, асфальтовой крошки, угля ДПК. Подольск, Климовск, Чехов, Серпухов, Ступино.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23141619'/%3E%3Cpath d='M7 22L13 10h6l-6 12H7zm9 0l4-8h5l-4 8h-5z' fill='%23EAB308'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Golos+Text:wght@400;500;600;700&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --asphalt: #141619;
+      --asphalt-card: #1D2025;
+      --asphalt-line: #30353E;
+      --ground: #F5F4F0;
+      --white: #FFFFFF;
+      --concrete: #D8D4CB;
+      --ink: #141619;
+      --muted: #525866;
+      --muted-dark: #A6B0BD;
+      --ochre: #EAB308;
+      --ochre-hover: #FACC15;
+      --ochre-deep: #CA8A04;
+      --radius: 10px;
+      --font-head: 'Oswald', 'Bebas Neue', sans-serif;
+      --font-body: 'Golos Text', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      overflow-x: clip;
+    }
+
+    body {
+      margin: 0;
+      background: var(--ground);
+      color: var(--ink);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.55;
+      overflow-x: clip;
+      -webkit-font-smoothing: antialiased;
+      padding-bottom: 78px;
+    }
+
+    @media (min-width: 900px) {
+      body {
+        padding-bottom: 0;
+      }
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+      height: auto;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .container {
+      width: min(1200px, calc(100% - 32px));
+      margin-inline: auto;
+    }
+
+    @media (min-width: 768px) {
+      .container {
+        width: min(1200px, calc(100% - 64px));
+      }
+    }
+
+    /* Demo strip */
+    .demo-strip {
+      background: #0D0F12;
+      color: #D2D7DF;
+      border-bottom: 1px solid var(--asphalt-line);
+      font-size: 13px;
+    }
+
+    .demo-strip.is-hidden {
+      display: none;
+    }
+
+    .demo-strip__inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 8px 0;
+    }
+
+    .demo-strip__text {
+      margin: 0;
+    }
+
+    .demo-strip__close {
+      flex-shrink: 0;
+      background: var(--ochre);
+      color: var(--ink);
+      border: none;
+      border-radius: 5px;
+      padding: 4px 11px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .demo-strip__close:hover {
+      background: var(--ochre-hover);
+    }
+
+    /* Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(20, 22, 25, 0.96);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--asphalt-line);
+      color: #FFFFFF;
+    }
+
+    .header__inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      min-height: 70px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      flex-shrink: 0;
+    }
+
+    .brand__mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 6px;
+      background: var(--ochre);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .brand__name {
+      font-family: var(--font-head);
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      line-height: 1;
+      color: #FFFFFF;
+    }
+
+    .brand__sub {
+      display: none;
+      font-family: var(--font-body);
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--muted-dark);
+      margin-top: 3px;
+      white-space: nowrap;
+    }
+
+    @media (min-width: 440px) {
+      .brand__sub {
+        display: block;
+      }
+    }
+
+    .nav {
+      display: none;
+      align-items: center;
+      gap: 24px;
+      font-size: 14px;
+      font-weight: 600;
+      color: #CBD1DA;
+    }
+
+    .nav a:hover {
+      color: var(--ochre);
+    }
+
+    @media (min-width: 960px) {
+      .nav {
+        display: flex;
+      }
+    }
+
+    .header__right {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .header__phone {
+      display: none;
+      font-size: 14.5px;
+      font-weight: 700;
+      color: #FFFFFF;
+    }
+
+    @media (min-width: 660px) {
+      .header__phone {
+        display: inline-block;
+      }
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border-radius: 7px;
+      padding: 14px 22px;
+      font-size: 14px;
+      font-weight: 700;
+      line-height: 1.1;
+      border: 1.5px solid transparent;
+      transition: background 0.15s ease, border-color 0.15s ease, transform 0.14s ease;
+      white-space: nowrap;
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn--sm {
+      padding: 10px 16px;
+      font-size: 13px;
+    }
+
+    .btn--ochre {
+      background: var(--ochre);
+      color: var(--ink);
+    }
+
+    .btn--ochre:hover {
+      background: var(--ochre-hover);
+    }
+
+    .btn--dark {
+      background: var(--asphalt);
+      color: #FFFFFF;
+    }
+
+    .btn--dark:hover {
+      background: #252A32;
+    }
+
+    .btn--tg-dark {
+      background: transparent;
+      color: #FFFFFF;
+      border-color: #4A5260;
+    }
+
+    .btn--tg-dark:hover {
+      border-color: var(--ochre);
+      color: var(--ochre);
+    }
+
+    .btn--outline-light {
+      background: var(--white);
+      color: var(--ink);
+      border-color: var(--concrete);
+    }
+
+    .btn--outline-light:hover {
+      border-color: var(--ink);
+    }
+
+    /* Hero */
+    .hero {
+      background: var(--asphalt);
+      color: #FFFFFF;
+      padding: 40px 0 50px;
+    }
+
+    @media (min-width: 960px) {
+      .hero {
+        padding: 58px 0 68px;
+      }
+    }
+
+    .hero__grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 34px;
+      align-items: center;
+    }
+
+    @media (min-width: 960px) {
+      .hero__grid {
+        grid-template-columns: 1.12fr 0.88fr;
+        gap: 48px;
+      }
+    }
+
+    .hero-tag {
+      display: inline-block;
+      border-left: 3px solid var(--ochre);
+      padding-left: 11px;
+      font-size: 12.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ochre);
+      margin-bottom: 16px;
+    }
+
+    h1 {
+      font-family: var(--font-head);
+      font-size: clamp(2.25rem, 5vw, 4rem);
+      font-weight: 700;
+      text-transform: uppercase;
+      line-height: 1.03;
+      letter-spacing: 0.01em;
+      margin: 0 0 18px;
+      color: #FFFFFF;
+    }
+
+    h1 span {
+      color: var(--ochre);
+    }
+
+    .hero__lead {
+      font-size: 16.5px;
+      color: #C7CDD6;
+      max-width: 52ch;
+      margin: 0 0 26px;
+    }
+
+    .hero__actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 30px;
+    }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      border-top: 1px solid var(--asphalt-line);
+      padding-top: 22px;
+    }
+
+    .hero-stat__val {
+      font-family: var(--font-head);
+      font-size: 24px;
+      font-weight: 700;
+      color: #FFFFFF;
+      line-height: 1.1;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .hero-stat__label {
+      font-size: 12px;
+      color: var(--muted-dark);
+      margin-top: 4px;
+      line-height: 1.3;
+    }
+
+    .media-block {
+      margin: 0;
+    }
+
+    .media-block__frame {
+      border-radius: var(--radius);
+      overflow: hidden;
+      border: 1px solid var(--asphalt-line);
+      background: var(--asphalt-card);
+    }
+
+    .media-block__frame img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+    }
+
+    .media-caption {
+      margin-top: 10px;
+      font-size: 12.5px;
+      color: var(--muted-dark);
+      line-height: 1.4;
+    }
+
+    .media-caption--light {
+      color: var(--muted);
+    }
+
+    /* Ochre bar */
+    .ochre-bar {
+      background: var(--ochre);
+      color: var(--ink);
+      padding: 13px 0;
+      border-bottom: 2px solid var(--ink);
+    }
+
+    .ochre-bar__inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px 20px;
+      font-family: var(--font-head);
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    /* Sections */
+    .section {
+      padding: 58px 0;
+    }
+
+    @media (min-width: 960px) {
+      .section {
+        padding: 78px 0;
+      }
+    }
+
+    .section--asphalt {
+      background: var(--asphalt);
+      color: #FFFFFF;
+    }
+
+    .section-head {
+      max-width: 680px;
+      margin-bottom: 30px;
+    }
+
+    .kicker {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--ochre-deep);
+      margin-bottom: 6px;
+    }
+
+    .section--asphalt .kicker {
+      color: var(--ochre);
+    }
+
+    h2 {
+      font-family: var(--font-head);
+      font-size: clamp(1.9rem, 3.4vw, 2.75rem);
+      font-weight: 700;
+      text-transform: uppercase;
+      line-height: 1.08;
+      margin: 0 0 10px;
+      letter-spacing: 0.01em;
+    }
+
+    .section-sub {
+      margin: 0;
+      color: var(--muted);
+      font-size: 15.5px;
+    }
+
+    .section--asphalt .section-sub {
+      color: var(--muted-dark);
+    }
+
+    /* 2-Tab Calculator */
+    .calc-shell {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    @media (min-width: 980px) {
+      .calc-shell {
+        grid-template-columns: 1.32fr 0.68fr;
+        gap: 24px;
+      }
+    }
+
+    .calc-main {
+      background: var(--white);
+      border: 1px solid var(--concrete);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+
+    .tabs-bar {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: #ECEAE3;
+      border-bottom: 1px solid var(--concrete);
+    }
+
+    .tab-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      padding: 14px 10px;
+      font-family: var(--font-head);
+      font-size: 14.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+      border-bottom: 3px solid transparent;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    @media (min-width: 520px) {
+      .tab-btn {
+        padding: 16px 14px;
+        font-size: 17px;
+        letter-spacing: 0.03em;
+      }
+    }
+
+    .tab-btn[aria-selected="true"] {
+      background: var(--white);
+      color: var(--ink);
+      border-bottom-color: var(--ochre);
+    }
+
+    .calc-body {
+      padding: 24px 20px;
+      display: grid;
+      gap: 22px;
+    }
+
+    @media (min-width: 768px) {
+      .calc-body {
+        padding: 30px;
+      }
+    }
+
+    .tab-panel[hidden] {
+      display: none;
+    }
+
+    .tab-panel {
+      display: grid;
+      gap: 22px;
+    }
+
+    .field-label {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    .opt-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+    }
+
+    .opt-btn {
+      background: var(--ground);
+      border: 1.5px solid var(--concrete);
+      color: var(--ink);
+      border-radius: 7px;
+      padding: 11px 15px;
+      font-size: 14px;
+      font-weight: 700;
+      transition: all 0.14s ease;
+    }
+
+    .opt-btn:hover {
+      border-color: var(--ink);
+    }
+
+    .opt-btn[aria-pressed="true"] {
+      background: var(--ochre);
+      border-color: var(--ink);
+      color: var(--ink);
+    }
+
+    .shared-city {
+      border-top: 1px solid var(--concrete);
+      padding-top: 20px;
+    }
+
+    .dispatch-summary {
+      background: var(--asphalt);
+      color: #FFFFFF;
+      border-radius: var(--radius);
+      padding: 26px;
+      border: 1px solid var(--asphalt-line);
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .summary-kicker {
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ochre);
+      margin: 0;
+    }
+
+    .summary-title {
+      font-family: var(--font-head);
+      font-size: 25px;
+      font-weight: 700;
+      text-transform: uppercase;
+      line-height: 1.1;
+      margin: 0;
+      color: #FFFFFF;
+    }
+
+    .summary-rows {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      border-top: 1px solid var(--asphalt-line);
+      border-bottom: 1px solid var(--asphalt-line);
+    }
+
+    .summary-rows li {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      padding: 10px 0;
+      font-size: 14px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .summary-rows li:last-child {
+      border-bottom: none;
+    }
+
+    .summary-rows span {
+      color: var(--muted-dark);
+    }
+
+    .summary-rows strong {
+      text-align: right;
+      color: #FFFFFF;
+    }
+
+    .summary-note {
+      margin: 0;
+      font-size: 13px;
+      color: #C2C9D3;
+      line-height: 1.48;
+    }
+
+    .summary-actions {
+      display: grid;
+      gap: 10px;
+    }
+
+    .summary-actions .btn {
+      width: 100%;
+    }
+
+    /* Fleet & Materials Matrix */
+    .matrix-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+
+    @media (min-width: 900px) {
+      .matrix-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .matrix-card {
+      background: var(--asphalt-card);
+      border: 1px solid var(--asphalt-line);
+      border-radius: var(--radius);
+      padding: 28px;
+    }
+
+    .matrix-card h3 {
+      font-family: var(--font-head);
+      font-size: 24px;
+      text-transform: uppercase;
+      color: var(--ochre);
+      margin: 0 0 18px;
+      letter-spacing: 0.02em;
+    }
+
+    .matrix-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 14px;
+    }
+
+    .matrix-list li {
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--asphalt-line);
+    }
+
+    .matrix-list li:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .matrix-list strong {
+      display: block;
+      font-size: 16px;
+      color: #FFFFFF;
+      margin-bottom: 3px;
+    }
+
+    .matrix-list span {
+      font-size: 14px;
+      color: var(--muted-dark);
+    }
+
+    /* Detail Showcase */
+    .detail-split {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 32px;
+      align-items: center;
+    }
+
+    @media (min-width: 960px) {
+      .detail-split {
+        grid-template-columns: 0.94fr 1.06fr;
+        gap: 50px;
+      }
+    }
+
+    .detail-frame {
+      border-radius: var(--radius);
+      overflow: hidden;
+      border: 1px solid var(--concrete);
+      background: var(--white);
+    }
+
+    .detail-frame img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+    }
+
+    .pillars {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+      margin-top: 22px;
+    }
+
+    @media (min-width: 580px) {
+      .pillars {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .pillar {
+      background: var(--white);
+      border: 1px solid var(--concrete);
+      border-left: 4px solid var(--ochre);
+      border-radius: 8px;
+      padding: 16px;
+    }
+
+    .pillar strong {
+      display: block;
+      font-size: 15px;
+      margin-bottom: 4px;
+    }
+
+    .pillar span {
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+
+    /* Contacts */
+    .contacts-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+
+    @media (min-width: 900px) {
+      .contacts-grid {
+        grid-template-columns: 1.25fr 0.75fr;
+      }
+    }
+
+    .contact-panel {
+      background: var(--white);
+      border: 1px solid var(--concrete);
+      border-radius: var(--radius);
+      padding: 28px;
+    }
+
+    .contact-items {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+      margin-top: 18px;
+    }
+
+    @media (min-width: 580px) {
+      .contact-items {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .contact-item {
+      background: var(--ground);
+      border-radius: 8px;
+      padding: 14px;
+    }
+
+    .contact-item__label {
+      display: block;
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .contact-item__val {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .rating-panel {
+      background: var(--ochre);
+      color: var(--ink);
+      border-radius: var(--radius);
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .rating-panel__num {
+      font-family: var(--font-head);
+      font-size: 62px;
+      font-weight: 700;
+      line-height: 0.95;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Footer */
+    .site-footer {
+      background: var(--asphalt);
+      color: var(--muted-dark);
+      padding: 26px 0 30px;
+      border-top: 1px solid var(--asphalt-line);
+      font-size: 13.5px;
+    }
+
+    .footer__inner {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    @media (min-width: 768px) {
+      .footer__inner {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+      }
+    }
+
+    /* Mobile bottom bar */
+    .mobile-bar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 50;
+      background: rgba(20, 22, 25, 0.98);
+      backdrop-filter: blur(10px);
+      border-top: 1px solid var(--asphalt-line);
+      padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 8px;
+    }
+
+    @media (min-width: 900px) {
+      .mobile-bar {
+        display: none;
+      }
+    }
+
+    .mobile-bar a {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 11px 6px;
+      border-radius: 7px;
+      font-size: 13px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .mobile-bar__call {
+      background: #272B33;
+      color: #FFFFFF;
+    }
+
+    .mobile-bar__wa {
+      background: var(--ochre);
+      color: var(--ink);
+    }
+
+    .mobile-bar__tg {
+      background: #1D2025;
+      color: #FFFFFF;
+      border: 1px solid #4A5260;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--ochre);
+      outline-offset: 2px;
+    }
+  </style>
+</head>
+<body>
+  <div class="demo-strip" id="demoStrip" role="region" aria-label="Уведомление о демонстрационной версии">
+    <div class="container demo-strip__inner">
+      <p class="demo-strip__text">Демо-концепт сайта для «Виталсон». Сведения из открытых источников, цены не фиксированы.</p>
+      <button type="button" class="demo-strip__close" id="hideDemoStrip">Скрыть</button>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container header__inner">
+      <a href="#top" class="brand" aria-label="Виталсон — на главную">
+        <span class="brand__mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <path d="M4 18L9 6h4.5L8.5 18H4zm7.5 0L15 10h4.5L16 18h-4.5z" fill="#141619"/>
+          </svg>
+        </span>
+        <span>
+          <span class="brand__name">Виталсон</span>
+          <span class="brand__sub">Спецтехника · Нерудные материалы</span>
+        </span>
+      </a>
+
+      <nav class="nav" aria-label="Навигация">
+        <a href="#calc">Калькулятор</a>
+        <a href="#fleet">Техника и сыпучка</a>
+        <a href="#details">О работе</a>
+        <a href="#contacts">Контакты</a>
+      </nav>
+
+      <div class="header__right">
+        <a href="tel:+79255655989" class="header__phone tabular">+7&nbsp;(925)&nbsp;565&#8209;59&#8209;89</a>
+        <a href="https://t.me/vitalson_jcb" class="btn btn--ochre btn--sm" target="_blank" rel="noopener">Telegram</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero__grid">
+        <div>
+          <div class="hero-tag">Юг Подмосковья · Чехов · Подольск</div>
+          <h1>Аренда <span>JCB</span>, самосвалов и доставка нерудных материалов</h1>
+          <p class="hero__lead">Экскаваторы-погрузчики JCB, тракторы, самосвалы, земляные работы, демонтаж зданий и вывоз мусора. Возим песок, щебень, грунт, асфальтовую крошку и уголь ДПК.</p>
+          <div class="hero__actions">
+            <a href="#calc" class="btn btn--ochre">Рассчитать смену или доставку</a>
+            <a href="https://t.me/vitalson_jcb" class="btn btn--tg-dark" target="_blank" rel="noopener">Написать в @vitalson_jcb</a>
+          </div>
+          <div class="hero-stats">
+            <div>
+              <div class="hero-stat__val">4.9 ★</div>
+              <div class="hero-stat__label">Яндекс Карты · 20+ оценок и отзывов</div>
+            </div>
+            <div>
+              <div class="hero-stat__val">09–21</div>
+              <div class="hero-stat__label">Ориентировочный график работы</div>
+            </div>
+            <div>
+              <div class="hero-stat__val">5 городов</div>
+              <div class="hero-stat__label">Выезд и доставка по югу МО</div>
+            </div>
+          </div>
+        </div>
+
+        <figure class="media-block">
+          <div class="media-block__frame">
+            <img src="./assets/hero.jpg" alt="Экскаватор-погрузчик JCB и спецтехника на рабочей площадке" width="800" height="600" fetchpriority="high">
+          </div>
+          <figcaption class="media-caption">Спецтехника для земляных работ, планировки участков, демонтажа и погрузки</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <div class="ochre-bar" aria-label="Зона работы">
+      <div class="container ochre-bar__inner">
+        <span>Подольск · Климовск · Чехов · Серпухов · Ступино</span>
+        <span>JCB · Самосвалы · Песок · Щебень · Уголь ДПК</span>
+      </div>
+    </div>
+
+    <section class="section" id="calc">
+      <div class="container">
+        <div class="section-head">
+          <div class="kicker">Быстрая заявка</div>
+          <h2>Калькулятор техники и материалов</h2>
+          <p class="section-sub">Переключайтесь между арендой спецтехники и доставкой сыпучих материалов — заявка сразу сформируется для WhatsApp и Telegram.</p>
+        </div>
+
+        <div class="calc-shell">
+          <div class="calc-main">
+            <div class="tabs-bar" role="tablist" aria-label="Тип заявки">
+              <button type="button" class="tab-btn" role="tab" id="tabMachinery" aria-selected="true" aria-controls="panelMachinery">Техника и работы</button>
+              <button type="button" class="tab-btn" role="tab" id="tabMaterials" aria-selected="false" aria-controls="panelMaterials">Песок, щебень, грунт</button>
+            </div>
+
+            <div class="calc-body">
+              <div class="tab-panel" id="panelMachinery" role="tabpanel" aria-labelledby="tabMachinery">
+                <div>
+                  <span class="field-label">Выберите технику или работу</span>
+                  <div class="opt-grid" data-group="machinery" role="group" aria-label="Техника или работа">
+                    <button type="button" class="opt-btn" aria-pressed="true" data-value="JCB экскаватор-погрузчик">JCB экскаватор-погрузчик</button>
+                    <button type="button" class="opt-btn" aria-pressed="false" data-value="Самосвал">Самосвал</button>
+                    <button type="button" class="opt-btn" aria-pressed="false" data-value="Демонтаж и снос">Демонтаж и снос</button>
+                    <button type="button" class="opt-btn" aria-pressed="false" data-value="Вывоз мусора">Вывоз мусора</button>
+                  </div>
+                </div>
+
+                <div>
+                  <span class="field-label">Срок работы</span>
+                  <div class="opt-grid" data-group="duration" role="group" aria-label="Срок работы">
+                    <button type="button" class="opt-btn tabular" aria-pressed="false" data-value="4 ч">4&nbsp;ч</button>
+                    <button type="button" class="opt-btn" aria-pressed="true" data-value="Смена">Смена</button>
+                    <button type="button" class="opt-btn" aria-pressed="false" data-value="Несколько дней">Несколько дней</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="tab-panel" id="panelMaterials" role="tabpanel" aria-labelledby="tabMaterials" hidden>
+                <div>
+                  <span class="field-label">Выберите материал</span>
+                  <div class="opt-grid" data-group="material" role="group" aria-label="Материал">
+                    <button type="button" class="opt-btn" aria-pressed="true" data-value="Песок">Песок</button>
+                    <button type="button" class="opt-btn" aria-pressed="false" data-value="Щебень">Щебень</button>
+                    <button type="button" class="opt-btn" aria-pressed="false" data-value="Грунт">Грунт</button>
+                    <button type="button" class="opt-btn" aria-pressed="false" data-value="Асфальтовая крошка">Асфальтовая крошка</button>
+                    <button type="button" class="opt-btn" aria-pressed="false" data-value="Уголь ДПК">Уголь ДПК</button>
+                  </div>
+                </div>
+
+                <div>
+                  <span class="field-label">Нужный объём</span>
+                  <div class="opt-grid" data-group="volume" role="group" aria-label="Объём">
+                    <button type="button" class="opt-btn tabular" aria-pressed="false" data-value="5 м³">5&nbsp;м³</button>
+                    <button type="button" class="opt-btn tabular" aria-pressed="true" data-value="10 м³">10&nbsp;м³</button>
+                    <button type="button" class="opt-btn tabular" aria-pressed="false" data-value="20 м³">20&nbsp;м³</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="shared-city">
+                <span class="field-label">Направление подачи / доставки</span>
+                <div class="opt-grid" data-group="city" role="group" aria-label="Город">
+                  <button type="button" class="opt-btn" aria-pressed="true" data-value="Подольск">Подольск</button>
+                  <button type="button" class="opt-btn" aria-pressed="false" data-value="Климовск">Климовск</button>
+                  <button type="button" class="opt-btn" aria-pressed="false" data-value="Чехов">Чехов</button>
+                  <button type="button" class="opt-btn" aria-pressed="false" data-value="Серпухов">Серпухов</button>
+                  <button type="button" class="opt-btn" aria-pressed="false" data-value="Ступино">Ступино</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <aside class="dispatch-summary" aria-live="polite">
+            <p class="summary-kicker">Сводка заявки</p>
+            <h3 class="summary-title" id="sumTitle">JCB экскаватор-погрузчик</h3>
+            <ul class="summary-rows">
+              <li><span>Режим</span><strong id="sumMode">Техника и работы</strong></li>
+              <li><span id="sumLabelItem">Позиция</span><strong id="sumItem">JCB экскаватор-погрузчик</strong></li>
+              <li><span id="sumLabelParam">Срок</span><strong id="sumParam">Смена</strong></li>
+              <li><span>Город</span><strong id="sumCity">Подольск</strong></li>
+              <li><span>Стоимость</span><strong>По расчёту</strong></li>
+            </ul>
+            <p class="summary-note">Назовём точную стоимость с учётом плеча доставки, подъезда и объёма работ — без шаблонных выдуманных прайсов.</p>
+            <div class="summary-actions">
+              <a href="https://wa.me/79255655989" id="waCalcLink" class="btn btn--ochre" target="_blank" rel="noopener">Расчёт в WhatsApp</a>
+              <a href="https://t.me/vitalson_jcb" class="btn btn--tg-dark" target="_blank" rel="noopener">Telegram · @vitalson_jcb</a>
+              <a href="tel:+79255655989" class="btn btn--tg-dark tabular">+7&nbsp;(925)&nbsp;565&#8209;59&#8209;89</a>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--asphalt" id="fleet">
+      <div class="container">
+        <div class="section-head">
+          <div class="kicker">Возможности компании</div>
+          <h2>Техника для объекта и поставка сыпучих</h2>
+          <p class="section-sub">Закрываем задачу комплексно: привезём технику, выполним земляные работы или демонтаж, вывезем мусор и завезём нужный материал.</p>
+        </div>
+
+        <div class="matrix-grid">
+          <article class="matrix-card">
+            <h3>Спецтехника и работы</h3>
+            <ul class="matrix-list">
+              <li>
+                <strong>Экскаваторы-погрузчики JCB</strong>
+                <span>Копка траншей и котлованов, планировка участков, погрузка и перемещение грунта.</span>
+              </li>
+              <li>
+                <strong>Тракторы и самосвалы</strong>
+                <span>Подача техники на смену и под объём, вывоз лишнего грунта и строительных отходов.</span>
+              </li>
+              <li>
+                <strong>Земляные работы</strong>
+                <span>Подготовка площадок, обратная засыпка, выравнивание территории под стройку.</span>
+              </li>
+              <li>
+                <strong>Демонтаж и снос зданий</strong>
+                <span>Разборка старых строений и фундаментов с последующей погрузкой и вывозом мусора.</span>
+              </li>
+            </ul>
+          </article>
+
+          <article class="matrix-card">
+            <h3>Нерудные материалы и доставка</h3>
+            <ul class="matrix-list">
+              <li>
+                <strong>Песок и щебень</strong>
+                <span>Для фундаментов, отсыпки дорог, дренажа и бетонных работ — доставка самосвалами.</span>
+              </li>
+              <li>
+                <strong>Грунт</strong>
+                <span>Поставка грунта для выравнивания, отсыпки и благоустройства участков.</span>
+              </li>
+              <li>
+                <strong>Асфальтовая крошка</strong>
+                <span>Практичный материал для подъездных путей, парковок и внутрипоселковых дорог.</span>
+              </li>
+              <li>
+                <strong>Уголь ДПК</strong>
+                <span>Доставка угля для отопления частных домов и объектов в пределах зоны выезда.</span>
+              </li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="details">
+      <div class="container detail-split">
+        <figure class="media-block">
+          <div class="detail-frame">
+            <img src="./assets/detail.jpg" alt="Доставка и погрузка нерудных материалов самосвалом" width="800" height="600" loading="lazy">
+          </div>
+          <figcaption class="media-caption media-caption--light">Оперативная доставка песка, щебня, грунта и асфальтовой крошки на участок</figcaption>
+        </figure>
+
+        <div>
+          <div class="kicker">Подход к работе</div>
+          <h2>Прямой контакт с техникой и оператором</h2>
+          <p class="section-sub">База находится в д.&nbsp;Сергеево (г.о. Чехов) — удобно быстро выходить на объекты по Чеховскому, Подольскому, Серпуховскому и Ступинскому направлениям.</p>
+
+          <div class="pillars">
+            <div class="pillar">
+              <strong>Подача без лишних звеньев</strong>
+              <span>Согласовываем график напрямую по телефону, в WhatsApp или Telegram.</span>
+            </div>
+            <div class="pillar">
+              <strong>Комплексная работа</strong>
+              <span>Можно заказать одновременно экскаватор-погрузчик, самосвал и доставку материалов.</span>
+            </div>
+            <div class="pillar">
+              <strong>Честный расчёт</strong>
+              <span>Цена зависит от вида техники, срока, объёма и расстояния — называем её до выезда.</span>
+            </div>
+            <div class="pillar">
+              <strong>Широкая география</strong>
+              <span>Подольск, Климовск, Чехов, Серпухов, Ступино и ближайшие населённые пункты.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="contacts" style="padding-top: 0;">
+      <div class="container contacts-grid">
+        <div class="contact-panel">
+          <div class="kicker">Связь и база</div>
+          <h2>Контакты «Виталсон»</h2>
+          <p class="section-sub">Позвоните или напишите в Telegram / WhatsApp — подскажем ближайшие свободные окна по технике и доставке.</p>
+
+          <div class="contact-items">
+            <div class="contact-item">
+              <span class="contact-item__label">Основной телефон</span>
+              <a href="tel:+79255655989" class="contact-item__val tabular">+7&nbsp;(925)&nbsp;565&#8209;59&#8209;89</a>
+            </div>
+            <div class="contact-item">
+              <span class="contact-item__label">Дополнительный телефон</span>
+              <a href="tel:+79251885545" class="contact-item__val tabular">+7&nbsp;(925)&nbsp;188&#8209;55&#8209;45</a>
+            </div>
+            <div class="contact-item">
+              <span class="contact-item__label">Адрес базы</span>
+              <span class="contact-item__val">г.о. Чехов, д.&nbsp;Сергеево, Заводская ул., 57</span>
+            </div>
+            <div class="contact-item">
+              <span class="contact-item__label">График</span>
+              <span class="contact-item__val">Ориентировочно <span class="tabular">09:00–21:00</span></span>
+            </div>
+          </div>
+
+          <div style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px;">
+            <a href="https://t.me/vitalson_jcb" class="btn btn--dark btn--sm" target="_blank" rel="noopener">Telegram: @vitalson_jcb</a>
+            <a href="https://wa.me/79255655989" class="btn btn--outline-light btn--sm" target="_blank" rel="noopener">WhatsApp</a>
+          </div>
+        </div>
+
+        <aside class="rating-panel">
+          <div>
+            <span style="font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em;">Рейтинг компании</span>
+            <div class="rating-panel__num" style="margin-top: 8px;">4.9</div>
+            <p style="margin: 10px 0 6px; font-weight: 700;">Яндекс Карты · 20+ оценок и отзывов</p>
+            <p style="margin: 0; font-size: 14px; line-height: 1.45;">Не добавляем вымышленные отзывы и фиктивные тарифы — только проверенные услуги и прямой канал связи.</p>
+          </div>
+          <a href="#calc" class="btn btn--dark" style="width: 100%;">Перейти к калькулятору</a>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer__inner">
+      <div><strong style="color:#FFFFFF;">Виталсон</strong> · г.о. Чехов, д.&nbsp;Сергеево, Заводская ул., 57</div>
+      <div><a href="tel:+79255655989" class="tabular" style="color:#FFFFFF;">+7&nbsp;(925)&nbsp;565&#8209;59&#8209;89</a> · <a href="https://t.me/vitalson_jcb" target="_blank" rel="noopener" style="color:var(--ochre);">@vitalson_jcb</a></div>
+    </div>
+  </footer>
+
+  <div class="mobile-bar" role="navigation" aria-label="Быстрые действия">
+    <a href="tel:+79255655989" class="mobile-bar__call">Звонок</a>
+    <a href="https://wa.me/79255655989" id="waMobileLink" class="mobile-bar__wa" target="_blank" rel="noopener">WhatsApp</a>
+    <a href="https://t.me/vitalson_jcb" class="mobile-bar__tg" target="_blank" rel="noopener">Telegram</a>
+  </div>
+
+  <script>
+    (function () {
+      const strip = document.getElementById('demoStrip');
+      const hideBtn = document.getElementById('hideDemoStrip');
+      if (hideBtn && strip) {
+        hideBtn.addEventListener('click', function () {
+          strip.classList.add('is-hidden');
+        });
+      }
+
+      const state = {
+        mode: 'machinery',
+        machinery: 'JCB экскаватор-погрузчик',
+        duration: 'Смена',
+        material: 'Песок',
+        volume: '10 м³',
+        city: 'Подольск'
+      };
+
+      const tabMachinery = document.getElementById('tabMachinery');
+      const tabMaterials = document.getElementById('tabMaterials');
+      const panelMachinery = document.getElementById('panelMachinery');
+      const panelMaterials = document.getElementById('panelMaterials');
+
+      const sumTitle = document.getElementById('sumTitle');
+      const sumMode = document.getElementById('sumMode');
+      const sumLabelItem = document.getElementById('sumLabelItem');
+      const sumItem = document.getElementById('sumItem');
+      const sumLabelParam = document.getElementById('sumLabelParam');
+      const sumParam = document.getElementById('sumParam');
+      const sumCity = document.getElementById('sumCity');
+      const waCalcLink = document.getElementById('waCalcLink');
+      const waMobileLink = document.getElementById('waMobileLink');
+
+      function nbsp(str) {
+        return str.replace(/ /g, '\u00A0');
+      }
+
+      function updateSummary() {
+        let msg = '';
+        if (state.mode === 'machinery') {
+          sumTitle.textContent = state.machinery;
+          sumMode.textContent = 'Техника и работы';
+          sumLabelItem.textContent = 'Техника / работа';
+          sumItem.textContent = state.machinery;
+          sumLabelParam.textContent = 'Срок';
+          sumParam.textContent = nbsp(state.duration);
+          msg = 'Здравствуйте! Заявка на технику (Виталсон):\n'
+            + '• Позиция: ' + state.machinery + '\n'
+            + '• Срок: ' + state.duration + '\n'
+            + '• Город: ' + state.city + '\n'
+            + 'Подскажите стоимость и свободное время?';
+        } else {
+          sumTitle.textContent = state.material + ' · ' + nbsp(state.volume);
+          sumMode.textContent = 'Доставка материалов';
+          sumLabelItem.textContent = 'Материал';
+          sumItem.textContent = state.material;
+          sumLabelParam.textContent = 'Объём';
+          sumParam.textContent = nbsp(state.volume);
+          msg = 'Здравствуйте! Заявка на доставку материалов (Виталсон):\n'
+            + '• Материал: ' + state.material + '\n'
+            + '• Объём: ' + state.volume + '\n'
+            + '• Город: ' + state.city + '\n'
+            + 'Подскажите цену с доставкой?';
+        }
+
+        sumCity.textContent = state.city;
+        const href = 'https://wa.me/79255655989?text=' + encodeURIComponent(msg);
+        if (waCalcLink) waCalcLink.href = href;
+        if (waMobileLink) waMobileLink.href = href;
+      }
+
+      function setMode(mode) {
+        state.mode = mode;
+        const isMachinery = mode === 'machinery';
+        tabMachinery.setAttribute('aria-selected', String(isMachinery));
+        tabMaterials.setAttribute('aria-selected', String(!isMachinery));
+        panelMachinery.hidden = !isMachinery;
+        panelMaterials.hidden = isMachinery;
+        updateSummary();
+      }
+
+      tabMachinery.addEventListener('click', function () { setMode('machinery'); });
+      tabMaterials.addEventListener('click', function () { setMode('materials'); });
+
+      document.querySelectorAll('.opt-grid[data-group]').forEach(function (group) {
+        const key = group.getAttribute('data-group');
+        const buttons = group.querySelectorAll('.opt-btn');
+        buttons.forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            buttons.forEach(function (b) { b.setAttribute('aria-pressed', 'false'); });
+            btn.setAttribute('aria-pressed', 'true');
+            state[key] = btn.getAttribute('data-value');
+            updateSummary();
+          });
+        });
+      });
+
+      updateSummary();
+    })();
+  </script>
+</body>
+</html>

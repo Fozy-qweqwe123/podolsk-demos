@@ -1,0 +1,1619 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>СейфШин в Щербинке — порошковая покраска дисков и автокондиционеры</title>
+  <meta name="description" content="СейфШин в Щербинке (ГСК «Полёт-2», 261). Порошковая покраска дисков от 11 000 ₽, правка, аргонодуговая сварка, шиномонтаж, хранение, детейлинг колёс и обслуживание автокондиционеров.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231A1D21'/%3E%3Ccircle cx='28' cy='32' r='16' fill='none' stroke='%23C2410C' stroke-width='5'/%3E%3Cpath d='M42 20L52 32L42 44' fill='none' stroke='%230F766E' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --concrete: #F3F1EC;
+      --concrete-deep: #E8E4DC;
+      --surface: #FAF9F6;
+      --white: #FFFFFF;
+      --charcoal: #1A1D21;
+      --charcoal-soft: #2A2F36;
+      --ink-muted: #52575F;
+      --copper: #C2410C;
+      --copper-dark: #9A3412;
+      --copper-tint: #FFF1EB;
+      --petrol: #0F766E;
+      --petrol-dark: #115E59;
+      --petrol-tint: #E9F6F4;
+      --border: rgba(26, 29, 33, 0.12);
+      --border-strong: rgba(26, 29, 33, 0.22);
+      --font-display: 'Montserrat', system-ui, -apple-system, sans-serif;
+      --font-body: 'Onest', system-ui, -apple-system, sans-serif;
+      --container: 1200px;
+      --radius-md: 16px;
+      --radius-lg: 22px;
+      --shadow-soft: 0 10px 30px rgba(26, 29, 33, 0.05);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      overflow-x: clip;
+      background: var(--concrete);
+      color: var(--charcoal);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      scroll-behavior: smooth;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+      height: auto;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, input, select {
+      font-family: inherit;
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .price {
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+      font-weight: 700;
+    }
+
+    .text-link {
+      text-decoration: underline;
+      text-decoration-thickness: 1.5px;
+      text-underline-offset: 4px;
+    }
+
+    .text-link:hover {
+      color: var(--copper);
+    }
+
+    .container {
+      width: min(100% - 32px, var(--container));
+      margin-inline: auto;
+    }
+
+    /* Demo strip */
+    .demo-strip {
+      background: var(--charcoal);
+      color: #EAE7E1;
+      font-size: 13px;
+      line-height: 1.4;
+    }
+
+    .demo-strip.is-hidden {
+      display: none;
+    }
+
+    .demo-strip__inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 9px 0;
+    }
+
+    .demo-strip__text {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .demo-strip__dots {
+      display: inline-flex;
+      gap: 3px;
+      flex-shrink: 0;
+    }
+
+    .demo-strip__dots span {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+    }
+
+    .demo-strip__btn {
+      background: transparent;
+      color: #FFFFFF;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 999px;
+      padding: 4px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .demo-strip__btn:hover {
+      border-color: var(--copper);
+    }
+
+    /* Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(243, 241, 236, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .site-header__inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      min-height: 70px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .brand__mark {
+      width: 36px;
+      height: 36px;
+      flex-shrink: 0;
+    }
+
+    .brand__name {
+      font-family: var(--font-display);
+      font-size: 19px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--charcoal);
+      line-height: 1.05;
+    }
+
+    .brand__sub {
+      display: block;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      letter-spacing: 0.03em;
+    }
+
+    .nav {
+      display: none;
+      align-items: center;
+      gap: 24px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink-muted);
+    }
+
+    .nav a:hover {
+      color: var(--charcoal);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .header-phone {
+      display: none;
+      font-family: var(--font-display);
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--charcoal);
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 20px;
+      border-radius: 12px;
+      border: 1.5px solid transparent;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .btn-copper {
+      background: var(--copper);
+      color: #FFFFFF;
+    }
+
+    .btn-copper:hover {
+      background: var(--copper-dark);
+    }
+
+    .btn-petrol-outline {
+      background: var(--surface);
+      color: var(--petrol-dark);
+      border-color: var(--petrol);
+    }
+
+    .btn-petrol-outline:hover {
+      background: var(--petrol-tint);
+    }
+
+    .btn-dark-outline {
+      background: transparent;
+      color: #FFFFFF;
+      border-color: rgba(255, 255, 255, 0.28);
+    }
+
+    .btn-dark-outline:hover {
+      border-color: #FFFFFF;
+    }
+
+    .btn-sm {
+      padding: 9px 14px;
+      font-size: 13px;
+    }
+
+    /* Hero Bento */
+    .hero {
+      padding: 28px 0 40px;
+    }
+
+    .hero-bento {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    .hero-main {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--copper);
+      border-radius: var(--radius-lg);
+      padding: 26px 22px;
+      box-shadow: var(--shadow-soft);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .track-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+
+    .pill-copper {
+      background: var(--copper-tint);
+      color: var(--copper-dark);
+    }
+
+    .pill-petrol {
+      background: var(--petrol-tint);
+      color: var(--petrol-dark);
+    }
+
+    .pill-rating {
+      background: var(--white);
+      border: 1px solid var(--border);
+      color: var(--charcoal);
+      font-variant-numeric: tabular-nums;
+    }
+
+    h1 {
+      margin: 0 0 14px;
+      font-family: var(--font-display);
+      font-size: clamp(27px, 4.8vw, 44px);
+      font-weight: 800;
+      line-height: 1.1;
+      letter-spacing: -0.025em;
+      color: var(--charcoal);
+    }
+
+    .hero__lead {
+      margin: 0 0 18px;
+      color: var(--ink-muted);
+      font-size: 15.5px;
+      max-width: 540px;
+    }
+
+    .price-callout {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 10px;
+      flex-wrap: wrap;
+      background: var(--concrete);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 14px;
+      margin-bottom: 20px;
+      font-size: 14px;
+    }
+
+    .price-callout .price {
+      font-family: var(--font-display);
+      font-size: 20px;
+      color: var(--copper-dark);
+    }
+
+    .hero__actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    /* Clean figure — captions strictly below img */
+    .atelier-figure {
+      margin: 0;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-soft);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .atelier-figure img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      flex: 1;
+    }
+
+    .atelier-figure figcaption {
+      padding: 12px 16px;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      font-size: 13px;
+      color: var(--ink-muted);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .hero-tiles {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .info-tile {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+    }
+
+    .info-tile__label {
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      margin-bottom: 4px;
+    }
+
+    .info-tile__value {
+      font-family: var(--font-display);
+      font-size: 16.5px;
+      font-weight: 700;
+      color: var(--charcoal);
+      font-variant-numeric: tabular-nums;
+      line-height: 1.25;
+    }
+
+    /* Sections */
+    .section {
+      padding: 50px 0;
+    }
+
+    .section--deep {
+      background: var(--concrete-deep);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-top {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      margin-bottom: 26px;
+    }
+
+    h2 {
+      margin: 0 0 8px;
+      font-family: var(--font-display);
+      font-size: clamp(24px, 3.8vw, 34px);
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      color: var(--charcoal);
+    }
+
+    .section-desc {
+      margin: 0;
+      color: var(--ink-muted);
+      max-width: 620px;
+    }
+
+    /* Track filter tabs */
+    .filter-tabs {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      background: var(--surface);
+      padding: 5px;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      align-self: flex-start;
+    }
+
+    .filter-tab {
+      background: transparent;
+      border: none;
+      border-radius: 10px;
+      padding: 8px 14px;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--ink-muted);
+      cursor: pointer;
+    }
+
+    .filter-tab.is-active {
+      background: var(--charcoal);
+      color: #FFFFFF;
+    }
+
+    /* Dual track cards */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    .work-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+      box-shadow: 0 4px 16px rgba(26, 29, 33, 0.03);
+    }
+
+    .work-card.is-hidden {
+      display: none;
+    }
+
+    .work-card--wheels {
+      border-top: 3px solid var(--copper);
+    }
+
+    .work-card--climate {
+      border-top: 3px solid var(--petrol);
+    }
+
+    .work-card__badge {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 3px 9px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .work-card--wheels .work-card__badge {
+      background: var(--copper-tint);
+      color: var(--copper-dark);
+    }
+
+    .work-card--climate .work-card__badge {
+      background: var(--petrol-tint);
+      color: var(--petrol-dark);
+    }
+
+    .work-card h3 {
+      margin: 0 0 6px;
+      font-family: var(--font-display);
+      font-size: 17px;
+      font-weight: 700;
+      line-height: 1.25;
+      color: var(--charcoal);
+    }
+
+    .work-card p {
+      margin: 0;
+      font-size: 14px;
+      color: var(--ink-muted);
+    }
+
+    .work-card__foot {
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 13.5px;
+    }
+
+    .work-card__price {
+      color: var(--ink-muted);
+      font-weight: 600;
+    }
+
+    .work-card__price .price {
+      color: var(--copper-dark);
+      font-size: 15px;
+    }
+
+    /* Dual Configurator */
+    .config-layout {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+
+    .config-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 22px 18px;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .track-block {
+      margin-bottom: 22px;
+    }
+
+    .track-block__head {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+      font-family: var(--font-display);
+      font-size: 14px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .track-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 3px;
+      flex-shrink: 0;
+    }
+
+    .check-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+
+    .check-card {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 14px;
+      background: var(--white);
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .check-card input {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .check-card:has(input:focus-visible) {
+      outline: 2px solid var(--copper);
+      outline-offset: 2px;
+    }
+
+    .check-card__left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--charcoal);
+    }
+
+    .check-box {
+      width: 18px;
+      height: 18px;
+      border-radius: 5px;
+      border: 1.5px solid var(--border-strong);
+      background: var(--surface);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      color: #FFFFFF;
+      font-size: 12px;
+      line-height: 1;
+    }
+
+    .check-card__price {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      white-space: nowrap;
+    }
+
+    .check-card[data-track="wheels"].is-checked {
+      border-color: var(--copper);
+      background: var(--copper-tint);
+    }
+
+    .check-card[data-track="wheels"].is-checked .check-box {
+      background: var(--copper);
+      border-color: var(--copper);
+    }
+
+    .check-card[data-track="climate"].is-checked {
+      border-color: var(--petrol);
+      background: var(--petrol-tint);
+    }
+
+    .check-card[data-track="climate"].is-checked .check-box {
+      background: var(--petrol);
+      border-color: var(--petrol);
+    }
+
+    .fields-row {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    .field-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink-muted);
+      margin-bottom: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .field-ctrl {
+      width: 100%;
+      background: var(--white);
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      padding: 11px 13px;
+      font-size: 14px;
+      color: var(--charcoal);
+    }
+
+    .field-ctrl:focus {
+      outline: none;
+      border-color: var(--copper);
+    }
+
+    /* Summary Panel */
+    .order-card {
+      background: var(--charcoal);
+      color: #F3F1EC;
+      border-radius: var(--radius-lg);
+      padding: 24px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .order-card__eyebrow {
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #FDBA74;
+      margin-bottom: 6px;
+    }
+
+    .order-card__title {
+      font-family: var(--font-display);
+      font-size: 20px;
+      font-weight: 800;
+      margin: 0 0 12px;
+      color: #FFFFFF;
+    }
+
+    .order-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    .order-list {
+      list-style: none;
+      margin: 0;
+      padding: 12px 0;
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+      display: grid;
+      gap: 8px;
+      font-size: 14px;
+    }
+
+    .order-list li {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .order-list__meta {
+      font-size: 12.5px;
+      color: #B8BEC8;
+      white-space: nowrap;
+    }
+
+    .order-estimate {
+      margin-top: 12px;
+      background: var(--charcoal-soft);
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 13.5px;
+      color: #E2DFD9;
+    }
+
+    .order-estimate strong {
+      color: #FFFFFF;
+    }
+
+    .order-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    /* Craft Split */
+    .craft-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+      align-items: center;
+    }
+
+    .advantage-stack {
+      display: grid;
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    .advantage-tile {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+    }
+
+    .advantage-tile h3 {
+      margin: 0 0 4px;
+      font-family: var(--font-display);
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--charcoal);
+    }
+
+    .advantage-tile p {
+      margin: 0;
+      font-size: 14px;
+      color: var(--ink-muted);
+    }
+
+    /* Footer */
+    .site-footer {
+      background: var(--charcoal);
+      color: #EAE7E1;
+      padding: 44px 0 30px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+      margin-bottom: 24px;
+    }
+
+    .footer-tile {
+      background: var(--charcoal-soft);
+      border-radius: var(--radius-md);
+      padding: 20px;
+    }
+
+    .footer-tile__label {
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #FDBA74;
+      margin-bottom: 6px;
+    }
+
+    .footer-tile__val {
+      font-family: var(--font-display);
+      font-size: 19px;
+      font-weight: 700;
+      color: #FFFFFF;
+      font-variant-numeric: tabular-nums;
+      margin-bottom: 6px;
+    }
+
+    .footer-tile__sub {
+      margin: 0;
+      font-size: 13.5px;
+      color: #B8BEC8;
+    }
+
+    .footer-bottom {
+      padding-top: 18px;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 13px;
+      color: #B8BEC8;
+    }
+
+    /* Mobile bar */
+    .mobile-bar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 50;
+      background: rgba(26, 29, 33, 0.98);
+      border-top: 2px solid var(--copper);
+      padding: 8px 10px calc(8px + env(safe-area-inset-bottom));
+      display: grid;
+      grid-template-columns: 1fr 1.25fr 0.9fr;
+      gap: 8px;
+    }
+
+    .mobile-bar a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 42px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .mobile-bar__call {
+      background: var(--charcoal-soft);
+      color: #FFFFFF;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .mobile-bar__wa {
+      background: var(--copper);
+      color: #FFFFFF;
+    }
+
+    .mobile-bar__cfg {
+      background: var(--petrol);
+      color: #FFFFFF;
+    }
+
+    body {
+      padding-bottom: 66px;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--copper);
+      outline-offset: 2px;
+    }
+
+    @media (min-width: 640px) {
+      .hero-tiles {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
+      .cards-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .check-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .fields-row {
+        grid-template-columns: 0.9fr 1.1fr;
+      }
+
+      .footer-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (min-width: 769px) {
+      .mobile-bar {
+        display: none;
+      }
+
+      body {
+        padding-bottom: 0;
+      }
+
+      .header-phone {
+        display: inline-block;
+      }
+
+      .section-top {
+        flex-direction: row;
+        align-items: flex-end;
+        justify-content: space-between;
+      }
+    }
+
+    @media (min-width: 980px) {
+      .nav {
+        display: flex;
+      }
+
+      .hero {
+        padding: 36px 0 54px;
+      }
+
+      .hero-bento {
+        grid-template-columns: 1.06fr 0.94fr;
+        gap: 20px;
+      }
+
+      .hero-main {
+        padding: 36px 32px;
+      }
+
+      .section {
+        padding: 68px 0;
+      }
+
+      .cards-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 16px;
+      }
+
+      .config-layout {
+        grid-template-columns: 1.28fr 0.72fr;
+        gap: 22px;
+        align-items: stretch;
+      }
+
+      .config-panel {
+        padding: 28px 26px;
+      }
+
+      .order-card {
+        padding: 28px 24px;
+      }
+
+      .craft-grid {
+        grid-template-columns: 0.94fr 1.06fr;
+        gap: 40px;
+      }
+
+      .footer-grid {
+        grid-template-columns: 1.2fr 1fr 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="demo-strip" id="demoStrip" role="region" aria-label="Уведомление о демо-версии">
+    <div class="container demo-strip__inner">
+      <div class="demo-strip__text">
+        <span class="demo-strip__dots" aria-hidden="true">
+          <span style="background:#C2410C;"></span>
+          <span style="background:#0F766E;"></span>
+        </span>
+        <span>Демо-концепт для «СейфШин» (Щербинка) — подставим ваши реальные фото и прайс за 2 дня</span>
+      </div>
+      <button class="demo-strip__btn" type="button" id="hideDemoBtn">Скрыть</button>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="brand" href="#top" aria-label="СейфШин — на главную">
+        <svg class="brand__mark" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+          <rect width="40" height="40" rx="10" fill="#1A1D21"/>
+          <circle cx="17" cy="20" r="9.5" stroke="#C2410C" stroke-width="3.2"/>
+          <path d="M26 12L33 20L26 28" stroke="#0F766E" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span>
+          <span class="brand__name">СейфШин</span>
+          <span class="brand__sub">Щербинка · Колёса и климат</span>
+        </span>
+      </a>
+
+      <nav class="nav" aria-label="Основная навигация">
+        <a href="#services">Услуги</a>
+        <a href="#configurator">Конфигуратор</a>
+        <a href="#atelier">О мастерской</a>
+        <a href="#contacts">Контакты</a>
+      </nav>
+
+      <div class="header-actions">
+        <a class="header-phone" href="tel:+79259686962">+7 (925) 968-69-62</a>
+        <a class="btn btn-copper btn-sm" href="#configurator">Собрать заявку</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container">
+        <div class="hero-bento">
+          <div class="hero-main">
+            <div>
+              <div class="track-pills">
+                <span class="pill pill-copper">Колёса и диски</span>
+                <span class="pill pill-petrol">Автокондиционеры</span>
+                <span class="pill pill-rating">★ 4.8 · 64 оценки</span>
+              </div>
+              <h1>Покраска дисков, ремонт колёс и автокондиционеры в Щербинке</h1>
+              <p class="hero__lead">
+                Мастерская полного цикла по колёсам и климату автомобиля: от порошковой покраски и аргонодуговой сварки до диагностики, заправки и изготовления шлангов кондиционера.
+              </p>
+
+              <div class="price-callout">
+                <span>Порошковая покраска дисков</span>
+                <span class="price">от 11&nbsp;000&nbsp;₽</span>
+              </div>
+
+              <div class="hero__actions">
+                <a class="btn btn-copper" href="#configurator">Собрать заявку</a>
+                <a class="btn btn-petrol-outline" href="#services" data-quick-filter="climate">Кондиционер и шланги</a>
+              </div>
+            </div>
+          </div>
+
+          <figure class="atelier-figure">
+            <img src="./assets/hero.jpg" alt="Мастерская СейфШин — порошковая покраска и восстановление колёс в Щербинке" width="960" height="720">
+            <figcaption>
+              <span>Колёсная зона: покраска, правка и шиномонтаж</span>
+              <span>ГСК «Полёт-2», 261</span>
+            </figcaption>
+          </figure>
+        </div>
+
+        <div class="hero-tiles">
+          <div class="info-tile">
+            <div class="info-tile__label">Адрес мастерской</div>
+            <div class="info-tile__value">Щербинка, ГСК «Полёт-2», 261</div>
+          </div>
+          <div class="info-tile">
+            <div class="info-tile__label">Яндекс Карты</div>
+            <div class="info-tile__value">4.8 · 64 оценки · 40+ отзывов</div>
+          </div>
+          <div class="info-tile">
+            <div class="info-tile__label">Порошковая покраска</div>
+            <div class="info-tile__value"><span class="price">от 11&nbsp;000&nbsp;₽</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--deep" id="services">
+      <div class="container">
+        <div class="section-top">
+          <div>
+            <h2>Два направления — один бокс</h2>
+            <p class="section-desc">
+              Выберите нужное направление или посмотрите все услуги сразу. Точную стоимость работ без указанной стартовой цены называем после уточнения модели авто и объёма.
+            </p>
+          </div>
+          <div class="filter-tabs" role="tablist" aria-label="Фильтр направлений">
+            <button class="filter-tab is-active" type="button" role="tab" aria-selected="true" data-filter="all">Все</button>
+            <button class="filter-tab" type="button" role="tab" aria-selected="false" data-filter="wheels">Колёса</button>
+            <button class="filter-tab" type="button" role="tab" aria-selected="false" data-filter="climate">Климат</button>
+          </div>
+        </div>
+
+        <div class="cards-grid" id="servicesGrid">
+          <article class="work-card work-card--wheels" data-category="wheels">
+            <div>
+              <span class="work-card__badge">Колёса</span>
+              <h3>Порошковая покраска дисков</h3>
+              <p>Подготовка поверхности и стойкое полимерное покрытие для защиты от сколов и зимних реагентов.</p>
+            </div>
+            <div class="work-card__foot">
+              <span class="work-card__price"><span class="price">от 11&nbsp;000&nbsp;₽</span></span>
+              <a class="text-link" href="#configurator">В заявку</a>
+            </div>
+          </article>
+
+          <article class="work-card work-card--wheels" data-category="wheels">
+            <div>
+              <span class="work-card__badge">Колёса</span>
+              <h3>Правка и ремонт дисков</h3>
+              <p>Восстановление геометрии после ударов и наезда на препятствия, устранение биения.</p>
+            </div>
+            <div class="work-card__foot">
+              <span class="work-card__price">По запросу</span>
+              <a class="text-link" href="#configurator">В заявку</a>
+            </div>
+          </article>
+
+          <article class="work-card work-card--wheels" data-category="wheels">
+            <div>
+              <span class="work-card__badge">Колёса</span>
+              <h3>Аргонодуговая сварка</h3>
+              <p>Восстановление трещин и повреждений металла на литых и кованых дисках.</p>
+            </div>
+            <div class="work-card__foot">
+              <span class="work-card__price">По запросу</span>
+              <a class="text-link" href="#configurator">В заявку</a>
+            </div>
+          </article>
+
+          <article class="work-card work-card--wheels" data-category="wheels">
+            <div>
+              <span class="work-card__badge">Колёса</span>
+              <h3>Профессиональный шиномонтаж и ремонт шин</h3>
+              <p>Сезонная переобувка, балансировка и аккуратный ремонт проколов и повреждений.</p>
+            </div>
+            <div class="work-card__foot">
+              <span class="work-card__price">По запросу</span>
+              <a class="text-link" href="#configurator">В заявку</a>
+            </div>
+          </article>
+
+          <article class="work-card work-card--wheels" data-category="wheels">
+            <div>
+              <span class="work-card__badge">Колёса</span>
+              <h3>Сезонное хранение колёс</h3>
+              <p>Удобно оставить комплект до следующего сезона сразу после переобувки.</p>
+            </div>
+            <div class="work-card__foot">
+              <span class="work-card__price">По запросу</span>
+              <a class="text-link" href="#configurator">В заявку</a>
+            </div>
+          </article>
+
+          <article class="work-card work-card--wheels" data-category="wheels">
+            <div>
+              <span class="work-card__badge">Колёса</span>
+              <h3>Детейлинг колёс</h3>
+              <p>Тщательная очистка от нагара и битума, аккуратный уход за дисками и резиной.</p>
+            </div>
+            <div class="work-card__foot">
+              <span class="work-card__price">По запросу</span>
+              <a class="text-link" href="#configurator">В заявку</a>
+            </div>
+          </article>
+
+          <article class="work-card work-card--climate" data-category="climate">
+            <div>
+              <span class="work-card__badge">Климат</span>
+              <h3>Диагностика автокондиционера</h3>
+              <p>Поиск причин плохого охлаждения и проверка герметичности магистралей системы.</p>
+            </div>
+            <div class="work-card__foot">
+              <span class="work-card__price">По запросу</span>
+              <a class="text-link" href="#configurator">В заявку</a>
+            </div>
+          </article>
+
+          <article class="work-card work-card--climate" data-category="climate">
+            <div>
+              <span class="work-card__badge">Климат</span>
+              <h3>Заправка автокондиционера</h3>
+              <p>Восстановление рабочего давления и эффективного охлаждения салона перед сезоном.</p>
+            </div>
+            <div class="work-card__foot">
+              <span class="work-card__price">По запросу</span>
+              <a class="text-link" href="#configurator">В заявку</a>
+            </div>
+          </article>
+
+          <article class="work-card work-card--climate" data-category="climate">
+            <div>
+              <span class="work-card__badge">Климат</span>
+              <h3>Ремонт кондиционеров и изготовление шлангов</h3>
+              <p>Устранение утечек и изготовление шлангов магистралей под конкретный автомобиль.</p>
+            </div>
+            <div class="work-card__foot">
+              <span class="work-card__price">По запросу</span>
+              <a class="text-link" href="#configurator">В заявку</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="configurator">
+      <div class="container">
+        <div class="section-top">
+          <div>
+            <h2>Конфигуратор «Колёса + Климат»</h2>
+            <p class="section-desc">
+              Отметьте нужные пункты из одного или обоих направлений — сформируем компактную заявку для отправки в WhatsApp.
+            </p>
+          </div>
+        </div>
+
+        <div class="config-layout">
+          <div class="config-panel">
+            <div class="track-block">
+              <div class="track-block__head">
+                <span class="track-dot" style="background:var(--copper);" aria-hidden="true"></span>
+                <span>Колёса и диски</span>
+              </div>
+              <div class="check-grid">
+                <label class="check-card is-checked" data-track="wheels">
+                  <input type="checkbox" value="Порошковая покраска дисков" data-label="Порошковая покраска" data-price="от 11 000 ₽" checked>
+                  <span class="check-card__left">
+                    <span class="check-box" aria-hidden="true">✓</span>
+                    <span>Порошковая покраска</span>
+                  </span>
+                  <span class="check-card__price"><span class="price">от 11&nbsp;000&nbsp;₽</span></span>
+                </label>
+
+                <label class="check-card" data-track="wheels">
+                  <input type="checkbox" value="Правка и аргонодуговая сварка" data-label="Правка / аргон" data-price="по запросу">
+                  <span class="check-card__left">
+                    <span class="check-box" aria-hidden="true"></span>
+                    <span>Правка / аргон</span>
+                  </span>
+                  <span class="check-card__price">по запросу</span>
+                </label>
+
+                <label class="check-card" data-track="wheels">
+                  <input type="checkbox" value="Шиномонтаж и сезонное хранение" data-label="Шиномонтаж / хранение" data-price="по запросу">
+                  <span class="check-card__left">
+                    <span class="check-box" aria-hidden="true"></span>
+                    <span>Шиномонтаж / хранение</span>
+                  </span>
+                  <span class="check-card__price">по запросу</span>
+                </label>
+
+                <label class="check-card" data-track="wheels">
+                  <input type="checkbox" value="Детейлинг колёс" data-label="Детейлинг колёс" data-price="по запросу">
+                  <span class="check-card__left">
+                    <span class="check-box" aria-hidden="true"></span>
+                    <span>Детейлинг колёс</span>
+                  </span>
+                  <span class="check-card__price">по запросу</span>
+                </label>
+              </div>
+            </div>
+
+            <div class="track-block" style="margin-bottom:0;">
+              <div class="track-block__head">
+                <span class="track-dot" style="background:var(--petrol);" aria-hidden="true"></span>
+                <span>Автокондиционер</span>
+              </div>
+              <div class="check-grid">
+                <label class="check-card" data-track="climate">
+                  <input type="checkbox" value="Диагностика и заправка кондиционера" data-label="Диагностика / заправка" data-price="по запросу">
+                  <span class="check-card__left">
+                    <span class="check-box" aria-hidden="true"></span>
+                    <span>Диагностика / заправка</span>
+                  </span>
+                  <span class="check-card__price">по запросу</span>
+                </label>
+
+                <label class="check-card" data-track="climate">
+                  <input type="checkbox" value="Ремонт шлангов кондиционера" data-label="Ремонт шлангов" data-price="по запросу">
+                  <span class="check-card__left">
+                    <span class="check-box" aria-hidden="true"></span>
+                    <span>Ремонт шлангов</span>
+                  </span>
+                  <span class="check-card__price">по запросу</span>
+                </label>
+              </div>
+            </div>
+
+            <div class="fields-row">
+              <div>
+                <label class="field-label" for="radiusSelect">Радиус дисков</label>
+                <select class="field-ctrl" id="radiusSelect">
+                  <option value="R13–R15">R13–R15</option>
+                  <option value="R16–R17" selected>R16–R17</option>
+                  <option value="R18–R19">R18–R19</option>
+                  <option value="R20–R22">R20–R22</option>
+                  <option value="Не указан / только кондиционер">Не указан / только кондиционер</option>
+                </select>
+              </div>
+              <div>
+                <label class="field-label" for="carModel">Марка и модель авто</label>
+                <input class="field-ctrl" id="carModel" type="text" maxlength="90" placeholder="Например: Toyota Camry, 2019">
+              </div>
+            </div>
+          </div>
+
+          <aside class="order-card" aria-live="polite">
+            <div>
+              <div class="order-card__eyebrow">Ваша заявка · Щербинка</div>
+              <h3 class="order-card__title">Сводка работ</h3>
+              <div class="order-badges" id="orderBadges"></div>
+              <ul class="order-list" id="orderList"></ul>
+              <div class="order-estimate" id="orderEstimate"></div>
+            </div>
+
+            <div class="order-actions">
+              <a class="btn btn-copper" id="waBtn" href="https://wa.me/79259686962" target="_blank" rel="noopener">
+                Отправить в WhatsApp
+              </a>
+              <a class="btn btn-dark-outline" href="tel:+79259686962">Позвонить +7 (925) 968-69-62</a>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--deep" id="atelier">
+      <div class="container craft-grid">
+        <figure class="atelier-figure">
+          <img src="./assets/detail.jpg" alt="Работа с дисками и восстановление деталей в мастерской СейфШин" width="960" height="720">
+          <figcaption>
+            <span>Восстановление дисков и герметичности магистралей</span>
+            <span>СейфШин · Щербинка</span>
+          </figcaption>
+        </figure>
+
+        <div>
+          <h2>Почему удобно совместить работы в одном визите</h2>
+          <p class="section-desc">
+            Не нужно разъезжать по разным сервисам, когда перед сезоном требуется и привести диски в порядок, и проверить систему охлаждения.
+          </p>
+
+          <div class="advantage-stack">
+            <div class="advantage-tile">
+              <h3>Прозрачный ориентир по покраске</h3>
+              <p>Стартовая стоимость порошковой покраски дисков — <span class="price">от 11&nbsp;000&nbsp;₽</span>. Итог подтверждаем под ваш радиус и состояние комплекта.</p>
+            </div>
+            <div class="advantage-tile">
+              <h3>Ремонт и изготовление шлангов кондиционера</h3>
+              <p>Если утечка в магистрали, не ограничиваемся заправкой — диагностируем и восстанавливаем сами шланги.</p>
+            </div>
+            <div class="advantage-tile">
+              <h3>Удобно рядом со Щербинкой</h3>
+              <p>Находимся в ГСК «Полёт-2», бокс 261. Перед выездом уточните режим работы и загрузку по телефону или в WhatsApp.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="contacts">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-tile">
+          <div class="footer-tile__label">Адрес</div>
+          <div class="footer-tile__val">Щербинка, ГСК «Полёт-2», 261</div>
+          <p class="footer-tile__sub">Рейтинг 4.8 на Яндекс Картах · 64 оценки · 40+ отзывов</p>
+        </div>
+
+        <div class="footer-tile">
+          <div class="footer-tile__label">Телефон и WhatsApp</div>
+          <div class="footer-tile__val"><a href="tel:+79259686962">+7 (925) 968-69-62</a></div>
+          <p class="footer-tile__sub">
+            <a class="text-link" id="footerWaBtn" href="https://wa.me/79259686962" target="_blank" rel="noopener">Написать в WhatsApp</a>
+          </p>
+        </div>
+
+        <div class="footer-tile">
+          <div class="footer-tile__label">Запись и график</div>
+          <div class="footer-tile__val">По согласованию</div>
+          <p class="footer-tile__sub">Время приёма и готовности комплекта уточняем перед визитом.</p>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>СейфШин · Щербинка</span>
+        <span>Демо-концепт сайта</span>
+      </div>
+    </div>
+  </footer>
+
+  <nav class="mobile-bar" aria-label="Быстрые действия">
+    <a class="mobile-bar__call" href="tel:+79259686962">Позвонить</a>
+    <a class="mobile-bar__wa" id="mobileWaBtn" href="https://wa.me/79259686962" target="_blank" rel="noopener">WhatsApp</a>
+    <a class="mobile-bar__cfg" href="#configurator">Заявка</a>
+  </nav>
+
+  <script>
+    (function () {
+      const PHONE_DIGITS = '79259686962';
+      const demoStrip = document.getElementById('demoStrip');
+      const hideDemoBtn = document.getElementById('hideDemoBtn');
+      const filterTabs = Array.from(document.querySelectorAll('[data-filter]'));
+      const workCards = Array.from(document.querySelectorAll('#servicesGrid [data-category]'));
+      const quickClimateBtn = document.querySelector('[data-quick-filter="climate"]');
+      const checkCards = Array.from(document.querySelectorAll('.check-card'));
+      const radiusSelect = document.getElementById('radiusSelect');
+      const carModel = document.getElementById('carModel');
+      const orderBadges = document.getElementById('orderBadges');
+      const orderList = document.getElementById('orderList');
+      const orderEstimate = document.getElementById('orderEstimate');
+      const waBtn = document.getElementById('waBtn');
+      const footerWaBtn = document.getElementById('footerWaBtn');
+      const mobileWaBtn = document.getElementById('mobileWaBtn');
+
+      if (hideDemoBtn && demoStrip) {
+        hideDemoBtn.addEventListener('click', function () {
+          demoStrip.classList.add('is-hidden');
+        });
+      }
+
+      function applyFilter(filterKey) {
+        filterTabs.forEach(function (tab) {
+          const active = tab.getAttribute('data-filter') === filterKey;
+          tab.classList.toggle('is-active', active);
+          tab.setAttribute('aria-selected', active ? 'true' : 'false');
+        });
+        workCards.forEach(function (card) {
+          const show = filterKey === 'all' || card.getAttribute('data-category') === filterKey;
+          card.classList.toggle('is-hidden', !show);
+        });
+      }
+
+      filterTabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          applyFilter(tab.getAttribute('data-filter'));
+        });
+      });
+
+      if (quickClimateBtn) {
+        quickClimateBtn.addEventListener('click', function () {
+          applyFilter('climate');
+        });
+      }
+
+      function renderOrder() {
+        const selected = [];
+        let hasWheels = false;
+        let hasClimate = false;
+        let hasCoating = false;
+
+        checkCards.forEach(function (card) {
+          const input = card.querySelector('input[type="checkbox"]');
+          const box = card.querySelector('.check-box');
+          const checked = input.checked;
+          card.classList.toggle('is-checked', checked);
+          box.textContent = checked ? '✓' : '';
+          if (checked) {
+            const track = card.getAttribute('data-track');
+            if (track === 'wheels') hasWheels = true;
+            if (track === 'climate') hasClimate = true;
+            if (input.value === 'Порошковая покраска дисков') hasCoating = true;
+            selected.push({
+              value: input.value,
+              label: input.getAttribute('data-label'),
+              price: input.getAttribute('data-price')
+            });
+          }
+        });
+
+        orderBadges.innerHTML = '';
+        if (hasWheels) {
+          const b = document.createElement('span');
+          b.className = 'pill pill-copper';
+          b.textContent = 'Колёса';
+          orderBadges.appendChild(b);
+        }
+        if (hasClimate) {
+          const b = document.createElement('span');
+          b.className = 'pill pill-petrol';
+          b.textContent = 'Климат';
+          orderBadges.appendChild(b);
+        }
+
+        orderList.innerHTML = '';
+        if (selected.length === 0) {
+          const li = document.createElement('li');
+          li.innerHTML = '<span>Услуги не выбраны</span><span class="order-list__meta">консультация</span>';
+          orderList.appendChild(li);
+        } else {
+          selected.forEach(function (item) {
+            const li = document.createElement('li');
+            const nameEl = document.createElement('span');
+            nameEl.textContent = item.label;
+            const metaEl = document.createElement('span');
+            metaEl.className = 'order-list__meta';
+            if (item.price === 'от 11 000 ₽') {
+              metaEl.innerHTML = '<span class="price">от 11&nbsp;000&nbsp;₽</span>';
+            } else {
+              metaEl.textContent = item.price;
+            }
+            li.appendChild(nameEl);
+            li.appendChild(metaEl);
+            orderList.appendChild(li);
+          });
+        }
+
+        const radius = radiusSelect ? radiusSelect.value : '';
+        const car = carModel ? carModel.value.trim() : '';
+
+        if (hasCoating) {
+          orderEstimate.innerHTML = 'Ориентир покраски: <strong><span class="price">от 11&nbsp;000&nbsp;₽</span></strong>' + (selected.length > 1 ? ' + остальные позиции по запросу.' : '.') + '<br>Радиус: ' + radius + (car ? ' · ' + car : '');
+        } else {
+          orderEstimate.textContent = 'Точную стоимость рассчитаем в WhatsApp. Радиус: ' + radius + (car ? ' · ' + car : '');
+        }
+
+        const lines = [
+          'Здравствуйте! Заявка в СейфШин (Щербинка).',
+          'Выбрано: ' + (selected.length ? selected.map(function (i) { return i.value; }).join(', ') : 'нужна консультация'),
+          'Радиус: ' + radius
+        ];
+        if (car) {
+          lines.push('Авто: ' + car);
+        }
+        const url = 'https://wa.me/' + PHONE_DIGITS + '?text=' + encodeURIComponent(lines.join('\n'));
+        waBtn.href = url;
+        footerWaBtn.href = url;
+        mobileWaBtn.href = url;
+      }
+
+      checkCards.forEach(function (card) {
+        const input = card.querySelector('input[type="checkbox"]');
+        input.addEventListener('change', renderOrder);
+      });
+
+      if (radiusSelect) radiusSelect.addEventListener('change', renderOrder);
+      if (carModel) carModel.addEventListener('input', renderOrder);
+
+      renderOrder();
+    })();
+  </script>
+</body>
+</html>
