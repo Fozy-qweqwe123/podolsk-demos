@@ -1,0 +1,1905 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Автосервис 777 — замена сцепления DSG, ремонт КПП, ГБЦ и ГРМ в Видном</title>
+  <meta name="description" content="Автосервис 777 в Видном (пр-т Ленинского Комсомола, 1Е, корп. 1). Замена сцепления МКПП, АКПП, робот, DSG. Ремонт КПП, ГБЦ, замена ГРМ и диагностика. Рейтинг 5.0 в Яндекс Картах.">
+  <meta name="theme-color" content="#172554">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23172554'/%3E%3Ccircle cx='32' cy='32' r='22' fill='none' stroke='%23C2410C' stroke-width='3'/%3E%3Ctext x='32' y='40' text-anchor='middle' font-family='Arial,sans-serif' font-size='21' font-weight='800' fill='%23FFFFFF'%3E777%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #F4F6F8;
+      --surface: #FFFFFF;
+      --indigo: #172554;
+      --indigo-2: #1E3A8A;
+      --indigo-deep: #0F1A3C;
+      --ink: #0F172A;
+      --muted: #475569;
+      --accent: #C2410C;
+      --accent-hover: #9A3412;
+      --accent-soft: #FFF7ED;
+      --accent-border: #FDBA74;
+      --line: #E2E8F0;
+      --line-dark: rgba(255, 255, 255, 0.14);
+      --radius-sm: 10px;
+      --radius-md: 16px;
+      --radius-lg: 22px;
+      --shadow-sm: 0 4px 16px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 14px 36px rgba(23, 37, 84, 0.10);
+      --font-display: 'Montserrat', system-ui, -apple-system, sans-serif;
+      --font-body: 'Inter', system-ui, -apple-system, sans-serif;
+      --container: 1180px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      overflow-x: clip;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      overflow-x: clip;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.58;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+      height: auto;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, input, textarea {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .nowrap {
+      white-space: nowrap;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--container);
+      margin-inline: auto;
+      padding-inline: 20px;
+    }
+
+    /* Demo Strip */
+    .demo-strip {
+      background: var(--indigo-deep);
+      color: #E2E8F0;
+      border-bottom: 1px solid rgba(194, 65, 12, 0.45);
+      font-size: 13px;
+      line-height: 1.35;
+    }
+
+    .demo-strip[hidden] {
+      display: none;
+    }
+
+    .demo-strip__inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-block: 8px;
+    }
+
+    .demo-strip__text {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .demo-strip__pill {
+      flex-shrink: 0;
+      background: var(--accent);
+      color: #FFFFFF;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 3px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .demo-strip__close {
+      flex-shrink: 0;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      color: #FFFFFF;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background-color 0.16s ease, border-color 0.16s ease;
+    }
+
+    .demo-strip__close:hover,
+    .demo-strip__close:focus-visible {
+      background: rgba(255, 255, 255, 0.16);
+      border-color: #FFFFFF;
+      outline: none;
+    }
+
+    /* Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .site-header__inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 70px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+      white-space: nowrap;
+    }
+
+    .brand__badge {
+      width: 38px;
+      height: 38px;
+      flex-shrink: 0;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--indigo) 0%, var(--indigo-2) 100%);
+      color: #FFFFFF;
+      display: grid;
+      place-items: center;
+      font-family: var(--font-display);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      font-variant-numeric: tabular-nums;
+      box-shadow: 0 4px 12px rgba(23, 37, 84, 0.24);
+    }
+
+    .brand__name {
+      font-family: var(--font-display);
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--indigo);
+      letter-spacing: -0.02em;
+    }
+
+    .brand-sep {
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .brand-city {
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--muted);
+    }
+
+    .site-nav {
+      display: none;
+      align-items: center;
+      gap: 24px;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--muted);
+    }
+
+    .site-nav a {
+      transition: color 0.16s ease;
+    }
+
+    .site-nav a:hover,
+    .site-nav a:focus-visible {
+      color: var(--indigo);
+      outline: none;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-shrink: 0;
+    }
+
+    .header-phone {
+      display: none;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--indigo);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .header-phone:hover {
+      color: var(--accent);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 46px;
+      padding: 0 22px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      font-family: var(--font-body);
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 0.18s ease, border-color 0.18s ease, transform 0.12s ease, box-shadow 0.18s ease;
+    }
+
+    .btn:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn--copper {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #FFFFFF;
+      box-shadow: 0 6px 18px rgba(194, 65, 12, 0.24);
+    }
+
+    .btn--copper:hover {
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
+    }
+
+    .btn--indigo {
+      background: var(--indigo);
+      border-color: var(--indigo);
+      color: #FFFFFF;
+    }
+
+    .btn--indigo:hover {
+      background: var(--indigo-2);
+      border-color: var(--indigo-2);
+    }
+
+    .btn--outline-light {
+      background: rgba(255, 255, 255, 0.08);
+      border-color: rgba(255, 255, 255, 0.28);
+      color: #FFFFFF;
+    }
+
+    .btn--outline-light:hover {
+      background: rgba(255, 255, 255, 0.16);
+      border-color: #FFFFFF;
+    }
+
+    .btn--outline-dark {
+      background: var(--surface);
+      border-color: var(--line);
+      color: var(--indigo);
+    }
+
+    .btn--outline-dark:hover {
+      border-color: var(--indigo);
+      background: #F8FAFC;
+    }
+
+    .btn--sm {
+      min-height: 40px;
+      padding: 0 18px;
+      font-size: 13.5px;
+    }
+
+    /* Hero */
+    .hero {
+      background:
+        radial-gradient(ellipse 70% 60% at 88% 12%, rgba(194, 65, 12, 0.22), transparent 60%),
+        radial-gradient(ellipse 65% 65% at 12% 85%, rgba(30, 58, 138, 0.52), transparent 65%),
+        var(--indigo);
+      color: #FFFFFF;
+      padding-block: 44px 76px;
+    }
+
+    .hero__grid {
+      display: grid;
+      gap: 32px;
+      align-items: center;
+    }
+
+    .hero__badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.10);
+      border: 1px solid rgba(255, 255, 255, 0.20);
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #FED7AA;
+      margin-bottom: 18px;
+    }
+
+    .hero__badge .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #FB923C;
+      flex-shrink: 0;
+    }
+
+    .hero__title {
+      margin: 0 0 16px;
+      font-family: var(--font-display);
+      font-size: clamp(29px, 4.6vw, 48px);
+      font-weight: 800;
+      line-height: 1.1;
+      letter-spacing: -0.025em;
+      color: #FFFFFF;
+    }
+
+    .hero__title span {
+      color: #FDBA74;
+    }
+
+    .hero__lead {
+      margin: 0 0 26px;
+      max-width: 54ch;
+      font-size: 16.5px;
+      line-height: 1.6;
+      color: #CBD5E1;
+    }
+
+    .hero__actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    .hero__chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .hero-chip {
+      padding: 5px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(15, 26, 60, 0.45);
+      font-size: 12.5px;
+      font-weight: 500;
+      color: #E2E8F0;
+      white-space: nowrap;
+    }
+
+    /* Figures — caption strictly BELOW image */
+    .studio-figure {
+      margin: 0;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      background: var(--indigo-deep);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 22px 48px rgba(7, 13, 33, 0.42);
+    }
+
+    .studio-figure--light {
+      background: var(--surface);
+      border-color: var(--line);
+      box-shadow: var(--shadow-md);
+    }
+
+    .studio-figure img {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      object-position: center;
+    }
+
+    .studio-figure figcaption {
+      padding: 13px 18px;
+      font-size: 12.5px;
+      line-height: 1.45;
+      color: #CBD5E1;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .studio-figure--light figcaption {
+      color: var(--muted);
+      border-top-color: var(--line);
+    }
+
+    /* Prominent ★ 5.0 Trust Band */
+    .trust-wrap {
+      margin-top: -40px;
+      position: relative;
+      z-index: 5;
+    }
+
+    .trust-ribbon {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-md);
+      padding: 22px 22px;
+      display: grid;
+      gap: 18px;
+    }
+
+    .trust-hero {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .trust-hero__score {
+      font-family: var(--font-display);
+      font-size: 42px;
+      font-weight: 800;
+      line-height: 1;
+      color: var(--indigo);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .stars-row {
+      display: inline-flex;
+      gap: 3px;
+      color: #EA580C;
+      margin-bottom: 4px;
+    }
+
+    .trust-hero__label {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--ink);
+      line-height: 1.3;
+    }
+
+    .trust-hero__sub {
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    .trust-stats {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .trust-stat {
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+    }
+
+    .trust-stat__val {
+      font-family: var(--font-display);
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--indigo);
+      line-height: 1.2;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .trust-stat__k {
+      margin-top: 3px;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    /* Sections */
+    .section {
+      padding-block: 64px;
+    }
+
+    .section--white {
+      background: var(--surface);
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .section-head {
+      max-width: 68ch;
+      margin-bottom: 32px;
+    }
+
+    .section-head--center {
+      margin-inline: auto;
+      text-align: center;
+    }
+
+    .kicker {
+      display: inline-block;
+      margin-bottom: 10px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+    }
+
+    .section-title {
+      margin: 0 0 12px;
+      font-family: var(--font-display);
+      font-size: clamp(24px, 3.6vw, 35px);
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      color: var(--indigo);
+    }
+
+    .section-desc {
+      margin: 0;
+      font-size: 15.5px;
+      color: var(--muted);
+    }
+
+    /* Interactive Configurator */
+    .config-layout {
+      display: grid;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .config-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+      padding: 24px 20px;
+    }
+
+    .config-group {
+      margin-bottom: 24px;
+      padding-bottom: 22px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .config-group:last-child {
+      margin-bottom: 0;
+      padding-bottom: 0;
+      border-bottom: 0;
+    }
+
+    .config-group__title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin: 0 0 12px;
+      font-family: var(--font-display);
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--indigo);
+    }
+
+    .config-group__hint {
+      font-family: var(--font-body);
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .pill-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .pill-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 42px;
+      padding: 0 16px;
+      border-radius: 999px;
+      background: var(--bg);
+      border: 1px solid var(--line);
+      color: var(--ink);
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .pill-btn:hover {
+      border-color: var(--indigo);
+      background: #FFFFFF;
+    }
+
+    .pill-btn:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .pill-btn[aria-pressed="true"] {
+      background: var(--indigo);
+      border-color: var(--indigo);
+      color: #FFFFFF;
+      box-shadow: 0 4px 14px rgba(23, 37, 84, 0.22);
+    }
+
+    .pill-btn--copper[aria-pressed="true"] {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #FFFFFF;
+      box-shadow: 0 4px 14px rgba(194, 65, 12, 0.24);
+    }
+
+    .form-grid {
+      display: grid;
+      gap: 12px;
+    }
+
+    .field label {
+      display: block;
+      margin-bottom: 6px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .field input,
+    .field textarea {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: var(--radius-sm);
+      background: var(--bg);
+      border: 1px solid var(--line);
+      font-size: 14.5px;
+      color: var(--ink);
+      transition: border-color 0.16s ease, background-color 0.16s ease;
+    }
+
+    .field input:focus,
+    .field textarea:focus {
+      outline: none;
+      border-color: var(--indigo);
+      background: #FFFFFF;
+    }
+
+    .field textarea {
+      resize: vertical;
+      min-height: 76px;
+    }
+
+    /* Summary Panel */
+    .summary-card {
+      background: linear-gradient(165deg, var(--indigo) 0%, var(--indigo-deep) 100%);
+      color: #FFFFFF;
+      border-radius: var(--radius-lg);
+      padding: 24px 20px;
+      box-shadow: 0 20px 44px rgba(23, 37, 84, 0.22);
+      border: 1px solid rgba(255, 255, 255, 0.10);
+    }
+
+    .summary-card__top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--line-dark);
+    }
+
+    .summary-card__title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 17px;
+      font-weight: 800;
+    }
+
+    .summary-pill {
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(194, 65, 12, 0.26);
+      border: 1px solid rgba(251, 146, 60, 0.45);
+      color: #FED7AA;
+      font-size: 11.5px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .selected-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 16px;
+    }
+
+    .selected-tag {
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.12);
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #FFFFFF;
+    }
+
+    .selected-tag--copper {
+      background: var(--accent);
+    }
+
+    .scope-box {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--line-dark);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      margin-bottom: 16px;
+    }
+
+    .scope-box__title {
+      margin: 0 0 8px;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #FDBA74;
+    }
+
+    .scope-box ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 6px;
+      font-size: 13.5px;
+      color: #E2E8F0;
+    }
+
+    .scope-box li {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+    }
+
+    .scope-box li::before {
+      content: '•';
+      color: #FB923C;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .estimate-bar {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      background: rgba(15, 26, 60, 0.65);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      font-size: 14px;
+    }
+
+    .estimate-bar__k {
+      color: #CBD5E1;
+    }
+
+    .estimate-bar__v {
+      font-weight: 700;
+      color: #FFFFFF;
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .msg-box {
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      background: rgba(7, 13, 33, 0.55);
+      border: 1px solid var(--line-dark);
+      margin-bottom: 16px;
+      font-size: 13px;
+      line-height: 1.5;
+      color: #E2E8F0;
+      white-space: pre-line;
+      word-break: break-word;
+    }
+
+    .summary-actions {
+      display: grid;
+      gap: 10px;
+    }
+
+    .summary-actions .btn {
+      width: 100%;
+    }
+
+    /* Services Cards */
+    .cards-grid {
+      display: grid;
+      gap: 18px;
+    }
+
+    .svc-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    }
+
+    .svc-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+      border-color: #CBD5E1;
+    }
+
+    .svc-card__icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      display: grid;
+      place-items: center;
+      margin-bottom: 16px;
+      border: 1px solid var(--accent-border);
+    }
+
+    .svc-card__title {
+      margin: 0 0 8px;
+      font-family: var(--font-display);
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--indigo);
+      line-height: 1.25;
+    }
+
+    .svc-card__text {
+      margin: 0 0 18px;
+      font-size: 14.5px;
+      color: var(--muted);
+    }
+
+    .svc-card__foot {
+      margin-top: auto;
+      padding-top: 14px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .svc-price {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink);
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .svc-pick {
+      background: transparent;
+      border: 0;
+      padding: 4px 0;
+      color: var(--accent);
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .svc-pick .pick-text {
+      border-bottom: 1px solid currentColor;
+      padding-bottom: 1px;
+    }
+
+    .svc-pick:hover {
+      color: var(--accent-hover);
+    }
+
+    .svc-pick:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    /* Split Detail */
+    .split-grid {
+      display: grid;
+      gap: 28px;
+      align-items: center;
+    }
+
+    .principles {
+      display: grid;
+      gap: 14px;
+      margin-top: 22px;
+    }
+
+    .principle {
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+    }
+
+    .principle__title {
+      margin: 0 0 4px;
+      font-family: var(--font-display);
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--indigo);
+    }
+
+    .principle__text {
+      margin: 0;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    /* Contacts */
+    .contacts-wrap {
+      display: grid;
+      gap: 20px;
+    }
+
+    .contact-panel {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 26px 22px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .contact-panel--indigo {
+      background: linear-gradient(155deg, var(--indigo) 0%, var(--indigo-deep) 100%);
+      color: #FFFFFF;
+      border-color: transparent;
+      box-shadow: var(--shadow-md);
+    }
+
+    .contact-panel__label {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+    }
+
+    .contact-panel--indigo .contact-panel__label {
+      color: #FDBA74;
+    }
+
+    .contact-panel__value {
+      font-family: var(--font-display);
+      font-size: clamp(20px, 3vw, 26px);
+      font-weight: 800;
+      line-height: 1.25;
+      color: var(--indigo);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .contact-panel--indigo .contact-panel__value {
+      color: #FFFFFF;
+    }
+
+    .contact-panel__sub {
+      margin: 0;
+      font-size: 14.5px;
+      color: var(--muted);
+    }
+
+    .contact-panel--indigo .contact-panel__sub {
+      color: #CBD5E1;
+    }
+
+    .contact-actions {
+      margin-top: auto;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    /* Footer */
+    .site-footer {
+      background: var(--indigo-deep);
+      color: #94A3B8;
+      padding-block: 26px 96px;
+      font-size: 13.5px;
+    }
+
+    .site-footer__inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .site-footer strong {
+      color: #FFFFFF;
+      font-family: var(--font-display);
+    }
+
+    /* Mobile Bottom Bar */
+    .mobile-bar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 50;
+      display: flex;
+      align-items: stretch;
+      gap: 8px;
+      padding: 8px 12px calc(8px + env(safe-area-inset-bottom));
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(10px);
+      border-top: 1px solid var(--line);
+      box-shadow: 0 -8px 24px rgba(15, 23, 42, 0.08);
+    }
+
+    .mobile-bar__btn {
+      flex: 1 1 0;
+      min-width: 0;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 10px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: var(--bg);
+      color: var(--indigo);
+      font-size: 13px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .mobile-bar__btn--primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #FFFFFF;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 76px;
+      transform: translate(-50%, 16px);
+      z-index: 60;
+      background: var(--indigo);
+      color: #FFFFFF;
+      border: 1px solid rgba(251, 146, 60, 0.55);
+      border-radius: 999px;
+      padding: 11px 20px;
+      font-size: 13.5px;
+      font-weight: 600;
+      box-shadow: 0 14px 30px rgba(15, 23, 42, 0.28);
+      opacity: 0;
+      pointer-events: none;
+      max-width: calc(100vw - 32px);
+      text-align: center;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    .toast.is-open {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+
+    /* Breakpoints */
+    @media (max-width: 767px) {
+      .brand-sep,
+      .brand-city {
+        display: none;
+      }
+
+      .brand__name {
+        font-size: 15.5px;
+      }
+
+      .site-header__inner {
+        min-height: 62px;
+      }
+
+      .header-cta-desktop {
+        display: none;
+      }
+
+      .demo-strip__text {
+        font-size: 12px;
+      }
+
+      .hero {
+        padding-block: 32px 64px;
+      }
+
+      .section {
+        padding-block: 48px;
+      }
+    }
+
+    @media (min-width: 640px) {
+      .form-grid--2 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .cards-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .contacts-wrap {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .trust-stats {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    @media (min-width: 768px) {
+      .mobile-bar {
+        display: none;
+      }
+
+      .site-footer {
+        padding-bottom: 30px;
+      }
+
+      .toast {
+        bottom: 28px;
+      }
+
+      .header-cta-mobile {
+        display: none;
+      }
+
+      .header-phone {
+        display: inline-block;
+      }
+
+      .config-card,
+      .summary-card {
+        padding: 28px;
+      }
+
+      .trust-ribbon {
+        padding: 26px 30px;
+        grid-template-columns: auto 1fr;
+        align-items: center;
+        gap: 28px;
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .site-nav {
+        display: flex;
+      }
+
+      .hero {
+        padding-block: 56px 90px;
+      }
+
+      .hero__grid {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: 44px;
+      }
+
+      .config-layout {
+        grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+        gap: 28px;
+      }
+
+      .summary-card {
+        position: sticky;
+        top: 90px;
+      }
+
+      .cards-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
+      .split-grid {
+        grid-template-columns: minmax(0, 0.95fr) minmax(0, 1fr);
+        gap: 44px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Removable Demo Strip -->
+  <div class="demo-strip" id="demoStrip" role="region" aria-label="Уведомление о демо-версии">
+    <div class="container demo-strip__inner">
+      <div class="demo-strip__text">
+        <span class="demo-strip__pill">Демо</span>
+        <span>Макет сайта для «Автосервис 777» (Видное) — адрес, телефон и рейтинг сверены с Яндекс Картами</span>
+      </div>
+      <button type="button" class="demo-strip__close" id="demoStripClose" aria-label="Скрыть баннер демо">
+        Скрыть ×
+      </button>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a href="#top" class="brand" aria-label="Автосервис 777 — наверх">
+        <span class="brand__badge" aria-hidden="true">777</span>
+        <span class="brand__name">Автосервис 777</span>
+        <span class="brand-sep" aria-hidden="true">·</span>
+        <span class="brand-city">Видное</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Разделы сайта">
+        <a href="#config">Конфигуратор</a>
+        <a href="#services">Услуги</a>
+        <a href="#approach">Подход</a>
+        <a href="#contacts">Контакты</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="tel:+79267912654" class="header-phone">+7 (926) 791-26-54</a>
+        <a href="#config" class="btn btn--copper btn--sm header-cta-desktop">Записаться онлайн</a>
+        <a href="#config" class="btn btn--copper btn--sm header-cta-mobile">Запись</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero__grid">
+        <div>
+          <div class="hero__badge">
+            <span class="dot" aria-hidden="true"></span>
+            <span>Специализация: сцепление, DSG, КПП, ГРМ и ГБЦ</span>
+          </div>
+          <h1 class="hero__title">Замена сцепления <span>DSG</span>, ремонт КПП и двигателя в Видном</h1>
+          <p class="hero__lead">
+            Работаем с коробками DSG, роботами, МКПП и АКПП, а также выполняем ремонт ГБЦ, обслуживание ГРМ и точную диагностику до начала ремонта.
+          </p>
+          <div class="hero__actions">
+            <a href="#config" class="btn btn--copper">Подобрать услугу</a>
+            <a href="tel:+79267912654" class="btn btn--outline-light">+7&nbsp;(926)&nbsp;791-26-54</a>
+          </div>
+          <div class="hero__chips" aria-label="Ключевые направления">
+            <span class="hero-chip">DSG / Робот</span>
+            <span class="hero-chip">МКПП / АКПП</span>
+            <span class="hero-chip">Ремонт КПП</span>
+            <span class="hero-chip">ГБЦ и ГРМ</span>
+          </div>
+        </div>
+
+        <figure class="studio-figure">
+          <img src="./assets/hero.jpg" alt="Автомобиль на подъёмнике и комплект сцепления с двухмассовым маховиком на верстаке" width="1280" height="720">
+          <figcaption>
+            Подготовка комплекта сцепления и двухмассового маховика перед установкой в боксе сервиса
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Prominent ★ 5.0 Trust Band -->
+    <div class="container trust-wrap" aria-label="Рейтинг и доверие">
+      <div class="trust-ribbon">
+        <div class="trust-hero">
+          <div class="trust-hero__score">5.0</div>
+          <div>
+            <div class="stars-row" aria-label="5 из 5 звёзд">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 22 12 18.56 5.82 22 7 14.14l-5-4.87 6.91-1.01L12 2z"/></svg>
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 22 12 18.56 5.82 22 7 14.14l-5-4.87 6.91-1.01L12 2z"/></svg>
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 22 12 18.56 5.82 22 7 14.14l-5-4.87 6.91-1.01L12 2z"/></svg>
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 22 12 18.56 5.82 22 7 14.14l-5-4.87 6.91-1.01L12 2z"/></svg>
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 22 12 18.56 5.82 22 7 14.14l-5-4.87 6.91-1.01L12 2z"/></svg>
+            </div>
+            <div class="trust-hero__label">Максимальный рейтинг</div>
+            <div class="trust-hero__sub">по данным Яндекс Карт</div>
+          </div>
+        </div>
+
+        <div class="trust-stats">
+          <div class="trust-stat">
+            <div class="trust-stat__val">100+&nbsp;оценок</div>
+            <div class="trust-stat__k">от водителей в Видном</div>
+          </div>
+          <div class="trust-stat">
+            <div class="trust-stat__val">73+&nbsp;отзыва</div>
+            <div class="trust-stat__k">реальные публикации на карте</div>
+          </div>
+          <div class="trust-stat">
+            <div class="trust-stat__val">1Е,&nbsp;корп.&nbsp;1</div>
+            <div class="trust-stat__k">пр-т Ленинского Комсомола</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Interactive Configurator -->
+    <section class="section" id="config">
+      <div class="container">
+        <div class="section-head">
+          <span class="kicker">Онлайн-подбор</span>
+          <h2 class="section-title">Конфигуратор КПП, сцепления и двигателя</h2>
+          <p class="section-desc">
+            Отметьте тип коробки передач и нужные работы (ГРМ, ГБЦ, диагностика или ремонт КПП) — сразу получите чек-лист визита и готовое сообщение для WhatsApp или Telegram.
+          </p>
+        </div>
+
+        <div class="config-layout">
+          <div class="config-card">
+            <div class="config-group">
+              <div class="config-group__title">
+                <span>1. Тип коробки передач</span>
+                <span class="config-group__hint">Один вариант</span>
+              </div>
+              <div class="pill-grid" role="group" aria-label="Выбор типа КПП">
+                <button type="button" class="pill-btn" data-gearbox="DSG" aria-pressed="true">DSG</button>
+                <button type="button" class="pill-btn" data-gearbox="Робот" aria-pressed="false">Робот</button>
+                <button type="button" class="pill-btn" data-gearbox="МКПП" aria-pressed="false">МКПП</button>
+                <button type="button" class="pill-btn" data-gearbox="АКПП" aria-pressed="false">АКПП</button>
+                <button type="button" class="pill-btn" data-gearbox="Не требуется" aria-pressed="false">Только ДВС / проверка</button>
+              </div>
+            </div>
+
+            <div class="config-group">
+              <div class="config-group__title">
+                <span>2. Нужные работы</span>
+                <span class="config-group__hint">Можно несколько</span>
+              </div>
+              <div class="pill-grid" role="group" aria-label="Выбор услуг">
+                <button type="button" class="pill-btn pill-btn--copper" data-service="Замена сцепления" aria-pressed="true">Замена сцепления</button>
+                <button type="button" class="pill-btn pill-btn--copper" data-service="Ремонт КПП" aria-pressed="false">Ремонт КПП</button>
+                <button type="button" class="pill-btn pill-btn--copper" data-service="ГРМ" aria-pressed="false">ГРМ</button>
+                <button type="button" class="pill-btn pill-btn--copper" data-service="ГБЦ" aria-pressed="false">ГБЦ</button>
+                <button type="button" class="pill-btn pill-btn--copper" data-service="Диагностика" aria-pressed="true">Диагностика</button>
+              </div>
+            </div>
+
+            <div class="config-group">
+              <div class="config-group__title">
+                <span>3. Данные автомобиля</span>
+                <span class="config-group__hint">По желанию</span>
+              </div>
+              <div class="form-grid form-grid--2">
+                <div class="field">
+                  <label for="carModel">Марка, модель и год</label>
+                  <input type="text" id="carModel" placeholder="Например: Skoda Octavia A7 2017" maxlength="80">
+                </div>
+                <div class="field">
+                  <label for="carEngine">Двигатель / код КПП</label>
+                  <input type="text" id="carEngine" placeholder="Например: 1.4 TSI / DQ200" maxlength="60">
+                </div>
+              </div>
+              <div class="field" style="margin-top: 12px;">
+                <label for="carSymptom">Симптом или пожелание</label>
+                <textarea id="carSymptom" placeholder="Вибрация при старте, рывки с 1 на 2, плановая замена комплекта ГРМ..." maxlength="240"></textarea>
+              </div>
+            </div>
+          </div>
+
+          <aside class="summary-card" aria-label="Ваша заявка">
+            <div class="summary-card__top">
+              <h3 class="summary-card__title">Ваша заявка</h3>
+              <span class="summary-pill">Автосервис 777</span>
+            </div>
+
+            <div class="selected-tags" id="selectedTags"></div>
+
+            <div class="scope-box">
+              <p class="scope-box__title">Что уточним на диагностике</p>
+              <ul id="scopeList"></ul>
+            </div>
+
+            <div class="estimate-bar">
+              <span class="estimate-bar__k">Ориентир по цене</span>
+              <span class="estimate-bar__v">После&nbsp;диагностики</span>
+            </div>
+
+            <div class="msg-box" id="msgPreview" aria-live="polite"></div>
+
+            <div class="summary-actions">
+              <a id="waBtn" class="btn btn--copper" href="https://wa.me/79267912654" target="_blank" rel="noopener noreferrer">
+                Записаться в WhatsApp
+              </a>
+              <a id="tgBtn" class="btn btn--outline-light" href="https://t.me/+79267912654" target="_blank" rel="noopener noreferrer">
+                Написать в Telegram
+              </a>
+              <button type="button" class="btn btn--outline-light" id="copyBtn">
+                Скопировать текст заявки
+              </button>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services Grid -->
+    <section class="section section--white" id="services">
+      <div class="container">
+        <div class="section-head section-head--center">
+          <span class="kicker">Профиль сервиса</span>
+          <h2 class="section-title">Услуги для трансмиссии и двигателя</h2>
+          <p class="section-desc">
+            Не указываем шаблонных цен без осмотра конкретного автомобиля: объём работ и стоимость фиксируются после диагностики узла.
+          </p>
+        </div>
+
+        <div class="cards-grid">
+          <article class="svc-card">
+            <div class="svc-card__icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/></svg>
+            </div>
+            <h3 class="svc-card__title">Замена сцепления DSG и робот</h3>
+            <p class="svc-card__text">
+              Устраняем вибрацию при трогании, рывки и пробуксовку пакетов сцепления. Проверяем состояние маховика и сопутствующих элементов.
+            </p>
+            <div class="svc-card__foot">
+              <span class="svc-price">По&nbsp;модели&nbsp;авто</span>
+              <button type="button" class="svc-pick" data-preset-gearbox="DSG" data-preset-service="Замена сцепления">
+                <span class="pick-text">В конфигуратор</span>
+                <span aria-hidden="true">→</span>
+              </button>
+            </div>
+          </article>
+
+          <article class="svc-card">
+            <div class="svc-card__icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V10M18 20V4M6 20v-4"/></svg>
+            </div>
+            <h3 class="svc-card__title">Сцепление МКПП и АКПП</h3>
+            <p class="svc-card__text">
+              Диагностируем износ фрикционных элементов, выжимного механизма и сопутствующих узлов привода на механических и автоматических коробках.
+            </p>
+            <div class="svc-card__foot">
+              <span class="svc-price">После&nbsp;проверки</span>
+              <button type="button" class="svc-pick" data-preset-gearbox="МКПП" data-preset-service="Замена сцепления">
+                <span class="pick-text">В конфигуратор</span>
+                <span aria-hidden="true">→</span>
+              </button>
+            </div>
+          </article>
+
+          <article class="svc-card">
+            <div class="svc-card__icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M9 9h6v6H9z"/></svg>
+            </div>
+            <h3 class="svc-card__title">Ремонт КПП</h3>
+            <p class="svc-card__text">
+              Разборка, дефектовка подшипников, шестерён и синхронизаторов при шуме, затруднённом включении передач или выбивании ступеней.
+            </p>
+            <div class="svc-card__foot">
+              <span class="svc-price">После&nbsp;дефектовки</span>
+              <button type="button" class="svc-pick" data-preset-gearbox="АКПП" data-preset-service="Ремонт КПП">
+                <span class="pick-text">В конфигуратор</span>
+                <span aria-hidden="true">→</span>
+              </button>
+            </div>
+          </article>
+
+          <article class="svc-card">
+            <div class="svc-card__icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M4 6h16M4 18h10"/></svg>
+            </div>
+            <h3 class="svc-card__title">Ремонт ГБЦ</h3>
+            <p class="svc-card__text">
+              Диагностика и восстановление головки блока цилиндров: проверка герметичности, поиск причин перегрева, течей и нестабильной работы.
+            </p>
+            <div class="svc-card__foot">
+              <span class="svc-price">После&nbsp;осмотра</span>
+              <button type="button" class="svc-pick" data-preset-gearbox="Не требуется" data-preset-service="ГБЦ">
+                <span class="pick-text">В конфигуратор</span>
+                <span aria-hidden="true">→</span>
+              </button>
+            </div>
+          </article>
+
+          <article class="svc-card">
+            <div class="svc-card__icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="7" cy="12" r="3"/><circle cx="17" cy="12" r="3"/><path d="M7 9h10M7 15h10"/></svg>
+            </div>
+            <h3 class="svc-card__title">Обслуживание и замена ГРМ</h3>
+            <p class="svc-card__text">
+              Плановая и внеплановая замена ремня или цепи ГРМ с оценкой натяжителей, роликов и сопутствующих уплотнений.
+            </p>
+            <div class="svc-card__foot">
+              <span class="svc-price">По&nbsp;двигателю</span>
+              <button type="button" class="svc-pick" data-preset-gearbox="Не требуется" data-preset-service="ГРМ">
+                <span class="pick-text">В конфигуратор</span>
+                <span aria-hidden="true">→</span>
+              </button>
+            </div>
+          </article>
+
+          <article class="svc-card">
+            <div class="svc-card__icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 21l-4.35-4.35"/><circle cx="11" cy="11" r="7"/></svg>
+            </div>
+            <h3 class="svc-card__title">Диагностика узлов</h3>
+            <p class="svc-card__text">
+              Первичная проверка трансмиссии и двигателя перед ремонтом: чтение ошибок, осмотр течей и фиксация реальной причины неисправности.
+            </p>
+            <div class="svc-card__foot">
+              <span class="svc-price">При&nbsp;обращении</span>
+              <button type="button" class="svc-pick" data-preset-gearbox="DSG" data-preset-service="Диагностика">
+                <span class="pick-text">В конфигуратор</span>
+                <span aria-hidden="true">→</span>
+              </button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Detail & Approach -->
+    <section class="section" id="approach">
+      <div class="container">
+        <div class="split-grid">
+          <figure class="studio-figure studio-figure--light">
+            <img src="./assets/detail.jpg" alt="Прецизионные шестерни, кольцо синхронизатора и подшипник коробки передач" width="1280" height="720">
+            <figcaption>
+              Детальная проверка зубьев, синхронизаторов и подшипников до согласования ремонта КПП
+            </figcaption>
+          </figure>
+
+          <div>
+            <span class="kicker">Подход к работе</span>
+            <h2 class="section-title">Аккуратный ремонт без лишних замен</h2>
+            <p class="section-desc">
+              Рейтинг ★&nbsp;5.0 на Яндекс Картах складывается из понятного общения, точной диагностики и спокойного согласования каждого этапа.
+            </p>
+
+            <div class="principles">
+              <div class="principle">
+                <h3 class="principle__title">Диагностика до начала разборки</h3>
+                <p class="principle__text">
+                  Определяем характер неисправности и согласуем перечень работ до того, как приступить к ремонту.
+                </p>
+              </div>
+              <div class="principle">
+                <h3 class="principle__title">Прозрачная смета по факту осмотра</h3>
+                <p class="principle__text">
+                  Не придумываем фиксированные ценники в отрыве от модификации двигателя и коробки — расчёт привязан к вашему автомобилю.
+                </p>
+              </div>
+              <div class="principle">
+                <h3 class="principle__title">Реальные отзывы на Яндекс Картах</h3>
+                <p class="principle__text">
+                  На сайте нет вымышленных отзывов: все оценки 5.0 (100+&nbsp;оценок) и истории клиентов открыты в карточке сервиса на карте.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contacts -->
+    <section class="section section--white" id="contacts">
+      <div class="container">
+        <div class="section-head">
+          <span class="kicker">Контакты</span>
+          <h2 class="section-title">Видное, пр-т Ленинского Комсомола, 1Е, корп.&nbsp;1</h2>
+          <p class="section-desc">
+            Позвоните или отправьте сформированную конфигурацию в WhatsApp или Telegram, чтобы согласовать удобное время визита.
+          </p>
+        </div>
+
+        <div class="contacts-wrap">
+          <div class="contact-panel contact-panel--indigo">
+            <span class="contact-panel__label">Запись и консультация</span>
+            <a href="tel:+79267912654" class="contact-panel__value">+7&nbsp;(926)&nbsp;791-26-54</a>
+            <p class="contact-panel__sub">
+              Телефон, WhatsApp и Telegram. При сообщении укажите марку, модель и тип коробки передач.
+            </p>
+            <div class="contact-actions">
+              <a id="contactWaBtn" href="https://wa.me/79267912654" target="_blank" rel="noopener noreferrer" class="btn btn--copper btn--sm">WhatsApp</a>
+              <a href="https://t.me/+79267912654" target="_blank" rel="noopener noreferrer" class="btn btn--outline-light btn--sm">Telegram</a>
+            </div>
+          </div>
+
+          <div class="contact-panel">
+            <span class="contact-panel__label">Адрес сервиса</span>
+            <div class="contact-panel__value">пр-т Ленинского Комсомола,&nbsp;1Е,&nbsp;корп.&nbsp;1</div>
+            <p class="contact-panel__sub">
+              г.&nbsp;Видное · ★&nbsp;5.0 на Яндекс Картах (100+&nbsp;оценок, 73+&nbsp;отзыва)
+            </p>
+            <div class="contact-actions">
+              <button type="button" class="btn btn--outline-dark btn--sm" id="copyAddressBtn">Скопировать адрес</button>
+              <a href="https://yandex.ru/maps/?text=%D0%92%D0%B8%D0%B4%D0%BD%D0%BE%D0%B5%2C%20%D0%BF%D1%80-%D1%82%20%D0%9B%D0%B5%D0%BD%D0%B8%D0%BD%D1%81%D0%BA%D0%BE%D0%B3%D0%BE%20%D0%9A%D0%BE%D0%BC%D1%81%D0%BE%D0%BC%D0%BE%D0%BB%D0%B0%2C%201%D0%95%2C%20%D0%BA%D0%BE%D1%80%D0%BF.%201%20%D0%90%D0%B2%D1%82%D0%BE%D1%81%D0%B5%D1%80%D0%B2%D0%B8%D1%81%20777" target="_blank" rel="noopener noreferrer" class="btn btn--indigo btn--sm">Яндекс Карты</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <div><strong>Автосервис 777</strong> · Видное, пр-т Ленинского Комсомола, 1Е, корп. 1</div>
+      <div>DSG · Робот · МКПП · АКПП · ГРМ · ГБЦ · Диагностика</div>
+    </div>
+  </footer>
+
+  <!-- Mobile Bottom Bar -->
+  <div class="mobile-bar" role="region" aria-label="Быстрые действия">
+    <a href="tel:+79267912654" class="mobile-bar__btn">Позвонить</a>
+    <a id="mobileWaBtn" href="https://wa.me/79267912654" target="_blank" rel="noopener noreferrer" class="mobile-bar__btn">WhatsApp</a>
+    <a href="#config" class="mobile-bar__btn mobile-bar__btn--primary">Запись</a>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      var PHONE_DIGITS = '79267912654';
+      var ADDRESS_TEXT = 'Видное, пр-т Ленинского Комсомола, 1Е, корп. 1';
+
+      var state = {
+        gearbox: 'DSG',
+        services: ['Замена сцепления', 'Диагностика']
+      };
+
+      var gearboxHints = {
+        'DSG': 'Проверим работу сцепления, толчки при переключениях и необходимость замены комплекта/маховика',
+        'Робот': 'Оценим состояние сцепления, актуатора и характер включения передач',
+        'МКПП': 'Проверим срабатывание сцепления, выжимной механизм и отсутствие постороннего шума',
+        'АКПП': 'Диагностируем поведение коробки под нагрузкой, коды ошибок и состояние рабочих элементов',
+        'Не требуется': 'Фокус осмотра на работах по двигателю и общей диагностике'
+      };
+
+      var serviceHints = {
+        'Замена сцепления': 'Осмотр комплекта сцепления и сопутствующего маховика',
+        'Ремонт КПП': 'Выявление шума, люфта, течей и причин затруднённого включения передач',
+        'ГРМ': 'Оценка состояния ремня/цепи, роликов, натяжителей и сальников',
+        'ГБЦ': 'Проверка герметичности, причин перегрева и состояния узлов ГБЦ',
+        'Диагностика': 'Чтение ошибок и проверка реальной причины симптома до начала ремонта'
+      };
+
+      var demoStrip = document.getElementById('demoStrip');
+      var demoStripClose = document.getElementById('demoStripClose');
+      var selectedTags = document.getElementById('selectedTags');
+      var scopeList = document.getElementById('scopeList');
+      var msgPreview = document.getElementById('msgPreview');
+      var waBtn = document.getElementById('waBtn');
+      var tgBtn = document.getElementById('tgBtn');
+      var contactWaBtn = document.getElementById('contactWaBtn');
+      var mobileWaBtn = document.getElementById('mobileWaBtn');
+      var copyBtn = document.getElementById('copyBtn');
+      var copyAddressBtn = document.getElementById('copyAddressBtn');
+      var carModel = document.getElementById('carModel');
+      var carEngine = document.getElementById('carEngine');
+      var carSymptom = document.getElementById('carSymptom');
+      var toast = document.getElementById('toast');
+      var toastTimer = null;
+
+      function showToast(text) {
+        if (!toast) return;
+        toast.textContent = text;
+        toast.classList.add('is-open');
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          toast.classList.remove('is-open');
+        }, 2600);
+      }
+
+      function copyText(text, okMsg) {
+        if (navigator.clipboard && window.isSecureContext) {
+          navigator.clipboard.writeText(text).then(function () {
+            showToast(okMsg);
+          }).catch(function () {
+            fallbackCopy(text, okMsg);
+          });
+        } else {
+          fallbackCopy(text, okMsg);
+        }
+      }
+
+      function fallbackCopy(text, okMsg) {
+        var el = document.createElement('textarea');
+        el.value = text;
+        el.setAttribute('readonly', '');
+        el.style.position = 'fixed';
+        el.style.opacity = '0';
+        document.body.appendChild(el);
+        el.select();
+        try {
+          document.execCommand('copy');
+          showToast(okMsg);
+        } catch (err) {
+          showToast('Не удалось скопировать автоматически');
+        }
+        document.body.removeChild(el);
+      }
+
+      function buildMessage() {
+        var lines = ['Здравствуйте! Хочу записаться в «Автосервис 777» (Видное).'];
+        if (state.gearbox !== 'Не требуется') {
+          lines.push('КПП: ' + state.gearbox);
+        }
+        lines.push('Работы: ' + (state.services.length ? state.services.join(', ') : 'Консультация и диагностика'));
+
+        var model = carModel ? carModel.value.trim() : '';
+        var engine = carEngine ? carEngine.value.trim() : '';
+        var symptom = carSymptom ? carSymptom.value.trim() : '';
+
+        if (model) lines.push('Автомобиль: ' + model);
+        if (engine) lines.push('Двигатель / код КПП: ' + engine);
+        if (symptom) lines.push('Симптом: ' + symptom);
+        lines.push('Подскажите ближайшее свободное время и порядок диагностики.');
+        return lines.join('\n');
+      }
+
+      function renderConfig() {
+        selectedTags.innerHTML = '';
+        if (state.gearbox !== 'Не требуется') {
+          var gTag = document.createElement('span');
+          gTag.className = 'selected-tag';
+          gTag.textContent = 'КПП: ' + state.gearbox;
+          selectedTags.appendChild(gTag);
+        }
+        if (state.services.length) {
+          state.services.forEach(function (svc) {
+            var sTag = document.createElement('span');
+            sTag.className = 'selected-tag selected-tag--copper';
+            sTag.textContent = svc;
+            selectedTags.appendChild(sTag);
+          });
+        } else {
+          var emptyTag = document.createElement('span');
+          emptyTag.className = 'selected-tag';
+          emptyTag.textContent = 'Диагностика';
+          selectedTags.appendChild(emptyTag);
+        }
+
+        scopeList.innerHTML = '';
+        var hints = [];
+        if (gearboxHints[state.gearbox]) hints.push(gearboxHints[state.gearbox]);
+        state.services.forEach(function (svc) {
+          if (serviceHints[svc]) hints.push(serviceHints[svc]);
+        });
+        hints.slice(0, 4).forEach(function (h) {
+          var li = document.createElement('li');
+          li.textContent = h;
+          scopeList.appendChild(li);
+        });
+
+        var msg = buildMessage();
+        var waUrl = 'https://wa.me/' + PHONE_DIGITS + '?text=' + encodeURIComponent(msg);
+        msgPreview.textContent = msg;
+        waBtn.setAttribute('href', waUrl);
+        if (contactWaBtn) contactWaBtn.setAttribute('href', waUrl);
+        if (mobileWaBtn) mobileWaBtn.setAttribute('href', waUrl);
+        tgBtn.setAttribute('href', 'https://t.me/+' + PHONE_DIGITS);
+      }
+
+      function syncButtons() {
+        document.querySelectorAll('.pill-btn[data-gearbox]').forEach(function (btn) {
+          btn.setAttribute('aria-pressed', btn.getAttribute('data-gearbox') === state.gearbox ? 'true' : 'false');
+        });
+        document.querySelectorAll('.pill-btn[data-service]').forEach(function (btn) {
+          var svc = btn.getAttribute('data-service');
+          btn.setAttribute('aria-pressed', state.services.indexOf(svc) !== -1 ? 'true' : 'false');
+        });
+      }
+
+      if (demoStripClose && demoStrip) {
+        demoStripClose.addEventListener('click', function () {
+          demoStrip.hidden = true;
+        });
+      }
+
+      document.querySelectorAll('.pill-btn[data-gearbox]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          state.gearbox = btn.getAttribute('data-gearbox');
+          syncButtons();
+          renderConfig();
+        });
+      });
+
+      document.querySelectorAll('.pill-btn[data-service]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var svc = btn.getAttribute('data-service');
+          var idx = state.services.indexOf(svc);
+          if (idx === -1) {
+            state.services.push(svc);
+          } else if (state.services.length > 1) {
+            state.services.splice(idx, 1);
+          } else {
+            showToast('Оставьте минимум одну услугу для заявки');
+          }
+          syncButtons();
+          renderConfig();
+        });
+      });
+
+      document.querySelectorAll('[data-preset-service]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var gb = btn.getAttribute('data-preset-gearbox');
+          var svc = btn.getAttribute('data-preset-service');
+          if (gb) state.gearbox = gb;
+          if (svc) {
+            state.services = svc === 'Диагностика' ? ['Диагностика'] : [svc, 'Диагностика'];
+          }
+          syncButtons();
+          renderConfig();
+          var target = document.getElementById('config');
+          if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          showToast('Подставлено в конфигуратор: ' + svc);
+        });
+      });
+
+      [carModel, carEngine, carSymptom].forEach(function (el) {
+        if (el) el.addEventListener('input', renderConfig);
+      });
+
+      if (copyBtn) {
+        copyBtn.addEventListener('click', function () {
+          copyText(buildMessage(), 'Текст заявки скопирован');
+        });
+      }
+
+      if (copyAddressBtn) {
+        copyAddressBtn.addEventListener('click', function () {
+          copyText(ADDRESS_TEXT, 'Адрес скопирован');
+        });
+      }
+
+      syncButtons();
+      renderConfig();
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,1413 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Автоэлектрик Кирилл — Чехов, ГПК «Бадеево», 1124</title>
+<meta name="description" content="Компьютерная диагностика всех блоков, автоэлектрика, чип-тюнинг (Евро-2, EGR, DPF, AdBlue), установка сигнализаций и кондиционеры в Чехове. Рейтинг 4.9 на Яндекс Картах.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%2313161B'/%3E%3Crect x='17' y='17' width='30' height='30' rx='4' fill='none' stroke='%230369A1' stroke-width='4.5'/%3E%3Cpath d='M25 11v6M39 11v6M25 47v6M39 47v6M11 25h6M11 39h6M47 25h6M47 39h6' stroke='%23D97706' stroke-width='4' stroke-linecap='round'/%3E%3Ccircle cx='32' cy='32' r='5' fill='%23D97706'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --aluminum: #F1F5F9;
+    --aluminum-deep: #E2E8F0;
+    --surface: #FFFFFF;
+    --carbon: #13161B;
+    --carbon-2: #1B2028;
+    --carbon-line: rgba(148, 163, 184, 0.2);
+    --line: #CBD5E1;
+    --ink: #0F172A;
+    --muted: #475569;
+    --blue: #0369A1;
+    --blue-bright: #0EA5E9;
+    --blue-dark: #075985;
+    --blue-soft: #E0F2FE;
+    --amber: #D97706;
+    --amber-bright: #F59E0B;
+    --amber-soft: #FEF3C7;
+    --font-display: 'Oswald', 'Arial Narrow', Impact, sans-serif;
+    --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    overflow-x: clip;
+    background: var(--aluminum);
+    color: var(--ink);
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    scroll-behavior: smooth;
+  }
+  img { display: block; max-width: 100%; height: auto; }
+  button, input { font-family: inherit; }
+  a { color: inherit; text-decoration: none; }
+  .tab { font-variant-numeric: tabular-nums; }
+  .nowrap { white-space: nowrap; }
+
+  .container {
+    width: min(1220px, calc(100% - 40px));
+    margin: 0 auto;
+  }
+
+  /* Demo Strip */
+  .demo-strip {
+    background: #0C0F13;
+    color: #CBD5E1;
+    font-size: 13px;
+    border-bottom: 1px solid rgba(217, 119, 6, 0.45);
+  }
+  .demo-strip-inner {
+    width: min(1220px, calc(100% - 40px));
+    margin: 0 auto;
+    padding: 8px 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .demo-strip strong { color: #FFFFFF; }
+  .demo-tag {
+    display: inline-block;
+    padding: 2px 7px;
+    margin-right: 8px;
+    background: var(--amber);
+    color: #111418;
+    font-family: var(--font-display);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    border-radius: 3px;
+  }
+  .demo-close {
+    flex-shrink: 0;
+    width: 26px;
+    height: 26px;
+    border: 1px solid rgba(255,255,255,0.22);
+    background: transparent;
+    color: #FFFFFF;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 16px;
+    line-height: 1;
+  }
+  .demo-close:hover { background: rgba(255,255,255,0.1); }
+  .demo-strip.is-hidden { display: none; }
+
+  /* Header (Dark Carbon) */
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: rgba(19, 22, 27, 0.96);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--carbon-line);
+    color: #F8FAFC;
+  }
+  .header-inner {
+    height: 70px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+  }
+  .brand-mark {
+    width: 36px;
+    height: 36px;
+    border-radius: 6px;
+    background: linear-gradient(135deg, var(--blue), #0284C7);
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    border: 1px solid rgba(255,255,255,0.18);
+  }
+  .brand-text {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    font-family: var(--font-display);
+    font-size: 19px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+  .brand-sep { color: var(--amber-bright); font-weight: 500; }
+  .brand-city { color: #94A3B8; font-family: var(--font-body); font-size: 13px; text-transform: none; letter-spacing: 0; font-weight: 500; }
+
+  .nav {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    font-size: 13.5px;
+    font-weight: 500;
+    color: #CBD5E1;
+  }
+  .nav a { white-space: nowrap; transition: color 0.15s; }
+  .nav a:hover { color: var(--amber-bright); }
+
+  .header-actions {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex-shrink: 0;
+  }
+  .header-phone {
+    font-family: var(--font-display);
+    font-size: 17px;
+    letter-spacing: 0.03em;
+    color: #FFFFFF;
+    white-space: nowrap;
+  }
+  .header-phone:hover { color: var(--amber-bright); }
+
+  /* Buttons */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 13px 22px;
+    border-radius: 6px;
+    font-size: 14.5px;
+    font-weight: 600;
+    border: 1px solid transparent;
+    cursor: pointer;
+    transition: background 0.15s, border-color 0.15s, transform 0.12s;
+    white-space: nowrap;
+  }
+  .btn:active { transform: translateY(1px); }
+  .btn-amber {
+    background: var(--amber);
+    color: #111418;
+    font-weight: 700;
+  }
+  .btn-amber:hover { background: var(--amber-bright); }
+  .btn-blue {
+    background: var(--blue);
+    color: #FFFFFF;
+  }
+  .btn-blue:hover { background: var(--blue-dark); }
+  .btn-carbon-ghost {
+    background: rgba(255,255,255,0.06);
+    color: #F8FAFC;
+    border-color: var(--carbon-line);
+  }
+  .btn-carbon-ghost:hover { border-color: rgba(255,255,255,0.4); background: rgba(255,255,255,0.12); }
+  .btn-sm { padding: 9px 16px; font-size: 13.5px; }
+  .cta-label-short { display: none; }
+
+  .vk-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-weight: 600;
+    color: var(--blue-dark);
+  }
+  .vk-text {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    text-decoration-thickness: 1.5px;
+  }
+  .vk-link-dark { color: #7DD3FC; }
+  .vk-link-dark:hover .vk-text { color: #BAE6FD; }
+
+  /* Full-Bleed Dark Carbon Hero Stage */
+  .hero-carbon {
+    background:
+      radial-gradient(circle at 80% 35%, rgba(3, 105, 161, 0.28), transparent 48%),
+      linear-gradient(180deg, #13161B 0%, #191E26 100%);
+    color: #F8FAFC;
+    padding: 46px 0 56px;
+    border-bottom: 4px solid var(--amber);
+  }
+  .hero-top {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.05fr);
+    gap: 40px;
+    align-items: center;
+  }
+  .hero-badges {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+  .badge-amber {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    border-radius: 4px;
+    background: rgba(217, 119, 6, 0.16);
+    border: 1px solid rgba(245, 158, 11, 0.45);
+    color: #FCD34D;
+    font-size: 13px;
+    font-weight: 600;
+  }
+  .badge-blue {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    border-radius: 4px;
+    background: rgba(3, 105, 161, 0.24);
+    border: 1px solid rgba(14, 165, 233, 0.35);
+    color: #BAE6FD;
+    font-size: 13px;
+    font-weight: 500;
+  }
+  .hero-carbon h1 {
+    margin: 0 0 16px;
+    font-family: var(--font-display);
+    font-size: clamp(36px, 5vw, 58px);
+    line-height: 1.02;
+    letter-spacing: 0.015em;
+    text-transform: uppercase;
+    font-weight: 700;
+  }
+  .hero-carbon h1 span { color: var(--amber-bright); }
+  .hero-sub {
+    margin: 0 0 26px;
+    color: #CBD5E1;
+    font-size: 16.5px;
+    line-height: 1.6;
+    max-width: 50ch;
+  }
+  .hero-sub strong { color: #FFFFFF; font-weight: 600; }
+  .hero-cta-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 24px;
+  }
+  .hero-addr {
+    font-size: 14px;
+    color: #94A3B8;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+    padding-top: 16px;
+    border-top: 1px solid var(--carbon-line);
+  }
+  .hero-addr span { display: inline-flex; align-items: center; gap: 7px; }
+  .hero-addr svg { color: var(--blue-bright); }
+
+  .media-figure { margin: 0; }
+  .media-frame-dark {
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid rgba(14, 165, 233, 0.3);
+    background: #0C0F13;
+    box-shadow: 0 24px 60px -20px rgba(0, 0, 0, 0.65);
+  }
+  .media-frame-dark img {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+  }
+  .media-caption-dark {
+    margin-top: 10px;
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    font-size: 13px;
+    color: #94A3B8;
+  }
+  .media-caption-dark strong { color: #E2E8F0; font-weight: 600; }
+
+  .media-frame-light {
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    background: var(--surface);
+  }
+  .media-frame-light img {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+  }
+  .media-caption-light {
+    margin-top: 10px;
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .media-caption-light strong { color: var(--ink); font-weight: 600; }
+
+  /* Brushed Aluminum Spec Strip */
+  .spec-strip {
+    background:
+      repeating-linear-gradient(
+        -45deg,
+        transparent,
+        transparent 16px,
+        rgba(15, 23, 42, 0.018) 16px,
+        rgba(15, 23, 42, 0.018) 17px
+      ),
+      var(--surface);
+    border-bottom: 1px solid var(--line);
+  }
+  .spec-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+  }
+  .spec-cell {
+    padding: 22px 24px;
+    border-right: 1px solid var(--line);
+  }
+  .spec-cell:last-child { border-right: none; }
+  .spec-num {
+    font-family: var(--font-display);
+    font-size: 32px;
+    font-weight: 700;
+    line-height: 1;
+    color: var(--carbon);
+    margin-bottom: 6px;
+  }
+  .spec-num .accent-b { color: var(--blue); }
+  .spec-num .accent-a { color: var(--amber); }
+  .spec-desc { font-size: 13px; color: var(--muted); }
+
+  /* Sections */
+  .section { padding: 64px 0; }
+  .section-title {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: clamp(28px, 3.4vw, 40px);
+    line-height: 1.08;
+    text-transform: uppercase;
+    letter-spacing: 0.015em;
+    color: var(--carbon);
+  }
+  .kicker {
+    font-family: var(--font-display);
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--blue);
+    margin-bottom: 8px;
+  }
+  .section-sub {
+    margin: 10px 0 0;
+    font-size: 15.5px;
+    color: var(--muted);
+    max-width: 56ch;
+  }
+
+  /* Technical Spec-Row Catalog (distinct from card grid!) */
+  .spec-table {
+    margin-top: 28px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  .spec-row {
+    display: grid;
+    grid-template-columns: 56px minmax(0, 1.15fr) minmax(0, 1.35fr) auto;
+    gap: 20px;
+    align-items: center;
+    padding: 22px 24px;
+    border-bottom: 1px solid var(--aluminum-deep);
+    transition: background 0.15s;
+  }
+  .spec-row:last-child { border-bottom: none; }
+  .spec-row:hover { background: #F8FAFC; }
+  .row-idx {
+    font-family: var(--font-display);
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--blue);
+  }
+  .row-title {
+    font-family: var(--font-display);
+    font-size: 20px;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+    color: var(--carbon);
+    margin: 0 0 4px;
+  }
+  .row-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .mini-tag {
+    font-size: 11.5px;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 4px;
+    background: var(--blue-soft);
+    color: var(--blue-dark);
+  }
+  .mini-tag-amber {
+    background: var(--amber-soft);
+    color: #92400E;
+  }
+  .row-desc {
+    margin: 0;
+    font-size: 14.5px;
+    color: var(--muted);
+  }
+  .row-action {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 6px;
+  }
+  .price-note {
+    font-size: 12.5px;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+  .row-btn {
+    padding: 9px 14px;
+    border-radius: 6px;
+    border: 1px solid var(--blue);
+    background: transparent;
+    color: var(--blue-dark);
+    font-size: 13.5px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background 0.15s, color 0.15s;
+  }
+  .row-btn:hover { background: var(--blue); color: #FFFFFF; }
+
+  /* Interactive ECU / Chip-Tuning Workbench */
+  .workbench-section {
+    background:
+      linear-gradient(180deg, var(--aluminum-deep) 0%, var(--aluminum) 100%);
+    padding: 64px 0;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+  }
+  .workbench {
+    margin-top: 28px;
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 20px 50px -24px rgba(15, 23, 42, 0.22);
+  }
+  .wb-left {
+    padding: 28px;
+  }
+  .wb-right {
+    background: var(--carbon);
+    color: #F8FAFC;
+    padding: 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    border-left: 3px solid var(--blue);
+  }
+  .wb-step { margin-bottom: 22px; }
+  .wb-step:last-child { margin-bottom: 0; }
+  .wb-label {
+    display: block;
+    font-family: var(--font-display);
+    font-size: 14px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--carbon);
+    margin-bottom: 10px;
+  }
+  .wb-services {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 9px;
+  }
+  .wb-opt {
+    padding: 12px 14px;
+    border-radius: 6px;
+    border: 1px solid var(--line);
+    background: var(--aluminum);
+    color: var(--ink);
+    font-size: 14px;
+    font-weight: 600;
+    text-align: left;
+    cursor: pointer;
+    transition: border-color 0.15s, background 0.15s, color 0.15s;
+  }
+  .wb-opt:hover { border-color: var(--blue); }
+  .wb-opt.is-active {
+    background: var(--blue);
+    border-color: var(--blue);
+    color: #FFFFFF;
+  }
+  .eco-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .eco-chip {
+    padding: 8px 13px;
+    border-radius: 6px;
+    border: 1px solid var(--line);
+    background: #FFFFFF;
+    color: var(--muted);
+    font-size: 13.5px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .eco-chip.is-active {
+    background: var(--amber-soft);
+    border-color: var(--amber);
+    color: #92400E;
+  }
+  .wb-inputs {
+    display: grid;
+    grid-template-columns: 1.3fr 0.7fr;
+    gap: 10px;
+  }
+  .wb-input {
+    width: 100%;
+    padding: 12px 14px;
+    border-radius: 6px;
+    border: 1px solid var(--line);
+    background: #FFFFFF;
+    color: var(--ink);
+    font-size: 14.5px;
+    outline: none;
+  }
+  .wb-input:focus { border-color: var(--blue); box-shadow: 0 0 0 3px rgba(3, 105, 161, 0.14); }
+  .wb-input-full { margin-top: 10px; }
+
+  .wb-out-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--carbon-line);
+  }
+  .wb-out-head span {
+    font-family: var(--font-display);
+    font-size: 16px;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--amber-bright);
+  }
+  .wb-out-head strong { font-size: 14px; color: #FFFFFF; }
+  .wb-kv { display: grid; gap: 8px; font-size: 14px; }
+  .wb-kv-row { display: flex; justify-content: space-between; gap: 12px; }
+  .wb-kv-row span { color: #94A3B8; }
+  .wb-kv-row strong { color: #FFFFFF; text-align: right; }
+  .wb-preview {
+    background: var(--carbon-2);
+    border: 1px solid var(--carbon-line);
+    border-radius: 8px;
+    padding: 13px;
+    font-size: 13.5px;
+    color: #CBD5E1;
+    line-height: 1.5;
+  }
+  .wb-note {
+    font-size: 12.5px;
+    color: #FCD34D;
+    background: rgba(217, 119, 6, 0.14);
+    border-left: 3px solid var(--amber);
+    padding: 9px 12px;
+    border-radius: 0 6px 6px 0;
+  }
+  .wb-actions { display: grid; gap: 9px; margin-top: auto; }
+  .wb-actions .btn { width: 100%; }
+
+  /* Master & Detail Band */
+  .master-band {
+    background: var(--surface);
+    padding: 64px 0;
+  }
+  .master-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+    gap: 44px;
+    align-items: center;
+  }
+  .check-list {
+    margin: 22px 0 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    gap: 14px;
+  }
+  .check-list li {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    padding: 14px 16px;
+    background: var(--aluminum);
+    border-left: 3px solid var(--blue);
+    border-radius: 0 8px 8px 0;
+  }
+  .check-list strong { display: block; color: var(--carbon); font-size: 15.5px; margin-bottom: 2px; }
+  .check-list span { color: var(--muted); font-size: 14px; }
+
+  /* Verified Presence Card */
+  .presence-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 24px;
+  }
+  .presence-card {
+    background: var(--carbon);
+    color: #F8FAFC;
+    border-radius: 10px;
+    padding: 28px;
+    border-top: 3px solid var(--amber);
+  }
+  .presence-score {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    margin-bottom: 10px;
+  }
+  .presence-big {
+    font-family: var(--font-display);
+    font-size: 52px;
+    font-weight: 700;
+    line-height: 1;
+    color: #FFFFFF;
+  }
+  .presence-platforms {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 18px 0 20px;
+  }
+  .plat-pill {
+    padding: 6px 12px;
+    border-radius: 4px;
+    border: 1px solid var(--carbon-line);
+    background: var(--carbon-2);
+    font-size: 13px;
+    color: #E2E8F0;
+    font-weight: 500;
+  }
+  .faq-box { display: grid; gap: 10px; }
+  .faq-item {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    overflow: hidden;
+  }
+  .faq-q {
+    width: 100%;
+    border: none;
+    background: transparent;
+    padding: 16px 18px;
+    text-align: left;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--carbon);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+  }
+  .faq-q svg { flex-shrink: 0; color: var(--blue); transition: transform 0.2s; }
+  .faq-item.is-open .faq-q svg { transform: rotate(45deg); }
+  .faq-a {
+    display: none;
+    padding: 0 18px 16px;
+    font-size: 14px;
+    color: var(--muted);
+    line-height: 1.55;
+  }
+  .faq-item.is-open .faq-a { display: block; }
+
+  /* Footer */
+  .site-footer {
+    background: var(--carbon);
+    color: #CBD5E1;
+    padding: 48px 0 34px;
+    border-top: 4px solid var(--blue);
+  }
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 1.25fr 1fr 0.9fr;
+    gap: 32px;
+    padding-bottom: 28px;
+    border-bottom: 1px solid var(--carbon-line);
+  }
+  .footer-h {
+    font-family: var(--font-display);
+    font-size: 16px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #FFFFFF;
+    margin-bottom: 12px;
+  }
+  .footer-phone {
+    display: inline-block;
+    font-family: var(--font-display);
+    font-size: 26px;
+    letter-spacing: 0.02em;
+    color: var(--amber-bright);
+    margin-bottom: 8px;
+    white-space: nowrap;
+  }
+  .footer-links { display: grid; gap: 8px; font-size: 14px; }
+  .footer-links a:hover { color: #FFFFFF; }
+  .footer-bottom {
+    padding-top: 18px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 12px;
+    font-size: 13px;
+    color: #94A3B8;
+  }
+
+  /* Toast */
+  .toast {
+    position: fixed;
+    left: 50%;
+    bottom: 24px;
+    transform: translate(-50%, 16px);
+    background: var(--carbon);
+    color: #FFFFFF;
+    border: 1px solid var(--amber-bright);
+    padding: 12px 18px;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 600;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s, transform 0.2s;
+    z-index: 90;
+    white-space: nowrap;
+  }
+  .toast.is-show { opacity: 1; transform: translate(-50%, 0); }
+
+  /* Mobile Bar */
+  .mobile-bar {
+    display: none;
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 60;
+    background: rgba(19, 22, 27, 0.98);
+    border-top: 2px solid var(--amber);
+    padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
+    gap: 8px;
+  }
+  .mobile-bar a {
+    flex: 1;
+    min-height: 44px;
+    border-radius: 6px;
+    font-size: 13.5px;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    white-space: nowrap;
+  }
+  .mb-call { background: var(--blue); color: #FFFFFF; }
+  .mb-wa { background: var(--amber); color: #111418; }
+  .mb-cfg { background: var(--carbon-2); color: #F8FAFC; border: 1px solid var(--carbon-line); }
+
+  @media (max-width: 1024px) {
+    .hero-top, .workbench, .master-grid, .presence-grid { grid-template-columns: 1fr; }
+    .wb-right { border-left: none; border-top: 3px solid var(--blue); }
+    .spec-grid { grid-template-columns: repeat(2, 1fr); }
+    .spec-cell { border-bottom: 1px solid var(--line); }
+    .spec-row { grid-template-columns: 44px minmax(0, 1fr); gap: 12px; }
+    .row-desc { grid-column: 2; }
+    .row-action { grid-column: 2; flex-direction: row; align-items: center; justify-content: space-between; width: 100%; }
+    .nav { display: none; }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 767px) {
+    body { padding-bottom: 74px; }
+    .container, .demo-strip-inner { width: calc(100% - 28px); }
+    .header-inner { height: 62px; }
+    .brand-sep, .brand-city, .header-phone { display: none; }
+    .brand-text { font-size: 16px; }
+    .cta-label-full { display: none; }
+    .cta-label-short { display: inline; }
+    .hero-carbon { padding: 30px 0 38px; }
+    .hero-cta-row .btn { flex: 1 1 100%; }
+    .spec-grid, .wb-services, .wb-inputs, .footer-grid { grid-template-columns: 1fr; }
+    .spec-cell { border-right: none; padding: 16px 18px; }
+    .wb-left, .wb-right { padding: 20px 18px; }
+    .media-caption-dark, .media-caption-light { flex-direction: column; gap: 2px; }
+    .toast { bottom: 82px; }
+    .mobile-bar { display: flex; }
+  }
+</style>
+</head>
+<body>
+
+<div class="demo-strip" id="demoStrip" role="region" aria-label="Демонстрационная версия">
+  <div class="demo-strip-inner">
+    <div><span class="demo-tag">Демо</span>Концепт сайта для <strong>автоэлектрика Кирилла</strong> (Чехов, ГПК «Бадеево», 1124). Без выдуманных цен и отзывов.</div>
+    <button type="button" class="demo-close" id="demoClose" aria-label="Скрыть уведомление">×</button>
+  </div>
+</div>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a href="#top" class="brand">
+      <span class="brand-mark" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+          <rect x="6" y="6" width="12" height="12" rx="2" stroke="#FFFFFF" stroke-width="2"/>
+          <path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4" stroke="#FCD34D" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>
+      </span>
+      <span class="brand-text">
+        <span>Автоэлектрик&nbsp;Кирилл</span>
+        <span class="brand-sep">|</span>
+        <span class="brand-city">Чехов, Бадеево</span>
+      </span>
+    </a>
+
+    <nav class="nav" aria-label="Навигация">
+      <a href="#catalog">Услуги</a>
+      <a href="#workbench">Чип-тюнинг и подбор</a>
+      <a href="#master">О работе</a>
+      <a href="#rating">Рейтинг</a>
+      <a href="#contacts">Контакты</a>
+    </nav>
+
+    <div class="header-actions">
+      <a href="tel:+79167828882" class="header-phone tab">+7&nbsp;(916)&nbsp;782-88-82</a>
+      <a href="#workbench" class="btn btn-amber btn-sm">
+        <span class="cta-label-full">Запись к мастеру</span>
+        <span class="cta-label-short">Запись</span>
+      </a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <!-- Full-Bleed Dark Carbon Hero -->
+  <section class="hero-carbon">
+    <div class="container hero-top">
+      <div>
+        <div class="hero-badges">
+          <span class="badge-amber tab">★&nbsp;4.9 · 60&nbsp;оценок · 35&nbsp;отзывов</span>
+          <span class="badge-blue">Хорошее место · Яндекс Карты</span>
+        </div>
+
+        <h1>Автоэлектрика, диагностика и&nbsp;<span>чип-тюнинг</span> в&nbsp;Чехове</h1>
+        <p class="hero-sub">Личный бокс мастера <strong>Кирилла</strong> в мкр.&nbsp;Бадеево: компьютерная диагностика всех блоков, чип-тюнинг (<strong>Евро-2, EGR, DPF, AdBlue</strong>), сигнализации и кондиционеры.</p>
+
+        <div class="hero-cta-row">
+          <a href="#workbench" class="btn btn-amber">Подобрать прошивку или услугу</a>
+          <a href="tel:+79167828882" class="btn btn-carbon-ghost tab">+7&nbsp;(916)&nbsp;782-88-82</a>
+        </div>
+
+        <div class="hero-addr">
+          <span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            Чехов, мкр.&nbsp;Бадеево, ГПК&nbsp;«Бадеево»,&nbsp;1124
+          </span>
+          <span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            Оценка по марке, году и блоку ЭБУ
+          </span>
+        </div>
+      </div>
+
+      <figure class="media-figure">
+        <div class="media-frame-dark">
+          <img src="./assets/hero.jpg" alt="Чёрный седан на диагностике с ноутбуком в боксе с синей светодиодной подсветкой">
+        </div>
+        <figcaption class="media-caption-dark">
+          <span><strong>Пост диагностики и прошивки ЭБУ</strong> — чтение всех блоков</span>
+          <span>ГПК «Бадеево», бокс 1124</span>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- Spec Ribbon -->
+  <section class="spec-strip" aria-label="Показатели сервиса">
+    <div class="container spec-grid">
+      <div class="spec-cell">
+        <div class="spec-num tab"><span class="accent-a">★</span> 4.9</div>
+        <div class="spec-desc">Средняя оценка на Яндекс Картах</div>
+      </div>
+      <div class="spec-cell">
+        <div class="spec-num tab">60&nbsp;/&nbsp;35</div>
+        <div class="spec-desc">Оценок и подтверждённых отзывов</div>
+      </div>
+      <div class="spec-cell">
+        <div class="spec-num"><span class="accent-b">ЭБУ</span></div>
+        <div class="spec-desc">Чип-тюнинг, Евро-2, EGR, DPF, AdBlue</div>
+      </div>
+      <div class="spec-cell">
+        <div class="spec-num tab">1124</div>
+        <div class="spec-desc">ГПК «Бадеево», мкр. Бадеево, Чехов</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Technical Spec-Row Catalog -->
+  <section class="section" id="catalog">
+    <div class="container">
+      <div class="kicker">Каталог работ</div>
+      <h2 class="section-title">Направления и&nbsp;специализация</h2>
+      <p class="section-sub">Каждая задача оценивается индивидуально после уточнения марки, года выпуска и состояния узлов — никаких скрытых доплат.</p>
+
+      <div class="spec-table">
+        <div class="spec-row">
+          <div class="row-idx tab">01</div>
+          <div>
+            <h3 class="row-title">Чип-тюнинг и&nbsp;калибровка ЭБУ</h3>
+            <div class="row-tags">
+              <span class="mini-tag mini-tag-amber">Евро-2</span>
+              <span class="mini-tag mini-tag-amber">EGR</span>
+              <span class="mini-tag mini-tag-amber">DPF</span>
+              <span class="mini-tag mini-tag-amber">AdBlue</span>
+            </div>
+          </div>
+          <p class="row-desc">Программная настройка и отключение экологических систем после предварительной диагностики исправности двигателя и датчиков.</p>
+          <div class="row-action">
+            <span class="price-note">По&nbsp;блоку&nbsp;ЭБУ</span>
+            <button type="button" class="row-btn" data-select-svc="Чип-тюнинг / Евро-2, EGR, DPF, AdBlue">Рассчитать →</button>
+          </div>
+        </div>
+
+        <div class="spec-row">
+          <div class="row-idx tab">02</div>
+          <div>
+            <h3 class="row-title">Компьютерная диагностика всех&nbsp;блоков</h3>
+            <div class="row-tags"><span class="mini-tag">Двигатель</span><span class="mini-tag">АКПП</span><span class="mini-tag">ABS / SRS</span></div>
+          </div>
+          <p class="row-desc">Полное сканирование электронных модулей, анализ текущих параметров и расшифровка ошибок с понятным заключением.</p>
+          <div class="row-action">
+            <span class="price-note">По&nbsp;марке&nbsp;авто</span>
+            <button type="button" class="row-btn" data-select-svc="Компьютерная диагностика">Выбрать →</button>
+          </div>
+        </div>
+
+        <div class="spec-row">
+          <div class="row-idx tab">03</div>
+          <div>
+            <h3 class="row-title">Автоэлектрика и&nbsp;ремонт проводки</h3>
+            <div class="row-tags"><span class="mini-tag">Утечки тока</span><span class="mini-tag">Разъёмы</span></div>
+          </div>
+          <p class="row-desc">Поиск обрывов, замыканий, окисленных контактов и плавающих неисправностей электрооборудования.</p>
+          <div class="row-action">
+            <span class="price-note">По&nbsp;осмотру</span>
+            <button type="button" class="row-btn" data-select-svc="Автоэлектрика и проводка">Выбрать →</button>
+          </div>
+        </div>
+
+        <div class="spec-row">
+          <div class="row-idx tab">04</div>
+          <div>
+            <h3 class="row-title">Установка сигнализаций</h3>
+            <div class="row-tags"><span class="mini-tag">Охрана</span><span class="mini-tag">Автозапуск</span></div>
+          </div>
+          <p class="row-desc">Аккуратный монтаж охранных комплексов с сохранением штатной логики электрики и проверкой всех режимов работы.</p>
+          <div class="row-action">
+            <span class="price-note">По&nbsp;комплекту</span>
+            <button type="button" class="row-btn" data-select-svc="Сигнализация">Выбрать →</button>
+          </div>
+        </div>
+
+        <div class="spec-row">
+          <div class="row-idx tab">05</div>
+          <div>
+            <h3 class="row-title">Заправка и&nbsp;ремонт кондиционеров</h3>
+            <div class="row-tags"><span class="mini-tag">Диагностика</span><span class="mini-tag">Заправка</span></div>
+          </div>
+          <p class="row-desc">Проверка герметичности и электрической части климатической системы, ремонт и заправка автомобильных кондиционеров.</p>
+          <div class="row-action">
+            <span class="price-note">После&nbsp;проверки</span>
+            <button type="button" class="row-btn" data-select-svc="Кондиционер">Выбрать →</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive ECU / Chip-Tuning Workbench -->
+  <section class="workbench-section" id="workbench">
+    <div class="container">
+      <div class="kicker">Конфигуратор заявки</div>
+      <h2 class="section-title">Подбор чип-тюнинга и&nbsp;диагностики</h2>
+      <p class="section-sub">Укажите нужную услугу и марку автомобиля — сообщение сформируется автоматически для WhatsApp, Telegram или копирования.</p>
+
+      <div class="workbench">
+        <div class="wb-left">
+          <div class="wb-step">
+            <span class="wb-label">1. Направление работ</span>
+            <div class="wb-services" id="wbServices">
+              <button type="button" class="wb-opt is-active" data-svc="Чип-тюнинг / Евро-2, EGR, DPF, AdBlue">Чип-тюнинг / экология</button>
+              <button type="button" class="wb-opt" data-svc="Компьютерная диагностика">Диагностика всех блоков</button>
+              <button type="button" class="wb-opt" data-svc="Автоэлектрика и проводка">Автоэлектрика и проводка</button>
+              <button type="button" class="wb-opt" data-svc="Сигнализация">Установка сигнализации</button>
+              <button type="button" class="wb-opt" data-svc="Кондиционер">Кондиционер (ремонт / заправка)</button>
+            </div>
+          </div>
+
+          <div class="wb-step" id="ecoBlock">
+            <span class="wb-label">2. Опции по ЭБУ и&nbsp;экологии (можно несколько)</span>
+            <div class="eco-row" id="ecoOptions">
+              <button type="button" class="eco-chip is-active" data-eco="Евро-2">Евро-2</button>
+              <button type="button" class="eco-chip" data-eco="EGR">Отключение EGR</button>
+              <button type="button" class="eco-chip" data-eco="DPF">Отключение DPF</button>
+              <button type="button" class="eco-chip" data-eco="AdBlue">Отключение AdBlue</button>
+              <button type="button" class="eco-chip" data-eco="Оптимизация отклика">Оптимизация отклика</button>
+            </div>
+          </div>
+
+          <div class="wb-step">
+            <span class="wb-label">3. Данные вашего автомобиля</span>
+            <div class="wb-inputs">
+              <input type="text" id="wbCar" class="wb-input" placeholder="Марка и модель (например, Skoda Octavia)">
+              <input type="text" id="wbYear" class="wb-input tab" placeholder="Год выпуска">
+            </div>
+            <input type="text" id="wbNote" class="wb-input wb-input-full" placeholder="Двигатель или описание задачи (по желанию)">
+          </div>
+        </div>
+
+        <div class="wb-right" aria-live="polite">
+          <div class="wb-out-head">
+            <span>Запрос мастеру Кириллу</span>
+            <strong class="tab">+7&nbsp;(916)&nbsp;782-88-82</strong>
+          </div>
+
+          <div class="wb-kv">
+            <div class="wb-kv-row"><span>Услуга</span><strong id="outSvc">Чип-тюнинг / Евро-2, EGR, DPF, AdBlue</strong></div>
+            <div class="wb-kv-row"><span>Опции ЭБУ</span><strong id="outEco">Евро-2</strong></div>
+            <div class="wb-kv-row"><span>Автомобиль</span><strong id="outVehicle">Не указано</strong></div>
+          </div>
+
+          <div class="wb-preview" id="outMsg">Здравствуйте, Кирилл! Интересует услуга: Чип-тюнинг / Евро-2, EGR, DPF, AdBlue (Евро-2). Подскажите, пожалуйста, возможность работы и точную стоимость.</div>
+
+          <div class="wb-note">Точную стоимость и время работы Кирилл назовёт после уточнения марки, года выпуска и типа блока ЭБУ.</div>
+
+          <div class="wb-actions">
+            <a href="https://wa.me/79167828882" id="waBtn" class="btn btn-amber" target="_blank" rel="noopener">Написать в WhatsApp</a>
+            <a href="https://t.me/+79167828882" id="tgBtn" class="btn btn-blue" target="_blank" rel="noopener">Открыть Telegram</a>
+            <button type="button" id="copyBtn" class="btn btn-carbon-ghost">Скопировать текст запроса</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Master Approach -->
+  <section class="master-band" id="master">
+    <div class="container master-grid">
+      <div>
+        <div class="kicker">Личный подход</div>
+        <h2 class="section-title">Работает сам мастер — без&nbsp;передачи «ученикам»</h2>
+        <p class="section-sub">Вы общаетесь напрямую с Кириллом: от первичной консультации по телефону до проверки автомобиля при выдаче в ГПК «Бадеево», бокс 1124.</p>
+
+        <ul class="check-list">
+          <li>
+            <div>
+              <strong>Проверка до программных изменений</strong>
+              <span>Перед чип-тюнингом или отключением систем проверяем текущие ошибки и состояние двигателя.</span>
+            </div>
+          </li>
+          <li>
+            <div>
+              <strong>Аккуратный монтаж без «скруток»</strong>
+              <span>При ремонте проводки и установке сигнализаций соблюдаем заводскую укладку и защиту цепей.</span>
+            </div>
+          </li>
+          <li>
+            <div>
+              <strong>Прозрачное согласование</strong>
+              <span>Называем цену после уточнения модели и диагностики — никаких неожиданностей по факту.</span>
+            </div>
+          </li>
+        </ul>
+      </div>
+
+      <figure class="media-figure">
+        <div class="media-frame-light">
+          <img src="./assets/detail.jpg" alt="Точечная проверка пинов автомобильного разъёма щупами прибора">
+        </div>
+        <figcaption class="media-caption-light">
+          <span><strong>Контроль цепей и разъёмов</strong> — поиск истинной причины неисправности</span>
+          <span>Чехов, мкр. Бадеево</span>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- Rating & FAQ -->
+  <section class="section" id="rating">
+    <div class="container presence-grid">
+      <div class="presence-card">
+        <div class="kicker" style="color:var(--amber-bright);">Подтверждённая репутация</div>
+        <div class="presence-score">
+          <div class="presence-big tab">4.9</div>
+          <div style="color:#CBD5E1;font-size:15px;">из 5.0 · <strong style="color:#FFFFFF;" class="tab">60&nbsp;оценок</strong>, <span class="tab">35&nbsp;отзывов</span></div>
+        </div>
+        <p style="margin:0;color:#CBD5E1;font-size:15px;line-height:1.6;">Мастер имеет награду «Хорошее место» на Яндекс Картах. Информация об услугах и записи также размещается в VK и на Авито.</p>
+
+        <div class="presence-platforms">
+          <span class="plat-pill">Яндекс Карты · ★&nbsp;4.9</span>
+          <span class="plat-pill">Награда «Хорошее место»</span>
+          <span class="plat-pill">Есть на VK</span>
+          <span class="plat-pill">Есть на Авито</span>
+        </div>
+
+        <a class="vk-link vk-link-dark" href="https://yandex.ru/maps/?text=%D0%A7%D0%B5%D1%85%D0%BE%D0%B2%20%D0%93%D0%9F%D0%9A%20%D0%91%D0%B0%D0%B4%D0%B5%D0%B5%D0%B2%D0%BE%201124" target="_blank" rel="noopener">
+          <span class="vk-text">Смотреть адрес и отзывы на Яндекс Картах</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M7 7h10v10"/></svg>
+        </a>
+      </div>
+
+      <div class="faq-box">
+        <div class="faq-item is-open">
+          <button type="button" class="faq-q">
+            Как узнать точную стоимость чип-тюнинга?
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+          </button>
+          <div class="faq-a">Цена зависит от модели автомобиля, года выпуска, объёма двигателя и типа блока управления. Заполните марку и нужные опции (Евро-2, EGR, DPF, AdBlue) в форме выше — Кирилл ответит с точным расчётом.</div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-q">
+            Делаете ли диагностику перед прошивкой?
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+          </button>
+          <div class="faq-a">Да, перед любым программным вмешательством проверяются все электронные блоки, чтобы исключить механические или электрические неисправности, которые нельзя «лечить» прошивкой.</div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-q">
+            Можно ли заправить кондиционер и проверить электрику за один визит?
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+          </button>
+          <div class="faq-a">Да, укажите это в комментарии к заявке, чтобы сразу заложить нужное время в боксе ГПК «Бадеево», 1124.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer" id="contacts">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-h">Автоэлектрик · Мастер Кирилл</div>
+        <p style="margin:0 0 10px;color:#94A3B8;font-size:14.5px;max-width:38ch;">Компьютерная диагностика всех блоков, автоэлектрика, чип-тюнинг (Евро-2, EGR, DPF, AdBlue), сигнализации и кондиционеры.</p>
+        <div style="color:#FFFFFF;font-size:14.5px;">Чехов, мкр.&nbsp;Бадеево, ГПК&nbsp;«Бадеево»,&nbsp;1124</div>
+      </div>
+      <div>
+        <div class="footer-h">Контакты</div>
+        <a href="tel:+79167828882" class="footer-phone tab">+7&nbsp;(916)&nbsp;782-88-82</a>
+        <div class="footer-links">
+          <a href="https://wa.me/79167828882" target="_blank" rel="noopener"><span class="vk-text">WhatsApp</span></a>
+          <a href="https://t.me/+79167828882" target="_blank" rel="noopener"><span class="vk-text">Telegram</span></a>
+          <span style="color:#94A3B8;">Также представлен на VK и Авито</span>
+        </div>
+      </div>
+      <div>
+        <div class="footer-h">Навигация</div>
+        <div class="footer-links">
+          <a href="#catalog">Каталог услуг</a>
+          <a href="#workbench">Конфигуратор ЭБУ</a>
+          <a href="#master">Подход к работе</a>
+          <a href="#rating">Рейтинг и вопросы</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>Демо-версия для «Автоэлектрик (мастер Кирилл)» · Чехов</span>
+      <span class="tab">Яндекс Карты: ★&nbsp;4.9 · 60&nbsp;оценок · 35&nbsp;отзывов</span>
+    </div>
+  </div>
+</footer>
+
+<div class="mobile-bar" aria-label="Быстрая связь">
+  <a href="tel:+79167828882" class="mb-call">Позвонить</a>
+  <a href="https://wa.me/79167828882" id="mobileWa" class="mb-wa" target="_blank" rel="noopener">WhatsApp</a>
+  <a href="#workbench" class="mb-cfg">Подбор</a>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite">Текст запроса скопирован</div>
+
+<script>
+  (function () {
+    const phone = '79167828882';
+    const state = {
+      service: 'Чип-тюнинг / Евро-2, EGR, DPF, AdBlue',
+      eco: ['Евро-2'],
+      car: '',
+      year: '',
+      note: ''
+    };
+
+    const demoStrip = document.getElementById('demoStrip');
+    const demoClose = document.getElementById('demoClose');
+    if (demoClose && demoStrip) {
+      demoClose.addEventListener('click', function () {
+        demoStrip.classList.add('is-hidden');
+      });
+    }
+
+    const ecoBlock = document.getElementById('ecoBlock');
+    const outSvc = document.getElementById('outSvc');
+    const outEco = document.getElementById('outEco');
+    const outVehicle = document.getElementById('outVehicle');
+    const outMsg = document.getElementById('outMsg');
+    const waBtn = document.getElementById('waBtn');
+    const tgBtn = document.getElementById('tgBtn');
+    const mobileWa = document.getElementById('mobileWa');
+    const copyBtn = document.getElementById('copyBtn');
+    const toast = document.getElementById('toast');
+    const wbCar = document.getElementById('wbCar');
+    const wbYear = document.getElementById('wbYear');
+    const wbNote = document.getElementById('wbNote');
+    let toastTimer = null;
+
+    function showToast(text) {
+      toast.textContent = text;
+      toast.classList.add('is-show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(function () { toast.classList.remove('is-show'); }, 2400);
+    }
+
+    function isChipService() {
+      return state.service.indexOf('Чип-тюнинг') !== -1;
+    }
+
+    function buildVehicle() {
+      const bits = [];
+      if (state.car.trim()) bits.push(state.car.trim());
+      if (state.year.trim()) bits.push(state.year.trim() + ' г.');
+      return bits.join(', ');
+    }
+
+    function buildMessage() {
+      const lines = [
+        'Здравствуйте, Кирилл! Обращаюсь по услугам в Чехове (ГПК «Бадеево», 1124).',
+        'Услуга: ' + state.service + '.'
+      ];
+      if (isChipService() && state.eco.length > 0) {
+        lines.push('Опции ЭБУ: ' + state.eco.join(', ') + '.');
+      }
+      const veh = buildVehicle();
+      if (veh) lines.push('Авто: ' + veh + '.');
+      if (state.note.trim()) lines.push('Детали: ' + state.note.trim() + '.');
+      lines.push('Подскажите, пожалуйста, возможность записи и точную стоимость.');
+      return lines.join(' ');
+    }
+
+    function updateUI() {
+      const msg = buildMessage();
+      const waHref = 'https://wa.me/' + phone + '?text=' + encodeURIComponent(msg);
+      ecoBlock.style.display = isChipService() ? 'block' : 'none';
+      outSvc.textContent = state.service;
+      outEco.textContent = isChipService() ? (state.eco.length ? state.eco.join(', ') : 'Не выбрано') : 'Не требуется';
+      outVehicle.textContent = buildVehicle() || 'Не указано';
+      outMsg.textContent = msg;
+      waBtn.setAttribute('href', waHref);
+      if (mobileWa) mobileWa.setAttribute('href', waHref);
+      tgBtn.setAttribute('href', 'https://t.me/+' + phone);
+    }
+
+    function setActiveService(val) {
+      state.service = val;
+      document.querySelectorAll('#wbServices .wb-opt').forEach(function (b) {
+        b.classList.toggle('is-active', b.getAttribute('data-svc') === val);
+      });
+      updateUI();
+    }
+
+    document.querySelectorAll('#wbServices .wb-opt').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        setActiveService(btn.getAttribute('data-svc'));
+      });
+    });
+
+    document.querySelectorAll('[data-select-svc]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        setActiveService(btn.getAttribute('data-select-svc'));
+        const el = document.getElementById('workbench');
+        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    });
+
+    document.querySelectorAll('#ecoOptions .eco-chip').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        const val = btn.getAttribute('data-eco');
+        const idx = state.eco.indexOf(val);
+        if (idx === -1) {
+          state.eco.push(val);
+          btn.classList.add('is-active');
+        } else {
+          state.eco.splice(idx, 1);
+          btn.classList.remove('is-active');
+        }
+        updateUI();
+      });
+    });
+
+    wbCar.addEventListener('input', function () { state.car = wbCar.value; updateUI(); });
+    wbYear.addEventListener('input', function () { state.year = wbYear.value; updateUI(); });
+    wbNote.addEventListener('input', function () { state.note = wbNote.value; updateUI(); });
+
+    copyBtn.addEventListener('click', function () {
+      const text = buildMessage();
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function () {
+          showToast('Запрос скопирован — можно вставить в Telegram');
+        }).catch(function () { fallbackCopy(text); });
+      } else {
+        fallbackCopy(text);
+      }
+    });
+
+    function fallbackCopy(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast('Запрос скопирован');
+      } catch (e) {
+        showToast('Не удалось скопировать');
+      }
+      document.body.removeChild(ta);
+    }
+
+    document.querySelectorAll('.faq-q').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        btn.closest('.faq-item').classList.toggle('is-open');
+      });
+    });
+
+    updateUI();
+  })();
+</script>
+</body>
+</html>

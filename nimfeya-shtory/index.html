@@ -1,0 +1,1652 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Студия штор «Нимфея» — пошив штор, покрывал и ламбрекенов в Подольске</title>
+  <meta name="description" content="Студия штор «Нимфея» в Подольске, Бородинский б-р, 15 (ЖК «Бородино», 2 эт., оф. 11-1). Индивидуальный пошив штор, покрывал, ламбрекенов и подбор карнизов." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='20' fill='%23241E2B'/%3E%3Cpath d='M32 14c5 7 7 13 0 22-7-9-5-15 0-22z' fill='%23C2593F'/%3E%3Cpath d='M16 27c8-1 13 3 16 12-9-1-15-4-16-12zm32 0c-8-1-13 3-16 12 9-1 15-4 16-12z' fill='%23FAF7F2'/%3E%3Cpath d='M19 42h26' stroke='%23C2593F' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --linen: #FAF7F2;
+      --white: #FFFFFF;
+      --blush: #F1E9E2;
+      --plum: #241E2B;
+      --plum-2: #352B40;
+      --plum-soft: #53495E;
+      --plum-muted: #786D84;
+      --coral: #C2593F;
+      --coral-hover: #A8462E;
+      --coral-soft: rgba(194, 89, 63, 0.11);
+      --coral-border: rgba(194, 89, 63, 0.3);
+      --line: rgba(36, 30, 43, 0.1);
+      --shadow-soft: 0 20px 50px -24px rgba(36, 30, 43, 0.16);
+      --shadow-card: 0 10px 28px -18px rgba(36, 30, 43, 0.12);
+      --radius-xl: 32px;
+      --radius-lg: 24px;
+      --radius-md: 16px;
+      --radius-pill: 999px;
+      --font-display: 'Nunito', 'Segoe UI', sans-serif;
+      --font-body: 'Golos Text', 'Segoe UI', sans-serif;
+      --container: 1180px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      overflow-x: clip;
+      background: var(--linen);
+      color: var(--plum);
+      font-family: var(--font-body);
+      line-height: 1.58;
+      -webkit-font-smoothing: antialiased;
+      scroll-behavior: smooth;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+      height: auto;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font: inherit;
+      color: inherit;
+      border: none;
+      background: none;
+      cursor: pointer;
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .nowrap {
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .vk-text {
+      text-decoration: underline;
+      text-underline-offset: 4px;
+      text-decoration-thickness: 1.5px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--container);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Demo strip */
+    .demo-strip {
+      background: var(--plum);
+      color: rgba(250, 247, 242, 0.88);
+      font-size: 12px;
+    }
+
+    .demo-strip-inner {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      min-height: 38px;
+      padding-top: 6px;
+      padding-bottom: 6px;
+      position: relative;
+      text-align: center;
+    }
+
+    .demo-strip strong {
+      color: #FFFFFF;
+      font-weight: 600;
+    }
+
+    .demo-dismiss {
+      position: absolute;
+      right: 24px;
+      top: 50%;
+      transform: translateY(-50%);
+      padding: 3px 12px;
+      border-radius: var(--radius-pill);
+      border: 1px solid rgba(250, 247, 242, 0.28);
+      font-size: 11.5px;
+      font-weight: 500;
+      color: rgba(250, 247, 242, 0.88);
+      transition: background 0.18s ease;
+    }
+
+    .demo-dismiss:hover {
+      background: rgba(250, 247, 242, 0.15);
+    }
+
+    /* Floating Pill Header */
+    .header-wrap {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      padding: 14px 24px 0;
+      pointer-events: none;
+    }
+
+    .header {
+      pointer-events: auto;
+      max-width: var(--container);
+      margin: 0 auto;
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-pill);
+      box-shadow: var(--shadow-card);
+      height: 68px;
+      padding: 0 12px 0 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      flex-shrink: 0;
+    }
+
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      flex-shrink: 0;
+    }
+
+    .brand-wordmark {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 7px;
+    }
+
+    .brand-name {
+      font-family: var(--font-display);
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--plum);
+      white-space: nowrap;
+      letter-spacing: -0.01em;
+    }
+
+    .brand-sep {
+      color: var(--coral);
+      font-weight: 700;
+    }
+
+    .brand-city {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--plum-muted);
+      white-space: nowrap;
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .nav a {
+      padding: 8px 14px;
+      border-radius: var(--radius-pill);
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--plum-soft);
+      transition: background 0.18s ease, color 0.18s ease;
+      white-space: nowrap;
+    }
+
+    .nav a:hover {
+      background: var(--blush);
+      color: var(--plum);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-shrink: 0;
+    }
+
+    .header-phone {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--plum);
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .btn-header {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 44px;
+      padding: 0 22px;
+      border-radius: var(--radius-pill);
+      background: var(--coral);
+      color: #FFFFFF;
+      font-family: var(--font-display);
+      font-size: 14px;
+      font-weight: 700;
+      white-space: nowrap;
+      transition: background 0.18s ease, transform 0.15s ease;
+    }
+
+    .btn-header:hover {
+      background: var(--coral-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-header .cta-short {
+      display: none;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      min-height: 50px;
+      padding: 0 26px;
+      border-radius: var(--radius-pill);
+      font-family: var(--font-display);
+      font-size: 15px;
+      font-weight: 700;
+      transition: background 0.18s ease, border-color 0.18s ease, transform 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .btn svg {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+    }
+
+    .btn-coral {
+      background: var(--coral);
+      color: #FFFFFF;
+      border: 1.5px solid var(--coral);
+    }
+
+    .btn-coral:hover {
+      background: var(--coral-hover);
+      border-color: var(--coral-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-soft {
+      background: var(--white);
+      color: var(--plum);
+      border: 1.5px solid rgba(36, 30, 43, 0.16);
+    }
+
+    .btn-soft:hover {
+      border-color: var(--plum);
+      background: var(--blush);
+    }
+
+    .btn-plum-outline {
+      background: rgba(250, 247, 242, 0.08);
+      color: var(--linen);
+      border: 1.5px solid rgba(250, 247, 242, 0.28);
+    }
+
+    .btn-plum-outline:hover {
+      border-color: var(--coral);
+      background: rgba(250, 247, 242, 0.14);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 46px 0 68px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+      gap: 54px;
+      align-items: center;
+    }
+
+    .pill-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 14px;
+      border-radius: var(--radius-pill);
+      background: var(--coral-soft);
+      color: var(--coral-hover);
+      font-size: 12.5px;
+      font-weight: 600;
+      margin-bottom: 20px;
+    }
+
+    .pill-badge .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--coral);
+      flex-shrink: 0;
+    }
+
+    .hero h1 {
+      font-family: var(--font-display);
+      font-size: clamp(34px, 4.6vw, 56px);
+      font-weight: 800;
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+      color: var(--plum);
+      margin-bottom: 20px;
+    }
+
+    .hero h1 span {
+      color: var(--coral);
+    }
+
+    .hero-lead {
+      font-size: 16.5px;
+      color: var(--plum-soft);
+      line-height: 1.65;
+      max-width: 520px;
+      margin-bottom: 28px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 30px;
+    }
+
+    .trust-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .trust-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 15px;
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-pill);
+      font-size: 13px;
+      color: var(--plum-soft);
+      box-shadow: var(--shadow-card);
+    }
+
+    .trust-pill strong {
+      color: var(--plum);
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .trust-pill .star {
+      color: var(--coral);
+    }
+
+    .hero-figure {
+      margin: 0;
+    }
+
+    .arch-frame {
+      overflow: hidden;
+      border-radius: 190px 190px 30px 30px;
+      background: var(--blush);
+      box-shadow: var(--shadow-soft);
+      border: 6px solid var(--white);
+      aspect-ratio: 4 / 4.15;
+    }
+
+    .arch-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 34% center;
+    }
+
+    .photo-caption {
+      margin-top: 14px;
+      padding: 0 8px;
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 13px;
+      color: var(--plum-muted);
+    }
+
+    .photo-caption strong {
+      color: var(--plum-soft);
+      font-weight: 600;
+    }
+
+    /* Sections */
+    .section {
+      padding: 78px 0;
+    }
+
+    .section-soft {
+      background: var(--blush);
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .section-header {
+      max-width: 680px;
+      margin-bottom: 40px;
+    }
+
+    .section-kicker {
+      display: inline-block;
+      font-family: var(--font-display);
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--coral);
+      margin-bottom: 10px;
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(28px, 3.6vw, 42px);
+      font-weight: 800;
+      line-height: 1.14;
+      letter-spacing: -0.015em;
+      color: var(--plum);
+      margin-bottom: 12px;
+    }
+
+    .section-desc {
+      font-size: 15.5px;
+      color: var(--plum-soft);
+      line-height: 1.65;
+    }
+
+    /* Interactive Textile Studio Selector */
+    .selector-shell {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+      gap: 24px;
+      align-items: stretch;
+    }
+
+    .selector-card {
+      background: var(--white);
+      border-radius: var(--radius-xl);
+      padding: 34px;
+      box-shadow: var(--shadow-soft);
+      border: 1px solid var(--line);
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+
+    .sel-label {
+      font-family: var(--font-display);
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--plum);
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .sel-num {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: var(--coral-soft);
+      color: var(--coral);
+      font-size: 13px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-variant-numeric: tabular-nums;
+      flex-shrink: 0;
+    }
+
+    .kit-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .kit-btn {
+      text-align: left;
+      padding: 16px 18px;
+      border-radius: var(--radius-lg);
+      background: var(--linen);
+      border: 1.5px solid var(--line);
+      transition: all 0.18s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .kit-btn:hover {
+      border-color: var(--coral-border);
+      background: var(--white);
+    }
+
+    .kit-btn.active {
+      background: var(--coral-soft);
+      border-color: var(--coral);
+    }
+
+    .kit-btn-title {
+      font-family: var(--font-display);
+      font-size: 15.5px;
+      font-weight: 800;
+      color: var(--plum);
+      line-height: 1.25;
+    }
+
+    .kit-btn-sub {
+      font-size: 12.5px;
+      color: var(--plum-muted);
+      line-height: 1.4;
+    }
+
+    .mood-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .mood-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 11px 18px;
+      border-radius: var(--radius-pill);
+      background: var(--linen);
+      border: 1.5px solid var(--line);
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--plum);
+      transition: all 0.18s ease;
+    }
+
+    .mood-chip:hover {
+      border-color: var(--coral-border);
+    }
+
+    .mood-chip.active {
+      background: var(--plum);
+      border-color: var(--plum);
+      color: var(--linen);
+    }
+
+    .swatch {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      border: 2px solid rgba(255, 255, 255, 0.9);
+      box-shadow: 0 0 0 1px rgba(36, 30, 43, 0.18);
+      flex-shrink: 0;
+    }
+
+    .swatch-velvet { background: #7D5868; }
+    .swatch-linen { background: #DFD5C5; }
+    .swatch-silk { background: #CEBFA4; }
+    .swatch-voile { background: #F4EFE6; }
+
+    .result-card {
+      background: var(--plum);
+      color: var(--linen);
+      border-radius: var(--radius-xl);
+      padding: 34px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 24px;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .result-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 13px;
+      border-radius: var(--radius-pill);
+      background: rgba(194, 89, 63, 0.24);
+      color: #FFD7CC;
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+
+    .result-title {
+      font-family: var(--font-display);
+      font-size: 25px;
+      font-weight: 800;
+      line-height: 1.22;
+      margin-bottom: 16px;
+    }
+
+    .result-summary {
+      background: rgba(250, 247, 242, 0.07);
+      border-radius: var(--radius-lg);
+      padding: 16px 18px;
+      margin-bottom: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .result-line {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      font-size: 13.5px;
+    }
+
+    .result-line span {
+      color: rgba(250, 247, 242, 0.65);
+      flex-shrink: 0;
+    }
+
+    .result-line strong {
+      color: #FFFFFF;
+      text-align: right;
+    }
+
+    .result-desc {
+      font-size: 13.5px;
+      color: rgba(250, 247, 242, 0.8);
+      line-height: 1.6;
+    }
+
+    .result-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .result-actions .btn {
+      width: 100%;
+    }
+
+    /* Boutique Services Grid */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .service-card {
+      background: var(--white);
+      border-radius: var(--radius-xl);
+      padding: 32px;
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .service-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .service-icon-wrap {
+      width: 48px;
+      height: 48px;
+      border-radius: 16px;
+      background: var(--coral-soft);
+      color: var(--coral);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 4px;
+    }
+
+    .service-icon-wrap svg {
+      width: 24px;
+      height: 24px;
+    }
+
+    .service-card h3 {
+      font-family: var(--font-display);
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--plum);
+    }
+
+    .service-card p {
+      font-size: 14.5px;
+      color: var(--plum-soft);
+      line-height: 1.62;
+    }
+
+    .service-chip {
+      align-self: flex-start;
+      margin-top: auto;
+      padding: 5px 12px;
+      border-radius: var(--radius-pill);
+      background: var(--linen);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--plum-muted);
+    }
+
+    /* Studio Detail Showcase */
+    .detail-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+      gap: 48px;
+      align-items: center;
+    }
+
+    .detail-figure {
+      margin: 0;
+    }
+
+    .detail-frame {
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+      background: var(--white);
+      border: 6px solid var(--white);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .detail-frame img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      object-position: 55% 65%;
+    }
+
+    .steps-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-top: 24px;
+    }
+
+    .step-pill-card {
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      padding: 18px 22px;
+      border: 1px solid var(--line);
+      display: grid;
+      grid-template-columns: 40px 1fr;
+      gap: 14px;
+      align-items: start;
+    }
+
+    .step-dot {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: var(--blush);
+      color: var(--coral);
+      font-family: var(--font-display);
+      font-size: 17px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .step-pill-card h3 {
+      font-family: var(--font-display);
+      font-size: 17px;
+      font-weight: 800;
+      margin-bottom: 3px;
+    }
+
+    .step-pill-card p {
+      font-size: 14px;
+      color: var(--plum-soft);
+    }
+
+    /* Rating & Channels Card */
+    .trust-card {
+      background: var(--plum);
+      color: var(--linen);
+      border-radius: var(--radius-xl);
+      padding: 48px;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 44px;
+      align-items: center;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .trust-score-row {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      margin-bottom: 16px;
+    }
+
+    .trust-big {
+      font-family: var(--font-display);
+      font-size: clamp(46px, 5vw, 66px);
+      font-weight: 900;
+      line-height: 1;
+      color: #FFD7CC;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .trust-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .trust-stars {
+      color: #E8896F;
+      font-size: 18px;
+      letter-spacing: 2px;
+    }
+
+    .trust-meta span {
+      font-size: 13.5px;
+      color: rgba(250, 247, 242, 0.78);
+    }
+
+    .trust-card h2 {
+      font-family: var(--font-display);
+      font-size: clamp(24px, 2.8vw, 32px);
+      font-weight: 800;
+      line-height: 1.22;
+      margin-bottom: 10px;
+    }
+
+    .trust-card p {
+      font-size: 14.5px;
+      color: rgba(250, 247, 242, 0.78);
+      line-height: 1.6;
+    }
+
+    .channels-box {
+      background: rgba(250, 247, 242, 0.06);
+      border: 1px solid rgba(250, 247, 242, 0.14);
+      border-radius: var(--radius-lg);
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .channels-box-title {
+      font-family: var(--font-display);
+      font-size: 16px;
+      font-weight: 800;
+      color: #FFFFFF;
+    }
+
+    .channel-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 14.5px;
+      color: rgba(250, 247, 242, 0.9);
+    }
+
+    .channel-row svg {
+      width: 19px;
+      height: 19px;
+      color: #E8896F;
+      flex-shrink: 0;
+    }
+
+    .channel-row.note {
+      font-size: 13px;
+      color: rgba(250, 247, 242, 0.68);
+      line-height: 1.5;
+      padding-top: 8px;
+      border-top: 1px solid rgba(250, 247, 242, 0.12);
+    }
+
+    /* Footer */
+    .footer {
+      padding: 58px 0 40px;
+      border-top: 1px solid var(--line);
+      background: var(--linen);
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr) minmax(0, 0.85fr);
+      gap: 36px;
+      padding-bottom: 36px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .footer-brand {
+      font-family: var(--font-display);
+      font-size: 24px;
+      font-weight: 900;
+      color: var(--plum);
+      margin-bottom: 8px;
+    }
+
+    .footer-text {
+      font-size: 14px;
+      color: var(--plum-soft);
+      line-height: 1.62;
+    }
+
+    .footer-heading {
+      font-family: var(--font-display);
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--coral);
+      margin-bottom: 12px;
+    }
+
+    .footer-phone {
+      display: inline-block;
+      font-family: var(--font-display);
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--plum);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      margin-bottom: 8px;
+    }
+
+    .footer-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding-top: 22px;
+      font-size: 12.5px;
+      color: var(--plum-muted);
+      flex-wrap: wrap;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 26px;
+      transform: translateX(-50%) translateY(18px);
+      background: var(--plum);
+      color: var(--linen);
+      padding: 13px 22px;
+      border-radius: var(--radius-pill);
+      font-size: 13.5px;
+      font-weight: 500;
+      box-shadow: var(--shadow-soft);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease, transform 0.22s ease;
+      z-index: 120;
+      max-width: calc(100vw - 32px);
+      text-align: center;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Mobile Bar */
+    .mobile-bar {
+      display: none;
+      position: fixed;
+      left: 12px;
+      right: 12px;
+      bottom: calc(10px + env(safe-area-inset-bottom, 0px));
+      z-index: 90;
+      background: rgba(36, 30, 43, 0.96);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-radius: var(--radius-pill);
+      padding: 6px;
+      gap: 6px;
+      box-shadow: 0 14px 36px rgba(36, 30, 43, 0.34);
+    }
+
+    .mobile-bar a {
+      flex: 1;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: var(--radius-pill);
+      font-family: var(--font-display);
+      font-size: 13px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .mobile-bar .mb-call {
+      color: var(--linen);
+    }
+
+    .mobile-bar .mb-calc {
+      color: var(--linen);
+      background: rgba(250, 247, 242, 0.12);
+    }
+
+    .mobile-bar .mb-wa {
+      background: var(--coral);
+      color: #FFFFFF;
+    }
+
+    @media (max-width: 1024px) {
+      .nav, .header-phone {
+        display: none;
+      }
+
+      .hero-grid,
+      .selector-shell,
+      .detail-grid,
+      .trust-card,
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .arch-frame {
+        border-radius: 140px 140px 26px 26px;
+        max-height: 520px;
+        width: 100%;
+      }
+    }
+
+    @media (max-width: 767px) {
+      .container {
+        padding: 0 18px;
+      }
+
+      .demo-strip-inner {
+        padding-right: 78px;
+        justify-content: flex-start;
+        text-align: left;
+        font-size: 11px;
+      }
+
+      .demo-dismiss {
+        right: 14px;
+      }
+
+      .header-wrap {
+        padding: 10px 12px 0;
+      }
+
+      .header {
+        height: 58px;
+        padding: 0 8px 0 14px;
+        gap: 10px;
+      }
+
+      .brand-sep,
+      .brand-city {
+        display: none;
+      }
+
+      .brand-name {
+        font-size: 18px;
+      }
+
+      .brand-mark {
+        width: 30px;
+        height: 30px;
+      }
+
+      .btn-header {
+        height: 40px;
+        padding: 0 16px;
+        font-size: 13px;
+      }
+
+      .btn-header .cta-full {
+        display: none;
+      }
+
+      .btn-header .cta-short {
+        display: inline;
+      }
+
+      .hero {
+        padding: 28px 0 46px;
+      }
+
+      .hero-grid {
+        gap: 30px;
+      }
+
+      .hero-actions .btn {
+        width: 100%;
+      }
+
+      .arch-frame {
+        border-radius: 120px 120px 24px 24px;
+        aspect-ratio: 4 / 3.5;
+      }
+
+      .photo-caption {
+        flex-direction: column;
+        gap: 3px;
+      }
+
+      .section {
+        padding: 52px 0;
+      }
+
+      .selector-card,
+      .result-card,
+      .trust-card,
+      .service-card {
+        padding: 24px 20px;
+        border-radius: var(--radius-lg);
+      }
+
+      .kit-grid,
+      .services-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .footer {
+        padding: 46px 0 104px;
+      }
+
+      .toast {
+        bottom: 84px;
+      }
+
+      .mobile-bar {
+        display: flex;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="demo-strip" id="demoStrip" role="region" aria-label="Уведомление о демонстрации">
+    <div class="container demo-strip-inner">
+      <span><strong>Демо-концепт сайта</strong> для студии штор «Нимфея» · Подольск</span>
+      <button type="button" class="demo-dismiss" id="demoDismiss" aria-label="Скрыть уведомление">Скрыть</button>
+    </div>
+  </div>
+
+  <div class="header-wrap">
+    <header class="header">
+      <a href="#top" class="brand" aria-label="Студия штор Нимфея — главная">
+        <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true">
+          <rect width="64" height="64" rx="20" fill="#241E2B"/>
+          <path d="M32 14c5 7 7 13 0 22-7-9-5-15 0-22z" fill="#C2593F"/>
+          <path d="M16 27c8-1 13 3 16 12-9-1-15-4-16-12zm32 0c-8-1-13 3-16 12 9-1 15-4 16-12z" fill="#FAF7F2"/>
+          <path d="M19 42h26" stroke="#C2593F" stroke-width="3" stroke-linecap="round"/>
+        </svg>
+        <span class="brand-wordmark">
+          <span class="brand-name">Нимфея</span>
+          <span class="brand-sep">·</span>
+          <span class="brand-city">Подольск</span>
+        </span>
+      </a>
+
+      <nav class="nav" aria-label="Навигация">
+        <a href="#selector">Подбор</a>
+        <a href="#services">Услуги</a>
+        <a href="#studio">Ткани</a>
+        <a href="#contacts">Контакты</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="tel:+79175085388" class="header-phone">+7&nbsp;(917)&nbsp;508-53-88</a>
+        <a href="#selector" class="btn-header">
+          <span class="cta-full">Подобрать ткани</span>
+          <span class="cta-short">Расчёт</span>
+        </a>
+      </div>
+    </header>
+  </div>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="pill-badge">
+            <span class="dot" aria-hidden="true"></span>
+            <span>ЖК «Бородино» · 2&nbsp;эт., оф.&nbsp;11-1</span>
+          </div>
+          <h1>Уютный текстиль, который хочется <span>трогать каждый день</span></h1>
+          <p class="hero-lead">Студия штор «Нимфея» в Подольске: индивидуальный пошив портьер, покрывал и ламбрекенов, а также подбор карнизов в едином настроении комнаты.</p>
+          <div class="hero-actions">
+            <a href="#selector" class="btn btn-coral">Собрать комплект</a>
+            <a href="https://wa.me/79175085388?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BF%D1%80%D0%BE%D0%BA%D0%BE%D0%BD%D1%81%D1%83%D0%BB%D1%8C%D1%82%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D1%82%D1%8C%D1%81%D1%8F%20%D0%B2%20%D1%81%D1%82%D1%83%D0%B4%D0%B8%D0%B8%20%C2%AB%D0%9D%D0%B8%D0%BC%D1%84%D0%B5%D1%8F%C2%BB." target="_blank" rel="noopener" class="btn btn-soft">Написать в WhatsApp</a>
+          </div>
+          <div class="trust-pills">
+            <div class="trust-pill">
+              <span class="star" aria-hidden="true">★</span>
+              <strong>~5,0</strong>
+              <span>Яндекс Карты · 50&nbsp;отзывов</span>
+            </div>
+            <div class="trust-pill">
+              <span>Индивидуальный пошив</span>
+            </div>
+            <div class="trust-pill">
+              <span>VK · Telegram · WhatsApp</span>
+            </div>
+          </div>
+        </div>
+
+        <figure class="hero-figure">
+          <div class="arch-frame">
+            <img src="./assets/hero.jpg" alt="Уютная спальня с бархатными шторами пыльно-сливового оттенка, белой вуалью и льняным покрывалом с декоративными подушками" />
+          </div>
+          <figcaption class="photo-caption">
+            <strong>Текстильный образ спальни</strong>
+            <span>Сливовый бархат, мягкий тюль и комплект с покрывалом</span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section section-soft" id="selector">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">Интерактивная студия</span>
+          <h2 class="section-title">Стиль и комплектация текстиля</h2>
+          <p class="section-desc">Выберите, какие изделия вы планируете, и настроение ткани — мы сразу соберём удобную заявку для WhatsApp или Telegram. Точная смета готовится индивидуально после подбора тканей.</p>
+        </div>
+
+        <div class="selector-shell">
+          <div class="selector-card">
+            <div>
+              <div class="sel-label">
+                <span class="sel-num">1</span>
+                <span>Что шьём и комплектуем</span>
+              </div>
+              <div class="kit-grid" role="group" aria-label="Выбор комплектации">
+                <button type="button" class="kit-btn active" data-kit="Портьеры и тюль">
+                  <span class="kit-btn-title">Портьеры и тюль</span>
+                  <span class="kit-btn-sub">Классический дуэт для мягкого света</span>
+                </button>
+                <button type="button" class="kit-btn" data-kit="Шторы + покрывало и подушки">
+                  <span class="kit-btn-title">Шторы + покрывало и подушки</span>
+                  <span class="kit-btn-sub">Цельный текстильный ансамбль спальни</span>
+                </button>
+                <button type="button" class="kit-btn" data-kit="Ламбрекены">
+                  <span class="kit-btn-title">Ламбрекены</span>
+                  <span class="kit-btn-sub">Акцентное оформление верхней линии окна</span>
+                </button>
+                <button type="button" class="kit-btn" data-kit="Карнизы и монтаж">
+                  <span class="kit-btn-title">Карнизы и монтаж</span>
+                  <span class="kit-btn-sub">Подбор конструкции под ткань и потолок</span>
+                </button>
+              </div>
+            </div>
+
+            <div>
+              <div class="sel-label">
+                <span class="sel-num">2</span>
+                <span>Настроение и фактура ткани</span>
+              </div>
+              <div class="mood-chips" role="group" aria-label="Выбор настроения ткани">
+                <button type="button" class="mood-chip active" data-fabric="Бархат">
+                  <span class="swatch swatch-velvet" aria-hidden="true"></span>
+                  <span>Бархат</span>
+                </button>
+                <button type="button" class="mood-chip" data-fabric="Лён">
+                  <span class="swatch swatch-linen" aria-hidden="true"></span>
+                  <span>Лён</span>
+                </button>
+                <button type="button" class="mood-chip" data-fabric="Шёлк-блэкаут">
+                  <span class="swatch swatch-silk" aria-hidden="true"></span>
+                  <span>Шёлк-блэкаут</span>
+                </button>
+                <button type="button" class="mood-chip" data-fabric="Вуаль">
+                  <span class="swatch swatch-voile" aria-hidden="true"></span>
+                  <span>Вуаль</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <aside class="result-card" aria-live="polite">
+            <div>
+              <div class="result-badge">Готовая заявка · Нимфея</div>
+              <h3 class="result-title" id="resTitle">Портьеры и тюль · Бархат</h3>
+              <div class="result-summary">
+                <div class="result-line">
+                  <span>Комплектация</span>
+                  <strong id="resKit">Портьеры и тюль</strong>
+                </div>
+                <div class="result-line">
+                  <span>Фактура</span>
+                  <strong id="resFabric">Бархат</strong>
+                </div>
+                <div class="result-line">
+                  <span>Расчёт</span>
+                  <strong class="nowrap">По образцам в студии</strong>
+                </div>
+              </div>
+              <p class="result-desc" id="resDesc">Глубокий бархат красиво ложится в мягкую складку и приглушает свет — хорошо сочетается с воздушным светлым тюлем.</p>
+            </div>
+
+            <div class="result-actions">
+              <a href="https://wa.me/79175085388" target="_blank" rel="noopener" class="btn btn-coral" id="waLink">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+                <span>Отправить в WhatsApp</span>
+              </a>
+              <a href="https://t.me/+79175085388" target="_blank" rel="noopener" class="btn btn-plum-outline" id="tgLink">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/></svg>
+                <span>Написать в Telegram</span>
+              </a>
+              <button type="button" class="btn btn-plum-outline" id="copyBtn">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                <span>Скопировать заявку</span>
+              </button>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="services">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">Услуги студии</span>
+          <h2 class="section-title">Текстиль для дома в одном ателье</h2>
+          <p class="section-desc">Подбираем ткани так, чтобы шторы, покрывало и декоративные подушки разговаривали на одном языке.</p>
+        </div>
+
+        <div class="services-grid">
+          <article class="service-card">
+            <div class="service-icon-wrap" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="5" x2="21" y2="5"/><path d="M5 5v14c3-2 5-6 5-14M19 5v14c-3-2-5-6-5-14"/></svg>
+            </div>
+            <h3>Индивидуальный пошив штор</h3>
+            <p>Портьеры, тюль и мягкие складки по размерам ваших окон. Подбор плотности и оттенка под естественное освещение комнаты.</p>
+            <span class="service-chip">Портьеры и тюль</span>
+          </article>
+
+          <article class="service-card">
+            <div class="service-icon-wrap" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="12" rx="3"/><path d="M7 7V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v2"/><path d="M3 13h18"/></svg>
+            </div>
+            <h3>Пошив покрывал и подушек</h3>
+            <p>Дополняем шторы текстилем для кровати и дивана, чтобы спальня или гостиная выглядела собранной и по-домашнему тёплой.</p>
+            <span class="service-chip">Комплекты</span>
+          </article>
+
+          <article class="service-card">
+            <div class="service-icon-wrap" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="6" x2="21" y2="6"/><path d="M4 6c0 5 4 7 8 2 4 5 8 3 8-2"/><path d="M6 12v8M18 12v8"/></svg>
+            </div>
+            <h3>Ламбрекены</h3>
+            <p>Оформление верхней линии окна — от сдержанных прямых бандо до мягких классических драпировок.</p>
+            <span class="service-chip">Декор окна</span>
+          </article>
+
+          <article class="service-card">
+            <div class="service-icon-wrap" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="2" y1="9" x2="22" y2="9"/><circle cx="6" cy="9" r="2"/><circle cx="18" cy="9" r="2"/><path d="M5 12v6M19 12v6"/></svg>
+            </div>
+            <h3>Карнизы</h3>
+            <p>Подбираем карнизы под геометрию ниши или открытой стены, чтобы ткань свободно двигалась и держала аккуратный силуэт.</p>
+            <span class="service-chip">Фурнитура и монтаж</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-soft" id="studio">
+      <div class="container detail-grid">
+        <figure class="detail-figure">
+          <div class="detail-frame">
+            <img src="./assets/detail.jpg" alt="Палитра текстильных образцов: сливовый бархат, шалфейный лён, гладкий шёлк-блэкаут и фактурное светлое полотно" />
+          </div>
+          <figcaption class="photo-caption">
+            <strong>Подбор сочетаний</strong>
+            <span>Пыльно-сливовый бархат, шёлк-блэкаут и натуральный лён</span>
+          </figcaption>
+        </figure>
+
+        <div>
+          <span class="section-kicker">Как проходит заказ</span>
+          <h2 class="section-title">Спокойный путь от идеи до готового окна</h2>
+          <p class="section-desc">Приходите в офис студии в ЖК «Бородино» или напишите в удобный мессенджер — поможем определиться с фактурой без спешки.</p>
+
+          <div class="steps-stack">
+            <div class="step-pill-card">
+              <span class="step-dot">1</span>
+              <div>
+                <h3>Знакомство и ориентиры</h3>
+                <p>Вы присылаете фото окна или приходите с примерами оттенков — обсуждаем задачу, плотность и настроение.</p>
+              </div>
+            </div>
+            <div class="step-pill-card">
+              <span class="step-dot">2</span>
+              <div>
+                <h3>Подбор тканей и комплектация</h3>
+                <p>Собираем пару из портьер, тюля и карниза; при желании добавляем покрывало, подушки или ламбрекен.</p>
+              </div>
+            </div>
+            <div class="step-pill-card">
+              <span class="step-dot">3</span>
+              <div>
+                <h3>Пошив и готовый интерьер</h3>
+                <p>Индивидуальный пошив под ваши размеры с вниманием к складке, кантам и посадке по высоте.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="trust-card">
+          <div>
+            <div class="trust-score-row">
+              <span class="trust-big">~5,0</span>
+              <div class="trust-meta">
+                <span class="trust-stars" aria-hidden="true">★★★★★</span>
+                <span>Яндекс Карты · 50&nbsp;отзывов</span>
+              </div>
+            </div>
+            <h2>Клиенты возвращаются и рекомендуют студию</h2>
+            <p>Мы не выдумываем цитаты на промо-странице — живые отзывы и оценки студии «Нимфея» открыто доступны в карточке на Яндекс Картах.</p>
+          </div>
+
+          <div class="channels-box">
+            <div class="channels-box-title">Где с нами связаться</div>
+            <a href="https://wa.me/79175085388" target="_blank" rel="noopener" class="channel-row" id="cardWa">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+              <span class="vk-text">WhatsApp: +7&nbsp;(917)&nbsp;508-53-88</span>
+            </a>
+            <a href="https://t.me/+79175085388" target="_blank" rel="noopener" class="channel-row">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/></svg>
+              <span class="vk-text">Telegram: +7&nbsp;(917)&nbsp;508-53-88</span>
+            </a>
+            <div class="channel-row note">
+              <span>Студия также ведёт страницу в VK — актуальную ссылку удобно запросить в WhatsApp, Telegram или по телефону.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer" id="contacts">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand">Студия штор «Нимфея»</div>
+          <p class="footer-text">Индивидуальный пошив штор, покрывал, ламбрекенов и подбор карнизов в Подольске.</p>
+        </div>
+
+        <div>
+          <div class="footer-heading">Адрес студии</div>
+          <p class="footer-text">Подольск, Бородинский б-р,&nbsp;15,<br />2&nbsp;эт., оф.&nbsp;11-1 (ЖК&nbsp;«Бородино»)</p>
+        </div>
+
+        <div>
+          <div class="footer-heading">Телефон и мессенджеры</div>
+          <a href="tel:+79175085388" class="footer-phone">+7&nbsp;(917)&nbsp;508-53-88</a>
+          <p class="footer-text">VK · Telegram · WhatsApp</p>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>©&nbsp;Студия штор «Нимфея», Подольск</span>
+        <span class="nowrap">Яндекс Карты: ★&nbsp;~5,0 (50&nbsp;отзывов)</span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="mobile-bar" role="navigation" aria-label="Быстрые действия">
+    <a href="tel:+79175085388" class="mb-call">Позвонить</a>
+    <a href="#selector" class="mb-calc">Расчёт</a>
+    <a href="https://wa.me/79175085388" target="_blank" rel="noopener" class="mb-wa" id="mobileWa">WhatsApp</a>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      const strip = document.getElementById('demoStrip');
+      const dismiss = document.getElementById('demoDismiss');
+      if (dismiss && strip) {
+        dismiss.addEventListener('click', function () {
+          strip.style.display = 'none';
+        });
+      }
+
+      const phone = '79175085388';
+      const state = {
+        kit: 'Портьеры и тюль',
+        fabric: 'Бархат'
+      };
+
+      const fabricDescriptions = {
+        'Бархат': 'Глубокий бархат красиво ложится в мягкую складку и приглушает свет — хорошо сочетается со светлым тюлем и спокойными стенами.',
+        'Лён': 'Живая натуральная фактура дышит и рассеивает дневной свет, создавая ощущение лёгкого, неперегруженного дома.',
+        'Шёлк-блэкаут': 'Мягкий сатиновый блеск без лишней тяжести и уверенное затемнение для комфортного сна.',
+        'Вуаль': 'Невесомый полупрозрачный слой, который смягчает геометрию окна и сохраняет воздух в комнате.'
+      };
+
+      const resTitle = document.getElementById('resTitle');
+      const resKit = document.getElementById('resKit');
+      const resFabric = document.getElementById('resFabric');
+      const resDesc = document.getElementById('resDesc');
+      const waLink = document.getElementById('waLink');
+      const tgLink = document.getElementById('tgLink');
+      const cardWa = document.getElementById('cardWa');
+      const mobileWa = document.getElementById('mobileWa');
+      const copyBtn = document.getElementById('copyBtn');
+      const toast = document.getElementById('toast');
+      let toastTimer = null;
+
+      function showToast(message) {
+        toast.textContent = message;
+        toast.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          toast.classList.remove('show');
+        }, 2600);
+      }
+
+      function buildMessage() {
+        return 'Здравствуйте! Пишу в студию штор «Нимфея» (Подольск).\n' +
+          'Интересует комплектация: ' + state.kit + '.\n' +
+          'Фактура ткани: ' + state.fabric + '.\n' +
+          'Подскажите, как лучше подобрать образцы и рассчитать стоимость.';
+      }
+
+      function updateUI() {
+        resTitle.textContent = state.kit + ' · ' + state.fabric;
+        resKit.textContent = state.kit;
+        resFabric.textContent = state.fabric;
+        resDesc.textContent = fabricDescriptions[state.fabric] || fabricDescriptions['Бархат'];
+
+        const waHref = 'https://wa.me/' + phone + '?text=' + encodeURIComponent(buildMessage());
+        waLink.href = waHref;
+        if (cardWa) cardWa.href = waHref;
+        if (mobileWa) mobileWa.href = waHref;
+        tgLink.href = 'https://t.me/+' + phone;
+      }
+
+      document.querySelectorAll('.kit-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          document.querySelectorAll('.kit-btn').forEach(function (el) { el.classList.remove('active'); });
+          btn.classList.add('active');
+          state.kit = btn.getAttribute('data-kit');
+          updateUI();
+        });
+      });
+
+      document.querySelectorAll('.mood-chip').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          document.querySelectorAll('.mood-chip').forEach(function (el) { el.classList.remove('active'); });
+          btn.classList.add('active');
+          state.fabric = btn.getAttribute('data-fabric');
+          updateUI();
+        });
+      });
+
+      copyBtn.addEventListener('click', function () {
+        const text = buildMessage();
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(function () {
+            showToast('Заявка скопирована — можно отправить в WhatsApp, Telegram или VK');
+          }).catch(function () {
+            fallbackCopy(text);
+          });
+        } else {
+          fallbackCopy(text);
+        }
+      });
+
+      function fallbackCopy(text) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          showToast('Заявка скопирована в буфер обмена');
+        } catch (e) {
+          showToast('Не удалось скопировать — нажмите на WhatsApp');
+        }
+        document.body.removeChild(ta);
+      }
+
+      updateUI();
+    })();
+  </script>
+</body>
+</html>

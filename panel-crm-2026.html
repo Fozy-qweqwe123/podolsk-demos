@@ -4,8 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="robots" content="noindex, nofollow" />
-  <title>Панель отправки в 1 клик — Подольск и юг МО (30 лидов)</title>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23141619'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23ffffff' font-family='Arial,sans-serif' font-weight='600' font-size='24'%3E30%3C/text%3E%3C/svg%3E" />
+  <title>Панель отправки в 1 клик — Подольск и юг МО (40 лидов)</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23141619'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23ffffff' font-family='Arial,sans-serif' font-weight='600' font-size='24'%3E40%3C/text%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -149,28 +149,31 @@
 <body>
   <div class="wrap">
     <div class="top-bar">
-      <span class="eyebrow">Личный пульт · Юг МО · 30 лидов</span>
+      <span class="eyebrow">Личный пульт · Юг МО · 40 лидов</span>
       <h1>Отправка демо в 1 клик</h1>
       <p class="subtitle">
-        Нажми «Открыть в WhatsApp» — откроется чат с нужным номером и готовым текстом. Тебе остаётся только нажать «Отправить» и отметить статус (сохраняется прямо в браузере, прогресс партий 1 и 2 не сбрасывается).
+        Нажми «Открыть в WhatsApp» — откроется чат с нужным номером и готовым текстом. Тебе остаётся только нажать «Отправить» и отметить статус (сохраняется прямо в браузере, прогресс партий 1–3 не сбрасывается).
       </p>
 
       <div class="stats">
-        <div class="stat-box"><div class="stat-num" id="statTotal">30</div><div class="stat-lbl">Всего лидов</div></div>
+        <div class="stat-box"><div class="stat-num" id="statTotal">40</div><div class="stat-lbl">Всего лидов</div></div>
         <div class="stat-box"><div class="stat-num" id="statSent">0</div><div class="stat-lbl">Отправлено</div></div>
         <div class="stat-box"><div class="stat-num" id="statReplied">0</div><div class="stat-lbl">Ответили</div></div>
         <div class="stat-box"><div class="stat-num" id="statWon">0</div><div class="stat-lbl">Сделки</div></div>
       </div>
 
       <div class="filters" id="filterBar">
-        <button type="button" class="filter-btn active" data-filter="batch3">Партия 3 (10)</button>
-        <button type="button" class="filter-btn" data-filter="all">Все (30)</button>
+        <button type="button" class="filter-btn active" data-filter="batch4">Партия 4 (10)</button>
+        <button type="button" class="filter-btn" data-filter="all">Все (40)</button>
+        <button type="button" class="filter-btn" data-filter="batch3">Партия 3 (10)</button>
         <button type="button" class="filter-btn" data-filter="batch2">Партия 2 (10)</button>
         <button type="button" class="filter-btn" data-filter="batch1">Партия 1 (10)</button>
         <button type="button" class="filter-btn" data-filter="new">Новые</button>
         <button type="button" class="filter-btn" data-filter="sent">Отправлено</button>
         <button type="button" class="filter-btn" data-filter="replied">Ответили</button>
-        <button type="button" class="filter-btn" data-filter="metal">Металл и цеха (5)</button>
+        <button type="button" class="filter-btn" data-filter="auto_spec">Авто-профи (5)</button>
+        <button type="button" class="filter-btn" data-filter="craft_home">Шторы/мебель/гранит (5)</button>
+        <button type="button" class="filter-btn" data-filter="metal">Металл (5)</button>
         <button type="button" class="filter-btn" data-filter="engineering">Инженерка (5)</button>
         <button type="button" class="filter-btn" data-filter="barber">Барбершопы (5)</button>
         <button type="button" class="filter-btn" data-filter="grooming">Груминг (2)</button>
@@ -668,6 +671,158 @@
           vk: '',
           demo: BASE_URL + 'sneg-noviy-byt/',
           message: `Добрый день! Я из Подольска, увидел вашу базу в Новом Быту — 5.0 и 55 отзывов, крутая репутация! Заметил, что все зимние услуги и спецтехника сейчас на шаблоне clients.site.\n\nСобрал отдельный зимний концепт под чистку крыш от снега/сосулек, аренду JCB/МТЗ и вывоз снега с выбором города юга МО:\n${BASE_URL}sneg-noviy-byt/\n\nПосмотрите с телефона. Если зайдёт — подставлю ваши фото техники и запущу на вашем домене за 2 дня.`
+        },
+        {
+          id: 'avtoelektrik-dmd',
+          batch: 4,
+          idx: 31,
+          name: 'Автоэлектрик-Диагност',
+          cat: 'auto_spec',
+          niche: 'Автоэлектрика, диагностика, чип-тюнинг, выхлоп, выезд',
+          rating: '4.7 (80 оценок, 42 отзыва, «Хорошее место»)',
+          address: 'Домодедово, ул. Талалихина',
+          phone: '79800006662',
+          phoneDisplay: '+7 (980) 000-66-62',
+          vk: '',
+          demo: BASE_URL + 'avtoelektrik-dmd/',
+          message: `Добрый день! Я из Подольска, увидел ваш сервис «Автоэлектрик-Диагност» в Домодедово — 4.7 и 80 оценок, крутая репутация! Заметил, что отдельного сайта пока нет.\n\nСобрал живой концепт под диагностику, электрику и выхлоп — с выбором проблемы и записью в WhatsApp:\n${BASE_URL}avtoelektrik-dmd/\n\nУдобно открыть с телефона. Если зайдёт — подставлю ваши реальные фото и запущу под ключ за 2 дня.`
+        },
+        {
+          id: 'avtoelektrik-chekhov',
+          batch: 4,
+          idx: 32,
+          name: 'Автоэлектрик (Кирилл, Бадеево)',
+          cat: 'auto_spec',
+          niche: 'Диагностика, чип-тюнинг Евро-2/EGR/DPF/AdBlue, сигнализации',
+          rating: '4.9 (60 оценок, 35 отзывов, «Хорошее место»)',
+          address: 'Чехов, мкр. Бадеево, ГПК Бадеево, 1124',
+          phone: '79167828882',
+          phoneDisplay: '+7 (916) 782-88-82',
+          vk: '',
+          demo: BASE_URL + 'avtoelektrik-chekhov/',
+          message: `Добрый день, Кирилл! Работаю по югу МО (Подольск), увидел вас на картах в Чехове — 4.9 и 60 оценок, отличный результат! Заметил, что сайта пока нет (только карты, VK и Авито).\n\nСобрал концепт под диагностику и чип-тюнинг (Евро-2/EGR/DPF/AdBlue) с выбором задачи и марки авто:\n${BASE_URL}avtoelektrik-chekhov/\n\nПосмотрите с телефона. Если понравится — наполню вашими фото и запущу за 2 дня.`
+        },
+        {
+          id: 'avtostekla-dmd',
+          batch: 4,
+          idx: 33,
+          name: 'Автостёкла и тонировка',
+          cat: 'auto_spec',
+          niche: 'Замена лобовых и автостёкол, переклейка, тонировка, броня',
+          rating: '5.0 (75+ отзывов, Яндекс Карты)',
+          address: 'Домодедово, ул. Текстильщиков, 2А, стр. 1',
+          phone: '79652579396',
+          phoneDisplay: '+7 (965) 257-93-96',
+          vk: '',
+          demo: BASE_URL + 'avtostekla-dmd/',
+          message: `Добрый день! Я из Подольска, нашёл вашу студию «Автостёкла» в Домодедово — 5.0 и больше 75 отзывов! Заметил, что в поиске пока только шаблон clients.site.\n\nСобрал чистый концепт сайта с выбором кузова, услуги (замена/переклейка/тонировка/броня) и заявкой в WhatsApp:\n${BASE_URL}avtostekla-dmd/\n\nГляньте с телефона — если зайдёт, подставлю ваши фото и запущу на вашем домене за 2 дня.`
+        },
+        {
+          id: 'motor-13',
+          batch: 4,
+          idx: 34,
+          name: 'Мотор 13',
+          cat: 'auto_spec',
+          niche: 'Ремонт АКПП, рулевых реек, ДВС (бензин/дизель) и подвески',
+          rating: '4.8 (53 оценки, ~35 отзывов, Яндекс Карты)',
+          address: 'Чехов, Товарная ул., 16 (ГСК «Сатурн-2», стр. 2)',
+          phone: '79164317582',
+          phoneDisplay: '+7 (916) 431-75-82',
+          altPhone: '+7 (926) 891-24-91',
+          vk: 'https://vk.com/club26809159',
+          demo: BASE_URL + 'motor-13/',
+          message: `Добрый день! Я из Подольска, увидел ваш техцентр «Мотор 13» в Чехове — 4.8 и 53 оценки, отличная репутация по АКПП, рейкам и ДВС, но сайта пока нет (только группа ВК).\n\nСобрал строгий технический концепт с выбором узла, симптома и быстрой оценкой в WhatsApp:\n${BASE_URL}motor-13/\n\nОткройте с телефона — если идея зайдёт, загружу фото ваших работ и запущу за 2 дня.`
+        },
+        {
+          id: 'avtoservis-777-vidnoe',
+          batch: 4,
+          idx: 35,
+          name: 'Автосервис 777',
+          cat: 'auto_spec',
+          niche: 'Замена сцепления МКПП/АКПП/DSG, ремонт КПП, ГБЦ и ГРМ',
+          rating: '5.0 (100–130+ оценок, 73–110+ отзывов)',
+          address: 'Видное, пр-т Ленинского Комсомола, 1Е, корп. 1',
+          phone: '79267912654',
+          phoneDisplay: '+7 (926) 791-26-54',
+          vk: '',
+          demo: BASE_URL + 'avtoservis-777-vidnoe/',
+          message: `Добрый день! Я с юга МО (Подольск), увидел «Автосервис 777» в Видном — мощные 5.0 и больше 100 оценок! Заметил, что вместо отдельного сайта сейчас только шаблон clients.site.\n\nСобрал современный концепт под ремонт КПП и замену сцепления (включая робот/DSG) с быстрой заявкой в WhatsApp:\n${BASE_URL}avtoservis-777-vidnoe/\n\nПосмотрите с телефона. Если понравится — подставлю ваши фото и запущу под ключ за 2 дня.`
+        },
+        {
+          id: 'shtory-valentina',
+          batch: 4,
+          idx: 36,
+          name: 'Шторы от Валентины',
+          cat: 'craft_home',
+          niche: 'Пошив штор на заказ, карнизы, жалюзи',
+          rating: '5.0 (75 оценок, 67 отзывов, Яндекс Карты)',
+          address: 'Чехов, ул. Московская, д. 44',
+          phone: '79175076834',
+          phoneDisplay: '+7 (917) 507-68-34',
+          vk: '',
+          demo: BASE_URL + 'shtory-valentina/',
+          message: `Добрый день! Я из Подольска, увидел ваш салон «Шторы от Валентины» в Чехове — 5.0 и 67 живых отзывов, потрясающая репутация! Заметил, что пока только шаблон clients.site.\n\nСобрал тёплый журнальный концепт сайта — с выбором комнаты, типа штор и записью на замер в WhatsApp:\n${BASE_URL}shtory-valentina/\n\nУдобно открыть с телефона. Если понравится — подставлю фото ваших проектов и запущу за 2 дня.`
+        },
+        {
+          id: 'nimfeya-shtory',
+          batch: 4,
+          idx: 37,
+          name: 'Студия штор «Нимфея»',
+          cat: 'craft_home',
+          niche: 'Пошив штор, покрывал, ламбрекенов, карнизы',
+          rating: '~5.0 (50 отзывов, Яндекс Карты)',
+          address: 'Подольск, Бородинский б-р, 15, оф. 11-1 (ЖК «Бородино»)',
+          phone: '79175085388',
+          phoneDisplay: '+7 (917) 508-53-88',
+          vk: '',
+          demo: BASE_URL + 'nimfeya-shtory/',
+          message: `Добрый день! Я из Подольска, увидел студию штор «Нимфея» на Бородинском бульваре — 50 отзывов и отличный рейтинг, но пока без своего сайта-портфолио (только соцсети).\n\nСделал бутиковый концепт именно под вас — с выбором комплектации (шторы/покрывала/ламбрекены) и фактур тканей:\n${BASE_URL}nimfeya-shtory/\n\nПосмотрите с телефона. Если зайдёт — загружу ваши реальные фото и запущу на вашем домене за 2 дня.`
+        },
+        {
+          id: 'shtornaya-garmoniya',
+          batch: 4,
+          idx: 38,
+          name: 'Шторная гармония',
+          cat: 'craft_home',
+          niche: 'Пошив штор и текстиля, карнизы, жалюзи, замер/навеска',
+          rating: '5.0 (38 оценок, 32 отзыва, Яндекс / 2ГИС)',
+          address: 'Чехов, ул. Товарная, вл. 2 (ТК «Чеховский»)',
+          phone: '79163552904',
+          phoneDisplay: '+7 (916) 355-29-04',
+          altPhone: '+7 (916) 295-61-03',
+          vk: '',
+          demo: BASE_URL + 'shtornaya-garmoniya/',
+          message: `Добрый день! Я из Подольска, нашёл «Шторную гармонию» в ТК «Чеховский» — отличный рейтинг 5.0 (32 отзыва), но пока весь трафик идёт только через ВК и TG.\n\nСобрал светлый скандинавский концепт сайта с расчётом по числу окон и записью на замер/навеску:\n${BASE_URL}shtornaya-garmoniya/\n\nГляньте с телефона — если идея зайдёт, подставлю ваши фото и запущу под ключ за 2 дня.`
+        },
+        {
+          id: 'peretyazhka-vidnoe',
+          batch: 4,
+          idx: 39,
+          name: 'Перетяжка мебели (Видное)',
+          cat: 'craft_home',
+          niche: 'Перетяжка, ремонт и реставрация мягкой мебели и автосидений',
+          rating: '4.3 (~10 оценок, Яндекс Карты)',
+          address: 'Видное, Битцевский пр-д, д. 1',
+          phone: '79253444465',
+          phoneDisplay: '+7 (925) 344-44-65',
+          vk: '',
+          demo: BASE_URL + 'peretyazhka-vidnoe/',
+          message: `Добрый день! Я с юга МО (Подольск), увидел вашу мастерскую перетяжки мебели на Битцевском проезде в Видном — но заметил, что отдельного сайта пока нет.\n\nСобрал тёплый концепт именно под перетяжку и реставрацию — с выбором изделия, ткани и кнопкой отправки фото мебели в WhatsApp:\n${BASE_URL}peretyazhka-vidnoe/\n\nПосмотрите с телефона. Если понравится — подставлю ваши работы «до/после» и запущу за 2 дня.`
+        },
+        {
+          id: 'pamyat-granit',
+          batch: 4,
+          idx: 40,
+          name: 'Гранитная мастерская «Память»',
+          cat: 'craft_home',
+          niche: 'Памятники, надгробия, изделия из натурального камня и гранита',
+          rating: '4.7 (~12–15 оценок, Яндекс Карты)',
+          address: 'Видное, Каширское ш., 27-й км, вл. 14, с1',
+          phone: '79015971212',
+          phoneDisplay: '+7 (901) 597-12-12',
+          vk: '',
+          demo: BASE_URL + 'pamyat-granit/',
+          message: `Добрый день! Я работаю по югу МО (Подольск), увидел вашу мастерскую «Память» в Видном — хороший рейтинг 4.7, но сейчас вместо сайта только шаблон clients.site.\n\nСобрал спокойный, сдержанный концепт с подбором камня и удобной формой консультации в WhatsApp:\n${BASE_URL}pamyat-granit/\n\nПосмотрите с телефона. Если формат подойдёт — наполню вашими фото и запущу на отдельном домене за 2–3 дня.`
         }
       ];
 
@@ -700,7 +855,7 @@
       const getStatus = id => (store[id] && store[id].status) || 'new';
       const getMsg = lead => (store[lead.id] && typeof store[lead.id].message === 'string') ? store[lead.id].message : lead.message;
 
-      let activeFilter = 'batch3';
+      let activeFilter = 'batch4';
       const container = document.getElementById('leadsContainer');
       const toast = document.getElementById('toast');
       let toastTimer;
@@ -724,6 +879,7 @@
         const filtered = LEADS.filter(lead => {
           const st = getStatus(lead.id);
           if (activeFilter === 'all') return true;
+          if (activeFilter === 'batch4') return lead.batch === 4;
           if (activeFilter === 'batch3') return lead.batch === 3;
           if (activeFilter === 'batch2') return lead.batch === 2;
           if (activeFilter === 'batch1') return lead.batch === 1;

@@ -1,0 +1,1678 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Гранитная мастерская «Память» — Видное, Каширское ш., 27-й км</title>
+  <meta name="description" content="Изготовление памятников и надгробий из натурального камня и гранита в Видном. Каширское шоссе, 27-й км, вл. 14, с1. Спокойная консультация по материалам и оформлению." />
+  <meta name="theme-color" content="#1A1A1A" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%231A1A1A'/%3E%3Cpath d='M22 48V20l10-6 10 6v28H22z' fill='none' stroke='%23B99A6B' stroke-width='2'/%3E%3Cline x1='16' y1='48' x2='48' y2='48' stroke='%23F5F4F0' stroke-width='2'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --stone: #F5F4F0;
+      --stone-soft: #ECEAE4;
+      --stone-light: #FAF9F6;
+      --basalt: #1A1A1A;
+      --basalt-soft: #252422;
+      --ink: #22211F;
+      --muted: #625E57;
+      --line: #D8D3C9;
+      --line-dark: rgba(245, 244, 240, 0.14);
+      --gold: #8C6D3F;
+      --gold-light: #B99A6B;
+      --gold-hairline: rgba(140, 109, 63, 0.38);
+      --font-display: 'Cormorant Garamond', Georgia, serif;
+      --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --container: 1120px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      overflow-x: clip;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-body);
+      background-color: var(--stone);
+      color: var(--ink);
+      line-height: 1.65;
+      font-weight: 400;
+      overflow-x: clip;
+      -webkit-font-smoothing: antialiased;
+      font-variant-numeric: tabular-nums;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+      height: auto;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--container);
+      margin: 0 auto;
+      padding: 0 28px;
+    }
+
+    .nowrap {
+      white-space: nowrap;
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .vk-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: inherit;
+      text-decoration: none;
+      transition: color 0.25s ease;
+    }
+
+    .vk-link .vk-text {
+      text-decoration: underline;
+      text-decoration-color: rgba(140, 109, 63, 0.45);
+      text-underline-offset: 5px;
+      text-decoration-thickness: 1px;
+      transition: text-decoration-color 0.25s ease;
+    }
+
+    .vk-link:hover {
+      color: var(--gold);
+    }
+
+    .vk-link:hover .vk-text {
+      text-decoration-color: var(--gold);
+    }
+
+    .section-basalt .vk-link .vk-text {
+      text-decoration-color: rgba(185, 154, 107, 0.45);
+    }
+
+    .section-basalt .vk-link:hover {
+      color: var(--gold-light);
+    }
+
+    .section-basalt .vk-link:hover .vk-text {
+      text-decoration-color: var(--gold-light);
+    }
+
+    /* Quiet Demo Strip */
+    .demo-strip {
+      background: var(--basalt);
+      color: rgba(245, 244, 240, 0.8);
+      font-size: 12px;
+      letter-spacing: 0.01em;
+      border-bottom: 1px solid rgba(185, 154, 107, 0.28);
+      position: relative;
+      z-index: 60;
+    }
+
+    .demo-strip.is-hidden {
+      display: none;
+    }
+
+    .demo-strip-inner {
+      max-width: var(--container);
+      margin: 0 auto;
+      padding: 8px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .demo-dismiss {
+      background: transparent;
+      border: 1px solid rgba(245, 244, 240, 0.22);
+      color: rgba(245, 244, 240, 0.82);
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 14px;
+      line-height: 1;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .demo-dismiss:hover {
+      border-color: var(--gold-light);
+      background: rgba(245, 244, 240, 0.08);
+    }
+
+    /* Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(245, 244, 240, 0.94);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      height: 76px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 13px;
+      min-width: 0;
+      flex-shrink: 0;
+    }
+
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid var(--gold-hairline);
+      flex-shrink: 0;
+    }
+
+    .brand-text {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      white-space: nowrap;
+    }
+
+    .brand-name {
+      font-family: var(--font-display);
+      font-size: 25px;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      color: var(--basalt);
+    }
+
+    .brand-sep {
+      color: var(--gold);
+      font-weight: 300;
+    }
+
+    .brand-city {
+      font-size: 12px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 30px;
+      font-size: 13px;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+    }
+
+    .nav a {
+      transition: color 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .nav a:hover {
+      color: var(--basalt);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-shrink: 0;
+    }
+
+    .header-phone {
+      font-size: 13px;
+      color: var(--basalt);
+      white-space: nowrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      padding: 12px 24px;
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      border-radius: 2px;
+      border: 1px solid transparent;
+      transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+      white-space: nowrap;
+    }
+
+    .btn-basalt {
+      background: var(--basalt);
+      color: var(--stone);
+      border-color: var(--basalt);
+    }
+
+    .btn-basalt:hover {
+      background: #2D2C2A;
+    }
+
+    .btn-outline-stone {
+      background: transparent;
+      border-color: var(--gold-hairline);
+      color: var(--basalt);
+    }
+
+    .btn-outline-stone:hover {
+      border-color: var(--basalt);
+      background: rgba(26, 26, 26, 0.03);
+    }
+
+    .btn-gold {
+      background: var(--gold);
+      color: #FAF9F6;
+      border-color: var(--gold);
+    }
+
+    .btn-gold:hover {
+      background: #775B32;
+      border-color: #775B32;
+    }
+
+    .btn-outline-light {
+      background: transparent;
+      border-color: rgba(185, 154, 107, 0.42);
+      color: var(--stone);
+    }
+
+    .btn-outline-light:hover {
+      border-color: var(--gold-light);
+      background: rgba(185, 154, 107, 0.1);
+    }
+
+    .btn-compact {
+      padding: 9px 18px;
+      font-size: 12.5px;
+    }
+
+    .cta-mobile-label {
+      display: none;
+    }
+
+    /* Centered Architectural Hero */
+    .hero {
+      padding: 72px 0 84px;
+    }
+
+    .hero-top {
+      max-width: 780px;
+      margin: 0 auto 48px;
+      text-align: center;
+    }
+
+    .eyebrow-centered {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      font-size: 11.5px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 24px;
+    }
+
+    .eyebrow-centered::before,
+    .eyebrow-centered::after {
+      content: "";
+      width: 28px;
+      height: 1px;
+      background: var(--gold-hairline);
+    }
+
+    .hero h1 {
+      margin: 0 0 22px;
+      font-family: var(--font-display);
+      font-size: clamp(42px, 5.6vw, 68px);
+      font-weight: 400;
+      line-height: 1.06;
+      letter-spacing: 0.005em;
+      color: var(--basalt);
+    }
+
+    .hero-lead {
+      margin: 0 auto 34px;
+      max-width: 590px;
+      font-size: 16px;
+      line-height: 1.72;
+      color: var(--muted);
+      font-weight: 300;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 18px 28px;
+    }
+
+    /* Panoramic Figure & Caption strictly below */
+    .photo-figure {
+      margin: 0;
+    }
+
+    .photo-frame {
+      padding: 10px;
+      background: var(--stone-light);
+      border: 1px solid var(--line);
+    }
+
+    .photo-frame-inner {
+      overflow: hidden;
+      background: var(--stone-soft);
+    }
+
+    .photo-frame img {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+    }
+
+    .photo-caption {
+      margin-top: 14px;
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 16px;
+      font-size: 12.5px;
+      color: var(--muted);
+      padding-top: 10px;
+      border-top: 1px solid var(--gold-hairline);
+    }
+
+    .hero-ledger {
+      margin-top: 44px;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .ledger-cell {
+      padding: 22px 24px;
+      text-align: center;
+    }
+
+    .ledger-cell + .ledger-cell {
+      border-left: 1px solid var(--line);
+    }
+
+    .ledger-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .ledger-val {
+      font-family: var(--font-display);
+      font-size: 21px;
+      font-weight: 500;
+      color: var(--basalt);
+    }
+
+    .ledger-sub {
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    /* Sections */
+    .section {
+      padding: 96px 0;
+    }
+
+    .section-soft {
+      background: var(--stone-soft);
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .section-basalt {
+      background: var(--basalt);
+      color: var(--stone);
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 11px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 16px;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 24px;
+      height: 1px;
+      background: var(--gold-hairline);
+    }
+
+    .section-basalt .eyebrow {
+      color: var(--gold-light);
+    }
+
+    .section-basalt .eyebrow::before {
+      background: rgba(185, 154, 107, 0.45);
+    }
+
+    .section-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: clamp(32px, 4vw, 48px);
+      font-weight: 400;
+      line-height: 1.12;
+      color: var(--basalt);
+    }
+
+    .section-basalt .section-title {
+      color: var(--stone);
+    }
+
+    .section-lead {
+      margin: 16px 0 0;
+      font-size: 15px;
+      color: var(--muted);
+      line-height: 1.72;
+      max-width: 560px;
+      font-weight: 300;
+    }
+
+    .section-basalt .section-lead {
+      color: rgba(245, 244, 240, 0.72);
+    }
+
+    /* Materials gallery split */
+    .materials-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+      gap: 56px;
+      align-items: center;
+    }
+
+    .materials-grid .photo-frame img {
+      aspect-ratio: 16 / 10;
+    }
+
+    .stone-list {
+      margin-top: 32px;
+      border-top: 1px solid var(--line);
+    }
+
+    .stone-item {
+      padding: 18px 0;
+      border-bottom: 1px solid var(--line);
+      display: grid;
+      grid-template-columns: 16px minmax(0, 1fr);
+      gap: 16px;
+      align-items: start;
+    }
+
+    .stone-chip {
+      width: 14px;
+      height: 14px;
+      margin-top: 6px;
+      border: 1px solid rgba(26, 26, 26, 0.25);
+    }
+
+    .stone-item h3 {
+      margin: 0 0 4px;
+      font-family: var(--font-display);
+      font-size: 24px;
+      font-weight: 500;
+      color: var(--basalt);
+    }
+
+    .stone-item p {
+      margin: 0;
+      font-size: 14px;
+      color: var(--muted);
+      font-weight: 300;
+    }
+
+    /* Architectural Hairline Index (Services) */
+    .index-header {
+      max-width: 640px;
+      margin-bottom: 48px;
+    }
+
+    .service-index {
+      border-top: 1px solid var(--gold-hairline);
+    }
+
+    .index-row {
+      display: grid;
+      grid-template-columns: 72px minmax(0, 1fr) minmax(0, 1.25fr) auto;
+      gap: 28px;
+      align-items: baseline;
+      padding: 32px 0;
+      border-bottom: 1px solid var(--line);
+      transition: background-color 0.25s ease;
+    }
+
+    .index-roman {
+      font-family: var(--font-display);
+      font-size: 22px;
+      color: var(--gold);
+      letter-spacing: 0.06em;
+    }
+
+    .index-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 28px;
+      font-weight: 500;
+      line-height: 1.15;
+      color: var(--basalt);
+    }
+
+    .index-desc {
+      margin: 0;
+      font-size: 14.5px;
+      color: var(--muted);
+      font-weight: 300;
+    }
+
+    .index-action {
+      background: none;
+      border: none;
+      padding: 0;
+      font-size: 13px;
+      color: var(--gold);
+      white-space: nowrap;
+    }
+
+    .index-action .vk-text {
+      text-decoration: underline;
+      text-decoration-color: rgba(140, 109, 63, 0.45);
+      text-underline-offset: 5px;
+    }
+
+    .index-action:hover .vk-text {
+      text-decoration-color: var(--gold);
+    }
+
+    /* Quiet Consultation Selector (Basalt Section) */
+    .consult-grid {
+      margin-top: 48px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: 48px;
+      align-items: start;
+    }
+
+    .consult-controls {
+      display: flex;
+      flex-direction: column;
+      gap: 32px;
+    }
+
+    .control-label {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-size: 11px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: rgba(245, 244, 240, 0.6);
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--line-dark);
+      margin-bottom: 16px;
+    }
+
+    .stone-selector-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .select-tile {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 15px 16px;
+      background: var(--basalt-soft);
+      border: 1px solid var(--line-dark);
+      color: rgba(245, 244, 240, 0.86);
+      font-size: 13.5px;
+      text-align: left;
+      transition: border-color 0.25s ease, background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .select-tile:hover {
+      border-color: rgba(185, 154, 107, 0.55);
+    }
+
+    .select-tile.is-active {
+      border-color: var(--gold-light);
+      background: rgba(185, 154, 107, 0.12);
+      color: var(--stone);
+    }
+
+    .tile-swatch {
+      width: 14px;
+      height: 14px;
+      flex-shrink: 0;
+      border: 1px solid rgba(245, 244, 240, 0.3);
+    }
+
+    .request-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .note-area {
+      width: 100%;
+      min-height: 82px;
+      padding: 14px 16px;
+      background: var(--basalt-soft);
+      border: 1px solid var(--line-dark);
+      color: var(--stone);
+      font-family: var(--font-body);
+      font-size: 14px;
+      line-height: 1.6;
+      resize: vertical;
+      transition: border-color 0.2s ease;
+    }
+
+    .note-area::placeholder {
+      color: rgba(245, 244, 240, 0.42);
+    }
+
+    .note-area:focus {
+      outline: none;
+      border-color: var(--gold-light);
+    }
+
+    .summary-panel {
+      background: var(--stone);
+      color: var(--ink);
+      padding: 36px;
+      border: 1px solid var(--gold-hairline);
+    }
+
+    .summary-heading {
+      margin: 0 0 6px;
+      font-family: var(--font-display);
+      font-size: 30px;
+      font-weight: 500;
+      color: var(--basalt);
+    }
+
+    .summary-sub {
+      margin: 0 0 24px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .summary-list {
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      padding: 18px 0;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 16px;
+      font-size: 13.5px;
+    }
+
+    .summary-key {
+      color: var(--muted);
+    }
+
+    .summary-val {
+      font-weight: 500;
+      color: var(--basalt);
+      text-align: right;
+    }
+
+    .summary-note {
+      font-size: 12.5px;
+      line-height: 1.65;
+      color: var(--muted);
+      margin: 0 0 24px;
+      padding-left: 14px;
+      border-left: 1px solid var(--gold);
+    }
+
+    .summary-buttons {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .summary-buttons .btn {
+      width: 100%;
+    }
+
+    .summary-pair {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    /* Principles */
+    .principles-grid {
+      margin-top: 48px;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 36px;
+    }
+
+    .principle {
+      padding-top: 22px;
+      border-top: 1px solid var(--gold-hairline);
+    }
+
+    .principle-num {
+      font-family: var(--font-display);
+      font-size: 32px;
+      color: var(--gold);
+      line-height: 1;
+      margin-bottom: 14px;
+    }
+
+    .principle h3 {
+      margin: 0 0 8px;
+      font-family: var(--font-display);
+      font-size: 25px;
+      font-weight: 500;
+      color: var(--basalt);
+    }
+
+    .principle p {
+      margin: 0;
+      font-size: 14px;
+      color: var(--muted);
+      font-weight: 300;
+    }
+
+    /* Contacts */
+    .contacts-grid {
+      margin-top: 48px;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      border: 1px solid var(--line);
+      background: var(--stone-light);
+    }
+
+    .contact-col {
+      padding: 42px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 28px;
+    }
+
+    .contact-col + .contact-col {
+      border-left: 1px solid var(--line);
+      background: var(--stone-soft);
+    }
+
+    .contact-row-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .contact-row-val {
+      font-size: 16.5px;
+      color: var(--basalt);
+      line-height: 1.55;
+    }
+
+    .contact-phone-large {
+      font-family: var(--font-display);
+      font-size: clamp(32px, 3.6vw, 44px);
+      font-weight: 400;
+      color: var(--basalt);
+      line-height: 1.15;
+    }
+
+    .channel-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px 24px;
+      padding-top: 20px;
+      border-top: 1px solid var(--line);
+      font-size: 13.5px;
+    }
+
+    /* Footer */
+    .site-footer {
+      border-top: 1px solid var(--line);
+      padding: 34px 0;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 28px;
+      transform: translateX(-50%) translateY(18px);
+      background: var(--basalt);
+      color: var(--stone);
+      border: 1px solid rgba(185, 154, 107, 0.45);
+      padding: 11px 22px;
+      font-size: 13px;
+      letter-spacing: 0.01em;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+      z-index: 120;
+      white-space: nowrap;
+      max-width: calc(100vw - 32px);
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .toast.is-show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Mobile fixed bar */
+    .mobile-bar {
+      display: none;
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 80;
+      background: rgba(26, 26, 26, 0.96);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-top: 1px solid rgba(185, 154, 107, 0.32);
+      padding: 10px 14px calc(10px + env(safe-area-inset-bottom, 0px));
+      gap: 8px;
+      align-items: center;
+    }
+
+    .mobile-bar a {
+      flex: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 11px 8px;
+      border-radius: 2px;
+      font-size: 12.5px;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+      color: var(--stone);
+      border: 1px solid rgba(245, 244, 240, 0.18);
+    }
+
+    .mobile-bar a.mobile-bar-primary {
+      background: var(--gold);
+      border-color: var(--gold);
+      color: #FAF9F6;
+    }
+
+    /* Subtle reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity 0.65s ease, transform 0.65s ease;
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 1024px) {
+      .nav {
+        gap: 18px;
+      }
+
+      .header-phone {
+        display: none;
+      }
+
+      .materials-grid,
+      .consult-grid,
+      .contacts-grid {
+        grid-template-columns: 1fr;
+        gap: 36px;
+      }
+
+      .contact-col + .contact-col {
+        border-left: none;
+        border-top: 1px solid var(--line);
+      }
+
+      .index-row {
+        grid-template-columns: 48px minmax(0, 1fr);
+        gap: 12px 20px;
+      }
+
+      .index-desc,
+      .index-action {
+        grid-column: 2;
+      }
+
+      .principles-grid {
+        grid-template-columns: 1fr;
+        gap: 28px;
+      }
+    }
+
+    @media (max-width: 767px) {
+      body {
+        padding-bottom: 72px;
+      }
+
+      .container {
+        padding: 0 18px;
+      }
+
+      .demo-strip-inner {
+        padding: 8px 14px;
+        font-size: 11.5px;
+      }
+
+      .header-inner {
+        height: 64px;
+        gap: 10px;
+      }
+
+      .brand-name {
+        font-size: 22px;
+      }
+
+      .brand-sep,
+      .brand-city,
+      .nav,
+      .cta-desktop-label {
+        display: none;
+      }
+
+      .cta-mobile-label {
+        display: inline;
+      }
+
+      .btn-compact {
+        padding: 8px 14px;
+        font-size: 12px;
+      }
+
+      .hero {
+        padding: 44px 0 56px;
+      }
+
+      .hero-top {
+        margin-bottom: 32px;
+      }
+
+      .photo-frame {
+        padding: 6px;
+      }
+
+      .photo-caption {
+        flex-direction: column;
+        gap: 4px;
+      }
+
+      .hero-ledger {
+        grid-template-columns: 1fr;
+        margin-top: 32px;
+      }
+
+      .ledger-cell {
+        padding: 18px 12px;
+      }
+
+      .ledger-cell + .ledger-cell {
+        border-left: none;
+        border-top: 1px solid var(--line);
+      }
+
+      .section {
+        padding: 64px 0;
+      }
+
+      .stone-selector-grid,
+      .request-grid,
+      .summary-pair {
+        grid-template-columns: 1fr;
+      }
+
+      .summary-panel,
+      .contact-col {
+        padding: 26px 20px;
+      }
+
+      .mobile-bar {
+        display: flex;
+      }
+
+      .toast {
+        bottom: 84px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="demo-strip" id="demoStrip" role="region" aria-label="Уведомление о концепции">
+    <div class="demo-strip-inner">
+      <span>Демонстрационная страница для гранитной мастерской «Память» · Видное, Каширское&nbsp;ш.,&nbsp;27-й&nbsp;км</span>
+      <button type="button" class="demo-dismiss" id="demoDismiss" aria-label="Скрыть полосу">×</button>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="Гранитная мастерская Память">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+            <path d="M7 20V7.5L12 4l5 3.5V20H7z" stroke="#1A1A1A" stroke-width="1.4"/>
+            <line x1="4" y1="20" x2="20" y2="20" stroke="#8C6D3F" stroke-width="1.4"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">Память</span>
+          <span class="brand-sep" aria-hidden="true">·</span>
+          <span class="brand-city">Видное</span>
+        </span>
+      </a>
+
+      <nav class="nav" aria-label="Навигация">
+        <a href="#materials">Материалы</a>
+        <a href="#directions">Направления</a>
+        <a href="#consultation">Консультация</a>
+        <a href="#contacts">Контакты</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="tel:+79015971212" class="header-phone tabular">+7&nbsp;(901)&nbsp;597-12-12</a>
+        <a href="#consultation" class="btn btn-outline-stone btn-compact">
+          <span class="cta-desktop-label">Консультация</span>
+          <span class="cta-mobile-label">Связаться</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-top reveal is-visible">
+          <span class="eyebrow-centered">Гранитная мастерская «Память в граните»</span>
+          <h1>Камень, хранящий тихую&nbsp;и&nbsp;достойную&nbsp;память</h1>
+          <p class="hero-lead">
+            Изготовление памятников, надгробий и изделий из натурального гранита и камня. Спокойная консультация по выбору породы, пропорций и оформления.
+          </p>
+          <div class="hero-actions">
+            <a href="#consultation" class="btn btn-basalt">Записаться на консультацию</a>
+            <a href="tel:+79015971212" class="vk-link">
+              <span class="vk-text tabular">+7&nbsp;(901)&nbsp;597-12-12</span>
+            </a>
+          </div>
+        </div>
+
+        <figure class="photo-figure reveal is-visible">
+          <div class="photo-frame">
+            <div class="photo-frame-inner">
+              <img src="./assets/hero.jpg" alt="Светлый выставочный зал с образцами натурального чёрного гранита, матового базальта и серого камня на каменных постаментах" width="1400" height="788" />
+            </div>
+          </div>
+          <figcaption class="photo-caption">
+            <span>Образцы натурального гранита, базальта и мрамора в естественном дневном свете</span>
+            <span class="nowrap">Выбор породы · оформление</span>
+          </figcaption>
+        </figure>
+
+        <div class="hero-ledger reveal is-visible">
+          <div class="ledger-cell">
+            <div class="ledger-label">Расположение</div>
+            <div class="ledger-val">Каширское&nbsp;ш.,&nbsp;27-й&nbsp;км</div>
+            <div class="ledger-sub">Видное, Ленинский г.о., вл.&nbsp;14,&nbsp;с1</div>
+          </div>
+          <div class="ledger-cell">
+            <div class="ledger-label">Отзывы</div>
+            <div class="ledger-val tabular nowrap">★&nbsp;4,7 · Яндекс&nbsp;Карты</div>
+            <div class="ledger-sub">~12–15&nbsp;оценок и отзывов · также в 2ГИС и на Авито</div>
+          </div>
+          <div class="ledger-cell">
+            <div class="ledger-label">Специализация</div>
+            <div class="ledger-val">Натуральный камень</div>
+            <div class="ledger-sub">Памятники, надгробия и изделия из гранита</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Materials -->
+    <section class="section section-soft" id="materials">
+      <div class="container materials-grid">
+        <figure class="photo-figure reveal">
+          <div class="photo-frame">
+            <div class="photo-frame-inner">
+              <img src="./assets/detail.jpg" alt="Образцы чёрного карельского гранита и светлого мрамора с аккуратной фаской на тёплом известняке" width="1400" height="875" />
+            </div>
+          </div>
+          <figcaption class="photo-caption">
+            <span>Сравнение полированного чёрного гранита и светлого мрамора со снятой фаской</span>
+            <span class="nowrap">Обработка кромки · фактура</span>
+          </figcaption>
+        </figure>
+
+        <div class="reveal">
+          <span class="eyebrow">Материалы</span>
+          <h2 class="section-title">Спокойная красота натурального камня</h2>
+          <p class="section-lead">
+            Породу камня выбирают надолго. На встрече мы показываем реальные образцы при дневном свете, чтобы вы могли оценить оттенок, рисунок зерна и характер полировки.
+          </p>
+
+          <div class="stone-list">
+            <div class="stone-item">
+              <span class="stone-chip" style="background: #1F201F;" aria-hidden="true"></span>
+              <div>
+                <h3>Карельский чёрный гранит</h3>
+                <p>Плотный, строгий камень глубокого тона с благородной полировкой и высокой стойкостью к погоде.</p>
+              </div>
+            </div>
+            <div class="stone-item">
+              <span class="stone-chip" style="background: #4A4A48;" aria-hidden="true"></span>
+              <div>
+                <h3>Базальт</h3>
+                <p>Сдержанный графитовый оттенок и ровная мелкозернистая фактура для спокойных архитектурных форм.</p>
+              </div>
+            </div>
+            <div class="stone-item">
+              <span class="stone-chip" style="background: #EAE7E1;" aria-hidden="true"></span>
+              <div>
+                <h3>Мрамор</h3>
+                <p>Светлая порода с мягким естественным рисунком прожилок, хорошо подходящая для деликатных композиций.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Directions (Architectural Hairline Index) -->
+    <section class="section" id="directions">
+      <div class="container">
+        <div class="index-header reveal">
+          <span class="eyebrow">Направления работы</span>
+          <h2 class="section-title">Работа с камнем без спешки и&nbsp;лишней&nbsp;суеты</h2>
+          <p class="section-lead">
+            Все детали — материал, габариты, форма и оформление — обсуждаются спокойно и индивидуально.
+          </p>
+        </div>
+
+        <div class="service-index">
+          <article class="index-row reveal">
+            <div class="index-roman">I</div>
+            <h3 class="index-title">Памятники и надгробия</h3>
+            <p class="index-desc">Изготовление классических и сдержанных индивидуальных форм из натурального гранита и камня с аккуратной обработкой граней.</p>
+            <button type="button" class="index-action" data-select-request="Консультация по проекту">
+              <span class="vk-text">Обсудить проект</span>
+            </button>
+          </article>
+
+          <article class="index-row reveal">
+            <div class="index-roman">II</div>
+            <h3 class="index-title">Изделия из камня</h3>
+            <p class="index-desc">Подбор и изготовление каменных элементов, плит и деталей оформления в едином оттенке и фактуре с основным изделием.</p>
+            <button type="button" class="index-action" data-select-request="Изделие из камня">
+              <span class="vk-text">Уточнить по изделию</span>
+            </button>
+          </article>
+
+          <article class="index-row reveal">
+            <div class="index-roman">III</div>
+            <h3 class="index-title">Консультация и благоустройство</h3>
+            <p class="index-desc">Помощь в выборе материала, пропорций и сочетания элементов участка, спокойные ответы на вопросы перед началом работы.</p>
+            <button type="button" class="index-action" data-select-request="Благоустройство">
+              <span class="vk-text">Задать вопрос</span>
+            </button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Quiet Selector (Basalt Section) -->
+    <section class="section section-basalt" id="consultation">
+      <div class="container">
+        <div class="reveal" style="max-width: 650px;">
+          <span class="eyebrow">Подбор материала и обращение</span>
+          <h2 class="section-title">Спокойная консультация</h2>
+          <p class="section-lead">
+            Выберите интересующий камень и тему обращения. Сформируется вежливый текст сообщения для WhatsApp или Telegram — без звонков и навязчивых форм.
+          </p>
+        </div>
+
+        <div class="consult-grid reveal">
+          <div class="consult-controls">
+            <div>
+              <div class="control-label">
+                <span>Камень</span>
+                <span id="stoneLabel">Карельский чёрный гранит</span>
+              </div>
+              <div class="stone-selector-grid" id="stoneChoices" role="group" aria-label="Выбор камня">
+                <button type="button" class="select-tile is-active" data-stone="Карельский чёрный гранит">
+                  <span class="tile-swatch" style="background: #1B1C1B;" aria-hidden="true"></span>
+                  <span>Карельский чёрный гранит</span>
+                </button>
+                <button type="button" class="select-tile" data-stone="Базальт">
+                  <span class="tile-swatch" style="background: #4B4A46;" aria-hidden="true"></span>
+                  <span>Базальт</span>
+                </button>
+                <button type="button" class="select-tile" data-stone="Мрамор">
+                  <span class="tile-swatch" style="background: #E8E4DC;" aria-hidden="true"></span>
+                  <span>Мрамор</span>
+                </button>
+                <button type="button" class="select-tile" data-stone="Подбор в мастерской">
+                  <span class="tile-swatch" style="background: linear-gradient(135deg, #252422 50%, #D8D3C9 50%);" aria-hidden="true"></span>
+                  <span>Подбор в мастерской</span>
+                </button>
+              </div>
+            </div>
+
+            <div>
+              <div class="control-label">
+                <span>Тип обращения</span>
+                <span id="requestLabel">Консультация по проекту</span>
+              </div>
+              <div class="request-grid" id="requestChoices" role="group" aria-label="Тип обращения">
+                <button type="button" class="select-tile is-active" data-request="Консультация по проекту">Консультация по проекту</button>
+                <button type="button" class="select-tile" data-request="Изделие из камня">Изделие из камня</button>
+                <button type="button" class="select-tile" data-request="Благоустройство">Благоустройство</button>
+              </div>
+            </div>
+
+            <div>
+              <div class="control-label">
+                <label for="consultNote">Пожелания или вопрос (необязательно)</label>
+              </div>
+              <textarea id="consultNote" class="note-area" placeholder="Можно кратко указать пожелание по форме, дате встречи или задать вопрос по материалу..."></textarea>
+            </div>
+          </div>
+
+          <aside class="summary-panel" aria-live="polite">
+            <h3 class="summary-heading">Ваше обращение</h3>
+            <p class="summary-sub">Текст можно отправить сразу или сохранить в буфер обмена</p>
+
+            <div class="summary-list">
+              <div class="summary-row">
+                <span class="summary-key">Камень</span>
+                <span class="summary-val" id="sumStone">Карельский чёрный гранит</span>
+              </div>
+              <div class="summary-row">
+                <span class="summary-key">Тема</span>
+                <span class="summary-val" id="sumRequest">Консультация по проекту</span>
+              </div>
+              <div class="summary-row">
+                <span class="summary-key">Оценка и сроки</span>
+                <span class="summary-val">После уточнения деталей</span>
+              </div>
+            </div>
+
+            <p class="summary-note">
+              Мы не указываем случайные цифры на сайте: точный расчёт зависит от выбранной породы камня, размеров и характера оформления.
+            </p>
+
+            <div class="summary-buttons">
+              <a href="https://wa.me/79015971212" target="_blank" rel="noopener" class="btn btn-gold" id="waBtn">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span>Написать в WhatsApp</span>
+              </a>
+              <div class="summary-pair">
+                <a href="https://t.me/+79015971212" target="_blank" rel="noopener" class="btn btn-basalt" id="tgBtn">Telegram</a>
+                <button type="button" class="btn btn-outline-stone" id="copyBtn">Скопировать</button>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Quiet Principles -->
+    <section class="section">
+      <div class="container">
+        <div class="reveal" style="max-width: 600px;">
+          <span class="eyebrow">Подход мастерской</span>
+          <h2 class="section-title">Тактичное сопровождение на каждом этапе</h2>
+        </div>
+
+        <div class="principles-grid">
+          <div class="principle reveal">
+            <div class="principle-num tabular">01</div>
+            <h3>Внимание к деталям</h3>
+            <p>Аккуратно относимся к пропорциям, фаске, полировке и композиции надписей, чтобы изделие выглядело цельно и спокойно.</p>
+          </div>
+          <div class="principle reveal">
+            <div class="principle-num tabular">02</div>
+            <h3>Настоящая порода камня</h3>
+            <p>Подбираем гранит, базальт или мрамор с учётом климата и ваших пожеланий по оттенку и рисунку.</p>
+          </div>
+          <div class="principle reveal">
+            <div class="principle-num tabular">03</div>
+            <h3>Спокойный диалог</h3>
+            <p>Без давления и навязывания: можно не спеша посмотреть образцы, посоветоваться с близкими и вернуться к решению в удобное время.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contacts -->
+    <section class="section section-soft" id="contacts">
+      <div class="container">
+        <div class="reveal" style="max-width: 620px;">
+          <span class="eyebrow">Контакты</span>
+          <h2 class="section-title">Как связаться с мастерской</h2>
+          <p class="section-lead">
+            Вы можете позвонить, написать в мессенджер или уточнить время визита на Каширское шоссе.
+          </p>
+        </div>
+
+        <div class="contacts-grid reveal">
+          <div class="contact-col">
+            <div style="display: flex; flex-direction: column; gap: 22px;">
+              <div>
+                <div class="contact-row-label">Адрес</div>
+                <div class="contact-row-val">Видное, Ленинский&nbsp;г.о., Каширское&nbsp;ш.,&nbsp;27-й&nbsp;км,&nbsp;вл.&nbsp;14,&nbsp;с1</div>
+              </div>
+              <div>
+                <div class="contact-row-label">Оценки и отзывы</div>
+                <div class="contact-row-val tabular">★&nbsp;4,7 <span style="color: var(--muted); font-size: 14px;">· ~12–15&nbsp;оценок и отзывов на Яндекс&nbsp;Картах</span></div>
+              </div>
+            </div>
+
+            <div class="channel-links">
+              <a href="https://yandex.ru/maps/?text=%D0%9A%D0%B0%D1%88%D0%B8%D1%80%D1%81%D0%BA%D0%BE%D0%B5%20%D1%88%D0%BE%D1%81%D1%81%D0%B5%2027-%D0%B9%20%D0%BA%D0%BC%20%D0%B2%D0%BB%2014%20%D1%811" target="_blank" rel="noopener" class="vk-link">
+                <span class="vk-text">Яндекс&nbsp;Карты</span>
+                <span aria-hidden="true">↗</span>
+              </a>
+              <a href="https://2gis.ru/" target="_blank" rel="noopener" class="vk-link">
+                <span class="vk-text">2ГИС</span>
+                <span aria-hidden="true">↗</span>
+              </a>
+              <a href="https://www.avito.ru/" target="_blank" rel="noopener" class="vk-link">
+                <span class="vk-text">Авито</span>
+                <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="contact-col">
+            <div>
+              <div class="contact-row-label">Телефон</div>
+              <a href="tel:+79015971212" class="contact-phone-large tabular nowrap">+7&nbsp;(901)&nbsp;597-12-12</a>
+              <p style="margin: 14px 0 0; font-size: 14px; color: var(--muted); font-weight: 300;">
+                Отвечаем бережно и по существу. Удобно написать в WhatsApp или Telegram, если не хочется говорить по телефону.
+              </p>
+            </div>
+
+            <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+              <a href="https://wa.me/79015971212" target="_blank" rel="noopener" class="btn btn-basalt" id="footerWaBtn">WhatsApp</a>
+              <a href="https://t.me/+79015971212" target="_blank" rel="noopener" class="btn btn-outline-stone">Telegram</a>
+              <button type="button" class="btn btn-outline-stone" id="copyPhoneBtn">Скопировать номер</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>Гранитная мастерская «Память» («Память в граните») · Каширское&nbsp;ш.,&nbsp;27-й&nbsp;км,&nbsp;вл.&nbsp;14,&nbsp;с1</span>
+      <span class="tabular nowrap">+7&nbsp;(901)&nbsp;597-12-12 · ★&nbsp;4,7 Яндекс&nbsp;Карты</span>
+    </div>
+  </footer>
+
+  <div class="mobile-bar" role="navigation" aria-label="Быстрая связь">
+    <a href="tel:+79015971212">Позвонить</a>
+    <a href="https://wa.me/79015971212" target="_blank" rel="noopener" class="mobile-bar-primary" id="mobileWaBtn">WhatsApp</a>
+    <a href="#consultation">Связаться</a>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite">Скопировано</div>
+
+  <script>
+    (function () {
+      const PHONE_DISPLAY = '+7 (901) 597-12-12';
+      const PHONE_DIGITS = '79015971212';
+
+      // Dismissable demo strip
+      const demoStrip = document.getElementById('demoStrip');
+      const demoDismiss = document.getElementById('demoDismiss');
+      if (demoStrip && demoDismiss) {
+        demoDismiss.addEventListener('click', function () {
+          demoStrip.classList.add('is-hidden');
+        });
+      }
+
+      const state = {
+        stone: 'Карельский чёрный гранит',
+        request: 'Консультация по проекту',
+        note: ''
+      };
+
+      const stoneLabel = document.getElementById('stoneLabel');
+      const requestLabel = document.getElementById('requestLabel');
+      const sumStone = document.getElementById('sumStone');
+      const sumRequest = document.getElementById('sumRequest');
+      const waBtn = document.getElementById('waBtn');
+      const tgBtn = document.getElementById('tgBtn');
+      const footerWaBtn = document.getElementById('footerWaBtn');
+      const mobileWaBtn = document.getElementById('mobileWaBtn');
+      const consultNote = document.getElementById('consultNote');
+      const copyBtn = document.getElementById('copyBtn');
+      const copyPhoneBtn = document.getElementById('copyPhoneBtn');
+      const toastEl = document.getElementById('toast');
+
+      let toastTimer = null;
+      function showToast(text) {
+        if (!toastEl) return;
+        toastEl.textContent = text;
+        toastEl.classList.add('is-show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          toastEl.classList.remove('is-show');
+        }, 2400);
+      }
+
+      function buildMessage() {
+        const lines = [
+          'Здравствуйте! Хотел(а) бы получить спокойную консультацию в мастерской «Память».',
+          'Камень: ' + state.stone,
+          'Тема обращения: ' + state.request
+        ];
+        if (state.note.trim()) {
+          lines.push('Комментарий: ' + state.note.trim());
+        }
+        return lines.join('\n');
+      }
+
+      function syncUI() {
+        if (stoneLabel) stoneLabel.textContent = state.stone;
+        if (requestLabel) requestLabel.textContent = state.request;
+        if (sumStone) sumStone.textContent = state.stone;
+        if (sumRequest) sumRequest.textContent = state.request;
+
+        const waUrl = 'https://wa.me/' + PHONE_DIGITS + '?text=' + encodeURIComponent(buildMessage());
+        const tgUrl = 'https://t.me/+' + PHONE_DIGITS;
+
+        if (waBtn) waBtn.href = waUrl;
+        if (footerWaBtn) footerWaBtn.href = waUrl;
+        if (mobileWaBtn) mobileWaBtn.href = waUrl;
+        if (tgBtn) tgBtn.href = tgUrl;
+      }
+
+      function setActive(groupId, attr, value) {
+        document.querySelectorAll('#' + groupId + ' [' + attr + ']').forEach(function (btn) {
+          btn.classList.toggle('is-active', btn.getAttribute(attr) === value);
+        });
+      }
+
+      document.querySelectorAll('#stoneChoices [data-stone]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          state.stone = btn.getAttribute('data-stone');
+          setActive('stoneChoices', 'data-stone', state.stone);
+          syncUI();
+        });
+      });
+
+      document.querySelectorAll('#requestChoices [data-request]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          state.request = btn.getAttribute('data-request');
+          setActive('requestChoices', 'data-request', state.request);
+          syncUI();
+        });
+      });
+
+      document.querySelectorAll('[data-select-request]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          state.request = btn.getAttribute('data-select-request');
+          setActive('requestChoices', 'data-request', state.request);
+          syncUI();
+          const target = document.getElementById('consultation');
+          if (target) {
+            target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+        });
+      });
+
+      if (consultNote) {
+        consultNote.addEventListener('input', function () {
+          state.note = consultNote.value;
+          syncUI();
+        });
+      }
+
+      function copyText(text, okMessage) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(function () {
+            showToast(okMessage);
+          }).catch(function () {
+            fallbackCopy(text, okMessage);
+          });
+        } else {
+          fallbackCopy(text, okMessage);
+        }
+      }
+
+      function fallbackCopy(text, okMessage) {
+        const area = document.createElement('textarea');
+        area.value = text;
+        area.setAttribute('readonly', '');
+        area.style.position = 'fixed';
+        area.style.opacity = '0';
+        document.body.appendChild(area);
+        area.select();
+        try {
+          document.execCommand('copy');
+          showToast(okMessage);
+        } catch (err) {
+          showToast('Не удалось скопировать');
+        }
+        document.body.removeChild(area);
+      }
+
+      if (copyBtn) {
+        copyBtn.addEventListener('click', function () {
+          copyText(buildMessage(), 'Текст обращения скопирован');
+        });
+      }
+
+      if (copyPhoneBtn) {
+        copyPhoneBtn.addEventListener('click', function () {
+          copyText(PHONE_DISPLAY, 'Номер скопирован');
+        });
+      }
+
+      if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.12 });
+
+        document.querySelectorAll('.reveal').forEach(function (el) {
+          if (!el.classList.contains('is-visible')) {
+            observer.observe(el);
+          }
+        });
+      } else {
+        document.querySelectorAll('.reveal').forEach(function (el) {
+          el.classList.add('is-visible');
+        });
+      }
+
+      syncUI();
+    })();
+  </script>
+</body>
+</html>
