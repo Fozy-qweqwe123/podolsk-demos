@@ -1,0 +1,1085 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Витрина редизайнов «До / После» — Подольск и юг МО (20 примеров)</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23141619'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23ffffff' font-family='Arial,sans-serif' font-weight='600' font-size='22'%3E20%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f6f5f1;
+      --surface: #ffffff;
+      --ivory: #efece5;
+      --ink: #141619;
+      --ink-secondary: #5e646e;
+      --ink-muted: #7c828d;
+      --line: rgba(20, 22, 25, 0.08);
+      --line-strong: rgba(20, 22, 25, 0.16);
+      --accent: #9a7b4f;
+      --accent-soft: rgba(154, 123, 79, 0.12);
+      --before-bg: #fef2f2;
+      --before-border: rgba(153, 27, 27, 0.16);
+      --before-ink: #991b1b;
+      --after-bg: #f0fdf4;
+      --after-border: rgba(22, 101, 52, 0.18);
+      --after-ink: #166534;
+      --shadow: 0 1px 2px rgba(16, 18, 22, 0.03), 0 16px 40px -16px rgba(16, 18, 22, 0.09);
+      --font: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: clip;
+      min-height: 100vh;
+    }
+    body { padding-bottom: 72px; line-height: 1.5; }
+    a { color: inherit; text-decoration: none; }
+    button, input { font: inherit; color: inherit; }
+    button { cursor: pointer; border: none; background: none; }
+
+    .wrap { max-width: 1180px; margin: 0 auto; padding: 28px 20px 0; }
+
+    /* Top bar */
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding-bottom: 24px;
+      margin-bottom: 28px;
+      border-bottom: 1px solid var(--line);
+    }
+    .brand {
+      min-width: 0;
+      flex-shrink: 1;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink-secondary);
+      transition: color 0.15s ease;
+    }
+    .brand:hover { color: var(--ink); }
+    .topbar-tag {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 6px 12px;
+      border-radius: 999px;
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Hero */
+    .hero { margin-bottom: 28px; }
+    .eyebrow {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+    h1 {
+      font-size: clamp(28px, 4.4vw, 48px);
+      font-weight: 600;
+      letter-spacing: -0.035em;
+      line-height: 1.08;
+      margin-bottom: 12px;
+    }
+    .lead {
+      font-size: 16px;
+      color: var(--ink-secondary);
+      max-width: 720px;
+      line-height: 1.6;
+    }
+
+    /* Summary stats */
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin: 26px 0 24px;
+    }
+    .stat {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 16px 18px;
+      box-shadow: var(--shadow);
+    }
+    .stat-val {
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      font-variant-numeric: tabular-nums;
+    }
+    .stat-lbl {
+      font-size: 12.5px;
+      color: var(--ink-muted);
+      font-weight: 500;
+      margin-top: 4px;
+    }
+
+    /* Controls */
+    .controls {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+    .search-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .search-wrap {
+      flex: 1 1 320px;
+      position: relative;
+    }
+    .search-input {
+      width: 100%;
+      padding: 12px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--line-strong);
+      background: var(--surface);
+      font-size: 14px;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .search-input:focus {
+      outline: none;
+      border-color: var(--ink);
+      box-shadow: 0 0 0 3px rgba(20, 22, 25, 0.08);
+    }
+    .result-count {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .pill {
+      padding: 8px 15px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      background: var(--surface);
+      border: 1px solid var(--line-strong);
+      color: var(--ink-secondary);
+      transition: 0.15s ease;
+      white-space: nowrap;
+    }
+    .pill:hover { border-color: var(--ink); color: var(--ink); }
+    .pill.active { background: var(--ink); border-color: var(--ink); color: #fff; }
+
+    /* SSL Note */
+    .ssl-note {
+      background: #fffbeb;
+      border: 1px solid rgba(180, 83, 9, 0.22);
+      border-radius: 16px;
+      padding: 12px 16px;
+      font-size: 13px;
+      color: #78350f;
+      margin-bottom: 24px;
+      line-height: 1.5;
+    }
+
+    /* Cards */
+    .list {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    .case-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      display: grid;
+      grid-template-columns: 310px minmax(0, 1fr);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .case-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 22px 50px -18px rgba(16, 18, 22, 0.14);
+    }
+
+    .media-col {
+      display: flex;
+      flex-direction: column;
+      background: #faf9f6;
+      border-right: 1px solid var(--line);
+    }
+    .media-col figure {
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+    }
+    .media-col img {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+      display: block;
+      background: var(--ivory);
+    }
+    .media-caption {
+      padding: 14px 18px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      margin-top: auto;
+      font-variant-numeric: tabular-nums;
+    }
+    .cap-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+    .cap-idx {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+    .cap-batch {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--ink-secondary);
+      background: var(--ivory);
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+    .cap-ssl {
+      font-size: 11px;
+      font-weight: 700;
+      color: #92400e;
+      background: #fef3c7;
+      padding: 3px 8px;
+      border-radius: 999px;
+    }
+    .cap-meta {
+      font-size: 12.5px;
+      color: var(--ink-secondary);
+      line-height: 1.45;
+    }
+
+    .body-col {
+      padding: 22px 24px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      min-width: 0;
+    }
+    .case-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .case-title {
+      font-size: 21px;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      line-height: 1.2;
+    }
+    .case-niche {
+      font-size: 13.5px;
+      color: var(--ink-secondary);
+      margin-top: 3px;
+    }
+    .case-domain {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink);
+      background: var(--ivory);
+      padding: 5px 12px;
+      border-radius: 999px;
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .compare {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .cmp-box {
+      border-radius: 16px;
+      padding: 13px 15px;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+    .cmp-box.before {
+      background: var(--before-bg);
+      border: 1px solid var(--before-border);
+    }
+    .cmp-box.after {
+      background: var(--after-bg);
+      border: 1px solid var(--after-border);
+    }
+    .cmp-lbl {
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 5px;
+    }
+    .cmp-box.before .cmp-lbl { color: var(--before-ink); }
+    .cmp-box.after .cmp-lbl { color: var(--after-ink); }
+    .cmp-box ul {
+      padding-left: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .cmp-box li { color: var(--ink); }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: auto;
+      padding-top: 4px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      font-weight: 600;
+      transition: 0.15s ease;
+      white-space: nowrap;
+    }
+    .btn-primary {
+      background: var(--ink);
+      color: #fff;
+    }
+    .btn-primary:hover { background: #2c3138; }
+    .btn-outline {
+      background: #fff;
+      color: var(--ink);
+      border: 1px solid var(--line-strong);
+    }
+    .btn-outline:hover { border-color: var(--ink); }
+
+    .empty {
+      background: var(--surface);
+      border: 1px dashed var(--line-strong);
+      border-radius: 20px;
+      padding: 40px 24px;
+      text-align: center;
+      color: var(--ink-secondary);
+      font-size: 15px;
+    }
+
+    footer {
+      margin-top: 48px;
+      padding-top: 22px;
+      border-top: 1px solid var(--line);
+      font-size: 13px;
+      color: var(--ink-muted);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px 16px;
+    }
+
+    @media (max-width: 860px) {
+      .case-card { grid-template-columns: 1fr; }
+      .media-col { border-right: none; border-bottom: 1px solid var(--line); }
+      .compare { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 639px) {
+      .wrap { padding: 20px 14px 0; }
+      .topbar { gap: 8px; padding-bottom: 16px; margin-bottom: 20px; }
+      .brand { font-size: 13px; }
+      .topbar-tag { font-size: 11px; padding: 5px 10px; }
+      .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+      .stat { padding: 13px 14px; }
+      .stat-val { font-size: 17px; }
+      .body-col { padding: 18px 16px; }
+      .actions .btn { flex: 1 1 100%; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <a class="brand" href="./">← Все 100 концептов</a>
+      <span class="topbar-tag">Юг МО · 20 кейсов</span>
+    </header>
+
+    <section class="hero">
+      <span class="eyebrow">Витрина редизайнов · Юг МО · 20 примеров</span>
+      <h1>Примеры редизайна «До и После»</h1>
+      <p class="lead">
+        Реальные сайты локальных компаний Подольска, Домодедово, Чехова, Щербинки и Видного — сравните текущую версию с обновлённым мобильным вариантом, быстрой записью в WhatsApp/Telegram и чистым HTTPS.
+      </p>
+
+      <div class="stats">
+        <div class="stat">
+          <div class="stat-val">20 сайтов</div>
+          <div class="stat-lbl">Партии 9 и 10</div>
+        </div>
+        <div class="stat">
+          <div class="stat-val">100% мобильная</div>
+          <div class="stat-lbl">Удобно с телефона</div>
+        </div>
+        <div class="stat">
+          <div class="stat-val">HTTPS + WhatsApp/TG</div>
+          <div class="stat-lbl">Живые кнопки связи</div>
+        </div>
+        <div class="stat">
+          <div class="stat-val">0&nbsp;₽/мес за хостинг</div>
+          <div class="stat-lbl">Оплата только за домен</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="controls" aria-label="Фильтры и поиск">
+      <div class="search-row">
+        <div class="search-wrap">
+          <input type="search" id="searchInput" class="search-input" placeholder="Поиск по названию, городу или домену..." aria-label="Поиск по названию, городу или домену" />
+        </div>
+        <span class="result-count" id="resultCount">Показано: 20 из 20</span>
+      </div>
+      <div class="filters" id="filterBar">
+        <button type="button" class="pill active" data-filter="all">Все 20</button>
+        <button type="button" class="pill" data-filter="batch10">Партия 10 (10)</button>
+        <button type="button" class="pill" data-filter="batch9">Партия 9 (10)</button>
+        <button type="button" class="pill" data-filter="auto_metal">Авто и металл</button>
+        <button type="button" class="pill" data-filter="clean_home">Клининг и быт</button>
+        <button type="button" class="pill" data-filter="curtains_windows">Шторы, мебель и окна</button>
+        <button type="button" class="pill" data-filter="eng_stone">Инженерка, стройка и гранит</button>
+      </div>
+    </section>
+
+    <div class="ssl-note">
+      <strong>Подсказка при открытии старых сайтов:</strong> у доменов <strong>maxi-auto.pro</strong>, <strong>podolck-master.ru</strong>, <strong>tehnarpodolsk.ru</strong> и <strong>otoplenie-chehov.ru</strong> сейчас отсутствует или сломан SSL-сертификат — браузеры показывают предупреждение «Не защищено» и открывают их только по HTTP. В обновлённых демо эта проблема устранена.
+    </div>
+
+    <main class="list" id="casesList"></main>
+
+    <footer>
+      <span>Витрина редизайнов · Подольск, Домодедово, Чехов, Щербинка, Видное</span>
+      <a href="./">Вернуться в каталог (100 концептов) →</a>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      const CASES = [
+        // Batch 10 (#1–#10)
+        {
+          num: 1,
+          batch: 'batch10',
+          batchLabel: 'Партия 10',
+          group: 'auto_metal',
+          name: 'Порошковая покраска GSwan',
+          niche: 'Порошковая покраска, пескоструй, металлоконструкции',
+          city: 'Подольск',
+          rating: '★ 4.3 (Яндекс Карты)',
+          domain: 'gswan.ru',
+          oldUrl: 'https://gswan.ru/',
+          slug: 'gswan-pokraska',
+          httpOnly: false,
+          before: [
+            '2 из 3 страниц цен висят с текстом «Приносим свои извенения, страница на модерации»',
+            'В шапке опечатка «Emai:» и некликабельный телефон (0 ссылок tel:)',
+            'Копирайт © GSwan 2021, 4 пустые кнопки «Подписаться», 0 форм и 0 WhatsApp'
+          ],
+          after: [
+            'Подбор цвета по каталогу RAL Classic и выбор текстуры (муар, антик, шагрень)',
+            'Указана камера полимеризации 3,6×1,6×1,8 м и обновление оборудования 2022 г.',
+            'Кликабельный звонок и живой расчёт заказа по размерам сразу в WhatsApp'
+          ]
+        },
+        {
+          num: 2,
+          batch: 'batch10',
+          batchLabel: 'Партия 10',
+          group: 'auto_metal',
+          name: 'Автосервис MaxiAuto',
+          niche: 'Слесарный, кузовной, покраска и сварка пластика',
+          city: 'Подольск',
+          rating: '★ 4.3 (Яндекс Карты)',
+          domain: 'maxi-auto.pro',
+          oldUrl: 'http://maxi-auto.pro/',
+          slug: 'maxi-auto-podolsk',
+          httpOnly: true,
+          before: [
+            'Сломан HTTPS (самоподписанный SSL — браузеры пугают «Подключение не защищено»)',
+            'В коде и тексте торчат сырые HTML-обрывки комментариев «-->»',
+            'Нет кнопок WhatsApp и Telegram для быстрой оценки ремонта по фото'
+          ],
+          after: [
+            'Безопасный HTTPS-сайт, аккуратно работающий на любом смартфоне',
+            'Удобный переключатель 3 цехов: слесарный (от 500 ₽), кузовной, сварка пластика',
+            'Форма подбора работ с маркой авто и переходом в готовый чат WhatsApp'
+          ]
+        },
+        {
+          num: 3,
+          batch: 'batch10',
+          batchLabel: 'Партия 10',
+          group: 'eng_stone',
+          name: 'Тротуарная плитка и ковка в Подольске',
+          niche: 'Вибропрессованная плитка, ковка, благоустройство',
+          city: 'Подольск',
+          rating: '★ 3.6 (Яндекс Карты)',
+          domain: 'podolskplitka.ru',
+          oldUrl: 'https://podolskplitka.ru/',
+          slug: 'podolskplitka',
+          httpOnly: false,
+          before: [
+            'Устаревшая кодировка windows-1251 и опечатка «СБербанк» на главной',
+            'Нет ни одной формы заявки и ни одной кнопки WhatsApp / Telegram',
+            'Неудобно быстро прикинуть объём участка или отправить эскиз ковки'
+          ],
+          after: [
+            'Современный UTF-8 сайт с двумя направлениями: плитка и ковка под ключ',
+            'Калькулятор площади участка (20–500 м²), выбор изделий и доставки сыпучих',
+            'Оба рабочих телефона, реквизиты ИП и отправка сметы прямо в WhatsApp'
+          ]
+        },
+        {
+          num: 4,
+          batch: 'batch10',
+          batchLabel: 'Партия 10',
+          group: 'curtains_windows',
+          name: 'Папа Рама (Ремонт окон)',
+          niche: 'Ремонт окон и дверей ПВХ, стеклопакеты, сетки',
+          city: 'Домодедово, Подольск, Видное',
+          rating: 'Ежедневно 09:00–22:00',
+          domain: 'papa-rama.ru',
+          oldUrl: 'https://www.papa-rama.ru/',
+          slug: 'papa-rama',
+          httpOnly: false,
+          before: [
+            'Телефон в шапке завёрнут в главный заголовок h1 вместо названия услуги',
+            'В меню опечатка в адресе страницы (remon-okon)',
+            'Нет кнопок WhatsApp / Telegram, чтобы клиент прислал фото поломки'
+          ],
+          after: [
+            'Чистый заголовок и реальный прайс: регулировка от 250 ₽, уплотнитель от 600 ₽',
+            'Интерактивный калькулятор неисправностей с выбором города и числа створок',
+            'Формирование ориентира стоимости и заявка на выезд в 1 клик в WhatsApp'
+          ]
+        },
+        {
+          num: 5,
+          batch: 'batch10',
+          batchLabel: 'Партия 10',
+          group: 'curtains_windows',
+          name: 'Салон штор «Портьера»',
+          niche: 'Пошив штор на заказ, карнизы, жалюзи, плиссе, электропривод',
+          city: 'Домодедово',
+          rating: '★ 4.9 (Яндекс Карты)',
+          domain: 'salon-portieras.ru',
+          oldUrl: 'https://www.salon-portieras.ru/',
+          slug: 'salon-portieras',
+          httpOnly: false,
+          before: [
+            'Жёсткая ширина viewport width=1100 — на телефонах мелкая десктопная вёрстка',
+            'На странице подряд 7 одинаковых форм заявки',
+            'Битая ссылка tel: с пробелами и 0 кнопок WhatsApp / Telegram'
+          ],
+          after: [
+            'Адаптивный журнальный дизайн под телефон и бесплатный замер с образцами',
+            'Выбор из 6 категорий (шторы, карнизы, жалюзи, рулонные, плиссе, электропривод)',
+            'Учёт числа окон (подсказка о бесплатном монтаже от 4 изделий) и запись в WhatsApp'
+          ]
+        },
+        {
+          num: 6,
+          batch: 'batch10',
+          batchLabel: 'Партия 10',
+          group: 'clean_home',
+          name: 'ПрофКлинингСервис',
+          niche: 'Уборка квартир, коттеджей, офисов, мойка окон, химчистка',
+          city: 'Чехов, Подольск, Серпухов',
+          rating: '★ 4.9 (Яндекс Карты)',
+          domain: 'profkliningservis.ru',
+          oldUrl: 'https://profkliningservis.ru/',
+          slug: 'profkliningservis',
+          httpOnly: false,
+          before: [
+            'Копирайт © 2014–2020 и видимый на странице технический обрывок «-->»',
+            'В главном заголовке h1 склеено «услугидля»',
+            'Битая ссылка tel: без «+» и нет кнопок WhatsApp / Telegram'
+          ],
+          after: [
+            'Свежий интерфейс с проверенными ставками: от 45 ₽/м², квартиры от 2 000 ₽',
+            'Расчёт для частных лиц и офисов с выбором города и слайдером площади',
+            'Рабочие телефоны и быстрая отправка параметров уборки в WhatsApp'
+          ]
+        },
+        {
+          num: 7,
+          batch: 'batch10',
+          batchLabel: 'Партия 10',
+          group: 'eng_stone',
+          name: 'Сфера Памятников',
+          niche: 'Памятники из гранита и мрамора, ограды, благоустройство',
+          city: 'Чехов',
+          rating: 'Мастерская (ул. Пушкина, 5)',
+          domain: 'sp-chekhov.ru',
+          oldUrl: 'https://sp-chekhov.ru/',
+          slug: 'sp-chekhov',
+          httpOnly: false,
+          before: [
+            'Телефон в шапке некликабельный (0 ссылок tel:)',
+            'В коде сайта забыт тестовый номер +7 999 999-99-99',
+            'Нет кнопок WhatsApp / Telegram для спокойной консультации'
+          ],
+          after: [
+            'Сдержанный достойный стиль, удобный каталог видов памятников и оград',
+            'Деликатный конструктор запроса: форма памятника + цоколь, ограда, фотокерамика',
+            'Прямой звонок и аккуратная заявка на консультацию в WhatsApp'
+          ]
+        },
+        {
+          num: 8,
+          batch: 'batch10',
+          batchLabel: 'Партия 10',
+          group: 'curtains_windows',
+          name: 'Салон штор в Видном',
+          niche: 'Пошив штор, римские/рулонные, жалюзи, карнизы, текстиль',
+          city: 'Видное',
+          rating: '★ 4.6 (Яндекс Карты)',
+          domain: 'vidnye-shtory.ru',
+          oldUrl: 'https://vidnye-shtory.ru/',
+          slug: 'vidnye-shtory',
+          httpOnly: false,
+          before: [
+            'Копирайт © 2020, тяжёлый HTML (275 КБ) и простыня из 80+ пунктов меню',
+            'В заголовке h1 стоит просто график «с 10:00 до 20:00»',
+            'Не подключён WhatsApp для приглашения дизайнера с образцами'
+          ],
+          after: [
+            'Лёгкий скандинавский дизайн, который мгновенно открывается с телефона',
+            'Подбор штор за 2 клика по типу комнаты и стилю (классика, римские, блэкаут)',
+            'Запись на выезд дизайнера с каталогом тканей прямо в WhatsApp'
+          ]
+        },
+        {
+          num: 9,
+          batch: 'batch10',
+          batchLabel: 'Партия 10',
+          group: 'clean_home',
+          name: 'Клининг Центр (Чехов)',
+          niche: 'Уборка квартир, коттеджей, офисов, окна и химчистка',
+          city: 'Чехов',
+          rating: '★ 5.0 (Яндекс Карты)',
+          domain: 'klining-centr.ru',
+          oldUrl: 'https://klining-centr.ru/',
+          slug: 'klining-centr',
+          httpOnly: false,
+          before: [
+            'Прямо в шапке текстом торчит сырой HTML: data-lazy-src="/img/18680713.png"',
+            'В меню опечатка «Уборка поле ремонта» и везде «Цена по запросу»',
+            'Битая ссылка Telegram t.me/@klining_centr (с лишним «@») и 0 WhatsApp'
+          ],
+          after: [
+            'Чистая мобильная подача с правильной структурой услуг без технических ошибок',
+            'Калькулятор по объекту, типу уборки и площади (20–300 м²)',
+            'Рабочий WhatsApp и исправленная ссылка на Telegram без «@»'
+          ]
+        },
+        {
+          num: 10,
+          batch: 'batch10',
+          batchLabel: 'Партия 10',
+          group: 'clean_home',
+          name: 'Подольск-Мастер (Стиральные машины)',
+          niche: 'Ремонт стиральных машин, посудомоек и кондиционеров на дому',
+          city: 'Подольск и район',
+          rating: 'Выезд в день обращения',
+          domain: 'podolck-master.ru',
+          oldUrl: 'http://podolck-master.ru/',
+          slug: 'podolck-master',
+          httpOnly: true,
+          before: [
+            'Полностью сломан HTTPS (ошибка SSL — по https:// сайт не открывается)',
+            'Вообще нет мобильной версии (отсутствует viewport), табличная вёрстка 2010-х',
+            'Нет кнопок WhatsApp / Telegram для фото шильдика или кода ошибки'
+          ],
+          after: [
+            'Быстрый mobile-first сайт с поддержкой защищённого HTTPS',
+            'Интерактивный выбор техники, симптомов поломки и района выезда',
+            'Вызов мастера с запчастями в 1 клик по телефону или в WhatsApp'
+          ]
+        },
+
+        // Batch 9 (#11–#20)
+        {
+          num: 11,
+          batch: 'batch9',
+          batchLabel: 'Партия 9',
+          group: 'auto_metal',
+          name: 'Токарка ПЛЮС',
+          niche: 'Токарка, сварка, гидроцилиндры, РВД',
+          city: 'Подольск',
+          rating: '★ 4.3 (Яндекс Карты)',
+          domain: 'tokarka-plus.ru',
+          oldUrl: 'https://tokarka-plus.ru/',
+          slug: 'tokarka-plus',
+          httpOnly: false,
+          before: [
+            'Клик по номеру телефона (tel:) звонит на ЧУЖОЙ номер +7 963 764-20-11',
+            'Нет кнопок WhatsApp / Telegram и форм для отправки фото чертежа',
+            'Часть входящих обращений с мобильных уходит мимо владельца'
+          ],
+          after: [
+            'Исправлен номер звонка и WhatsApp строго на рабочий +7 (991) 662-91-53',
+            'Понятный прайс: токарка от 1 500 ₽, сварка от 1 000 ₽, РВД от 500 ₽',
+            'Удобная мобильная заявка с передачей параметров детали в WhatsApp'
+          ]
+        },
+        {
+          num: 12,
+          batch: 'batch9',
+          batchLabel: 'Партия 9',
+          group: 'auto_metal',
+          name: 'Мастерская «Технарь»',
+          niche: 'Тонировка, винил, защита фар, ремонт и замена автостёкол',
+          city: 'Щербинка',
+          rating: '★ 4.8 (300+ оценок)',
+          domain: 'tehnarpodolsk.ru',
+          oldUrl: 'http://tehnarpodolsk.ru/',
+          slug: 'tehnar-podolsk',
+          httpOnly: true,
+          before: [
+            'Сломан HTTPS — браузеры показывают предупреждение «Не защищено»',
+            'Кнопка Telegram на сайте возвращает ошибку 404',
+            'Устаревший шаблон Megagroup 2010 года, нет заголовка h1'
+          ],
+          after: [
+            'Современный мобильный дизайн с защищённым HTTPS и правильной SEO-структурой',
+            'Рабочая кнопка Telegram и прямая отправка фото стекла/кузова в WhatsApp',
+            'Чёткое разделение услуг: тонировка, винил, защита оптики и автостёкла'
+          ]
+        },
+        {
+          num: 13,
+          batch: 'batch9',
+          batchLabel: 'Партия 9',
+          group: 'auto_metal',
+          name: 'Автодримстайл',
+          niche: 'Детейлинг, полировка, PPF, керамика, шумоизоляция',
+          city: 'Домодедово',
+          rating: '★ 5.0 (285+ оценок)',
+          domain: 'avtodreamstyle.ru',
+          oldUrl: 'https://avtodreamstyle.ru/',
+          slug: 'avtodreamstyle',
+          httpOnly: false,
+          before: [
+            'Нет мобильного viewport, Joomla 2014 года и 14 таблиц вёрстки',
+            'Страница /detejling.html по ошибке ведёт на раздел «Автовинил»',
+            'Сложно быстро просчитать комплекс с телефона'
+          ],
+          after: [
+            'Премиальная мобильная подача под высокий рейтинг 5.0 (285+ оценок)',
+            'Корректная структура услуг: полировка от 3 500 ₽, PPF, Ceramic Pro, химчистка',
+            'Быстрый подбор комплекса и запись прямо в WhatsApp'
+          ]
+        },
+        {
+          num: 14,
+          batch: 'batch9',
+          batchLabel: 'Партия 9',
+          group: 'auto_metal',
+          name: 'Ремонт АКПП Домодедово',
+          niche: 'Диагностика и ремонт АКПП, вариаторов и DSG',
+          city: 'Домодедово',
+          rating: '★ 4.3 (~35 оценок)',
+          domain: 'akpp-domodedovo.ru',
+          oldUrl: 'https://akpp-domodedovo.ru/',
+          slug: 'akpp-domodedovo',
+          httpOnly: false,
+          before: [
+            'Нет мобильного viewport, используется киношаблон DLE (fullmovie.css 404)',
+            'Прямо в шапке стоит форма логина, как на сайте с фильмами',
+            'Некликабельный телефон на мобильных устройствах'
+          ],
+          after: [
+            'Профильный технический сайт автосервиса без мусорных форм и 404-файлов',
+            'Чёткий прайс: диагностика 1 500 ₽, DSG/вариаторы, переборка от 20 000 ₽',
+            'Кликабельный звонок и запись на диагностику в 1 клик в WhatsApp'
+          ]
+        },
+        {
+          num: 15,
+          batch: 'batch9',
+          batchLabel: 'Партия 9',
+          group: 'eng_stone',
+          name: '24 Ремонт Котлов',
+          niche: 'Срочный ремонт и обслуживание котлов 24/7',
+          city: 'Ознобишино (у Подольска)',
+          rating: 'Опыт 10 лет · 24/7',
+          domain: '24remont-kotlov.ru',
+          oldUrl: 'https://24remont-kotlov.ru/',
+          slug: '24remont-kotlov',
+          httpOnly: false,
+          before: [
+            'Прямо на главной странице выводятся PHP-ошибки с путём сервера',
+            'Виджет WhatsApp отправляет заявки на чужой номер телефона',
+            'При аварийной поломке зимой клиент теряет доверие за 3 секунды'
+          ],
+          after: [
+            'Чистый аварийный лендинг 24/7 без серверных ошибок и чужих виджетов',
+            'Прозрачный прайс: диагностика 2 500 ₽, чистка 5 000 ₽, ремонт 5 500 ₽',
+            'Правильный номер в WhatsApp и прямой переход в Telegram'
+          ]
+        },
+        {
+          num: 16,
+          batch: 'batch9',
+          batchLabel: 'Партия 9',
+          group: 'eng_stone',
+          name: 'Отопление-Чехов',
+          niche: 'Монтаж котлов, отопления, бойлеров и тёплого пола',
+          city: 'Чехов',
+          rating: '★ 4.3 (~21 оценка)',
+          domain: 'otoplenie-chehov.ru',
+          oldUrl: 'http://otoplenie-chehov.ru/',
+          slug: 'otoplenie-chehov',
+          httpOnly: true,
+          before: [
+            'Сломан HTTPS («Не защищено»), сайт работает только по старому HTTP',
+            'Устаревший WordPress 4.9 (2018), копирайт © 2023',
+            'Нет кнопок WhatsApp / Telegram для быстрого расчёта котельной'
+          ],
+          after: [
+            'Спокойный инженерный сайт с поддержкой HTTPS и нулевой абонплатой за хостинг',
+            'Актуальный прайс монтажа: котлы от 8 000 ₽, бойлеры от 4 000 ₽, тёплый пол от 350 ₽/м²',
+            'Удобный расчёт параметров дома и отправка заявки в WhatsApp'
+          ]
+        },
+        {
+          num: 17,
+          batch: 'batch9',
+          batchLabel: 'Партия 9',
+          group: 'eng_stone',
+          name: 'Тротуарная плитка в Климовске',
+          niche: 'Производство и укладка тротуарной плитки',
+          city: 'Подольск, мкр. Климовск',
+          rating: '★ 4.3 (~36 оценок)',
+          domain: 'plitka-klimovsk.ru',
+          oldUrl: 'https://www.plitka-klimovsk.ru/',
+          slug: 'plitka-klimovsk',
+          httpOnly: false,
+          before: [
+            'Нет мобильного viewport — на смартфоне сайт сжат в полосу 980 px',
+            'Раздел каталога пустой, опечатки в текстах',
+            'Телефоны нельзя нажать с телефона для быстрого звонка'
+          ],
+          after: [
+            'Полноценная мобильная витрина с заводскими ценами от 750 ₽/м² и укладкой от 1 500 ₽/м²',
+            'Калькулятор площади и быстрый расчёт объёма материала',
+            'Кликабельные номера телефонов и отправка сметы в WhatsApp'
+          ]
+        },
+        {
+          num: 18,
+          batch: 'batch9',
+          batchLabel: 'Партия 9',
+          group: 'eng_stone',
+          name: 'Электрик в Подольске (ИП Мельников)',
+          niche: 'Электромонтаж квартир, домов, щитов и объектов',
+          city: 'Подольск',
+          rating: 'Опыт 15+ лет (~4.5)',
+          domain: 'elektrikpodolsk.ru',
+          oldUrl: 'https://elektrikpodolsk.ru/',
+          slug: 'elektrik-podolsk',
+          httpOnly: false,
+          before: [
+            'Бесплатный старый хостинг uCoz и прайс 2021 года',
+            'В тексте просят «пишите в ватсап», но нет ни одной ссылки wa.me',
+            'Слабое первое впечатление для клиентов с ремонтом квартир и домов'
+          ],
+          after: [
+            'Аккуратный современный сайт без uCoz и сторонней рекламы',
+            'Понятные услуги: квартиры от 30 000 ₽, дома, щиты, 15 кВт и промэлектромонтаж',
+            'Прямая кнопка WhatsApp для отправки проекта или фото щитка'
+          ]
+        },
+        {
+          num: 19,
+          batch: 'batch9',
+          batchLabel: 'Партия 9',
+          group: 'eng_stone',
+          name: 'Гранит Чехов',
+          niche: 'Памятники, 3D-макеты и благоустройство участков',
+          city: 'Чехов',
+          rating: '★ 4.2 Яндекс / 5.0 jsprav',
+          domain: 'гранит-чехов.рф',
+          oldUrl: 'https://xn----7sbhbmq8almx9aw.xn--p1ai/',
+          slug: 'granit-chehov',
+          httpOnly: false,
+          before: [
+            'Нет мобильной версии (фиксированная ширина 821 px), копирайт © 2010–2015',
+            'Mixed-HTTP ошибки скриптов ломают просмотр фотогалереи',
+            '0 форм заявки и 0 кнопок WhatsApp для обсуждения эскиза'
+          ],
+          after: [
+            'Спокойный, достойный каталог памятников и благоустройства для телефонов',
+            'Исправлена работа на HTTPS без ошибок загрузки картинок и скриптов',
+            'Деликатный расчёт и связь с мастерской прямо в WhatsApp'
+          ]
+        },
+        {
+          num: 20,
+          batch: 'batch9',
+          batchLabel: 'Партия 9',
+          group: 'curtains_windows',
+          name: 'Портной 13',
+          niche: 'Перетяжка и реставрация мебели, тенты, мягкое стекло',
+          city: 'Домодедово',
+          rating: '★ 5.0 (~50 оценок)',
+          domain: 'portnoy13.ru',
+          oldUrl: 'https://portnoy13.ru/',
+          slug: 'portnoy13-mebel',
+          httpOnly: false,
+          before: [
+            'В SEO-заголовке <title> для Яндекса стоит «г. Видное» вместо Домодедово',
+            'Шаблон Megagroup, битый формат ссылки tel: с пробелами',
+            'Нет кнопки WhatsApp, куда удобнее всего скидывать фото дивана'
+          ],
+          after: [
+            'Тёплый современный дизайн с исправленным заголовком под Домодедово',
+            'Быстрая оценка перетяжки и «мягкого стекла» по фото в WhatsApp',
+            'Рабочий Telegram и корректные кликабельные телефоны'
+          ]
+        }
+      ];
+
+      let activeFilter = 'all';
+      let query = '';
+      const listEl = document.getElementById('casesList');
+      const countEl = document.getElementById('resultCount');
+      const searchEl = document.getElementById('searchInput');
+
+      function matches(c) {
+        if (activeFilter === 'batch10' && c.batch !== 'batch10') return false;
+        if (activeFilter === 'batch9' && c.batch !== 'batch9') return false;
+        if (['auto_metal', 'clean_home', 'curtains_windows', 'eng_stone'].includes(activeFilter) && c.group !== activeFilter) return false;
+        if (query) {
+          const hay = (c.name + ' ' + c.niche + ' ' + c.city + ' ' + c.domain + ' ' + c.before.join(' ') + ' ' + c.after.join(' ')).toLowerCase();
+          return hay.includes(query);
+        }
+        return true;
+      }
+
+      function render() {
+        const filtered = CASES.filter(matches);
+        countEl.textContent = `Показано: ${filtered.length} из ${CASES.length}`;
+        listEl.innerHTML = '';
+
+        if (!filtered.length) {
+          const empty = document.createElement('div');
+          empty.className = 'empty';
+          empty.textContent = 'По этому запросу ничего не найдено. Попробуйте другой город или сбросьте фильтр.';
+          listEl.appendChild(empty);
+          return;
+        }
+
+        filtered.forEach(c => {
+          const card = document.createElement('article');
+          card.className = 'case-card';
+
+          const sslBadge = c.httpOnly ? '<span class="cap-ssl">Старый HTTP без SSL</span>' : '';
+          const beforeItems = c.before.map(t => `<li>${t}</li>`).join('');
+          const afterItems = c.after.map(t => `<li>${t}</li>`).join('');
+
+          card.innerHTML = `
+            <div class="media-col">
+              <figure>
+                <img src="./${c.slug}/assets/hero.jpg" alt="Редизайн: ${c.name}" loading="lazy" />
+                <figcaption class="media-caption">
+                  <div class="cap-row">
+                    <span class="cap-idx">#${c.num}</span>
+                    <span class="cap-batch">${c.batchLabel}</span>
+                    ${sslBadge}
+                  </div>
+                  <div class="cap-meta">${c.city} · ${c.rating}</div>
+                </figcaption>
+              </figure>
+            </div>
+            <div class="body-col">
+              <div class="case-head">
+                <div>
+                  <h2 class="case-title">${c.name}</h2>
+                  <div class="case-niche">${c.niche}</div>
+                </div>
+                <span class="case-domain">${c.domain}</span>
+              </div>
+
+              <div class="compare">
+                <div class="cmp-box before">
+                  <div class="cmp-lbl">До — текущий сайт</div>
+                  <ul>${beforeItems}</ul>
+                </div>
+                <div class="cmp-box after">
+                  <div class="cmp-lbl">После — новый вариант</div>
+                  <ul>${afterItems}</ul>
+                </div>
+              </div>
+
+              <div class="actions">
+                <a class="btn btn-primary" href="./${c.slug}/" target="_blank" rel="noopener">Смотреть редизайн →</a>
+                <a class="btn btn-outline" href="${c.oldUrl}" target="_blank" rel="noopener">Открыть старый сайт ↗</a>
+              </div>
+            </div>
+          `;
+          listEl.appendChild(card);
+        });
+      }
+
+      document.querySelectorAll('.pill').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.pill').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          activeFilter = btn.dataset.filter;
+          render();
+        });
+      });
+
+      searchEl.addEventListener('input', () => {
+        query = searchEl.value.trim().toLowerCase();
+        render();
+      });
+
+      render();
+    })();
+  </script>
+</body>
+</html>
