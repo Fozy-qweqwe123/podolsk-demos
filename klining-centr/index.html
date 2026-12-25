@@ -1,0 +1,1391 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Клининг Центр — уборка в Чехове и Чеховском районе</title>
+  <meta name="description" content="Клининг Центр (Чехов): поддерживающая, генеральная, срочная уборка, после ремонта и переезда, мытьё окон, химчистка мебели и ковров. Расчёт за 5 минут по площади и фото." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Rubik:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --pearl: #f7f9fc;
+      --white: #ffffff;
+      --ink: #0f172a;
+      --muted: #475569;
+      --border: #dce5f2;
+      --blue: #1d4ed8;
+      --blue-hover: #1e40af;
+      --blue-soft: #eff6ff;
+      --blue-line: #bfdbfe;
+      --tg: #0284c7;
+      --tg-hover: #0369a1;
+      --wa: #16a34a;
+      --wa-hover: #15803d;
+      --shadow-card: 0 18px 42px rgba(15, 23, 42, 0.08);
+      --shadow-pill: 0 6px 20px rgba(29, 78, 216, 0.08);
+      --radius-xl: 26px;
+      --radius-lg: 20px;
+      --pill: 999px;
+      --container: 1160px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      overflow-x: clip;
+      background: var(--pearl);
+      color: var(--ink);
+      font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 16px;
+      line-height: 1.55;
+      scroll-behavior: smooth;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, .logo-word {
+      font-family: "Rubik", "Inter", system-ui, sans-serif;
+      margin: 0;
+      color: var(--ink);
+      line-height: 1.16;
+      letter-spacing: -0.02em;
+    }
+
+    p {
+      margin: 0;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .container {
+      width: min(100% - 32px, var(--container));
+      margin-inline: auto;
+    }
+
+    /* Demo strip */
+    .demo-strip {
+      background: #1e3a8a;
+      color: #e0ecff;
+      font-size: 13px;
+      padding: 8px 0;
+    }
+
+    .demo-strip-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .demo-strip-text {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      min-width: 0;
+    }
+
+    .demo-badge {
+      padding: 2px 9px;
+      border-radius: var(--pill);
+      background: rgba(255, 255, 255, 0.16);
+      font-weight: 600;
+      font-size: 11.5px;
+      flex-shrink: 0;
+    }
+
+    .demo-close {
+      appearance: none;
+      width: 26px;
+      height: 26px;
+      border-radius: var(--pill);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      background: transparent;
+      color: #ffffff;
+      font-size: 16px;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .demo-close:hover {
+      background: rgba(255, 255, 255, 0.14);
+    }
+
+    /* Floating capsule header */
+    .header-wrap {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      padding: 12px 0;
+      background: rgba(247, 249, 252, 0.88);
+      backdrop-filter: blur(12px);
+    }
+
+    .header-capsule {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--pill);
+      padding: 8px 12px 8px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      box-shadow: var(--shadow-pill);
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      min-width: 0;
+      flex-shrink: 1;
+    }
+
+    .brand-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: var(--blue);
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .brand-copy {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .logo-word {
+      font-size: 16.5px;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .logo-sub {
+      font-size: 11.5px;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .nav a {
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--muted);
+      transition: color 0.15s ease;
+    }
+
+    .nav a:hover {
+      color: var(--blue);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .header-tel {
+      font-size: 14px;
+      font-weight: 700;
+      text-decoration: none;
+      color: var(--ink);
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+      padding: 6px 10px;
+    }
+
+    .header-tel:hover {
+      color: var(--blue);
+    }
+
+    /* Buttons & links */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border-radius: var(--pill);
+      padding: 12px 20px;
+      font-family: "Inter", system-ui, sans-serif;
+      font-size: 14px;
+      font-weight: 600;
+      line-height: 1.2;
+      text-decoration: none;
+      border: 1px solid transparent;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.16s ease, color 0.16s ease, border-color 0.16s ease, transform 0.12s ease;
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn:focus-visible,
+    button:focus-visible,
+    input:focus-visible,
+    summary:focus-visible,
+    a:focus-visible {
+      outline: 2px solid var(--blue);
+      outline-offset: 2px;
+    }
+
+    .btn-blue {
+      background: var(--blue);
+      color: #ffffff;
+    }
+
+    .btn-blue:hover {
+      background: var(--blue-hover);
+    }
+
+    .btn-wa {
+      background: var(--wa);
+      color: #ffffff;
+    }
+
+    .btn-wa:hover {
+      background: var(--wa-hover);
+    }
+
+    .btn-tg-solid {
+      background: var(--tg);
+      color: #ffffff;
+    }
+
+    .btn-tg-solid:hover {
+      background: var(--tg-hover);
+    }
+
+    .btn-outline {
+      background: var(--white);
+      color: var(--ink);
+      border-color: var(--border);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--blue);
+      color: var(--blue);
+    }
+
+    .btn-sm {
+      padding: 9px 15px;
+      font-size: 13px;
+      gap: 6px;
+    }
+
+    .btn-lg {
+      padding: 14px 24px;
+      font-size: 15px;
+      gap: 8px;
+    }
+
+    .ext-link {
+      text-decoration: none;
+    }
+
+    .vk-text {
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      text-decoration-thickness: 1.5px;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 28px 0 56px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 38px;
+      align-items: center;
+    }
+
+    .hero-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .rating-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 14px;
+      border-radius: var(--pill);
+      background: var(--white);
+      border: 1px solid var(--border);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .area-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 14px;
+      border-radius: var(--pill);
+      background: var(--blue-soft);
+      border: 1px solid var(--blue-line);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--blue);
+    }
+
+    .hero h1 {
+      font-size: clamp(32px, 4.3vw, 48px);
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+
+    .hero-lead {
+      font-size: 17px;
+      color: var(--muted);
+      max-width: 540px;
+      margin-bottom: 24px;
+    }
+
+    .check-pills {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 28px;
+    }
+
+    .check-pill {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 11px 14px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .check-icon {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--blue-soft);
+      color: var(--blue);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .hero-ctas {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .photo-card {
+      margin: 0;
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      padding: 12px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .photo-card img {
+      border-radius: 18px;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+    }
+
+    .photo-card figcaption {
+      padding: 14px 8px 4px;
+      font-size: 13.5px;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .photo-card figcaption strong {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    /* Section generic */
+    .section {
+      padding: 60px 0;
+    }
+
+    .section-center-head {
+      text-align: center;
+      max-width: 680px;
+      margin: 0 auto 32px;
+    }
+
+    .kicker-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 13px;
+      border-radius: var(--pill);
+      background: var(--blue-soft);
+      color: var(--blue);
+      font-size: 12.5px;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .section-center-head h2,
+    .section-left-head h2 {
+      font-size: clamp(26px, 3.2vw, 36px);
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .section-center-head p,
+    .section-left-head p {
+      color: var(--muted);
+      font-size: 15.5px;
+    }
+
+    /* Step-based Quote Card */
+    .quote-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-card);
+      overflow: hidden;
+    }
+
+    .quote-steps {
+      padding: 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 26px;
+    }
+
+    .q-step {
+      display: grid;
+      grid-template-columns: 200px 1fr;
+      gap: 20px;
+      align-items: start;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .q-step:last-child {
+      padding-bottom: 0;
+      border-bottom: 0;
+    }
+
+    .q-step-head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .q-num {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: var(--blue);
+      color: #ffffff;
+      font-family: "Rubik", "Inter", system-ui, sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .q-title {
+      font-family: "Rubik", "Inter", system-ui, sans-serif;
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .choice-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .choice-pill {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--pearl);
+      color: var(--ink);
+      border-radius: var(--pill);
+      padding: 10px 18px;
+      font-family: "Inter", system-ui, sans-serif;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .choice-pill:hover {
+      border-color: var(--blue);
+      color: var(--blue);
+    }
+
+    .choice-pill.active {
+      background: var(--blue);
+      border-color: var(--blue);
+      color: #ffffff;
+    }
+
+    .slider-panel {
+      background: var(--pearl);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 16px 20px;
+    }
+
+    .slider-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 6px;
+    }
+
+    .slider-readout {
+      display: inline-flex;
+      align-items: center;
+      padding: 5px 14px;
+      border-radius: var(--pill);
+      background: var(--white);
+      border: 1px solid var(--blue-line);
+      font-family: "Rubik", "Inter", system-ui, sans-serif;
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--blue);
+      font-variant-numeric: tabular-nums;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--blue);
+      cursor: pointer;
+      height: 6px;
+      margin: 8px 0 4px;
+    }
+
+    .slider-marks {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .quote-footer {
+      background: var(--blue-soft);
+      border-top: 1px solid var(--blue-line);
+      padding: 24px 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .quote-summary-copy {
+      max-width: 500px;
+    }
+
+    .quote-summary-copy strong {
+      display: block;
+      font-family: "Rubik", "Inter", system-ui, sans-serif;
+      font-size: 18px;
+      color: var(--ink);
+      margin-bottom: 4px;
+    }
+
+    .quote-summary-copy span {
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .quote-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    /* Bento services */
+    .bento {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: 28px;
+    }
+
+    .bento-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .bento-card h3 {
+      font-size: 19px;
+      font-weight: 600;
+    }
+
+    .bento-card p {
+      font-size: 14.5px;
+      color: var(--muted);
+    }
+
+    .mini-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: auto;
+    }
+
+    .mini-pill {
+      padding: 4px 10px;
+      border-radius: var(--pill);
+      background: var(--pearl);
+      border: 1px solid var(--border);
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .bento-photo {
+      grid-column: span 2;
+      padding: 12px;
+      margin: 0;
+    }
+
+    .bento-photo img {
+      border-radius: 14px;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+    }
+
+    .bento-photo figcaption {
+      padding: 12px 8px 2px;
+      font-size: 13.5px;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* FAQ */
+    .faq-list {
+      max-width: 820px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    details.faq-item {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px 20px;
+    }
+
+    details.faq-item summary {
+      font-family: "Rubik", "Inter", system-ui, sans-serif;
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--ink);
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+    }
+
+    details.faq-item summary::-webkit-details-marker {
+      display: none;
+    }
+
+    details.faq-item summary::after {
+      content: "+";
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: var(--blue-soft);
+      color: var(--blue);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    details.faq-item[open] summary::after {
+      content: "−";
+    }
+
+    details.faq-item p {
+      margin-top: 10px;
+      font-size: 14.5px;
+      color: var(--muted);
+    }
+
+    /* Contact Banner */
+    .contact-banner {
+      background: var(--ink);
+      color: #ffffff;
+      border-radius: var(--radius-xl);
+      padding: 36px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    .contact-banner h2 {
+      color: #ffffff;
+      font-size: clamp(24px, 3vw, 32px);
+      margin-bottom: 8px;
+    }
+
+    .contact-banner p {
+      color: #cbd5e1;
+      max-width: 500px;
+      font-size: 15px;
+    }
+
+    .contact-banner-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .contact-phone-big {
+      font-family: "Rubik", "Inter", system-ui, sans-serif;
+      font-size: 22px;
+      font-weight: 700;
+      color: #ffffff;
+      text-decoration: none;
+      font-variant-numeric: tabular-nums;
+      display: inline-block;
+      margin-top: 12px;
+    }
+
+    /* Footer */
+    .site-footer {
+      padding: 28px 0 34px;
+      color: var(--muted);
+      font-size: 13.5px;
+    }
+
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      align-items: center;
+    }
+
+    .footer-links a {
+      color: var(--muted);
+    }
+
+    /* Mobile bottom bar (3 buttons!) */
+    .mobile-bar {
+      display: none;
+    }
+
+    @media (max-width: 980px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .q-step {
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
+
+      .bento {
+        grid-template-columns: 1fr;
+      }
+
+      .bento-photo {
+        grid-column: span 1;
+      }
+
+      .nav,
+      .header-tel {
+        display: none;
+      }
+    }
+
+    @media (max-width: 767px) {
+      body {
+        padding-bottom: 78px;
+      }
+
+      .mobile-bar {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 6px;
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 60;
+        background: rgba(255, 255, 255, 0.98);
+        backdrop-filter: blur(10px);
+        border-top: 1px solid var(--border);
+        padding: 10px 10px calc(10px + env(safe-area-inset-bottom));
+        box-shadow: 0 -6px 20px rgba(15, 23, 42, 0.08);
+      }
+
+      .mobile-bar .btn {
+        width: 100%;
+        padding: 11px 6px;
+        font-size: 12.5px;
+        gap: 6px;
+      }
+    }
+
+    @media (max-width: 639px) {
+      .header-wrap {
+        padding: 8px 0;
+      }
+
+      .header-capsule {
+        padding: 6px 8px 6px 10px;
+        gap: 8px;
+      }
+
+      .brand-icon {
+        width: 32px;
+        height: 32px;
+      }
+
+      .logo-word {
+        font-size: 14.5px;
+      }
+
+      .logo-sub {
+        font-size: 11px;
+      }
+
+      .header-actions .btn {
+        padding: 8px 11px;
+        font-size: 12.5px;
+        gap: 6px;
+      }
+
+      .check-pills {
+        grid-template-columns: 1fr;
+      }
+
+      .quote-steps,
+      .quote-footer {
+        padding: 20px 18px;
+      }
+
+      .contact-banner {
+        padding: 26px 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="demo-strip" id="demoStrip" role="region" aria-label="Информация о демо-версии">
+    <div class="container demo-strip-inner">
+      <div class="demo-strip-text">
+        <span class="demo-badge">Демо</span>
+        <span>Демо-редизайн · заменим фото на ваши и перенесём на ваш домен <strong>klining-centr.ru</strong></span>
+      </div>
+      <button class="demo-close" id="demoClose" type="button" aria-label="Закрыть уведомление">×</button>
+    </div>
+  </div>
+
+  <div class="header-wrap">
+    <div class="container">
+      <header class="header-capsule">
+        <a class="brand" href="#top" aria-label="Клининг Центр — на главную">
+          <span class="brand-icon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 3l1.9 5.8L20 10.7l-6.1 1.9L12 18.4l-1.9-5.8L4 10.7l6.1-1.9L12 3z"></path>
+            </svg>
+          </span>
+          <span class="brand-copy">
+            <span class="logo-word">Клининг Центр</span>
+            <span class="logo-sub">г. Чехов и район</span>
+          </span>
+        </a>
+
+        <nav class="nav" aria-label="Навигация">
+          <a href="#quote">Оценка за 5 минут</a>
+          <a href="#services">Услуги</a>
+          <a href="#faq">Вопросы</a>
+          <a href="#contacts">Контакты</a>
+        </nav>
+
+        <div class="header-actions">
+          <a class="header-tel" href="tel:+79299200443">+7 (929) 920-04-43</a>
+          <a class="btn btn-blue btn-sm ext-link" href="https://t.me/klining_centr" target="_blank" rel="noopener">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="22" y1="2" x2="11" y2="13"></line>
+              <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+            </svg>
+            <span class="vk-text">Telegram</span>
+          </a>
+        </div>
+      </header>
+    </div>
+  </div>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="hero-badges">
+            <span class="rating-pill">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="#f59e0b" aria-hidden="true">
+                <path d="M12 2l2.9 6.26L22 9.27l-5 4.87L18.18 22 12 18.56 5.82 22 7 14.14l-5-4.87 7.1-1.01L12 2z"></path>
+              </svg>
+              <span class="tabular">5.0</span>
+              <span>Яндекс Карты</span>
+            </span>
+            <span class="area-pill">Чехов и Чеховский район</span>
+          </div>
+
+          <h1>Уборка квартир, домов и&nbsp;офисов с&nbsp;расчётом за&nbsp;5&nbsp;минут</h1>
+          <p class="hero-lead">
+            Берём на себя поддерживающую, генеральную и&nbsp;срочную уборку, наводим порядок после ремонта, переезда и&nbsp;аренды. Точную смету называем по&nbsp;площади и&nbsp;фото.
+          </p>
+
+          <div class="check-pills">
+            <div class="check-pill">
+              <span class="check-icon" aria-hidden="true">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              </span>
+              <span>Срочная и ежедневная</span>
+            </div>
+            <div class="check-pill">
+              <span class="check-icon" aria-hidden="true">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              </span>
+              <span>После ремонта и аренды</span>
+            </div>
+            <div class="check-pill">
+              <span class="check-icon" aria-hidden="true">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              </span>
+              <span>Окна и остекление</span>
+            </div>
+            <div class="check-pill">
+              <span class="check-icon" aria-hidden="true">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              </span>
+              <span>Химчистка мебели и ковров</span>
+            </div>
+          </div>
+
+          <div class="hero-ctas">
+            <a class="btn btn-blue btn-lg" href="#quote">
+              <span>Получить расчёт</span>
+              <span aria-hidden="true">→</span>
+            </a>
+            <a class="btn btn-outline btn-lg ext-link" href="https://t.me/klining_centr" target="_blank" rel="noopener">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0284c7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="22" y1="2" x2="11" y2="13"></line>
+                <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+              </svg>
+              <span class="vk-text">Написать в Telegram</span>
+            </a>
+          </div>
+        </div>
+
+        <figure class="photo-card">
+          <img src="./assets/hero.jpg" alt="Клининг квартир и домов в Чехове — Клининг Центр" width="800" height="600" />
+          <figcaption>
+            <strong>Клининг Центр · Чехов</strong>
+            <span>Расчёт по&nbsp;площади и&nbsp;фото за&nbsp;5&nbsp;минут</span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section" id="quote">
+      <div class="container">
+        <div class="section-center-head">
+          <span class="kicker-pill">Пошаговая заявка</span>
+          <h2>Соберите параметры уборки</h2>
+          <p>Не указываем выдуманных «цен от»: итоговую стоимость честно рассчитываем за&nbsp;5&nbsp;минут по&nbsp;площади, типу работ и&nbsp;фото.</p>
+        </div>
+
+        <div class="quote-card">
+          <div class="quote-steps">
+            <div class="q-step">
+              <div class="q-step-head">
+                <span class="q-num">01</span>
+                <span class="q-title">Объект</span>
+              </div>
+              <div class="choice-pills" id="objectPills" role="group" aria-label="Выберите объект">
+                <button class="choice-pill active" type="button" data-object="Квартира">Квартира</button>
+                <button class="choice-pill" type="button" data-object="Коттедж">Коттедж</button>
+                <button class="choice-pill" type="button" data-object="Офис">Офис</button>
+                <button class="choice-pill" type="button" data-object="Магазин">Магазин</button>
+                <button class="choice-pill" type="button" data-object="Склад">Склад</button>
+              </div>
+            </div>
+
+            <div class="q-step">
+              <div class="q-step-head">
+                <span class="q-num">02</span>
+                <span class="q-title">Тип уборки</span>
+              </div>
+              <div class="choice-pills" id="typePills" role="group" aria-label="Выберите тип уборки">
+                <button class="choice-pill active" type="button" data-type="Поддерживающая">Поддерживающая</button>
+                <button class="choice-pill" type="button" data-type="Генеральная">Генеральная</button>
+                <button class="choice-pill" type="button" data-type="После ремонта">После ремонта</button>
+                <button class="choice-pill" type="button" data-type="Мытьё окон">Мытьё окон</button>
+                <button class="choice-pill" type="button" data-type="Химчистка">Химчистка</button>
+              </div>
+            </div>
+
+            <div class="q-step">
+              <div class="q-step-head">
+                <span class="q-num">03</span>
+                <span class="q-title">Площадь</span>
+              </div>
+              <div class="slider-panel">
+                <div class="slider-top">
+                  <label for="areaSlider" style="font-size: 14px; font-weight: 600; color: var(--muted);">Примерный метраж объекта</label>
+                  <span class="slider-readout" id="areaValue">60&nbsp;м²</span>
+                </div>
+                <input id="areaSlider" type="range" min="20" max="300" step="5" value="60" />
+                <div class="slider-marks">
+                  <span>20&nbsp;м²</span>
+                  <span>160&nbsp;м²</span>
+                  <span>300&nbsp;м²</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="quote-footer">
+            <div class="quote-summary-copy" aria-live="polite">
+              <strong id="selectionTitle">Квартира · Поддерживающая · 60&nbsp;м²</strong>
+              <span>Расчёт за&nbsp;5&nbsp;минут по&nbsp;площади и&nbsp;фото — отправьте готовую заявку в&nbsp;WhatsApp или напишите в&nbsp;Telegram.</span>
+            </div>
+            <div class="quote-actions">
+              <a class="btn btn-wa btn-lg" id="waLink" href="https://wa.me/79299200443" target="_blank" rel="noopener">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+                </svg>
+                <span>Отправить в WhatsApp</span>
+              </a>
+              <a class="btn btn-tg-solid btn-lg ext-link" href="https://t.me/klining_centr" target="_blank" rel="noopener">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="22" y1="2" x2="11" y2="13"></line>
+                  <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                </svg>
+                <span class="vk-text">Telegram</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="services">
+      <div class="container">
+        <div class="section-left-head">
+          <span class="kicker-pill">Что мы убираем</span>
+          <h2>Услуги для дома и&nbsp;коммерческих помещений</h2>
+          <p>Работаем по&nbsp;Чехову и&nbsp;Чеховскому району. Подбираем формат под задачу и&nbsp;сроки.</p>
+        </div>
+
+        <div class="bento">
+          <article class="bento-card">
+            <h3>Регулярная и&nbsp;срочная уборка</h3>
+            <p>Поддерживающая, ежедневная и&nbsp;генеральная уборка, когда нужно быстро привести пространство в&nbsp;порядок.</p>
+            <div class="mini-pills">
+              <span class="mini-pill">Поддерживающая</span>
+              <span class="mini-pill">Генеральная</span>
+              <span class="mini-pill">Срочная</span>
+              <span class="mini-pill">Ежедневная</span>
+            </div>
+          </article>
+
+          <figure class="bento-card bento-photo">
+            <img src="./assets/detail.jpg" alt="Уборка после ремонта, мытьё окон и химчистка — Клининг Центр" width="800" height="450" />
+            <figcaption>
+              <strong>Детальная проработка поверхностей</strong>
+              <span>Мытьё окон, остекления и&nbsp;сложных загрязнений после ремонта</span>
+            </figcaption>
+          </figure>
+
+          <article class="bento-card">
+            <h3>После ремонта, переезда и&nbsp;аренды</h3>
+            <p>Удаляем строительную пыль, следы материалов и&nbsp;готовим помещение к&nbsp;заселению или сдаче.</p>
+            <div class="mini-pills">
+              <span class="mini-pill">После ремонта</span>
+              <span class="mini-pill">После переезда</span>
+              <span class="mini-pill">После аренды</span>
+            </div>
+          </article>
+
+          <article class="bento-card">
+            <h3>Окна и&nbsp;химчистка</h3>
+            <p>Моем окна и&nbsp;остекление, выполняем химчистку мягкой мебели и&nbsp;ковров с&nbsp;выездом на&nbsp;объект.</p>
+            <div class="mini-pills">
+              <span class="mini-pill">Окна</span>
+              <span class="mini-pill">Остекление</span>
+              <span class="mini-pill">Мебель</span>
+              <span class="mini-pill">Ковры</span>
+            </div>
+          </article>
+
+          <article class="bento-card">
+            <h3>Коттеджи, офисы и&nbsp;склады</h3>
+            <p>Наводим чистоту в&nbsp;частных домах, офисных пространствах, магазинах и&nbsp;коммерческих помещениях.</p>
+            <div class="mini-pills">
+              <span class="mini-pill">Коттеджи</span>
+              <span class="mini-pill">Офисы</span>
+              <span class="mini-pill">Магазины</span>
+              <span class="mini-pill">Склады</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="faq">
+      <div class="container">
+        <div class="section-center-head">
+          <span class="kicker-pill">Частые вопросы</span>
+          <h2>Как проходит расчёт и&nbsp;выезд</h2>
+        </div>
+
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>Почему на сайте нет фиксированного прайса?</summary>
+            <p>Стоимость зависит от типа уборки, состояния объекта и площади. Мы честно рассчитываем точную сумму за&nbsp;5&nbsp;минут по&nbsp;площади и&nbsp;фото — без неожиданных доплат на&nbsp;месте.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Можно ли заказать срочную уборку?</summary>
+            <p>Да, выполняем срочные, поддерживающие и&nbsp;ежедневные уборки. Напишите в&nbsp;WhatsApp или Telegram или позвоните — уточним ближайший свободный слот.</p>
+          </details>
+          <details class="faq-item">
+            <summary>В каких населённых пунктах работаете?</summary>
+            <p>Основная зона выезда — г.&nbsp;Чехов и&nbsp;Чеховский район.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Куда удобнее отправить фото для оценки?</summary>
+            <p>Фото можно прислать в&nbsp;WhatsApp по&nbsp;номеру <span class="tabular">+7 (929) 920-04-43</span> или напрямую в&nbsp;Telegram <a class="ext-link" href="https://t.me/klining_centr" target="_blank" rel="noopener"><span class="vk-text">t.me/klining_centr</span></a>.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="contacts" style="padding-top: 24px;">
+      <div class="container">
+        <div class="contact-banner">
+          <div>
+            <h2>Готовы рассчитать уборку?</h2>
+            <p>г.&nbsp;Чехов и&nbsp;Чеховский район · Рейтинг <span class="tabular">5.0</span> на&nbsp;Яндекс Картах. Расчёт по&nbsp;площади и&nbsp;фото за&nbsp;5&nbsp;минут.</p>
+            <a class="contact-phone-big" href="tel:+79299200443">+7 (929) 920-04-43</a>
+          </div>
+          <div class="contact-banner-actions">
+            <a class="btn btn-wa btn-lg" id="footerWaBtn" href="https://wa.me/79299200443" target="_blank" rel="noopener">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+              </svg>
+              <span>WhatsApp</span>
+            </a>
+            <a class="btn btn-tg-solid btn-lg ext-link" href="https://t.me/klining_centr" target="_blank" rel="noopener">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="22" y1="2" x2="11" y2="13"></line>
+                <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+              </svg>
+              <span class="vk-text">Telegram</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div><strong>Клининг Центр</strong> · г.&nbsp;Чехов и&nbsp;Чеховский район</div>
+      <div class="footer-links">
+        <a href="#quote">Оценка</a>
+        <a href="#services">Услуги</a>
+        <a class="tabular" href="tel:+79299200443">+7 (929) 920-04-43</a>
+        <a class="ext-link" href="https://t.me/klining_centr" target="_blank" rel="noopener">
+          <span class="vk-text">Telegram</span>
+          <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="mobile-bar" role="region" aria-label="Быстрая связь">
+    <a class="btn btn-outline" href="tel:+79299200443">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.58 2.81.7A2 2 0 0 1 22 16.92z"></path>
+      </svg>
+      <span>Звонок</span>
+    </a>
+    <a class="btn btn-wa" id="mobileWaBtn" href="https://wa.me/79299200443" target="_blank" rel="noopener">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+      </svg>
+      <span>WhatsApp</span>
+    </a>
+    <a class="btn btn-tg-solid ext-link" href="https://t.me/klining_centr" target="_blank" rel="noopener">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <line x1="22" y1="2" x2="11" y2="13"></line>
+        <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+      </svg>
+      <span class="vk-text">Telegram</span>
+    </a>
+  </div>
+
+  <script>
+    (function () {
+      var strip = document.getElementById("demoStrip");
+      var closeBtn = document.getElementById("demoClose");
+      if (strip && closeBtn) {
+        closeBtn.addEventListener("click", function () {
+          strip.style.display = "none";
+        });
+      }
+
+      var state = {
+        object: "Квартира",
+        type: "Поддерживающая",
+        area: 60
+      };
+
+      var objectBtns = document.querySelectorAll("#objectPills .choice-pill");
+      var typeBtns = document.querySelectorAll("#typePills .choice-pill");
+      var slider = document.getElementById("areaSlider");
+      var areaValue = document.getElementById("areaValue");
+      var selectionTitle = document.getElementById("selectionTitle");
+      var waLink = document.getElementById("waLink");
+      var footerWaBtn = document.getElementById("footerWaBtn");
+      var mobileWaBtn = document.getElementById("mobileWaBtn");
+
+      function updateQuote() {
+        areaValue.textContent = state.area + "\u00a0м²";
+        selectionTitle.textContent =
+          state.object + " · " + state.type + " · " + state.area + "\u00a0м²";
+
+        var text =
+          "Здравствуйте! Нужен расчёт уборки (Чехов / Чеховский район).\n" +
+          "Объект: " + state.object + "\n" +
+          "Тип уборки: " + state.type + "\n" +
+          "Площадь: ~" + state.area + " м²\n" +
+          "Готов(а) отправить фото для точного расчёта.";
+        var url = "https://wa.me/79299200443?text=" + encodeURIComponent(text);
+        waLink.setAttribute("href", url);
+        if (footerWaBtn) footerWaBtn.setAttribute("href", url);
+        if (mobileWaBtn) mobileWaBtn.setAttribute("href", url);
+      }
+
+      objectBtns.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          objectBtns.forEach(function (b) { b.classList.remove("active"); });
+          btn.classList.add("active");
+          state.object = btn.getAttribute("data-object");
+          updateQuote();
+        });
+      });
+
+      typeBtns.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          typeBtns.forEach(function (b) { b.classList.remove("active"); });
+          btn.classList.add("active");
+          state.type = btn.getAttribute("data-type");
+          updateQuote();
+        });
+      });
+
+      slider.addEventListener("input", function () {
+        state.area = parseInt(slider.value, 10) || 60;
+        updateQuote();
+      });
+
+      updateQuote();
+    })();
+  </script>
+</body>
+</html>

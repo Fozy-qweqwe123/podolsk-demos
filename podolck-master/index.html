@@ -1,0 +1,1251 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Подольск-Мастер — ремонт стиральных машин, посудомоек и кондиционеров</title>
+  <meta name="description" content="Подольск-Мастер: выезд мастера на дом в день обращения по Подольску и району. Ремонт всех марок стиральных машин, посудомоечных машин и кондиционеров. Диагностика и смета до начала ремонта." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --graphite: #0f172a;
+      --graphite-2: #1e293b;
+      --graphite-line: #334155;
+      --canvas: #f8fafc;
+      --surface: #ffffff;
+      --ink: #0f172a;
+      --muted: #475569;
+      --line: #dbe4ee;
+      --cyan: #0284c7;
+      --cyan-dark: #0369a1;
+      --cyan-bright: #0ea5e9;
+      --cyan-soft: #e0f2fe;
+      --wa: #16a34a;
+      --wa-dark: #15803d;
+      --radius-sm: 10px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --shadow-card: 0 18px 40px rgba(15, 23, 42, 0.08);
+      --container: 1180px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      overflow-x: clip;
+      background: var(--canvas);
+      color: var(--ink);
+      font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 16px;
+      line-height: 1.55;
+      scroll-behavior: smooth;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, h4, .brand-title {
+      font-family: "Plus Jakarta Sans", "Inter", system-ui, sans-serif;
+      margin: 0;
+      letter-spacing: -0.025em;
+      line-height: 1.16;
+    }
+
+    p {
+      margin: 0;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .container {
+      width: min(100% - 32px, var(--container));
+      margin-inline: auto;
+    }
+
+    /* Demo strip */
+    .demo-strip {
+      background: #020617;
+      color: #cbd5e1;
+      font-size: 13px;
+      padding: 8px 0;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.18);
+    }
+
+    .demo-strip-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .demo-strip-text {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      min-width: 0;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--cyan-bright);
+      flex-shrink: 0;
+    }
+
+    .demo-close {
+      appearance: none;
+      width: 26px;
+      height: 26px;
+      border-radius: 6px;
+      border: 1px solid rgba(203, 213, 225, 0.25);
+      background: transparent;
+      color: #e2e8f0;
+      font-size: 16px;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .demo-close:hover {
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    /* Dark Graphite Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(15, 23, 42, 0.96);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--graphite-line);
+      color: #ffffff;
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 70px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      min-width: 0;
+      flex-shrink: 1;
+    }
+
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #0ea5e9, #0284c7);
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .brand-copy {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .brand-title {
+      font-size: 17px;
+      font-weight: 800;
+      color: #ffffff;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-sub {
+      font-size: 11.5px;
+      color: #94a3b8;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+    }
+
+    .nav a {
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 600;
+      color: #cbd5e1;
+      transition: color 0.15s ease;
+    }
+
+    .nav a:hover {
+      color: var(--cyan-bright);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .header-phone {
+      font-size: 14px;
+      font-weight: 700;
+      color: #f8fafc;
+      text-decoration: none;
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .header-phone:hover {
+      color: var(--cyan-bright);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 18px;
+      border-radius: var(--radius-sm);
+      font-family: "Inter", system-ui, sans-serif;
+      font-size: 14px;
+      font-weight: 600;
+      line-height: 1.2;
+      text-decoration: none;
+      border: 1px solid transparent;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.12s ease;
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn:focus-visible,
+    button:focus-visible,
+    a:focus-visible {
+      outline: 2px solid var(--cyan-bright);
+      outline-offset: 2px;
+    }
+
+    .btn-cyan {
+      background: var(--cyan);
+      color: #ffffff;
+    }
+
+    .btn-cyan:hover {
+      background: var(--cyan-dark);
+    }
+
+    .btn-wa {
+      background: var(--wa);
+      color: #ffffff;
+    }
+
+    .btn-wa:hover {
+      background: var(--wa-dark);
+    }
+
+    .btn-ghost-dark {
+      background: rgba(255, 255, 255, 0.06);
+      color: #f8fafc;
+      border-color: var(--graphite-line);
+    }
+
+    .btn-ghost-dark:hover {
+      border-color: var(--cyan-bright);
+      color: #ffffff;
+    }
+
+    .btn-outline {
+      background: var(--surface);
+      color: var(--ink);
+      border-color: var(--line);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--cyan);
+      color: var(--cyan);
+    }
+
+    .btn-sm {
+      padding: 9px 14px;
+      font-size: 13px;
+      gap: 6px;
+    }
+
+    .btn-lg {
+      padding: 14px 22px;
+      font-size: 15px;
+      gap: 8px;
+    }
+
+    .ext-link {
+      text-decoration: none;
+    }
+
+    .vk-text {
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      text-decoration-thickness: 1.5px;
+    }
+
+    /* Full-bleed dark graphite hero */
+    .hero {
+      background:
+        radial-gradient(circle at 82% 20%, rgba(14, 165, 233, 0.2), transparent 45%),
+        var(--graphite);
+      color: #f8fafc;
+      padding: 50px 0 64px;
+      border-bottom: 1px solid var(--graphite-line);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
+      gap: 42px;
+      align-items: center;
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 8px;
+      background: rgba(14, 165, 233, 0.14);
+      border: 1px solid rgba(14, 165, 233, 0.36);
+      color: #bae6fd;
+      font-size: 12.5px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 {
+      color: #ffffff;
+      font-size: clamp(31px, 4.2vw, 48px);
+      font-weight: 800;
+      margin-bottom: 16px;
+    }
+
+    .hero-lead {
+      font-size: 17px;
+      color: #cbd5e1;
+      max-width: 560px;
+      margin-bottom: 26px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 28px;
+    }
+
+    .hero-strip {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      padding-top: 22px;
+      border-top: 1px solid rgba(148, 163, 184, 0.22);
+    }
+
+    .hero-fact {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-size: 13.5px;
+      color: #e2e8f0;
+      font-weight: 500;
+    }
+
+    .hero-fact svg {
+      color: var(--cyan-bright);
+      flex-shrink: 0;
+    }
+
+    .hero-photo {
+      margin: 0;
+      background: var(--graphite-2);
+      border: 1px solid var(--graphite-line);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+    }
+
+    .hero-photo img {
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+    }
+
+    .hero-photo figcaption {
+      padding: 13px 16px;
+      font-size: 13px;
+      color: #cbd5e1;
+      border-top: 1px solid var(--graphite-line);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .hero-photo figcaption strong {
+      color: #ffffff;
+    }
+
+    /* Sections */
+    .section {
+      padding: 64px 0;
+    }
+
+    .section-head {
+      margin-bottom: 28px;
+      max-width: 720px;
+    }
+
+    .eyebrow {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--cyan);
+      margin-bottom: 8px;
+    }
+
+    .section-head h2 {
+      font-size: clamp(26px, 3.1vw, 35px);
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .section-head p {
+      color: var(--muted);
+      font-size: 15.5px;
+    }
+
+    /* Diagnostic Selector */
+    .diag-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-card);
+      overflow: hidden;
+    }
+
+    .diag-body {
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .diag-label {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .diag-label span.hint {
+      font-weight: 500;
+      color: var(--muted);
+      font-size: 12.5px;
+    }
+
+    .tab-row {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      background: var(--canvas);
+      padding: 6px;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+    }
+
+    .tab-btn {
+      appearance: none;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--muted);
+      border-radius: 8px;
+      padding: 11px 12px;
+      font-family: "Inter", system-ui, sans-serif;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: background 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .tab-btn:hover {
+      color: var(--ink);
+    }
+
+    .tab-btn.active {
+      background: var(--graphite);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.18);
+    }
+
+    .chip-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .diag-pill {
+      appearance: none;
+      border: 1px solid var(--line);
+      background: var(--canvas);
+      color: var(--ink);
+      padding: 9px 14px;
+      border-radius: 10px;
+      font-family: "Inter", system-ui, sans-serif;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: border-color 0.15s ease, background 0.15s ease, color 0.15s ease;
+    }
+
+    .diag-pill:hover {
+      border-color: var(--cyan);
+      color: var(--cyan-dark);
+    }
+
+    .diag-pill.active {
+      background: var(--cyan);
+      border-color: var(--cyan);
+      color: #ffffff;
+    }
+
+    .diag-hint-box {
+      background: var(--cyan-soft);
+      border: 1px solid #bae6fd;
+      border-radius: 12px;
+      padding: 13px 16px;
+      font-size: 14px;
+      color: #0c4a6e;
+    }
+
+    .diag-hint-box strong {
+      color: #0f172a;
+    }
+
+    .diag-footer {
+      background: var(--graphite);
+      color: #f8fafc;
+      padding: 24px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .diag-summary strong {
+      display: block;
+      font-family: "Plus Jakarta Sans", "Inter", system-ui, sans-serif;
+      font-size: 18px;
+      color: #ffffff;
+      margin-bottom: 4px;
+    }
+
+    .diag-summary span {
+      font-size: 13.5px;
+      color: #cbd5e1;
+    }
+
+    .diag-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    /* Nodes split */
+    .split-grid {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 38px;
+      align-items: center;
+    }
+
+    .light-figure {
+      margin: 0;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-card);
+    }
+
+    .light-figure img {
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+    }
+
+    .light-figure figcaption {
+      padding: 13px 16px;
+      font-size: 13.5px;
+      color: var(--muted);
+      border-top: 1px solid var(--line);
+    }
+
+    .nodes-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    .node-item {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 13px 15px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .node-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 3px;
+      background: var(--cyan-bright);
+      flex-shrink: 0;
+    }
+
+    /* Appliances 3-col */
+    .app-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .app-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .app-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      background: var(--cyan-soft);
+      color: var(--cyan-dark);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .app-card h3 {
+      font-size: 18px;
+      font-weight: 700;
+    }
+
+    .app-card p {
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    /* Coverage area */
+    .coverage-box {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+    }
+
+    .area-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 16px;
+    }
+
+    .area-chip {
+      padding: 7px 14px;
+      border-radius: 8px;
+      background: var(--canvas);
+      border: 1px solid var(--line);
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    /* Footer */
+    .site-footer {
+      background: var(--graphite);
+      color: #cbd5e1;
+      padding: 36px 0;
+      border-top: 1px solid var(--graphite-line);
+    }
+
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .footer-title {
+      font-family: "Plus Jakarta Sans", "Inter", system-ui, sans-serif;
+      font-size: 17px;
+      font-weight: 800;
+      color: #ffffff;
+      margin-bottom: 4px;
+    }
+
+    .footer-right {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .footer-phone {
+      font-family: "Plus Jakarta Sans", "Inter", system-ui, sans-serif;
+      font-size: 20px;
+      font-weight: 800;
+      color: #ffffff;
+      text-decoration: none;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Mobile bar */
+    .mobile-bar {
+      display: none;
+    }
+
+    @media (max-width: 980px) {
+      .hero-grid,
+      .split-grid,
+      .app-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .nav,
+      .header-phone {
+        display: none;
+      }
+    }
+
+    @media (max-width: 767px) {
+      body {
+        padding-bottom: 78px;
+      }
+
+      .mobile-bar {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 60;
+        background: rgba(15, 23, 42, 0.98);
+        backdrop-filter: blur(10px);
+        border-top: 1px solid var(--graphite-line);
+        padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
+      }
+
+      .mobile-bar .btn {
+        width: 100%;
+        padding: 11px 10px;
+        font-size: 13.5px;
+        gap: 6px;
+      }
+    }
+
+    @media (max-width: 639px) {
+      .header-inner {
+        min-height: 62px;
+        gap: 10px;
+      }
+
+      .brand-mark {
+        width: 34px;
+        height: 34px;
+      }
+
+      .brand-title {
+        font-size: 15px;
+      }
+
+      .brand-sub {
+        font-size: 11px;
+      }
+
+      .header-actions .btn {
+        padding: 8px 11px;
+        font-size: 12.5px;
+        gap: 6px;
+      }
+
+      .hero {
+        padding: 32px 0 44px;
+      }
+
+      .hero-strip {
+        grid-template-columns: 1fr;
+      }
+
+      .tab-row {
+        grid-template-columns: 1fr;
+      }
+
+      .nodes-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .diag-body,
+      .diag-footer {
+        padding: 20px 18px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="demo-strip" id="demoStrip" role="region" aria-label="Информация о демо-версии">
+    <div class="container demo-strip-inner">
+      <div class="demo-strip-text">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span>Демо-редизайн · HTTPS-версия под смартфоны, заменим фото на ваши и перенесём на <strong>podolck-master.ru</strong></span>
+      </div>
+      <button class="demo-close" id="demoClose" type="button" aria-label="Закрыть уведомление">×</button>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="Подольск-Мастер — на главную">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="4" y="2" width="16" height="20" rx="2"></rect>
+            <circle cx="12" cy="13" r="4.5"></circle>
+            <line x1="8" y1="6" x2="8.01" y2="6"></line>
+            <line x1="12" y1="6" x2="12.01" y2="6"></line>
+          </svg>
+        </span>
+        <span class="brand-copy">
+          <span class="brand-title">Подольск-Мастер</span>
+          <span class="brand-sub">Ремонт бытовой техники</span>
+        </span>
+      </a>
+
+      <nav class="nav" aria-label="Навигация">
+        <a href="#diagnostic">Подобрать поломку</a>
+        <a href="#nodes">Что чиним</a>
+        <a href="#coverage">Районы выезда</a>
+        <a href="#contacts">Контакты</a>
+      </nav>
+
+      <div class="header-actions">
+        <a class="header-phone" href="tel:+79851209899">+7 (985) 120-98-99</a>
+        <a class="btn btn-cyan btn-sm" href="#diagnostic">
+          <span>Вызвать мастера</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="hero-eyebrow">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span>Выезд по Подольску и району в день обращения</span>
+          </div>
+          <h1>Ремонт стиральных машин, посудомоек и&nbsp;кондиционеров на&nbsp;дому</h1>
+          <p class="hero-lead">
+            Приезжаем с&nbsp;инструментами и&nbsp;запчастями в&nbsp;наличии. Ремонтируем технику всех марок, проводим диагностику и&nbsp;согласуем смету до&nbsp;начала работ.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-cyan btn-lg" href="#diagnostic">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path>
+              </svg>
+              <span>Описать неисправность</span>
+            </a>
+            <a class="btn btn-ghost-dark btn-lg" href="tel:+79851209899">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.58 2.81.7A2 2 0 0 1 22 16.92z"></path>
+              </svg>
+              <span class="tabular">+7 (985) 120-98-99</span>
+            </a>
+          </div>
+
+          <div class="hero-strip">
+            <div class="hero-fact">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+              <span>Выезд мастера в&nbsp;день обращения</span>
+            </div>
+            <div class="hero-fact">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"></path><line x1="7" y1="7" x2="7.01" y2="7"></line></svg>
+              <span>Диагностика и смета до&nbsp;ремонта</span>
+            </div>
+            <div class="hero-fact">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+              <span>Гарантия на выполненные работы</span>
+            </div>
+            <div class="hero-fact">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path></svg>
+              <span>Инструменты и запчасти в&nbsp;наличии</span>
+            </div>
+          </div>
+        </div>
+
+        <figure class="hero-photo">
+          <img src="./assets/hero.jpg" alt="Мастер ремонтирует стиральную машину на дому в Подольске" width="800" height="600" />
+          <figcaption>
+            <strong>Подольск-Мастер</strong>
+            <span>Ремонт всех марок на&nbsp;дому без вывоза в&nbsp;сервис</span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section" id="diagnostic">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">Экспресс-заявка</div>
+          <h2>Отметьте технику, симптом и&nbsp;район</h2>
+          <p>Сформируем готовое сообщение для мастера в&nbsp;WhatsApp, чтобы он сразу взял нужные инструменты и&nbsp;запчасти. Диагностика и&nbsp;смета — до&nbsp;начала ремонта.</p>
+        </div>
+
+        <div class="diag-card">
+          <div class="diag-body">
+            <div>
+              <div class="diag-label"><span>1. Какая техника неисправна?</span></div>
+              <div class="tab-row" id="applianceTabs" role="group" aria-label="Выберите технику">
+                <button class="tab-btn active" type="button" data-appliance="Стиральная машина">Стиральная машина</button>
+                <button class="tab-btn" type="button" data-appliance="Посудомоечная машина">Посудомоечная машина</button>
+                <button class="tab-btn" type="button" data-appliance="Кондиционер">Кондиционер</button>
+              </div>
+            </div>
+
+            <div>
+              <div class="diag-label">
+                <span>2. Что происходит?</span>
+                <span class="hint">можно выбрать несколько</span>
+              </div>
+              <div class="chip-group" id="symptomPills" role="group" aria-label="Выберите симптомы">
+                <button class="diag-pill active" type="button" data-symptom="Не сливает">Не сливает</button>
+                <button class="diag-pill" type="button" data-symptom="Не греет">Не греет</button>
+                <button class="diag-pill" type="button" data-symptom="Не включается">Не включается</button>
+                <button class="diag-pill" type="button" data-symptom="Течёт">Течёт</button>
+                <button class="diag-pill" type="button" data-symptom="Шумит и вибрирует">Шумит и вибрирует</button>
+                <button class="diag-pill" type="button" data-symptom="Ошибка на дисплее">Ошибка на дисплее</button>
+              </div>
+            </div>
+
+            <div class="diag-hint-box" id="diagHint">
+              <strong>Что мастер проверит в первую очередь:</strong> сливную помпу и&nbsp;электронный модуль управления.
+            </div>
+
+            <div>
+              <div class="diag-label"><span>3. Район или населённый пункт</span></div>
+              <div class="chip-group" id="districtPills" role="group" aria-label="Выберите район">
+                <button class="diag-pill active" type="button" data-district="Подольск">Подольск</button>
+                <button class="diag-pill" type="button" data-district="Климовск">Климовск</button>
+                <button class="diag-pill" type="button" data-district="Щербинка">Щербинка</button>
+                <button class="diag-pill" type="button" data-district="Кузнечики">Кузнечики</button>
+                <button class="diag-pill" type="button" data-district="Силикатная">Силикатная</button>
+                <button class="diag-pill" type="button" data-district="Ерино">Ерино</button>
+                <button class="diag-pill" type="button" data-district="Львовский">Львовский</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="diag-footer">
+            <div class="diag-summary" aria-live="polite">
+              <strong id="diagTitle">Стиральная машина · Не сливает · Подольск</strong>
+              <span>Диагностика и смета до начала ремонта · выезд с запчастями в день обращения</span>
+            </div>
+            <div class="diag-actions">
+              <a class="btn btn-wa btn-lg" id="waBtn" href="https://wa.me/79851209899" target="_blank" rel="noopener">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+                </svg>
+                <span>Отправить в WhatsApp</span>
+              </a>
+              <a class="btn btn-ghost-dark btn-lg" href="tel:+79851209899">
+                <span class="tabular">+7 (985) 120-98-99</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="nodes" style="padding-top: 12px;">
+      <div class="container">
+        <div class="split-grid">
+          <figure class="light-figure">
+            <img src="./assets/detail.jpg" alt="Инструменты и замена узлов стиральной машины" width="800" height="600" />
+            <figcaption>Работаем с&nbsp;оригинальными и&nbsp;проверенными комплектующими — основные запчасти мастер возит с&nbsp;собой.</figcaption>
+          </figure>
+
+          <div>
+            <div class="eyebrow">Типовые узлы</div>
+            <h2 style="font-size: clamp(26px, 3vw, 34px); font-weight: 800;">Ремонт всех марок и&nbsp;сложных узлов</h2>
+            <p style="color: var(--muted); margin-top: 10px; font-size: 15.5px;">
+              Сразу озвучиваем причину поломки и&nbsp;согласуем смету до&nbsp;начала ремонта. На&nbsp;выполненные работы действует гарантия.
+            </p>
+            <div class="nodes-grid">
+              <div class="node-item"><span class="node-dot" aria-hidden="true"></span>Электронный модуль управления</div>
+              <div class="node-item"><span class="node-dot" aria-hidden="true"></span>Двигатель</div>
+              <div class="node-item"><span class="node-dot" aria-hidden="true"></span>Сливная помпа</div>
+              <div class="node-item"><span class="node-dot" aria-hidden="true"></span>ТЭН (нагреватель)</div>
+              <div class="node-item"><span class="node-dot" aria-hidden="true"></span>Подшипники</div>
+              <div class="node-item"><span class="node-dot" aria-hidden="true"></span>Манжета люка</div>
+              <div class="node-item"><span class="node-dot" aria-hidden="true"></span>Замок люка</div>
+              <div class="node-item"><span class="node-dot" aria-hidden="true"></span>Диагностика до ремонта</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top: 12px;">
+      <div class="container">
+        <div class="app-grid">
+          <article class="app-card">
+            <span class="app-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"></rect><circle cx="12" cy="13" r="4"></circle><line x1="8" y1="6" x2="8.01" y2="6"></line></svg>
+            </span>
+            <h3>Стиральные машины</h3>
+            <p>Замена сливной помпы, ТЭНа, подшипников, манжеты и замка люка, ремонт двигателя и модуля управления всех марок.</p>
+          </article>
+
+          <article class="app-card">
+            <span class="app-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"></rect><line x1="3" y1="9" x2="21" y2="9"></line><line x1="9" y1="15" x2="15" y2="15"></line></svg>
+            </span>
+            <h3>Посудомоечные машины</h3>
+            <p>Поиск и устранение протечек, проблем со сливом, нагревом воды и ошибками электроники на дому.</p>
+          </article>
+
+          <article class="app-card">
+            <span class="app-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.59 4.59A2 2 0 1 1 11 8H2m10.59 11.41A2 2 0 1 0 14 16H2m15.73-8.27A2.5 2.5 0 1 1 19.5 12H2"></path></svg>
+            </span>
+            <h3>Кондиционеры</h3>
+            <p>Диагностика неисправностей и ремонт климатической техники с выездом мастера по Подольску и району.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="coverage" style="padding-top: 10px;">
+      <div class="container">
+        <div class="coverage-box">
+          <div class="eyebrow">Зона обслуживания</div>
+          <h2 style="font-size: clamp(24px, 3vw, 32px); font-weight: 800;">Выезжаем по Подольску и ближайшему району</h2>
+          <p style="color: var(--muted); margin-top: 6px; font-size: 15px;">
+            Если вашего посёлка нет в&nbsp;списке — позвоните, уточним возможность выезда сегодня.
+          </p>
+          <div class="area-chips">
+            <span class="area-chip">Подольск</span>
+            <span class="area-chip">Климовск</span>
+            <span class="area-chip">Щербинка</span>
+            <span class="area-chip">Кузнечики</span>
+            <span class="area-chip">Силикатная</span>
+            <span class="area-chip">Ерино</span>
+            <span class="area-chip">Львовский</span>
+            <span class="area-chip">Щапово</span>
+            <span class="area-chip">пос. МИС</span>
+            <span class="area-chip">Быково</span>
+            <span class="area-chip">Сынково</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="contacts">
+    <div class="container footer-inner">
+      <div>
+        <div class="footer-title">Подольск-Мастер</div>
+        <div>Ремонт стиральных машин, посудомоек и кондиционеров · Подольск и район · Гарантия на работы</div>
+      </div>
+      <div class="footer-right">
+        <a class="footer-phone" href="tel:+79851209899">+7 (985) 120-98-99</a>
+        <a class="btn btn-wa btn-sm" id="footerWaBtn" href="https://wa.me/79851209899" target="_blank" rel="noopener">
+          <span>WhatsApp</span>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="mobile-bar" role="region" aria-label="Быстрая связь">
+    <a class="btn btn-cyan" href="tel:+79851209899">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.58 2.81.7A2 2 0 0 1 22 16.92z"></path>
+      </svg>
+      <span>Позвонить</span>
+    </a>
+    <a class="btn btn-wa" id="mobileWaBtn" href="https://wa.me/79851209899" target="_blank" rel="noopener">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+      </svg>
+      <span>WhatsApp</span>
+    </a>
+  </div>
+
+  <script>
+    (function () {
+      var strip = document.getElementById("demoStrip");
+      var closeBtn = document.getElementById("demoClose");
+      if (strip && closeBtn) {
+        closeBtn.addEventListener("click", function () {
+          strip.style.display = "none";
+        });
+      }
+
+      var hintMap = {
+        "Не сливает": "сливную помпу и электронный модуль управления",
+        "Не греет": "ТЭН (нагреватель) и цепи питания",
+        "Не включается": "электронный модуль управления и замок люка",
+        "Течёт": "манжету люка, патрубки и сливную помпу",
+        "Шумит и вибрирует": "подшипники и состояние двигателя",
+        "Ошибка на дисплее": "код ошибки через диагностику модуля управления"
+      };
+
+      var state = {
+        appliance: "Стиральная машина",
+        symptoms: ["Не сливает"],
+        district: "Подольск"
+      };
+
+      var appTabs = document.querySelectorAll("#applianceTabs .tab-btn");
+      var symPills = document.querySelectorAll("#symptomPills .diag-pill");
+      var distPills = document.querySelectorAll("#districtPills .diag-pill");
+      var diagHint = document.getElementById("diagHint");
+      var diagTitle = document.getElementById("diagTitle");
+      var waBtn = document.getElementById("waBtn");
+      var footerWaBtn = document.getElementById("footerWaBtn");
+      var mobileWaBtn = document.getElementById("mobileWaBtn");
+
+      function render() {
+        var symText = state.symptoms.length ? state.symptoms.join(", ") : "нужна диагностика";
+        diagTitle.textContent = state.appliance + " · " + symText + " · " + state.district;
+
+        if (state.symptoms.length) {
+          var first = state.symptoms[0];
+          var check = hintMap[first] || "основные узлы техники";
+          diagHint.innerHTML =
+            "<strong>Что мастер проверит в первую очередь:</strong> " + check +
+            ". Точную смету согласуем до начала ремонта.";
+        } else {
+          diagHint.innerHTML =
+            "<strong>Диагностика на месте:</strong> мастер проверит основные узлы и назовёт смету до начала ремонта.";
+        }
+
+        var msg =
+          "Здравствуйте! Нужен выезд мастера.\n" +
+          "Техника: " + state.appliance + "\n" +
+          "Симптомы: " + symText + "\n" +
+          "Район: " + state.district + "\n" +
+          "Подскажите, когда мастер сможет приехать сегодня?";
+        var href = "https://wa.me/79851209899?text=" + encodeURIComponent(msg);
+        waBtn.setAttribute("href", href);
+        if (footerWaBtn) footerWaBtn.setAttribute("href", href);
+        if (mobileWaBtn) mobileWaBtn.setAttribute("href", href);
+      }
+
+      appTabs.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          appTabs.forEach(function (b) { b.classList.remove("active"); });
+          btn.classList.add("active");
+          state.appliance = btn.getAttribute("data-appliance");
+          render();
+        });
+      });
+
+      symPills.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var sym = btn.getAttribute("data-symptom");
+          var idx = state.symptoms.indexOf(sym);
+          if (idx === -1) {
+            state.symptoms.push(sym);
+            btn.classList.add("active");
+          } else {
+            state.symptoms.splice(idx, 1);
+            btn.classList.remove("active");
+          }
+          render();
+        });
+      });
+
+      distPills.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          distPills.forEach(function (b) { b.classList.remove("active"); });
+          btn.classList.add("active");
+          state.district = btn.getAttribute("data-district");
+          render();
+        });
+      });
+
+      render();
+    })();
+  </script>
+</body>
+</html>

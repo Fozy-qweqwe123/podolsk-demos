@@ -1,0 +1,1187 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Салон штор в Видном — ТЦ «Красный Камень» · Пошив и дизайн штор</title>
+  <meta name="description" content="Салон штор в Видном, ул. Берёзовая, д. 1, ТЦ «Красный Камень». Индивидуальный дизайн и пошив штор, рулонные шторы, плиссе, жалюзи, карнизы, домашний текстиль и ателье. Выезд дизайнера с каталогом.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f5f4ee;
+      --surface: #ffffff;
+      --sage: #3f5946;
+      --sage-hover: #2e4234;
+      --sage-soft: #e6ece7;
+      --sage-border: #c5d1c7;
+      --ink: #1c211d;
+      --ink-soft: #434c45;
+      --muted: #6c756d;
+      --border: #dfddd2;
+      --radius: 20px;
+      --radius-sm: 12px;
+      --font-display: "Lora", Georgia, serif;
+      --font-body: "Manrope", system-ui, -apple-system, sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      overflow-x: clip;
+      background-color: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+      height: auto;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Demo Strip */
+    .demo-strip {
+      background: var(--sage-soft);
+      color: var(--sage);
+      border-bottom: 1px solid var(--sage-border);
+      font-size: 13px;
+    }
+
+    .demo-strip.is-hidden {
+      display: none;
+    }
+
+    .demo-strip-inner {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 8px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .demo-domain {
+      font-weight: 700;
+    }
+
+    .demo-close {
+      background: transparent;
+      border: 1px solid var(--sage-border);
+      color: var(--sage);
+      width: 24px;
+      height: 24px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      font-size: 15px;
+      line-height: 1;
+      padding: 0;
+    }
+
+    /* Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(245, 244, 238, 0.92);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-inner {
+      height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      min-width: 0;
+      flex-shrink: 1;
+    }
+
+    .brand-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 999px;
+      background: var(--sage-soft);
+      color: var(--sage);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      overflow: hidden;
+    }
+
+    .brand-name {
+      font-family: var(--font-display);
+      font-size: 18px;
+      font-weight: 600;
+      line-height: 1.15;
+      color: var(--ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-sub {
+      font-size: 11.5px;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .header-nav {
+      display: flex;
+      align-items: center;
+      gap: 26px;
+    }
+
+    .header-nav a {
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--ink-soft);
+      white-space: nowrap;
+    }
+
+    .header-nav a:hover {
+      color: var(--sage);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 24px;
+      border-radius: 999px;
+      font-family: var(--font-body);
+      font-size: 14.5px;
+      font-weight: 600;
+      line-height: 1.2;
+      text-decoration: none;
+      border: 1px solid transparent;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+    }
+
+    .btn-sage {
+      background: var(--sage);
+      color: #f9faf8;
+    }
+
+    .btn-sage:hover {
+      background: var(--sage-hover);
+    }
+
+    .btn-soft {
+      background: var(--surface);
+      color: var(--ink);
+      border-color: var(--border);
+    }
+
+    .btn-soft:hover {
+      border-color: var(--sage);
+      color: var(--sage);
+    }
+
+    .btn-header {
+      padding: 9px 17px;
+      font-size: 13.5px;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .vk-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+    }
+
+    .vk-text {
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      text-decoration-thickness: 1px;
+    }
+
+    /* Airy Centered Hero */
+    .hero {
+      padding: 58px 0 64px;
+      text-align: center;
+    }
+
+    .hero-copy {
+      max-width: 720px;
+      margin: 0 auto 42px;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 15px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-size: 13px;
+      color: var(--ink-soft);
+      margin-bottom: 22px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .hero h1 {
+      font-family: var(--font-display);
+      font-size: clamp(32px, 4.7vw, 52px);
+      font-weight: 500;
+      line-height: 1.15;
+      letter-spacing: -0.018em;
+      margin: 0 0 18px;
+      color: var(--ink);
+    }
+
+    .hero-lead {
+      font-size: 17px;
+      color: var(--ink-soft);
+      margin: 0 auto 28px;
+      max-width: 580px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    /* Panoramic Figure — caption strictly BELOW img */
+    .hero-figure {
+      margin: 0 auto;
+      max-width: 1020px;
+    }
+
+    .hero-img-wrap {
+      overflow: hidden;
+      border-radius: 26px;
+      background: var(--sage-soft);
+      border: 1px solid var(--border);
+      aspect-ratio: 16 / 9;
+    }
+
+    .hero-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .caption-below {
+      margin-top: 12px;
+      font-size: 13.5px;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    .caption-below.left {
+      text-align: left;
+    }
+
+    /* Sections */
+    .section {
+      padding: 64px 0;
+    }
+
+    .section-head-center {
+      text-align: center;
+      max-width: 620px;
+      margin: 0 auto 40px;
+    }
+
+    .section-kicker {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--sage);
+      margin-bottom: 10px;
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(26px, 3.4vw, 38px);
+      font-weight: 500;
+      line-height: 1.2;
+      margin: 0 0 12px;
+    }
+
+    .section-desc {
+      margin: 0;
+      color: var(--ink-soft);
+      font-size: 15.5px;
+    }
+
+    /* Clean Scandinavian Bento Grid */
+    .bento-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .bento-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .bento-card.span-2 {
+      grid-column: span 2;
+    }
+
+    .bento-card.sage-card {
+      background: var(--sage);
+      border-color: var(--sage);
+      color: #f6f8f6;
+    }
+
+    .bento-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: var(--sage-soft);
+      color: var(--sage);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .sage-card .bento-icon {
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+    }
+
+    .bento-card h3 {
+      font-family: var(--font-display);
+      font-size: 22px;
+      font-weight: 500;
+      margin: 0 0 8px;
+      line-height: 1.25;
+    }
+
+    .bento-card p {
+      margin: 0;
+      font-size: 14.5px;
+      color: var(--ink-soft);
+    }
+
+    .sage-card p {
+      color: rgba(246, 248, 246, 0.84);
+    }
+
+    .tag-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 6px;
+    }
+
+    .tag {
+      font-size: 12.5px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: var(--bg);
+      color: var(--ink-soft);
+      border: 1px solid var(--border);
+    }
+
+    .bento-price-note {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--sage);
+    }
+
+    .sage-card .bento-price-note {
+      color: #dce8de;
+    }
+
+    /* Room-Type + Style Builder */
+    .builder-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 26px;
+      padding: 36px;
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 36px;
+      align-items: start;
+    }
+
+    .builder-group {
+      margin-bottom: 26px;
+    }
+
+    .builder-group:last-child {
+      margin-bottom: 0;
+    }
+
+    .builder-label {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 12px;
+    }
+
+    .pill-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+    }
+
+    .select-pill {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--ink-soft);
+      border-radius: 999px;
+      padding: 10px 16px;
+      font-family: var(--font-body);
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .select-pill:hover {
+      border-color: var(--sage);
+      color: var(--sage);
+    }
+
+    .select-pill.is-active {
+      background: var(--sage);
+      border-color: var(--sage);
+      color: #ffffff;
+      font-weight: 600;
+    }
+
+    .builder-preview {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 26px;
+    }
+
+    .preview-kicker {
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--sage);
+      margin-bottom: 12px;
+    }
+
+    .preview-summary {
+      font-family: var(--font-display);
+      font-size: 20px;
+      line-height: 1.38;
+      color: var(--ink);
+      margin: 0 0 18px;
+    }
+
+    .preview-line {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 13.5px;
+      padding: 9px 0;
+      border-top: 1px solid var(--border);
+    }
+
+    .preview-line span:first-child {
+      color: var(--muted);
+    }
+
+    .preview-line strong {
+      text-align: right;
+      color: var(--ink);
+    }
+
+    .preview-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    .preview-actions .btn {
+      width: 100%;
+    }
+
+    /* Atelier Split */
+    .atelier-grid {
+      display: grid;
+      grid-template-columns: 0.96fr 1.04fr;
+      gap: 44px;
+      align-items: center;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 26px;
+      padding: 32px;
+    }
+
+    .detail-figure {
+      margin: 0;
+    }
+
+    .detail-img-wrap {
+      border-radius: 18px;
+      overflow: hidden;
+      background: var(--sage-soft);
+      aspect-ratio: 4 / 3;
+    }
+
+    .detail-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .process-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: 24px;
+    }
+
+    .process-item {
+      padding: 16px;
+      border-radius: var(--radius-sm);
+      background: var(--bg);
+      border: 1px solid var(--border);
+    }
+
+    .process-item strong {
+      display: block;
+      font-size: 14.5px;
+      color: var(--sage);
+      margin-bottom: 4px;
+    }
+
+    .process-item span {
+      font-size: 13.5px;
+      color: var(--ink-soft);
+    }
+
+    /* Visit Info Strip */
+    .visit-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .visit-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+    }
+
+    .visit-card small {
+      display: block;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .visit-card strong,
+    .visit-card a {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--ink);
+      text-decoration: none;
+    }
+
+    .visit-card p {
+      margin: 6px 0 0;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+
+    /* Footer */
+    .site-footer {
+      padding: 34px 0 40px;
+      border-top: 1px solid var(--border);
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+    }
+
+    /* Fixed Mobile Bottom Bar */
+    .mobile-bar {
+      display: none;
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 60;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-top: 1px solid var(--border);
+      padding: 10px 14px calc(10px + env(safe-area-inset-bottom, 0px));
+      gap: 10px;
+    }
+
+    .mobile-bar .btn {
+      flex: 1 1 0;
+      padding: 12px 10px;
+      font-size: 14px;
+      gap: 6px;
+    }
+
+    /* Responsive */
+    @media (max-width: 960px) {
+      .header-nav {
+        display: none;
+      }
+
+      .bento-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .bento-card.span-2 {
+        grid-column: span 2;
+      }
+
+      .builder-card,
+      .atelier-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .visit-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 767px) {
+      body {
+        padding-bottom: 76px;
+      }
+
+      .mobile-bar {
+        display: flex;
+      }
+
+      .hero {
+        padding: 36px 0 42px;
+      }
+
+      .section {
+        padding: 46px 0;
+      }
+
+      .bento-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .bento-card.span-2 {
+        grid-column: auto;
+      }
+
+      .builder-card,
+      .atelier-grid {
+        padding: 22px 18px;
+      }
+
+      .process-list {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 639px) {
+      .container {
+        padding: 0 16px;
+      }
+
+      .demo-strip-inner {
+        padding: 8px 16px;
+        font-size: 12px;
+      }
+
+      .header-inner {
+        height: 62px;
+        gap: 10px;
+      }
+
+      .brand {
+        gap: 8px;
+      }
+
+      .brand-icon {
+        width: 32px;
+        height: 32px;
+      }
+
+      .brand-name {
+        font-size: 15.5px;
+      }
+
+      .brand-sub {
+        font-size: 11px;
+      }
+
+      .btn-header {
+        padding: 8px 12px;
+        font-size: 13px;
+        gap: 5px;
+      }
+
+      .hero-actions .btn {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="demo-strip" id="demoStrip">
+    <div class="demo-strip-inner">
+      <span>Демо-редизайн · заменим фото на ваши и перенесём на ваш домен <span class="demo-domain">vidnye-shtory.ru</span></span>
+      <button type="button" class="demo-close" id="demoClose" aria-label="Скрыть уведомление">×</button>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand">
+        <span class="brand-icon" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22c4-4 7-8.5 7-13a7 7 0 0 0-14 0c0 4.5 3 9 7 13z"></path>
+            <path d="M12 22V10"></path>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">Салон штор в Видном</span>
+          <span class="brand-sub">ТЦ «Красный Камень»</span>
+        </span>
+      </a>
+
+      <nav class="header-nav" aria-label="Навигация">
+        <a href="#rooms">Услуги</a>
+        <a href="#builder">Пригласить дизайнера</a>
+        <a href="#atelier">Ателье</a>
+        <a href="#contacts">Контакты</a>
+      </nav>
+
+      <a href="tel:+79104615383" class="btn btn-sage btn-header">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+        <span>Позвонить</span>
+      </a>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container">
+        <div class="hero-copy">
+          <div class="hero-badge">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="#3f5946" stroke="#3f5946" stroke-width="1.2" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+            <span><strong>4.6</strong> Яндекс Карты · Видное, Домодедово, Москва</span>
+          </div>
+
+          <h1>Свет, фактура и спокойный уют для каждого окна</h1>
+          <p class="hero-lead">Индивидуальный дизайн и пошив штор, рулонные системы, жалюзи, карнизы и домашний текстиль. Приедем с каталогом тканей на дом, сделаем замер и аккуратно установим.</p>
+
+          <div class="hero-actions">
+            <a href="#builder" class="btn btn-sage">
+              <span>Подобрать выезд дизайнера</span>
+            </a>
+            <a href="https://wa.me/79104615383?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D1%83%D1%82%D0%BE%D1%87%D0%BD%D0%B8%D1%82%D1%8C%20%D0%BF%D0%BE%20%D0%BF%D0%BE%D1%88%D0%B8%D0%B2%D1%83%20%D1%88%D1%82%D0%BE%D1%80%20%D0%B8%20%D0%B2%D1%8B%D0%B5%D0%B7%D0%B4%D1%83%20%D0%B4%D0%B8%D0%B7%D0%B0%D0%B9%D0%BD%D0%B5%D1%80%D0%B0." target="_blank" rel="noopener" class="btn btn-soft">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
+              <span>Написать в WhatsApp</span>
+            </a>
+          </div>
+        </div>
+
+        <figure class="hero-figure">
+          <div class="hero-img-wrap">
+            <img src="./assets/hero.jpg" alt="Светлый интерьер со шторами из натуральной ткани" width="1200" height="675">
+          </div>
+          <figcaption class="caption-below">Индивидуальный текстиль для квартир и коттеджей · г. Видное, ул. Берёзовая, д. 1, ТЦ «Красный Камень»</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section" id="rooms">
+      <div class="container">
+        <div class="section-head-center">
+          <div class="section-kicker">Направления салона</div>
+          <h2 class="section-title">Текстиль для всех комнат и задач</h2>
+          <p class="section-desc">Подбираем ткани вживую под естественный свет, оттенок стен и мебель. Стоимость — по каталогу тканей и после замера.</p>
+        </div>
+
+        <div class="bento-grid">
+          <article class="bento-card span-2">
+            <div>
+              <div class="bento-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16"></path><path d="M6 4c0 6-2 10-2 16"></path><path d="M18 4c0 6 2 10 2 16"></path><path d="M12 4v16"></path></svg>
+              </div>
+              <h3 style="margin-top: 16px;">Индивидуальный дизайн и пошив штор</h3>
+              <p>Подберём посадку, длину, коэффициент сборки и сочетание плотной портьерной ткани с лёгким тюлем для гостиной, спальни, детской или кухни.</p>
+              <div class="tag-list">
+                <span class="tag">Классические</span>
+                <span class="tag">Римские</span>
+                <span class="tag">Австрийские</span>
+                <span class="tag">Блэкаут</span>
+                <span class="tag">Тюль</span>
+              </div>
+            </div>
+            <div class="bento-price-note">по каталогу тканей / после замера</div>
+          </article>
+
+          <article class="bento-card">
+            <div>
+              <div class="bento-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"></rect><line x1="4" y1="8" x2="20" y2="8"></line><line x1="4" y1="13" x2="20" y2="13"></line></svg>
+              </div>
+              <h3 style="margin-top: 16px;">Рулонные шторы и плиссе</h3>
+              <p>Аккуратные решения на створку окна для кухонь, балконов и солнечных комнат.</p>
+            </div>
+            <div class="bento-price-note">после замера</div>
+          </article>
+
+          <article class="bento-card">
+            <div>
+              <div class="bento-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="11" x2="21" y2="11"></line><line x1="3" y1="16" x2="21" y2="16"></line><line x1="12" y1="6" x2="12" y2="20"></line></svg>
+              </div>
+              <h3 style="margin-top: 16px;">Жалюзи и карнизы</h3>
+              <p>Подбираем профиль и крепления под потолочные ниши, эркеры и панорамное остекление.</p>
+            </div>
+            <div class="bento-price-note">после замера</div>
+          </article>
+
+          <article class="bento-card span-2">
+            <div>
+              <div class="bento-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="10" rx="3"></rect><path d="M7 8V6a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v2"></path><path d="M5 18v2"></path><path d="M19 18v2"></path></svg>
+              </div>
+              <h3 style="margin-top: 16px;">Домашний текстиль в единой палитре</h3>
+              <p>Дополним шторы изделиями из гармонирующих тканей, чтобы интерьер выглядел цельным и продуманным.</p>
+              <div class="tag-list">
+                <span class="tag">Покрывала</span>
+                <span class="tag">Декоративные подушки</span>
+                <span class="tag">Скатерти</span>
+                <span class="tag">Мебельные чехлы</span>
+              </div>
+            </div>
+            <div class="bento-price-note">по каталогу тканей</div>
+          </article>
+
+          <article class="bento-card span-2" style="background: #fcfbf7;">
+            <div>
+              <div class="bento-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"></circle><circle cx="6" cy="18" r="3"></circle><line x1="20" y1="4" x2="8.12" y2="15.88"></line><line x1="14.47" y1="14.48" x2="20" y2="20"></line><line x1="8.12" y1="8.12" x2="12" y2="12"></line></svg>
+              </div>
+              <h3 style="margin-top: 16px;">Ателье и ремонт одежды</h3>
+              <p>Аккуратная подгонка, укорачивание, замена молний и реставрация любимых вещей прямо в нашем салоне в ТЦ «Красный Камень».</p>
+            </div>
+            <div class="bento-price-note">оценка при обращении</div>
+          </article>
+
+          <article class="bento-card sage-card">
+            <div>
+              <div class="bento-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+              </div>
+              <h3 style="margin-top: 16px;">Выезд дизайнера с каталогом</h3>
+              <p>Привезём образцы в Видное, Домодедово и Москву. Замер и установка под ключ.</p>
+            </div>
+            <div class="bento-price-note">ежедневно 10:00–20:00</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="builder">
+      <div class="container">
+        <div class="section-head-center">
+          <div class="section-kicker">Конструктор визита</div>
+          <h2 class="section-title">Какие ткани привезти дизайнеру?</h2>
+          <p class="section-desc">Отметьте тип помещения и желаемый стиль — мы подготовим нужные каталоги и сформируем сообщение для записи в WhatsApp.</p>
+        </div>
+
+        <div class="builder-card">
+          <div>
+            <div class="builder-group">
+              <span class="builder-label">1. Помещение</span>
+              <div class="pill-wrap" id="roomPills">
+                <button type="button" class="select-pill is-active" data-room="Гостиная">Гостиная</button>
+                <button type="button" class="select-pill" data-room="Спальня">Спальня</button>
+                <button type="button" class="select-pill" data-room="Кухня">Кухня</button>
+                <button type="button" class="select-pill" data-room="Детская">Детская</button>
+                <button type="button" class="select-pill" data-room="Коттедж">Коттедж</button>
+              </div>
+            </div>
+
+            <div class="builder-group">
+              <span class="builder-label">2. Стиль и изделия (можно выбрать несколько)</span>
+              <div class="pill-wrap" id="stylePills">
+                <button type="button" class="select-pill is-active" data-style="Классические">Классические</button>
+                <button type="button" class="select-pill" data-style="Римские">Римские</button>
+                <button type="button" class="select-pill" data-style="Блэкаут">Блэкаут</button>
+                <button type="button" class="select-pill" data-style="Рулонные и плиссе">Рулонные и плиссе</button>
+                <button type="button" class="select-pill" data-style="Жалюзи">Жалюзи</button>
+                <button type="button" class="select-pill" data-style="Покрывала и подушки">Покрывала и подушки</button>
+              </div>
+            </div>
+          </div>
+
+          <aside class="builder-preview" aria-live="polite">
+            <div class="preview-kicker">Ваша заявка дизайнеру</div>
+            <p class="preview-summary" id="previewHeadline">Подбор тканей для гостиной: классические шторы.</p>
+
+            <div class="preview-line">
+              <span>Помещение</span>
+              <strong id="sumRoom">Гостиная</strong>
+            </div>
+            <div class="preview-line">
+              <span>Подборка</span>
+              <strong id="sumStyles">Классические</strong>
+            </div>
+            <div class="preview-line">
+              <span>Расчёт</span>
+              <strong>по каталогу тканей / после замера</strong>
+            </div>
+
+            <div class="preview-actions">
+              <a href="https://wa.me/79104615383" target="_blank" rel="noopener" class="btn btn-sage" id="waDesignerBtn">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
+                <span>Пригласить с образцами</span>
+              </a>
+              <a href="tel:+79104615383" class="btn btn-soft">
+                <span class="tabular">+7 (910) 461-53-83</span>
+              </a>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="atelier">
+      <div class="container">
+        <div class="atelier-grid">
+          <figure class="detail-figure">
+            <div class="detail-img-wrap">
+              <img src="./assets/detail.jpg" alt="Образцы льняных и интерьерных тканей в салоне" width="800" height="600">
+            </div>
+            <figcaption class="caption-below left">Натуральные фактуры, блэкаут и воздушный тюль — смотрим образцы при вашем освещении.</figcaption>
+          </figure>
+
+          <div>
+            <div class="section-kicker">Как проходит работа</div>
+            <h2 class="section-title">Спокойный путь от выбора ткани до готовых штор</h2>
+            <p class="section-desc">Берём на себя все этапы — чтобы вам не приходилось отдельно искать замерщика, швей и монтажников.</p>
+
+            <div class="process-list">
+              <div class="process-item">
+                <strong>1. Выезд с каталогом</strong>
+                <span>Привозим образцы тканей в Видное, Домодедово или Москву.</span>
+              </div>
+              <div class="process-item">
+                <strong>2. Замер и подбор</strong>
+                <span>Учитываем высоту потолков, радиаторы и сторону света.</span>
+              </div>
+              <div class="process-item">
+                <strong>3. Пошив в салоне</strong>
+                <span>Бережная работа со шторами, чехлами и домашним текстилем.</span>
+              </div>
+              <div class="process-item">
+                <strong>4. Установка</strong>
+                <span>Монтируем карнизы, жалюзи и аккуратно навешиваем шторы.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="contacts">
+      <div class="container">
+        <div class="visit-grid">
+          <div class="visit-card">
+            <small>Адрес салона</small>
+            <strong>г. Видное, ул. Берёзовая, д. 1</strong>
+            <p>ТЦ «Красный Камень» · рейтинг 4.6 (Яндекс Карты)</p>
+          </div>
+          <div class="visit-card">
+            <small>Часы работы и выезд</small>
+            <strong class="tabular">Ежедневно 10:00–20:00</strong>
+            <p>Выезжаем: Видное, Домодедово, Москва</p>
+          </div>
+          <div class="visit-card">
+            <small>Телефон и WhatsApp</small>
+            <a href="tel:+79104615383" class="tabular">+7 (910) 461-53-83</a>
+            <p><a href="https://wa.me/79104615383" target="_blank" rel="noopener" class="vk-link"><span class="vk-text">Написать в WhatsApp</span><span aria-hidden="true">↗</span></a></p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div><strong style="color: var(--ink);">Салон штор в Видном</strong> · ТЦ «Красный Камень» · 10:00–20:00</div>
+      <div class="footer-links">
+        <a href="tel:+79104615383" class="vk-link"><span class="vk-text tabular">+7 (910) 461-53-83</span></a>
+        <a href="https://vidnye-shtory.ru" target="_blank" rel="noopener" class="vk-link"><span class="vk-text">vidnye-shtory.ru</span><span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="mobile-bar" role="region" aria-label="Быстрая связь">
+    <a href="tel:+79104615383" class="btn btn-soft">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+      <span>Позвонить</span>
+    </a>
+    <a href="https://wa.me/79104615383" target="_blank" rel="noopener" class="btn btn-sage" id="mobileWaBtn">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
+      <span>WhatsApp</span>
+    </a>
+  </div>
+
+  <script>
+    (function () {
+      var demoStrip = document.getElementById('demoStrip');
+      var demoClose = document.getElementById('demoClose');
+      if (demoClose && demoStrip) {
+        demoClose.addEventListener('click', function () {
+          demoStrip.classList.add('is-hidden');
+        });
+      }
+
+      var state = {
+        room: 'Гостиная',
+        styles: ['Классические']
+      };
+
+      var roomBtns = document.querySelectorAll('#roomPills .select-pill');
+      var styleBtns = document.querySelectorAll('#stylePills .select-pill');
+      var sumRoom = document.getElementById('sumRoom');
+      var sumStyles = document.getElementById('sumStyles');
+      var previewHeadline = document.getElementById('previewHeadline');
+      var waDesignerBtn = document.getElementById('waDesignerBtn');
+      var mobileWaBtn = document.getElementById('mobileWaBtn');
+
+      function render() {
+        var stylesText = state.styles.length > 0 ? state.styles.join(', ') : 'нужна помощь дизайнера';
+        sumRoom.textContent = state.room;
+        sumStyles.textContent = stylesText;
+        previewHeadline.textContent = state.styles.length > 0
+          ? 'Выезд дизайнера: ' + state.room + ' (' + state.styles.join(', ').toLowerCase() + ').'
+          : 'Выезд дизайнера с каталогом тканей: ' + state.room + '.';
+
+        var lines = [
+          'Здравствуйте! Хочу пригласить дизайнера с каталогом тканей (Салон штор в Видном).',
+          'Помещение: ' + state.room,
+          'Интересующие решения: ' + stylesText,
+          'Понимаю, что расчёт выполняется по каталогу тканей после замера.'
+        ];
+
+        var href = 'https://wa.me/79104615383?text=' + encodeURIComponent(lines.join('\n'));
+        waDesignerBtn.href = href;
+        mobileWaBtn.href = href;
+      }
+
+      roomBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          roomBtns.forEach(function (b) { b.classList.remove('is-active'); });
+          btn.classList.add('is-active');
+          state.room = btn.getAttribute('data-room');
+          render();
+        });
+      });
+
+      styleBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var val = btn.getAttribute('data-style');
+          var idx = state.styles.indexOf(val);
+          if (idx === -1) {
+            state.styles.push(val);
+            btn.classList.add('is-active');
+          } else {
+            state.styles.splice(idx, 1);
+            btn.classList.remove('is-active');
+          }
+          render();
+        });
+      });
+
+      render();
+    })();
+  </script>
+</body>
+</html>

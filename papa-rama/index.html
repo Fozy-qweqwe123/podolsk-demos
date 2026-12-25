@@ -1,0 +1,1857 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Папа Рама — Ремонт и регулировка окон в Домодедово, Подольске и Видном</title>
+  <meta name="description" content="Ремонт и регулировка пластиковых окон и дверей в Домодедово, Подольске и Видном. Ежедневно с 9:00 до 22:00. Честные цены от 250 ₽.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f5f9fc;
+      --surface: #ffffff;
+      --surface-tint: #ebf3f9;
+      --grid-line: rgba(3, 105, 161, 0.065);
+      --border: #d5e3ee;
+      --border-strong: #b6cde0;
+      --ink: #0f172a;
+      --ink-soft: #334155;
+      --muted: #5b6d80;
+      --primary: #0369a1;
+      --primary-hover: #075985;
+      --primary-soft: #e0f2fe;
+      --accent: #0284c7;
+      --wa: #15803d;
+      --wa-hover: #166534;
+      --radius-sm: 10px;
+      --radius-md: 16px;
+      --radius-lg: 22px;
+      --shadow-sm: 0 2px 10px rgba(15, 23, 42, 0.04);
+      --shadow-md: 0 12px 32px rgba(3, 105, 161, 0.08);
+      --font-display: "Plus Jakarta Sans", "Inter", system-ui, -apple-system, sans-serif;
+      --font-body: "Inter", system-ui, -apple-system, sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      overflow-x: clip;
+      background-color: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+      height: auto;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Demo Strip */
+    .demo-strip {
+      background: #0f172a;
+      color: #e2e8f0;
+      font-size: 13px;
+      line-height: 1.4;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .demo-strip.is-hidden {
+      display: none;
+    }
+
+    .demo-strip-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 9px 24px;
+      max-width: 1180px;
+      margin: 0 auto;
+    }
+
+    .demo-strip-text {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .demo-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #38bdf8;
+      flex-shrink: 0;
+    }
+
+    .demo-strip-domain {
+      color: #7dd3fc;
+      font-weight: 600;
+    }
+
+    .demo-close {
+      background: transparent;
+      border: 1px solid rgba(226, 232, 240, 0.22);
+      color: #cbd5e1;
+      width: 26px;
+      height: 26px;
+      border-radius: 6px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      font-size: 16px;
+      line-height: 1;
+      padding: 0;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .demo-close:hover {
+      background: rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+    }
+
+    /* Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(245, 249, 252, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      height: 72px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      text-decoration: none;
+      min-width: 0;
+      flex-shrink: 1;
+    }
+
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: var(--primary);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(3, 105, 161, 0.25);
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      overflow: hidden;
+    }
+
+    .brand-name {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 18px;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      color: var(--ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-sub {
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.25;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .header-nav {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .header-nav a {
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--ink-soft);
+      white-space: nowrap;
+      transition: color 0.15s ease;
+    }
+
+    .header-nav a:hover {
+      color: var(--primary);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+
+    .header-phone-meta {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      line-height: 1.2;
+    }
+
+    .header-phone-link {
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 14px;
+      color: var(--ink);
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .header-phone-hours {
+      font-size: 11px;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 22px;
+      border-radius: var(--radius-sm);
+      font-family: var(--font-body);
+      font-size: 15px;
+      font-weight: 600;
+      line-height: 1.2;
+      text-decoration: none;
+      border: 1px solid transparent;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease, transform 0.12s ease;
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+      box-shadow: 0 6px 18px rgba(3, 105, 161, 0.22);
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+
+    .btn-wa {
+      background: var(--wa);
+      color: #ffffff;
+      box-shadow: 0 6px 18px rgba(21, 128, 61, 0.2);
+    }
+
+    .btn-wa:hover {
+      background: var(--wa-hover);
+    }
+
+    .btn-outline {
+      background: var(--surface);
+      color: var(--ink);
+      border-color: var(--border-strong);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .btn-header {
+      padding: 10px 16px;
+      font-size: 14px;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .btn-light-outline {
+      background: rgba(255, 255, 255, 0.08);
+      color: #ffffff;
+      border-color: rgba(255, 255, 255, 0.24);
+    }
+
+    .btn-light-outline:hover {
+      background: rgba(255, 255, 255, 0.16);
+      border-color: rgba(255, 255, 255, 0.4);
+    }
+
+    /* External / underlined text links */
+    .vk-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .vk-text {
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      text-decoration-thickness: 1px;
+    }
+
+    /* Hero with subtle blueprint drafting grid */
+    .hero {
+      position: relative;
+      background-color: var(--bg);
+      background-image:
+        linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+      background-size: 36px 36px;
+      padding: 52px 0 68px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
+      gap: 44px;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      border: 1px solid #bae6fd;
+      padding: 6px 13px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 20px;
+    }
+
+    .eyebrow-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--primary);
+    }
+
+    .hero h1 {
+      font-family: var(--font-display);
+      font-size: clamp(32px, 4.4vw, 50px);
+      font-weight: 800;
+      line-height: 1.1;
+      letter-spacing: -0.028em;
+      margin: 0 0 18px;
+      color: var(--ink);
+    }
+
+    .hero h1 span {
+      color: var(--primary);
+    }
+
+    .hero-lead {
+      font-size: 17px;
+      color: var(--ink-soft);
+      margin: 0 0 28px;
+      max-width: 540px;
+    }
+
+    .hero-cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 30px;
+    }
+
+    .hero-specs {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      max-width: 560px;
+    }
+
+    .spec-tile {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 13px 14px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .spec-val {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 16px;
+      color: var(--ink);
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+      margin-bottom: 2px;
+    }
+
+    .spec-label {
+      font-size: 12.5px;
+      color: var(--muted);
+      line-height: 1.3;
+    }
+
+    /* Media figures: caption STRICTLY BELOW img */
+    .blueprint-frame {
+      margin: 0;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: 12px;
+      box-shadow: var(--shadow-md);
+      position: relative;
+    }
+
+    .blueprint-img-wrap {
+      overflow: hidden;
+      border-radius: 14px;
+      background: var(--surface-tint);
+      aspect-ratio: 4 / 3;
+    }
+
+    .blueprint-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .frame-caption {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 6px 4px;
+      font-size: 13px;
+      color: var(--muted);
+      border-top: 1px dashed var(--border);
+      margin-top: 10px;
+    }
+
+    .frame-caption strong {
+      color: var(--ink-soft);
+      font-weight: 600;
+    }
+
+    /* Sections */
+    .section {
+      padding: 72px 0;
+    }
+
+    .section-white {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-head {
+      max-width: 680px;
+      margin-bottom: 36px;
+    }
+
+    .section-kicker {
+      font-size: 12.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--primary);
+      margin-bottom: 10px;
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(26px, 3.2vw, 36px);
+      font-weight: 800;
+      line-height: 1.16;
+      letter-spacing: -0.022em;
+      margin: 0 0 12px;
+      color: var(--ink);
+    }
+
+    .section-desc {
+      margin: 0;
+      font-size: 16px;
+      color: var(--ink-soft);
+    }
+
+    /* Calculator */
+    .calc-shell {
+      display: grid;
+      grid-template-columns: 1.38fr 0.82fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .calc-panel {
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .calc-top-controls {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 20px;
+      align-items: end;
+      padding-bottom: 22px;
+      margin-bottom: 22px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .control-label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink-soft);
+      margin-bottom: 10px;
+    }
+
+    .city-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .pill-btn {
+      background: var(--bg);
+      border: 1px solid var(--border-strong);
+      color: var(--ink-soft);
+      padding: 9px 15px;
+      border-radius: 999px;
+      font-family: var(--font-body);
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+    }
+
+    .pill-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .pill-btn.is-active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .stepper {
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      background: var(--bg);
+      overflow: hidden;
+    }
+
+    .step-btn {
+      width: 40px;
+      height: 40px;
+      border: none;
+      background: transparent;
+      color: var(--ink);
+      font-size: 19px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color 0.15s ease;
+    }
+
+    .step-btn:hover {
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .step-val {
+      min-width: 44px;
+      text-align: center;
+      font-weight: 700;
+      font-size: 16px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .service-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .service-opt {
+      position: relative;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 13px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg);
+      cursor: pointer;
+      text-align: left;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .service-opt:hover {
+      border-color: var(--accent);
+    }
+
+    .service-opt input {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .service-check {
+      width: 19px;
+      height: 19px;
+      border-radius: 5px;
+      border: 1.5px solid var(--border-strong);
+      background: var(--surface);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+      transition: all 0.15s ease;
+    }
+
+    .service-check svg {
+      opacity: 0;
+      color: #ffffff;
+      transition: opacity 0.12s ease;
+    }
+
+    .service-opt.is-selected {
+      background: #eff8ff;
+      border-color: var(--primary);
+    }
+
+    .service-opt.is-selected .service-check {
+      background: var(--primary);
+      border-color: var(--primary);
+    }
+
+    .service-opt.is-selected .service-check svg {
+      opacity: 1;
+    }
+
+    .service-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      min-width: 0;
+    }
+
+    .service-name {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink);
+      line-height: 1.3;
+    }
+
+    .service-price {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--primary);
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .service-price.muted {
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .calc-extra-note {
+      margin-top: 16px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .extra-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .extra-chip {
+      border: 1px dashed var(--border-strong);
+      background: var(--surface);
+      color: var(--ink-soft);
+      border-radius: 999px;
+      padding: 7px 13px;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-body);
+      transition: all 0.15s ease;
+    }
+
+    .extra-chip.is-selected {
+      border-style: solid;
+      border-color: var(--primary);
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    /* Summary Card */
+    .summary-card {
+      position: sticky;
+      top: 92px;
+      background: #0f172a;
+      color: #f8fafc;
+      border-radius: var(--radius-lg);
+      padding: 26px;
+      box-shadow: var(--shadow-md);
+      border: 1px solid rgba(56, 189, 248, 0.2);
+    }
+
+    .summary-kicker {
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #7dd3fc;
+      margin-bottom: 10px;
+    }
+
+    .summary-meta-line {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 14px;
+      color: #cbd5e1;
+      padding: 8px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .summary-meta-line strong {
+      color: #ffffff;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .summary-list {
+      list-style: none;
+      margin: 14px 0 18px;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 13.5px;
+      color: #e2e8f0;
+      min-height: 44px;
+    }
+
+    .summary-list li {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .summary-list .line-price {
+      white-space: nowrap;
+      color: #7dd3fc;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .summary-total-box {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: var(--radius-sm);
+      padding: 14px 16px;
+      margin-bottom: 16px;
+    }
+
+    .summary-total-label {
+      font-size: 12.5px;
+      color: #94a3b8;
+      margin-bottom: 4px;
+    }
+
+    .summary-total-value {
+      font-family: var(--font-display);
+      font-size: 28px;
+      font-weight: 800;
+      color: #ffffff;
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.15;
+    }
+
+    .summary-disclaimer {
+      font-size: 12px;
+      line-height: 1.45;
+      color: #94a3b8;
+      margin: 8px 0 0;
+    }
+
+    .summary-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .summary-actions .btn {
+      width: 100%;
+    }
+
+    /* Price Ledger */
+    .price-ledger {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0 40px;
+      border-top: 2px solid var(--ink);
+    }
+
+    .price-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 16px 4px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .price-row-name {
+      font-size: 15.5px;
+      font-weight: 500;
+      color: var(--ink);
+    }
+
+    .price-row-val {
+      font-family: var(--font-display);
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--primary);
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+      flex-shrink: 0;
+    }
+
+    .price-also {
+      margin-top: 24px;
+      background: var(--surface-tint);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 18px 22px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 15px;
+    }
+
+    .price-also strong {
+      color: var(--ink);
+    }
+
+    /* Detail & Steps Split */
+    .detail-grid {
+      display: grid;
+      grid-template-columns: 0.95fr 1.05fr;
+      gap: 44px;
+      align-items: center;
+    }
+
+    .steps-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .step-item {
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 18px 20px;
+    }
+
+    .step-num {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 15px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .step-item h3 {
+      margin: 0 0 4px;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .step-item p {
+      margin: 0;
+      font-size: 14px;
+      color: var(--ink-soft);
+    }
+
+    /* Area Strip */
+    .area-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      margin-bottom: 36px;
+    }
+
+    .area-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 20px 22px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .area-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .area-card h3 {
+      margin: 0 0 2px;
+      font-size: 17px;
+      font-weight: 700;
+    }
+
+    .area-card p {
+      margin: 0;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+
+    /* Final CTA */
+    .cta-banner {
+      background: linear-gradient(135deg, #0f172a 0%, #0c4a6e 100%);
+      color: #ffffff;
+      border-radius: var(--radius-lg);
+      padding: 40px 44px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 28px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .cta-banner h2 {
+      font-family: var(--font-display);
+      font-size: clamp(24px, 3vw, 32px);
+      font-weight: 800;
+      margin: 0 0 8px;
+      line-height: 1.18;
+    }
+
+    .cta-banner p {
+      margin: 0;
+      color: #cbd5e1;
+      font-size: 15.5px;
+    }
+
+    .cta-banner-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+
+    /* Footer */
+    .site-footer {
+      padding: 36px 0 42px;
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+    }
+
+    /* Fixed mobile bottom bar */
+    .mobile-bar {
+      display: none;
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 60;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-top: 1px solid var(--border-strong);
+      padding: 10px 14px calc(10px + env(safe-area-inset-bottom, 0px));
+      gap: 10px;
+      box-shadow: 0 -6px 24px rgba(15, 23, 42, 0.08);
+    }
+
+    .mobile-bar .btn {
+      flex: 1 1 0;
+      padding: 12px 10px;
+      font-size: 14px;
+      gap: 6px;
+    }
+
+    /* Responsive */
+    @media (max-width: 960px) {
+      .header-nav,
+      .header-phone-meta {
+        display: none;
+      }
+
+      .hero-grid,
+      .calc-shell,
+      .detail-grid {
+        grid-template-columns: 1fr;
+        gap: 32px;
+      }
+
+      .summary-card {
+        position: static;
+      }
+
+      .cta-banner {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 32px 28px;
+      }
+
+      .price-ledger {
+        grid-template-columns: 1fr;
+      }
+
+      .area-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 767px) {
+      body {
+        padding-bottom: 76px;
+      }
+
+      .mobile-bar {
+        display: flex;
+      }
+
+      .hero {
+        padding: 34px 0 48px;
+      }
+
+      .section {
+        padding: 50px 0;
+      }
+
+      .service-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .calc-top-controls {
+        grid-template-columns: 1fr;
+        gap: 16px;
+      }
+
+      .calc-panel {
+        padding: 20px;
+      }
+
+      .hero-specs {
+        grid-template-columns: 1fr;
+        gap: 10px;
+      }
+
+      .spec-tile {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 12px;
+      }
+
+      .spec-val {
+        margin-bottom: 0;
+      }
+    }
+
+    @media (max-width: 639px) {
+      .container {
+        padding: 0 16px;
+      }
+
+      .demo-strip-inner {
+        padding: 8px 16px;
+        font-size: 12px;
+      }
+
+      .header-inner {
+        height: 62px;
+        gap: 10px;
+      }
+
+      .brand {
+        gap: 8px;
+      }
+
+      .brand-mark {
+        width: 32px;
+        height: 32px;
+        border-radius: 8px;
+      }
+
+      .brand-mark svg {
+        width: 18px;
+        height: 18px;
+      }
+
+      .brand-name {
+        font-size: 15.5px;
+      }
+
+      .brand-sub {
+        font-size: 11px;
+      }
+
+      .btn-header {
+        padding: 8px 11px;
+        font-size: 13px;
+        gap: 5px;
+      }
+
+      .hero-cta-row .btn {
+        width: 100%;
+      }
+
+      .cta-banner {
+        padding: 26px 20px;
+      }
+
+      .cta-banner-actions {
+        width: 100%;
+      }
+
+      .cta-banner-actions .btn {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="demo-strip" id="demoStrip">
+    <div class="demo-strip-inner">
+      <div class="demo-strip-text">
+        <span class="demo-dot" aria-hidden="true"></span>
+        <span>Демо-редизайн · заменим фото на ваши и перенесём на ваш домен <span class="demo-strip-domain">papa-rama.ru</span></span>
+      </div>
+      <button class="demo-close" type="button" id="demoClose" aria-label="Скрыть уведомление">×</button>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="18" height="18" rx="2"></rect>
+            <line x1="12" y1="3" x2="12" y2="21"></line>
+            <line x1="3" y1="12" x2="12" y2="12"></line>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">Папа Рама</span>
+          <span class="brand-sub">Ремонт окон и дверей</span>
+        </span>
+      </a>
+
+      <nav class="header-nav" aria-label="Навигация">
+        <a href="#calc">Калькулятор</a>
+        <a href="#prices">Цены</a>
+        <a href="#process">Как работаем</a>
+        <a href="#area">География</a>
+      </nav>
+
+      <div class="header-actions">
+        <div class="header-phone-meta">
+          <a href="tel:+79032691945" class="header-phone-link">+7 (903) 269-19-45</a>
+          <span class="header-phone-hours">ежедневно 9:00–22:00</span>
+        </div>
+        <a href="tel:+79032691945" class="btn btn-primary btn-header">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+          </svg>
+          <span>Позвонить</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow">
+            <span class="eyebrow-dot" aria-hidden="true"></span>
+            <span>Домодедово, Подольск, Видное</span>
+          </div>
+          <h1>Ремонт и регулировка окон <span>без замены всей рамы</span></h1>
+          <p class="hero-lead">Устраняем продувание, перекос створок, поломки фурнитуры и разбитые стеклопакеты. Выезжаем ежедневно с 9:00 до 22:00 и озвучиваем честный ориентир стоимости заранее.</p>
+
+          <div class="hero-cta-row">
+            <a href="#calc" class="btn btn-primary">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="4" y="2" width="16" height="20" rx="2"></rect>
+                <line x1="8" y1="6" x2="16" y2="6"></line>
+                <line x1="8" y1="11" x2="10" y2="11"></line>
+                <line x1="14" y1="11" x2="16" y2="11"></line>
+                <line x1="8" y1="15" x2="10" y2="15"></line>
+                <line x1="14" y1="15" x2="16" y2="15"></line>
+              </svg>
+              <span>Рассчитать ориентир</span>
+            </a>
+            <a href="https://wa.me/79032691945?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%9D%D1%83%D0%B6%D0%BD%D0%B0%20%D0%BA%D0%BE%D0%BD%D1%81%D1%83%D0%BB%D1%8C%D1%82%D0%B0%D1%86%D0%B8%D1%8F%20%D0%BF%D0%BE%20%D1%80%D0%B5%D0%BC%D0%BE%D0%BD%D1%82%D1%83%20%D0%BE%D0%BA%D0%BE%D0%BD." target="_blank" rel="noopener" class="btn btn-outline">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+              </svg>
+              <span>Написать в WhatsApp</span>
+            </a>
+          </div>
+
+          <div class="hero-specs">
+            <div class="spec-tile">
+              <div class="spec-val">от&nbsp;250&nbsp;₽</div>
+              <div class="spec-label">регулировка фурнитуры</div>
+            </div>
+            <div class="spec-tile">
+              <div class="spec-val">9:00–22:00</div>
+              <div class="spec-label">ежедневно без выходных</div>
+            </div>
+            <div class="spec-tile">
+              <div class="spec-val">3 города</div>
+              <div class="spec-label">юг Московской области</div>
+            </div>
+          </div>
+        </div>
+
+        <figure class="blueprint-frame">
+          <div class="blueprint-img-wrap">
+            <img src="./assets/hero.jpg" alt="Мастер регулирует пластиковое окно в светлой комнате" width="800" height="600">
+          </div>
+          <figcaption class="frame-caption">
+            <strong>Выездная диагностика створок</strong>
+            <span>Домодедово · Подольск · Видное</span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section" id="calc">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-kicker">Онлайн-оценка заявки</div>
+          <h2 class="section-title">Калькулятор работ по окнам и дверям</h2>
+          <p class="section-desc">Отметьте нужные услуги, количество створок или окон и ваш город. Получите честный ориентир от минимальной цены прайса и отправьте готовый список мастеру в WhatsApp.</p>
+        </div>
+
+        <div class="calc-shell">
+          <div class="calc-panel">
+            <div class="calc-top-controls">
+              <div>
+                <span class="control-label">Город выезда</span>
+                <div class="city-pills" role="group" aria-label="Выберите город">
+                  <button type="button" class="pill-btn is-active" data-city="Домодедово">Домодедово</button>
+                  <button type="button" class="pill-btn" data-city="Подольск">Подольск</button>
+                  <button type="button" class="pill-btn" data-city="Видное">Видное</button>
+                </div>
+              </div>
+              <div>
+                <span class="control-label">Створок / окон</span>
+                <div class="stepper">
+                  <button type="button" class="step-btn" id="qtyMinus" aria-label="Уменьшить количество">−</button>
+                  <span class="step-val" id="qtyValue">1</span>
+                  <button type="button" class="step-btn" id="qtyPlus" aria-label="Увеличить количество">+</button>
+                </div>
+              </div>
+            </div>
+
+            <span class="control-label">Выберите работы (можно несколько)</span>
+            <div class="service-grid" id="serviceGrid">
+              <label class="service-opt is-selected">
+                <input type="checkbox" value="adj-hw" data-name="Регулировка фурнитуры" data-price="250" checked>
+                <span class="service-check" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span>
+                <span class="service-meta">
+                  <span class="service-name">Регулировка фурнитуры</span>
+                  <span class="service-price">от&nbsp;250&nbsp;₽</span>
+                </span>
+              </label>
+
+              <label class="service-opt">
+                <input type="checkbox" value="rep-hw" data-name="Замена фурнитуры" data-price="250">
+                <span class="service-check" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span>
+                <span class="service-meta">
+                  <span class="service-name">Замена фурнитуры</span>
+                  <span class="service-price">от&nbsp;250&nbsp;₽</span>
+                </span>
+              </label>
+
+              <label class="service-opt">
+                <input type="checkbox" value="adj-win" data-name="Регулировка окон" data-price="600">
+                <span class="service-check" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span>
+                <span class="service-meta">
+                  <span class="service-name">Регулировка окон</span>
+                  <span class="service-price">от&nbsp;600&nbsp;₽</span>
+                </span>
+              </label>
+
+              <label class="service-opt">
+                <input type="checkbox" value="seal" data-name="Замена уплотнителя" data-price="600">
+                <span class="service-check" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span>
+                <span class="service-meta">
+                  <span class="service-name">Замена уплотнителя</span>
+                  <span class="service-price">от&nbsp;600&nbsp;₽</span>
+                </span>
+              </label>
+
+              <label class="service-opt">
+                <input type="checkbox" value="net" data-name="Москитные сетки" data-price="900">
+                <span class="service-check" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span>
+                <span class="service-meta">
+                  <span class="service-name">Москитные сетки</span>
+                  <span class="service-price">от&nbsp;900&nbsp;₽</span>
+                </span>
+              </label>
+
+              <label class="service-opt">
+                <input type="checkbox" value="slopes" data-name="Установка откосов" data-price="1000">
+                <span class="service-check" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span>
+                <span class="service-meta">
+                  <span class="service-name">Установка откосов</span>
+                  <span class="service-price">от&nbsp;1&nbsp;000&nbsp;₽</span>
+                </span>
+              </label>
+
+              <label class="service-opt">
+                <input type="checkbox" value="door" data-name="Ремонт пластиковых дверей" data-price="1000">
+                <span class="service-check" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span>
+                <span class="service-meta">
+                  <span class="service-name">Ремонт пластиковых дверей</span>
+                  <span class="service-price">от&nbsp;1&nbsp;000&nbsp;₽</span>
+                </span>
+              </label>
+
+              <label class="service-opt">
+                <input type="checkbox" value="glass" data-name="Замена стеклопакетов" data-price="2500">
+                <span class="service-check" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span>
+                <span class="service-meta">
+                  <span class="service-name">Замена стеклопакетов</span>
+                  <span class="service-price">от&nbsp;2&nbsp;500&nbsp;₽</span>
+                </span>
+              </label>
+
+              <label class="service-opt">
+                <input type="checkbox" value="sill" data-name="Установка подоконников" data-price="4000">
+                <span class="service-check" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span>
+                <span class="service-meta">
+                  <span class="service-name">Установка подоконников</span>
+                  <span class="service-price">от&nbsp;4&nbsp;000&nbsp;₽</span>
+                </span>
+              </label>
+            </div>
+
+            <div class="calc-extra-note">Дополнительно (расчёт после осмотра):</div>
+            <div class="extra-row" id="extraChips">
+              <button type="button" class="extra-chip" data-extra="Жалюзи">+ Жалюзи</button>
+              <button type="button" class="extra-chip" data-extra="Устранение конденсата">+ Устранение конденсата</button>
+              <button type="button" class="extra-chip" data-extra="Установка окон и дверей">+ Установка окон и дверей</button>
+            </div>
+          </div>
+
+          <aside class="summary-card" aria-live="polite">
+            <div class="summary-kicker">Предварительный расчёт</div>
+            <div class="summary-meta-line">
+              <span>Город выезда</span>
+              <strong id="sumCity">Домодедово</strong>
+            </div>
+            <div class="summary-meta-line">
+              <span>Количество створок / окон</span>
+              <strong id="sumQty">1</strong>
+            </div>
+
+            <ul class="summary-list" id="sumList"></ul>
+
+            <div class="summary-total-box">
+              <div class="summary-total-label">Ориентировочная стоимость</div>
+              <div class="summary-total-value" id="sumTotal">от&nbsp;250&nbsp;₽</div>
+              <p class="summary-disclaimer" id="sumNote">Точная сумма подтверждается мастером на месте до начала работ.</p>
+            </div>
+
+            <div class="summary-actions">
+              <a href="https://wa.me/79032691945" target="_blank" rel="noopener" class="btn btn-wa" id="calcWaBtn">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+                </svg>
+                <span>Отправить в WhatsApp</span>
+              </a>
+              <a href="tel:+79032691945" class="btn btn-light-outline">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                </svg>
+                <span class="tabular">+7 (903) 269-19-45</span>
+              </a>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-white" id="prices">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-kicker">Базовый прайс</div>
+          <h2 class="section-title">Прозрачные цены на основные работы</h2>
+          <p class="section-desc">Фиксированные стартовые расценки без скрытых позиций. Точная смета зависит от профиля, размера и марки фурнитуры.</p>
+        </div>
+
+        <div class="price-ledger">
+          <div class="price-row">
+            <span class="price-row-name">Регулировка фурнитуры</span>
+            <span class="price-row-val">от&nbsp;250&nbsp;₽</span>
+          </div>
+          <div class="price-row">
+            <span class="price-row-name">Замена фурнитуры</span>
+            <span class="price-row-val">от&nbsp;250&nbsp;₽</span>
+          </div>
+          <div class="price-row">
+            <span class="price-row-name">Регулировка окон</span>
+            <span class="price-row-val">от&nbsp;600&nbsp;₽</span>
+          </div>
+          <div class="price-row">
+            <span class="price-row-name">Замена уплотнителя</span>
+            <span class="price-row-val">от&nbsp;600&nbsp;₽</span>
+          </div>
+          <div class="price-row">
+            <span class="price-row-name">Москитные сетки</span>
+            <span class="price-row-val">от&nbsp;900&nbsp;₽</span>
+          </div>
+          <div class="price-row">
+            <span class="price-row-name">Установка откосов</span>
+            <span class="price-row-val">от&nbsp;1&nbsp;000&nbsp;₽</span>
+          </div>
+          <div class="price-row">
+            <span class="price-row-name">Ремонт пластиковых дверей</span>
+            <span class="price-row-val">от&nbsp;1&nbsp;000&nbsp;₽</span>
+          </div>
+          <div class="price-row">
+            <span class="price-row-name">Замена стеклопакетов</span>
+            <span class="price-row-val">от&nbsp;2&nbsp;500&nbsp;₽</span>
+          </div>
+          <div class="price-row">
+            <span class="price-row-name">Установка подоконников</span>
+            <span class="price-row-val">от&nbsp;4&nbsp;000&nbsp;₽</span>
+          </div>
+        </div>
+
+        <div class="price-also">
+          <div><strong>Также выполняем:</strong> жалюзи, устранение конденсата, установка окон и дверей.</div>
+          <span style="color: var(--primary); font-weight: 600;">расчёт по осмотру</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="process">
+      <div class="container detail-grid">
+        <figure class="blueprint-frame">
+          <div class="blueprint-img-wrap">
+            <img src="./assets/detail.jpg" alt="Точная настройка оконной фурнитуры и уплотнителя" width="800" height="600">
+          </div>
+          <figcaption class="frame-caption">
+            <strong>Проверка прижима и герметичности</strong>
+            <span>Регулировка под сезон</span>
+          </figcaption>
+        </figure>
+
+        <div>
+          <div class="section-head" style="margin-bottom: 24px;">
+            <div class="section-kicker">Порядок работы</div>
+            <h2 class="section-title">Четыре понятных шага до тишины и тепла</h2>
+          </div>
+
+          <div class="steps-list">
+            <div class="step-item">
+              <div class="step-num">1</div>
+              <div>
+                <h3>Заявка по телефону или в WhatsApp</h3>
+                <p>Опишите симптом или отправьте список из калькулятора. Назовём ориентир стоимости и согласуем удобное окно выезда.</p>
+              </div>
+            </div>
+            <div class="step-item">
+              <div class="step-num">2</div>
+              <div>
+                <h3>Выезд и диагностика геометрии</h3>
+                <p>Проверяем прижим створок, состояние уплотнителя, ответных планок, ручек и петель. Согласуем смету до начала ремонта.</p>
+              </div>
+            </div>
+            <div class="step-item">
+              <div class="step-num">3</div>
+              <div>
+                <h3>Аккуратный ремонт на месте</h3>
+                <p>Регулируем, смазываем или меняем узлы, устраняем перекосы и сквозняки. Для стеклопакетов и сеток снимаем точные замеры.</p>
+              </div>
+            </div>
+            <div class="step-item">
+              <div class="step-num">4</div>
+              <div>
+                <h3>Контрольная проверка вместе с вами</h3>
+                <p>Убеждаетесь, что ручка поворачивается мягко, створка не цепляет раму и нет продувания по периметру.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-white" id="area">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-kicker">География выезда</div>
+          <h2 class="section-title">Работаем по югу Московской области</h2>
+        </div>
+
+        <div class="area-grid">
+          <div class="area-card">
+            <div class="area-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+            </div>
+            <div>
+              <h3>Домодедово</h3>
+              <p>Квартиры, частные дома и офисы</p>
+            </div>
+          </div>
+          <div class="area-card">
+            <div class="area-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+            </div>
+            <div>
+              <h3>Подольск</h3>
+              <p>Выезд ежедневно с 9:00 до 22:00</p>
+            </div>
+          </div>
+          <div class="area-card">
+            <div class="area-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+            </div>
+            <div>
+              <h3>Видное</h3>
+              <p>Плановая и срочная регулировка</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="cta-banner">
+          <div>
+            <h2>Окно дует, клинит или запотевает?</h2>
+            <p>Позвоните или напишите в WhatsApp — ответим с 9:00 до 22:00 без выходных.</p>
+          </div>
+          <div class="cta-banner-actions">
+            <a href="tel:+79032691945" class="btn btn-primary">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+              <span class="tabular">+7 (903) 269-19-45</span>
+            </a>
+            <a href="https://wa.me/79032691945?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B2%D1%8B%D0%B7%D0%B2%D0%B0%D1%82%D1%8C%20%D0%BC%D0%B0%D1%81%D1%82%D0%B5%D1%80%D0%B0%20%D0%BF%D0%BE%20%D1%80%D0%B5%D0%BC%D0%BE%D0%BD%D1%82%D1%83%20%D0%BE%D0%BA%D0%BE%D0%BD." target="_blank" rel="noopener" class="btn btn-wa">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
+              <span>WhatsApp</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong style="color: var(--ink);">Папа Рама</strong> · Домодедово, Подольск, Видное · ежедневно с 9:00 до 22:00
+      </div>
+      <div class="footer-links">
+        <a href="tel:+79032691945" class="vk-link"><span class="vk-text tabular">+7 (903) 269-19-45</span></a>
+        <a href="https://papa-rama.ru" target="_blank" rel="noopener" class="vk-link"><span class="vk-text">papa-rama.ru</span><span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="mobile-bar" role="region" aria-label="Быстрая связь">
+    <a href="tel:+79032691945" class="btn btn-primary">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+      <span>Позвонить</span>
+    </a>
+    <a href="https://wa.me/79032691945" target="_blank" rel="noopener" class="btn btn-wa" id="mobileWaBtn">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
+      <span>WhatsApp</span>
+    </a>
+  </div>
+
+  <script>
+    (function () {
+      var demoStrip = document.getElementById('demoStrip');
+      var demoClose = document.getElementById('demoClose');
+      if (demoClose && demoStrip) {
+        demoClose.addEventListener('click', function () {
+          demoStrip.classList.add('is-hidden');
+        });
+      }
+
+      var state = {
+        city: 'Домодедово',
+        qty: 1,
+        extras: []
+      };
+
+      var cityButtons = document.querySelectorAll('[data-city]');
+      var qtyMinus = document.getElementById('qtyMinus');
+      var qtyPlus = document.getElementById('qtyPlus');
+      var qtyValue = document.getElementById('qtyValue');
+      var serviceInputs = document.querySelectorAll('#serviceGrid input[type="checkbox"]');
+      var extraChips = document.querySelectorAll('#extraChips .extra-chip');
+
+      var sumCity = document.getElementById('sumCity');
+      var sumQty = document.getElementById('sumQty');
+      var sumList = document.getElementById('sumList');
+      var sumTotal = document.getElementById('sumTotal');
+      var sumNote = document.getElementById('sumNote');
+      var calcWaBtn = document.getElementById('calcWaBtn');
+      var mobileWaBtn = document.getElementById('mobileWaBtn');
+
+      function formatRub(num) {
+        return num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, '\u00A0') + '\u00A0₽';
+      }
+
+      function render() {
+        sumCity.textContent = state.city;
+        sumQty.textContent = String(state.qty);
+        qtyValue.textContent = String(state.qty);
+
+        var selected = [];
+        var perUnit = 0;
+
+        serviceInputs.forEach(function (input) {
+          var label = input.closest('.service-opt');
+          if (input.checked) {
+            label.classList.add('is-selected');
+            var price = Number(input.getAttribute('data-price')) || 0;
+            perUnit += price;
+            selected.push({
+              name: input.getAttribute('data-name'),
+              price: price
+            });
+          } else {
+            label.classList.remove('is-selected');
+          }
+        });
+
+        while (sumList.firstChild) {
+          sumList.removeChild(sumList.firstChild);
+        }
+
+        var msgLines = [
+          'Здравствуйте! Нужен расчёт по ремонту окон (Папа Рама).',
+          'Город: ' + state.city,
+          'Створок / окон: ' + state.qty
+        ];
+
+        if (selected.length === 0 && state.extras.length === 0) {
+          var emptyLi = document.createElement('li');
+          emptyLi.textContent = 'Отметьте нужные услуги слева для расчёта.';
+          sumList.appendChild(emptyLi);
+          sumTotal.textContent = 'по осмотру';
+          sumNote.textContent = 'Вы можете сразу написать мастеру и описать задачу.';
+        } else {
+          if (selected.length > 0) {
+            msgLines.push('Работы:');
+          }
+          selected.forEach(function (item) {
+            var lineTotal = item.price * state.qty;
+            var li = document.createElement('li');
+            var nameSpan = document.createElement('span');
+            nameSpan.textContent = item.name;
+            var priceSpan = document.createElement('span');
+            priceSpan.className = 'line-price';
+            priceSpan.textContent = 'от\u00A0' + formatRub(lineTotal);
+            li.appendChild(nameSpan);
+            li.appendChild(priceSpan);
+            sumList.appendChild(li);
+            msgLines.push('— ' + item.name + ' (от ' + lineTotal + ' ₽)');
+          });
+
+          if (state.extras.length > 0) {
+            msgLines.push('Дополнительно (по осмотру): ' + state.extras.join(', '));
+            state.extras.forEach(function (extraName) {
+              var li = document.createElement('li');
+              var nameSpan = document.createElement('span');
+              nameSpan.textContent = extraName;
+              var priceSpan = document.createElement('span');
+              priceSpan.className = 'line-price';
+              priceSpan.textContent = 'по осмотру';
+              li.appendChild(nameSpan);
+              li.appendChild(priceSpan);
+              sumList.appendChild(li);
+            });
+          }
+
+          if (selected.length > 0) {
+            var grandTotal = perUnit * state.qty;
+            sumTotal.textContent = 'от\u00A0' + formatRub(grandTotal);
+            msgLines.push('Ориентир: от ' + grandTotal + ' ₽');
+            sumNote.textContent = state.extras.length > 0
+              ? 'Итог указан без учёта доп. позиций «по осмотру». Точную сумму подтвердит мастер.'
+              : 'Точная сумма подтверждается мастером на месте до начала работ.';
+          } else {
+            sumTotal.textContent = 'по осмотру';
+            sumNote.textContent = 'По выбранным услугам стоимость уточняется после осмотра.';
+          }
+        }
+
+        var waUrl = 'https://wa.me/79032691945?text=' + encodeURIComponent(msgLines.join('\n'));
+        calcWaBtn.href = waUrl;
+        mobileWaBtn.href = waUrl;
+      }
+
+      cityButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          cityButtons.forEach(function (b) { b.classList.remove('is-active'); });
+          btn.classList.add('is-active');
+          state.city = btn.getAttribute('data-city');
+          render();
+        });
+      });
+
+      qtyMinus.addEventListener('click', function () {
+        if (state.qty > 1) {
+          state.qty -= 1;
+          render();
+        }
+      });
+
+      qtyPlus.addEventListener('click', function () {
+        if (state.qty < 12) {
+          state.qty += 1;
+          render();
+        }
+      });
+
+      serviceInputs.forEach(function (input) {
+        input.addEventListener('change', render);
+      });
+
+      extraChips.forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          var val = chip.getAttribute('data-extra');
+          var idx = state.extras.indexOf(val);
+          if (idx === -1) {
+            state.extras.push(val);
+            chip.classList.add('is-selected');
+          } else {
+            state.extras.splice(idx, 1);
+            chip.classList.remove('is-selected');
+          }
+          render();
+        });
+      });
+
+      render();
+    })();
+  </script>
+</body>
+</html>

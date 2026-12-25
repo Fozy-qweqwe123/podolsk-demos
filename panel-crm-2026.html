@@ -4,8 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="robots" content="noindex, nofollow" />
-  <title>Панель отправки в 1 клик — Подольск и юг МО (90 лидов)</title>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23141619'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23ffffff' font-family='Arial,sans-serif' font-weight='600' font-size='24'%3E90%3C/text%3E%3C/svg%3E" />
+  <title>Панель отправки в 1 клик — Подольск и юг МО (100 лидов)</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23141619'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23ffffff' font-family='Arial,sans-serif' font-weight='600' font-size='21'%3E100%3C/text%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -149,24 +149,26 @@
 <body>
   <div class="wrap">
     <div class="top-bar">
-      <span class="eyebrow">Личный пульт · Юг МО · 90 лидов</span>
+      <span class="eyebrow">Личный пульт · Юг МО · 100 лидов</span>
       <h1>Отправка демо в 1 клик</h1>
       <p class="subtitle">
-        Нажми «Открыть в WhatsApp» — откроется чат с нужным номером и готовым текстом. Тебе остаётся только нажать «Отправить» и отметить статус (сохраняется прямо в браузере, прогресс партий 1–7 не сбрасывается).
+        Нажми «Открыть в WhatsApp» — откроется чат с нужным номером и готовым текстом. Тебе остаётся только нажать «Отправить» и отметить статус (сохраняется прямо в браузере, прогресс партий 1–9 не сбрасывается).
       </p>
 
       <div class="stats">
-        <div class="stat-box"><div class="stat-num" id="statTotal">90</div><div class="stat-lbl">Всего лидов</div></div>
+        <div class="stat-box"><div class="stat-num" id="statTotal">100</div><div class="stat-lbl">Всего лидов</div></div>
         <div class="stat-box"><div class="stat-num" id="statSent">0</div><div class="stat-lbl">Отправлено</div></div>
         <div class="stat-box"><div class="stat-num" id="statReplied">0</div><div class="stat-lbl">Ответили</div></div>
         <div class="stat-box"><div class="stat-num" id="statWon">0</div><div class="stat-lbl">Сделки</div></div>
       </div>
 
       <div class="filters" id="filterBar">
-        <button type="button" class="filter-btn active" data-filter="batch8_9">Новые 20 (Партии 8–9)</button>
+        <button type="button" class="filter-btn active" data-filter="batch10">Новые 10 · Редизайн (Партия 10)</button>
+        <button type="button" class="filter-btn" data-filter="redesign">Редизайн (20)</button>
+        <button type="button" class="filter-btn" data-filter="batch8_9">Партии 8–9 (20)</button>
         <button type="button" class="filter-btn" data-filter="batch9">Партия 9 · Редизайн 15–20к (10)</button>
         <button type="button" class="filter-btn" data-filter="batch8">Партия 8 · Без сайта (10)</button>
-        <button type="button" class="filter-btn" data-filter="all">Все (90)</button>
+        <button type="button" class="filter-btn" data-filter="all">Все (100)</button>
         <button type="button" class="filter-btn" data-filter="batch6_7">Партии 6–7 (20)</button>
         <button type="button" class="filter-btn" data-filter="batch7">Партия 7 (10)</button>
         <button type="button" class="filter-btn" data-filter="batch6">Партия 6 (10)</button>
@@ -178,7 +180,6 @@
         <button type="button" class="filter-btn" data-filter="new">Новые</button>
         <button type="button" class="filter-btn" data-filter="sent">Отправлено</button>
         <button type="button" class="filter-btn" data-filter="replied">Ответили</button>
-        <button type="button" class="filter-btn" data-filter="redesign">Редизайн (10)</button>
         <button type="button" class="filter-btn" data-filter="barber">Барбершопы (13)</button>
         <button type="button" class="filter-btn" data-filter="grooming">Груминг (6)</button>
         <button type="button" class="filter-btn" data-filter="tattoo">Тату (5)</button>
@@ -1627,12 +1628,185 @@
           extraLabel: 'Старый сайт ↗',
           demo: BASE_URL + 'portnoy13-mebel/',
           message: `Приветствую! Увидел «Портной 13» в Домодедово (5.0 / 50 оценок), но на portnoy13.ru в заголовке для Яндекса до сих пор стоит «г. Видное», шаблон Megagroup и нет кнопки WhatsApp для фото диванов.\n\nСобрал тёплый современный вариант с исправленным SEO под Домодедово, Telegram и оценкой по фото прямо в WhatsApp:\n${BASE_URL}portnoy13-mebel/\n\nПосмотрите с телефона — если зайдёт, поставим ваши работы и обновим домен.`
+        },
+        {
+          id: 'gswan-pokraska',
+          batch: 10,
+          idx: 91,
+          name: 'Порошковая покраска GSwan (редизайн)',
+          cat: 'redesign',
+          niche: 'Редизайн gswan.ru · Порошковая покраска, пескоструй, металлоконструкции',
+          rating: '4.3 (Яндекс Карты)',
+          address: 'г. Подольск, ул. Рощинская, д. 3',
+          phone: '79362577729',
+          phoneDisplay: '+7 (936) 257-77-29',
+          vk: '',
+          extraUrl: 'https://gswan.ru/',
+          extraLabel: 'Старый сайт ↗',
+          demo: BASE_URL + 'gswan-pokraska/',
+          message: `Добрый день! Я из Подольска, зашёл на gswan.ru — там сейчас на страницах цен по пескострую и металлоконструкциям висит «Приносим свои извенения, страница на модерации», телефон в шапке некликабельный, копирайт 2021 года и нет кнопки WhatsApp.\n\nСобрал обновлённый вариант с выбором цвета RAL Classic, текстуры (муар, антик, шагрень) и расчётом заказа прямо в WhatsApp:\n${BASE_URL}gswan-pokraska/\n\nУдобнее открыть с телефона — если понравится, за 2 дня перенесу на ваш домен gswan.ru, хостинг 0 ₽/мес.`
+        },
+        {
+          id: 'maxi-auto-podolsk',
+          batch: 10,
+          idx: 92,
+          name: 'Автосервис MaxiAuto (редизайн)',
+          cat: 'redesign',
+          niche: 'Редизайн maxi-auto.pro · Слесарный, кузовной, покраска, сварка пластика',
+          rating: '4.3 (Яндекс Карты)',
+          address: 'г. Подольск, ул. Рощинская, д. 5',
+          phone: '79295550375',
+          phoneDisplay: '+7 (929) 555-03-75',
+          vk: '',
+          extraUrl: 'http://maxi-auto.pro/',
+          extraLabel: 'Старый сайт ↗',
+          demo: BASE_URL + 'maxi-auto-podolsk/',
+          message: `Здравствуйте! Сам из Подольска — смотрел ваш сайт maxi-auto.pro: сейчас он открывается с ошибкой сертификата HTTPS («Подключение не защищено»), в коде торчат обрывки HTML-комментариев «-->» и нет кнопки WhatsApp для фото повреждений.\n\nСделал современный безопасный вариант под все 3 цеха (слесарный от 500 ₽, кузовной/покраска, сварка пластика) с записью в WhatsApp:\n${BASE_URL}maxi-auto-podolsk/\n\nГляньте с телефона — при желании перенесём на maxi-auto.pro за пару дней без ежемесячной платы за хостинг.`
+        },
+        {
+          id: 'podolskplitka',
+          batch: 10,
+          idx: 93,
+          name: 'Тротуарная плитка и ковка (редизайн)',
+          cat: 'redesign',
+          niche: 'Редизайн podolskplitka.ru · Вибропрессованная плитка, ковка, благоустройство',
+          rating: '3.6 (Яндекс Карты)',
+          address: 'г. Подольск, ул. Окружная, д. 2',
+          phone: '79099720022',
+          phoneDisplay: '+7 (909) 972-00-22',
+          altPhone: '+7 (909) 979-22-99',
+          vk: '',
+          extraUrl: 'https://podolskplitka.ru/',
+          extraLabel: 'Старый сайт ↗',
+          demo: BASE_URL + 'podolskplitka/',
+          message: `Приветствую! Заглянул на ваш podolskplitka.ru — сайт ещё на старой кодировке windows-1251, в реквизитах опечатка «СБербанк», нет ни одной формы заявки и кнопки WhatsApp, куда удобно скидывать размеры участка или эскиз ковки.\n\nНабросал солидный новый вариант с калькулятором площади (плитка, ковка, комплекс под ключ) и заявкой сразу в WhatsApp:\n${BASE_URL}podolskplitka/\n\nОткройте с телефона — если зайдёт, заменю фото на ваши объекты и перенесу на podolskplitka.ru за 2 дня.`
+        },
+        {
+          id: 'papa-rama',
+          batch: 10,
+          idx: 94,
+          name: 'Папа Рама · Ремонт окон (редизайн)',
+          cat: 'redesign',
+          niche: 'Редизайн papa-rama.ru · Ремонт окон и дверей ПВХ',
+          rating: 'Локальная служба ремонта окон',
+          address: 'Домодедово, Подольск, Видное (09:00–22:00)',
+          phone: '79032691945',
+          phoneDisplay: '+7 (903) 269-19-45',
+          vk: '',
+          extraUrl: 'https://www.papa-rama.ru/',
+          extraLabel: 'Старый сайт ↗',
+          demo: BASE_URL + 'papa-rama/',
+          message: `Добрый день! Проверял сайты оконных мастеров по югу МО и зашёл на papa-rama.ru — в заголовке h1 стоит просто номер телефона, в ссылках проскакивает опечатка URL remon-okon, а кнопки WhatsApp, чтобы клиент скинул фото поломки, нет.\n\nСобрал чистый быстрый концепт с вашими реальными ценами (регулировка от 250 ₽, уплотнитель от 600 ₽, стеклопакеты от 2 500 ₽) и удобным калькулятором в WhatsApp:\n${BASE_URL}papa-rama/\n\nПосмотрите с телефона — понравится, обновим ваш домен под ключ за 2 дня, хостинг бесплатный.`
+        },
+        {
+          id: 'salon-portieras',
+          batch: 10,
+          idx: 95,
+          name: 'Салон штор «Портьера» (редизайн)',
+          cat: 'redesign',
+          niche: 'Редизайн salon-portieras.ru · Пошив штор, карнизы, жалюзи, плиссе',
+          rating: '4.9 (Яндекс Карты)',
+          address: 'г. Домодедово, ул. Корнеева, д. 1',
+          phone: '79168689392',
+          phoneDisplay: '+7 (916) 868-93-92',
+          vk: '',
+          extraUrl: 'https://www.salon-portieras.ru/',
+          extraLabel: 'Старый сайт ↗',
+          demo: BASE_URL + 'salon-portieras/',
+          message: `Здравствуйте! У вашего салона в Домодедово отличный рейтинг 4.9, но salon-portieras.ru сейчас жёстко зафиксирован под ширину 1100 px (на телефоне всё мелко), на странице 7 одинаковых форм подряд, битая ссылка звонка и нет WhatsApp.\n\nСделал воздушный журнальный редизайн под телефон — с выбором 6 направлений (от штор до электропривода) и записью на бесплатный замер в WhatsApp:\n${BASE_URL}salon-portieras/\n\nПосмотрите с телефона. Если понравится — подставим фото ваших проектов и перенесём на ваш домен за 2 дня.`
+        },
+        {
+          id: 'profkliningservis',
+          batch: 10,
+          idx: 96,
+          name: 'ПрофКлинингСервис (редизайн)',
+          cat: 'redesign',
+          niche: 'Редизайн profkliningservis.ru · Уборка квартир, коттеджей и офисов',
+          rating: '4.9 (Яндекс Карты)',
+          address: 'Чехов, д. Манушкино (выезд Чехов, Подольск, Серпухов)',
+          phone: '79161791871',
+          phoneDisplay: '+7 (916) 179-18-71',
+          altPhone: '+7 (916) 179-18-91',
+          vk: '',
+          extraUrl: 'https://profkliningservis.ru/',
+          extraLabel: 'Старый сайт ↗',
+          demo: BASE_URL + 'profkliningservis/',
+          message: `Добрый день! Нашёл «ПрофКлинингСервис» (4.9 на картах) и открыл profkliningservis.ru — в самом верху страницы виден технический мусор «-->», в главном заголовке склеено «услугидля», копирайт © 2020 и нет кнопок WhatsApp/Telegram.\n\nСобрал свежий современный вариант с вашими ставками (от 45 ₽/м², квартиры от 2 000 ₽, коттеджи от 2 500 ₽, окна от 250 ₽) и удобным расчётом в WhatsApp:\n${BASE_URL}profkliningservis/\n\nУдобнее открыть с телефона — если зайдёт, перенесу на profkliningservis.ru за 2 дня без абонплаты за хостинг.`
+        },
+        {
+          id: 'sp-chekhov',
+          batch: 10,
+          idx: 97,
+          name: 'Сфера Памятников · Чехов (редизайн)',
+          cat: 'redesign',
+          niche: 'Редизайн sp-chekhov.ru · Памятники из гранита/мрамора, ограды, благоустройство',
+          rating: 'Мастерская памятников (Чехов)',
+          address: 'г. Чехов, ул. Пушкина, д. 5',
+          phone: '79250575031',
+          phoneDisplay: '+7 (925) 057-50-31',
+          vk: '',
+          extraUrl: 'https://sp-chekhov.ru/',
+          extraLabel: 'Старый сайт ↗',
+          demo: BASE_URL + 'sp-chekhov/',
+          message: `Здравствуйте! Заходил на сайт sp-chekhov.ru — сейчас телефон в шапке не нажимается с мобильного, в коде остался забытый тестовый номер +7 999 999-99-99, и нет WhatsApp для спокойного обсуждения проекта.\n\nСобрал сдержанный, аккуратный вариант под ваш каталог памятников, оград и благоустройства с деликатной заявкой в WhatsApp:\n${BASE_URL}sp-chekhov/\n\nОткройте, когда будет минутка — если такой формат ближе, бережно перенесём на ваш домен с реальными фото работ.`
+        },
+        {
+          id: 'vidnye-shtory',
+          batch: 10,
+          idx: 98,
+          name: 'Салон штор в Видном (редизайн)',
+          cat: 'redesign',
+          niche: 'Редизайн vidnye-shtory.ru · Пошив штор, жалюзи, карнизы, текстиль',
+          rating: '4.6 (Яндекс Карты)',
+          address: 'г. Видное, ул. Берёзовая, д. 1, ТЦ «Красный Камень»',
+          phone: '79104615383',
+          phoneDisplay: '+7 (910) 461-53-83',
+          vk: '',
+          extraUrl: 'https://vidnye-shtory.ru/',
+          extraLabel: 'Старый сайт ↗',
+          demo: BASE_URL + 'vidnye-shtory/',
+          message: `Добрый день! Видел ваш салон штор в ТЦ «Красный Камень» (4.6) и сайт vidnye-shtory.ru — он очень тяжёлый (275 КБ и больше 80 пунктов меню подряд), копирайт © 2020, в заголовке h1 стоит просто «с 10:00 до 20:00», а WhatsApp не подключён.\n\nПодготовил лёгкий современный концепт — выбор комнаты и стиля штор за 2 клика и запись дизайнера с тканями в WhatsApp:\n${BASE_URL}vidnye-shtory/\n\nГляньте с телефона — если нравится, поставлю ваши фото и обновлю vidnye-shtory.ru за 2 дня.`
+        },
+        {
+          id: 'klining-centr',
+          batch: 10,
+          idx: 99,
+          name: 'Клининг Центр · Чехов (редизайн)',
+          cat: 'redesign',
+          niche: 'Редизайн klining-centr.ru · Уборка квартир, коттеджей, офисов, химчистка',
+          rating: '5.0 (Яндекс Карты)',
+          address: 'г. Чехов и Чеховский район',
+          phone: '79299200443',
+          phoneDisplay: '+7 (929) 920-04-43',
+          tg: 'https://t.me/klining_centr',
+          vk: '',
+          extraUrl: 'https://klining-centr.ru/',
+          extraLabel: 'Старый сайт ↗',
+          demo: BASE_URL + 'klining-centr/',
+          message: `Приветствую! Отличные отзывы у «Клининг Центра» (5.0), но на klining-centr.ru прямо в шапке текстом торчит кусок кода «data-lazy-src="/img/18680713.png"», в меню опечатка «Уборка поле ремонта», а ссылка Telegram с «@» ведёт не туда и нет WhatsApp.\n\nСобрал чистый мобильный вариант с калькулятором площади и рабочими кнопками WhatsApp и Telegram:\n${BASE_URL}klining-centr/\n\nПосмотрите с телефона — если зайдёт, за 2 дня перенесу на ваш домен без ежемесячной платы за хостинг.`
+        },
+        {
+          id: 'podolck-master',
+          batch: 10,
+          idx: 100,
+          name: 'Подольск-Мастер · Стиралки (редизайн)',
+          cat: 'redesign',
+          niche: 'Редизайн podolck-master.ru · Ремонт стиральных, посудомоек и кондиционеров',
+          rating: 'Сервисный центр на дому',
+          address: 'Подольск, Климовск, Щербинка, Кузнечики, район',
+          phone: '79851209899',
+          phoneDisplay: '+7 (985) 120-98-99',
+          vk: '',
+          extraUrl: 'http://podolck-master.ru/',
+          extraLabel: 'Старый сайт ↗',
+          demo: BASE_URL + 'podolck-master/',
+          message: `Добрый день! Я из Подольска — пробовал открыть podolck-master.ru: по HTTPS сайт вообще не грузится (ошибка SSL), мобильной версии нет совсем (табличная вёрстка из 2010-х) и нет кнопки WhatsApp, чтобы срочно прислать модель или код ошибки.\n\nСобрал быстрый мобильный редизайн с защищённым HTTPS, выбором техники/поломки, списком ваших районов выезда и вызовом мастера в 1 клик:\n${BASE_URL}podolck-master/\n\nУдобнее открыть с телефона — если понравится, перенесу прямо на podolck-master.ru за 2 дня (хостинг 0 ₽/мес).`
         }
       ];
 
       const SCRIPTS = [
         {
-          title: '«Сколько стоит редизайн?» (Партия 9)',
+          title: '«Сколько стоит редизайн?» (Партии 9–10)',
           text: 'Полный перенос и обновление на вашем же домене .ru — 15 000 ₽ под ключ (без предоплаты до того, как посмотрите готовый вариант со всеми правками и одобрите).\nВходит: современная мобильная версия, защищённый HTTPS, исправление всех ошибок старого сайта, рабочие кнопки звонка / WhatsApp / Telegram, ваши реальные фото и прайс, базовая настройка под поиск Яндекса.\nХостинг настрою без ежемесячной абонплаты (0 ₽/мес), платите только за продление своего домена раз в год. Могу выдать официальный чек самозанятого.'
         },
         {
@@ -1663,7 +1837,7 @@
       const getStatus = id => (store[id] && store[id].status) || 'new';
       const getMsg = lead => (store[lead.id] && typeof store[lead.id].message === 'string') ? store[lead.id].message : lead.message;
 
-      let activeFilter = 'batch8_9';
+      let activeFilter = 'batch10';
       const container = document.getElementById('leadsContainer');
       const toast = document.getElementById('toast');
       let toastTimer;
@@ -1687,6 +1861,7 @@
         const filtered = LEADS.filter(lead => {
           const st = getStatus(lead.id);
           if (activeFilter === 'all') return true;
+          if (activeFilter === 'batch10') return lead.batch === 10;
           if (activeFilter === 'batch8_9') return lead.batch === 8 || lead.batch === 9;
           if (activeFilter === 'batch9') return lead.batch === 9;
           if (activeFilter === 'batch8') return lead.batch === 8;

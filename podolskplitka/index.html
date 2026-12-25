@@ -1,0 +1,1318 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Тротуарная плитка и ковка в Подольске — ИП Агабабян С. Д.</title>
+  <meta name="description" content="Собственное производство вибропрессованной тротуарной и фасадной плитки, бордюров, кованые изделия и благоустройство территорий в Подольске. Ул. Окружная, д. 2.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --stone: #f4f1ea;
+      --stone-card: #e8e2d6;
+      --parchment: #faf8f4;
+      --iron: #1c1917;
+      --iron-soft: #292524;
+      --bronze: #7c4a2d;
+      --bronze-hover: #633921;
+      --bronze-soft: rgba(124, 74, 45, 0.12);
+      --muted: #57534e;
+      --line: #d6cec0;
+      --line-strong: #bfb4a2;
+      --font-display: 'Cormorant Garamond', Georgia, serif;
+      --font-body: 'Manrope', system-ui, -apple-system, sans-serif;
+      --radius: 4px;
+      --radius-lg: 8px;
+      --max-w: 1160px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      overflow-x: clip;
+      background: var(--stone);
+      color: var(--iron);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+      height: auto;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, input, textarea, select {
+      font: inherit;
+      color: inherit;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Demo strip */
+    .demo-strip {
+      background: var(--iron);
+      color: #e7e5e4;
+      font-size: 13px;
+      border-bottom: 1px solid var(--bronze);
+    }
+
+    .demo-strip[hidden] {
+      display: none;
+    }
+
+    .demo-strip-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 9px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .demo-close {
+      flex-shrink: 0;
+      width: 28px;
+      height: 28px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border: 1px solid rgba(231, 229, 228, 0.3);
+      border-radius: 4px;
+      background: transparent;
+      color: #e7e5e4;
+      cursor: pointer;
+      font-size: 18px;
+      line-height: 1;
+    }
+
+    .demo-close:hover {
+      border-color: #ffffff;
+    }
+
+    /* Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(244, 241, 234, 0.94);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .header-inner {
+      height: 74px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+      flex-shrink: 1;
+    }
+
+    .brand-monogram {
+      flex-shrink: 0;
+      width: 38px;
+      height: 38px;
+      border: 1px solid var(--bronze);
+      border-radius: var(--radius);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 20px;
+      color: var(--bronze);
+      background: var(--parchment);
+    }
+
+    .brand-copy {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .brand-name {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 22px;
+      line-height: 1.05;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-sub {
+      font-size: 11px;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin-top: 2px;
+    }
+
+    .header-nav {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .header-nav a {
+      white-space: nowrap;
+      transition: color 0.15s ease;
+    }
+
+    .header-nav a:hover {
+      color: var(--bronze);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-shrink: 0;
+    }
+
+    .header-phone {
+      font-size: 14px;
+      font-weight: 600;
+      white-space: nowrap;
+      color: var(--iron);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: var(--radius);
+      font-size: 14px;
+      font-weight: 600;
+      line-height: 1.2;
+      white-space: nowrap;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn-bronze {
+      background: var(--bronze);
+      color: #faf8f4;
+    }
+
+    .btn-bronze:hover {
+      background: var(--bronze-hover);
+    }
+
+    .btn-outline {
+      background: transparent;
+      border-color: var(--iron);
+      color: var(--iron);
+    }
+
+    .btn-outline:hover {
+      background: var(--iron);
+      color: var(--parchment);
+    }
+
+    .btn-outline-light {
+      background: transparent;
+      border-color: rgba(250, 248, 244, 0.4);
+      color: #faf8f4;
+    }
+
+    .btn-outline-light:hover {
+      border-color: #faf8f4;
+    }
+
+    .btn-sm {
+      padding: 9px 15px;
+      font-size: 13px;
+    }
+
+    .ext-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--bronze);
+      font-weight: 600;
+      font-size: 14px;
+    }
+
+    .ext-link .vk-text {
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+
+    .ext-link-light {
+      color: #d6b8a2;
+    }
+
+    /* Editorial Masthead Hero */
+    .editorial-hero {
+      padding: 58px 0 64px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .hero-top {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 40px;
+      align-items: end;
+      margin-bottom: 36px;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--bronze);
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: clamp(40px, 5.4vw, 66px);
+      line-height: 1.02;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+
+    h1 em {
+      font-style: italic;
+      color: var(--bronze);
+      font-weight: 500;
+    }
+
+    .hero-aside p {
+      margin: 0 0 22px;
+      color: var(--muted);
+      font-size: 16px;
+    }
+
+    .hero-cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    /* Figures: caption strictly BELOW image */
+    .editorial-figure {
+      margin: 0;
+      border: 1px solid var(--line-strong);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      background: var(--parchment);
+    }
+
+    .editorial-figure img {
+      width: 100%;
+      aspect-ratio: 21 / 10;
+      object-fit: cover;
+      background: var(--stone-card);
+    }
+
+    .editorial-figure.square img {
+      aspect-ratio: 4 / 3;
+    }
+
+    .editorial-figure figcaption {
+      padding: 13px 18px;
+      font-size: 13px;
+      color: var(--muted);
+      border-top: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .editorial-figure figcaption strong {
+      color: var(--iron);
+      font-weight: 600;
+    }
+
+    /* Sections */
+    .section {
+      padding: 74px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .section-soft {
+      background: var(--parchment);
+    }
+
+    .section-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 24px;
+      margin-bottom: 40px;
+      flex-wrap: wrap;
+    }
+
+    h2 {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: clamp(32px, 3.9vw, 48px);
+      line-height: 1.06;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+    }
+
+    .section-note {
+      margin: 0;
+      max-width: 420px;
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    /* Dual craft columns */
+    .dual-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
+    }
+
+    .craft-card {
+      background: var(--stone-card);
+      border: 1px solid var(--line-strong);
+      border-radius: var(--radius-lg);
+      padding: 34px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .craft-num {
+      font-family: var(--font-display);
+      font-size: 36px;
+      line-height: 1;
+      color: var(--bronze);
+      font-style: italic;
+    }
+
+    .craft-card h3 {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 30px;
+      line-height: 1.1;
+      font-weight: 600;
+    }
+
+    .craft-card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .craft-list {
+      list-style: none;
+      margin: 6px 0 0;
+      padding: 16px 0 0;
+      border-top: 1px solid var(--line-strong);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px 16px;
+      font-size: 14px;
+      color: var(--iron);
+    }
+
+    .craft-list li::before {
+      content: "— ";
+      color: var(--bronze);
+      font-weight: 700;
+    }
+
+    /* Dual-Craft Estimator Ledger */
+    .ledger {
+      background: var(--parchment);
+      border: 1px solid var(--line-strong);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 1.18fr 0.82fr;
+    }
+
+    .ledger-controls {
+      padding: 32px;
+      border-right: 1px solid var(--line);
+    }
+
+    .mode-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 26px;
+    }
+
+    .mode-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 10px 15px;
+      border: 1px solid var(--line-strong);
+      border-radius: var(--radius);
+      background: var(--stone);
+      color: var(--iron);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .mode-btn.is-active {
+      background: var(--iron);
+      border-color: var(--iron);
+      color: var(--parchment);
+    }
+
+    .control-group {
+      margin-bottom: 24px;
+    }
+
+    .control-group:last-child {
+      margin-bottom: 0;
+    }
+
+    .control-group[hidden] {
+      display: none;
+    }
+
+    .control-label {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+
+    .control-label strong {
+      font-family: var(--font-display);
+      font-size: 24px;
+      color: var(--bronze);
+      letter-spacing: 0;
+      text-transform: none;
+    }
+
+    .area-slider {
+      width: 100%;
+      accent-color: var(--bronze);
+      cursor: pointer;
+      height: 6px;
+    }
+
+    .slider-ticks {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .choice-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 9px 14px;
+      border-radius: var(--radius);
+      border: 1px solid var(--line-strong);
+      background: var(--stone);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .choice-pill.is-active {
+      background: var(--bronze);
+      border-color: var(--bronze);
+      color: #faf8f4;
+    }
+
+    .check-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .check-box {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 13px;
+      border: 1px solid var(--line-strong);
+      border-radius: var(--radius);
+      background: var(--stone);
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    .check-box input {
+      accent-color: var(--bronze);
+      margin: 0;
+      width: 15px;
+      height: 15px;
+    }
+
+    .ledger-output {
+      background: var(--stone-card);
+      padding: 32px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .ledger-output h3 {
+      margin: 0 0 6px;
+      font-family: var(--font-display);
+      font-size: 28px;
+      line-height: 1.1;
+    }
+
+    .ledger-price-note {
+      margin: 0 0 16px;
+      font-size: 13px;
+      color: var(--bronze);
+      font-weight: 600;
+    }
+
+    .quote-box {
+      padding: 16px;
+      background: var(--parchment);
+      border: 1px solid var(--line-strong);
+      border-radius: var(--radius);
+      font-size: 13px;
+      color: var(--iron);
+      white-space: pre-line;
+      line-height: 1.55;
+    }
+
+    .output-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    /* Detail + Delivery band */
+    .split-editorial {
+      display: grid;
+      grid-template-columns: 0.95fr 1.05fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    .delivery-items {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 24px;
+    }
+
+    .delivery-chip {
+      padding: 16px;
+      border: 1px solid var(--line-strong);
+      border-radius: var(--radius);
+      background: var(--parchment);
+    }
+
+    .delivery-chip strong {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 22px;
+      color: var(--bronze);
+      margin-bottom: 2px;
+    }
+
+    .delivery-chip span {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    /* Legal & honesty card */
+    .legal-band {
+      background: var(--stone-card);
+      border: 1px solid var(--line-strong);
+      border-radius: var(--radius-lg);
+      padding: 28px 32px;
+      display: grid;
+      grid-template-columns: 1.2fr 1fr 0.8fr;
+      gap: 24px;
+      align-items: center;
+    }
+
+    .legal-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .legal-val {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--iron);
+    }
+
+    .legal-sub {
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    /* Footer */
+    .site-footer {
+      background: var(--iron);
+      color: #e7e5e4;
+      padding: 58px 0 38px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr 1fr;
+      gap: 32px;
+      padding-bottom: 34px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .footer-title {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #a8a29e;
+      margin: 0 0 14px;
+    }
+
+    .footer-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 14px;
+    }
+
+    .footer-list a:hover {
+      color: #d6b8a2;
+    }
+
+    .footer-bottom {
+      padding-top: 22px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 12px;
+      color: #a8a29e;
+    }
+
+    .mobile-bar {
+      display: none;
+    }
+
+    @media (max-width: 1024px) {
+      .hero-top,
+      .dual-grid,
+      .ledger,
+      .split-editorial,
+      .legal-band {
+        grid-template-columns: 1fr;
+      }
+
+      .ledger-controls {
+        border-right: none;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .header-nav {
+        display: none;
+      }
+    }
+
+    @media (max-width: 767px) {
+      body {
+        padding-bottom: 76px;
+      }
+
+      .craft-list,
+      .delivery-items,
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .editorial-figure img {
+        aspect-ratio: 16 / 10;
+      }
+
+      .mobile-bar {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 50;
+        padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
+        background: rgba(28, 25, 23, 0.96);
+        border-top: 1px solid rgba(255, 255, 255, 0.16);
+        backdrop-filter: blur(10px);
+      }
+
+      .mobile-bar .btn {
+        width: 100%;
+        padding: 12px 10px;
+        font-size: 13px;
+      }
+    }
+
+    @media (max-width: 639px) {
+      .container {
+        padding: 0 16px;
+      }
+
+      .demo-strip-inner {
+        padding: 8px 16px;
+        font-size: 12px;
+      }
+
+      .header-inner {
+        height: 62px;
+        gap: 10px;
+      }
+
+      .brand-monogram {
+        width: 32px;
+        height: 32px;
+        font-size: 17px;
+      }
+
+      .brand-name {
+        font-size: 18px;
+      }
+
+      .brand-sub,
+      .header-phone {
+        display: none;
+      }
+
+      .header-actions .btn-sm {
+        padding: 8px 11px;
+        font-size: 12px;
+      }
+
+      .editorial-hero {
+        padding: 36px 0 44px;
+      }
+
+      .section {
+        padding: 52px 0;
+      }
+
+      .craft-card,
+      .ledger-controls,
+      .ledger-output,
+      .legal-band {
+        padding: 22px 18px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="demo-strip" id="demoStrip" role="region" aria-label="Уведомление о демо-версии">
+    <div class="demo-strip-inner">
+      <span>Демо-редизайн · заменим фото на ваши и перенесём на ваш домен <strong>podolskplitka.ru</strong>.</span>
+      <button type="button" class="demo-close" id="demoClose" aria-label="Закрыть плашку">&times;</button>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand">
+        <span class="brand-monogram" aria-hidden="true">П</span>
+        <span class="brand-copy">
+          <span class="brand-name">ПодольскПлитка</span>
+          <span class="brand-sub">ул. Окружная, д. 2 · производство и ковка</span>
+        </span>
+      </a>
+
+      <nav class="header-nav" aria-label="Основная навигация">
+        <a href="#crafts">Направления</a>
+        <a href="#estimator">Расчёт</a>
+        <a href="#delivery">Благоустройство</a>
+        <a href="#contacts">Контакты</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="tel:+79099720022" class="header-phone tabular">+7 (909) 972-00-22</a>
+        <a href="#estimator" class="btn btn-bronze btn-sm">
+          <span>Расчёт</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="editorial-hero">
+      <div class="container">
+        <div class="hero-top">
+          <div>
+            <span class="eyebrow">Собственное производство в Подольске</span>
+            <h1>Тротуарная плитка и <em>художественная ковка</em> для участка</h1>
+          </div>
+          <div class="hero-aside">
+            <p>
+              Вибропрессованная плитка, бордюры и водосливы с укладкой под ключ, а также кованые ворота, ограждения и навесы. Честный расчёт по площади или эскизу.
+            </p>
+            <div class="hero-cta-row">
+              <a href="#estimator" class="btn btn-bronze">
+                <span>Рассчитать заявку</span>
+              </a>
+              <a href="https://wa.me/79099720022?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%9D%D1%83%D0%B6%D0%B5%D0%BD%20%D1%80%D0%B0%D1%81%D1%87%D1%91%D1%82%20%D0%BF%D0%BE%20%D0%BF%D0%BB%D0%B8%D1%82%D0%BA%D0%B5%20%D0%B8%D0%BB%D0%B8%20%D0%BA%D0%BE%D0%B2%D0%BA%D0%B5." class="btn btn-outline" target="_blank" rel="noopener noreferrer">
+                <span>Написать в WhatsApp</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <figure class="editorial-figure">
+          <img src="./assets/hero.jpg" alt="Вибропрессованная тротуарная плитка и кованые элементы на участке в Подольске" width="1200" height="570">
+          <figcaption>
+            <strong>Комплексное благоустройство двора и входной группы</strong>
+            <span>Производство: г. Подольск, ул. Окружная, д. 2</span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section section-soft" id="crafts">
+      <div class="container">
+        <div class="section-head">
+          <h2>Два ремесла из одних рук</h2>
+          <p class="section-note">Заказывайте плитку и металлоконструкции раздельно или единым проектом благоустройства участка без лишних подрядчиков.</p>
+        </div>
+
+        <div class="dual-grid">
+          <article class="craft-card">
+            <div class="craft-num tabular">01</div>
+            <h3>Вибропрессованная плитка и укладка</h3>
+            <p>Собственное производство элементов мощения и облицовки для частных дворов, подъездных дорожек и коммерческих площадок.</p>
+            <ul class="craft-list">
+              <li>Тротуарная плитка</li>
+              <li>Фасадная плитка</li>
+              <li>Бордюры и крышки</li>
+              <li>Водосливы</li>
+              <li>Укладка плитки</li>
+              <li>Асфальтирование</li>
+            </ul>
+          </article>
+
+          <article class="craft-card">
+            <div class="craft-num tabular">02</div>
+            <h3>Кованые изделия и сварка</h3>
+            <p>Изготавливаем прочные металлоконструкции по размерам участка и вашему эскизу — от калитки до большого навеса во двор.</p>
+            <ul class="craft-list">
+              <li>Кованые ворота</li>
+              <li>Калитки</li>
+              <li>Заборы и ограждения</li>
+              <li>Навесы и козырьки</li>
+              <li>Сварочные работы</li>
+              <li>Монтаж на объекте</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="estimator">
+      <div class="container">
+        <div class="section-head">
+          <h2>Конструктор заявки: плитка и ковка</h2>
+          <p class="section-note">Мы не указываем выдуманные цены за м² — укажите площадь, изделие или доставку, и заявка автоматически соберётся для WhatsApp.</p>
+        </div>
+
+        <div class="ledger">
+          <div class="ledger-controls">
+            <div class="mode-tabs" role="tablist" aria-label="Тип заказа">
+              <button type="button" class="mode-btn is-active" role="tab" aria-selected="true" data-mode="paving">Плитка и благоустройство</button>
+              <button type="button" class="mode-btn" role="tab" aria-selected="false" data-mode="forging">Ковка и сварка</button>
+              <button type="button" class="mode-btn" role="tab" aria-selected="false" data-mode="combo">Комплекс под ключ</button>
+            </div>
+
+            <div class="control-group" id="areaGroup">
+              <div class="control-label">
+                <span>Ориентировочная площадь участка</span>
+                <strong id="areaReadout" class="tabular">80 м²</strong>
+              </div>
+              <input type="range" id="areaSlider" class="area-slider" min="20" max="500" step="10" value="80">
+              <div class="slider-ticks tabular">
+                <span>20 м²</span>
+                <span>150 м²</span>
+                <span>300 м²</span>
+                <span>500 м²</span>
+              </div>
+            </div>
+
+            <div class="control-group" id="forgingGroup" hidden>
+              <div class="control-label"><span>Тип кованого изделия</span></div>
+              <div class="pill-row" id="forgingPills" role="group" aria-label="Тип изделия">
+                <button type="button" class="choice-pill is-active" data-forge="Ворота">Ворота</button>
+                <button type="button" class="choice-pill" data-forge="Калитка">Калитка</button>
+                <button type="button" class="choice-pill" data-forge="Ограждение">Ограждение</button>
+                <button type="button" class="choice-pill" data-forge="Навес">Навес</button>
+              </div>
+            </div>
+
+            <div class="control-group" id="deliveryGroup">
+              <div class="control-label"><span>Доставка сыпучих материалов</span></div>
+              <div class="check-grid">
+                <label class="check-box">
+                  <input type="checkbox" name="material" value="Песок">
+                  <span>Песок</span>
+                </label>
+                <label class="check-box">
+                  <input type="checkbox" name="material" value="Щебень">
+                  <span>Щебень</span>
+                </label>
+                <label class="check-box">
+                  <input type="checkbox" name="material" value="Грунт">
+                  <span>Грунт</span>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <aside class="ledger-output" aria-live="polite">
+            <div>
+              <h3>Готовый запрос на расчёт</h3>
+              <p class="ledger-price-note">Точная смета — по площади, замеру или эскизу</p>
+              <div class="quote-box" id="quoteBox"></div>
+            </div>
+
+            <div class="output-actions">
+              <a href="https://wa.me/79099720022" id="waQuoteLink" class="btn btn-bronze" target="_blank" rel="noopener noreferrer">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2 11 13"/><path d="M22 2 15 22 11 13 2 9 22 2z"/></svg>
+                <span>Отправить расчёт в WhatsApp</span>
+              </a>
+              <button type="button" class="btn btn-outline" id="copyQuoteBtn">
+                <span id="copyQuoteLabel">Скопировать сообщение</span>
+              </button>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-soft" id="delivery">
+      <div class="container split-editorial">
+        <figure class="editorial-figure square">
+          <img src="./assets/detail.jpg" alt="Фактура вибропрессованной плитки и элементы ковки" width="800" height="600">
+          <figcaption>
+            <strong>Собственное производство и доставка</strong>
+            <span>Плитка, бордюры, водосливы, ковка</span>
+          </figcaption>
+        </figure>
+
+        <div>
+          <span class="eyebrow">Доставка и подготовка основания</span>
+          <h2>Всё для основания участка — без отдельных поставщиков</h2>
+          <p style="color:var(--muted);margin:14px 0 0;font-size:15px;">
+            Перед укладкой плитки или асфальтированием привезём нерудные материалы прямо на объект в Подольске и окрестностях, выполним планировку и благоустройство территории.
+          </p>
+          <div class="delivery-items">
+            <div class="delivery-chip">
+              <strong>Песок</strong>
+              <span>Для подушки и выравнивания</span>
+            </div>
+            <div class="delivery-chip">
+              <strong>Щебень</strong>
+              <span>Для прочного основания</span>
+            </div>
+            <div class="delivery-chip">
+              <strong>Грунт</strong>
+              <span>Для отсыпки и озеленения</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="legal-band">
+          <div>
+            <div class="legal-label">Реквизиты производителя</div>
+            <div class="legal-val">ИП Агабабян С. Д.</div>
+            <div class="legal-sub tabular">ОГРНИП 318507400018470 · ИНН 402001688881</div>
+          </div>
+          <div>
+            <div class="legal-label">Площадка в Подольске</div>
+            <div class="legal-val">г. Подольск, ул. Окружная, д. 2</div>
+            <div class="legal-sub">Осмотр образцов и согласование заказа</div>
+          </div>
+          <div>
+            <div class="legal-label">Отзывы на Яндекс Картах</div>
+            <div class="legal-val tabular">Рейтинг 3.6 / 5.0</div>
+            <div class="legal-sub">
+              <a href="https://yandex.ru/maps/?text=%D0%9F%D0%BE%D0%B4%D0%BE%D0%BB%D1%8C%D1%81%D0%BA%2C%20%D1%83%D0%BB.%20%D0%9E%D0%BA%D1%80%D1%83%D0%B6%D0%BD%D0%B0%D1%8F%2C%202" class="ext-link" target="_blank" rel="noopener noreferrer">
+                <span class="vk-text">Смотреть карточку</span>
+                <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="contacts">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h3 class="footer-title">ПодольскПлитка и ковка</h3>
+          <ul class="footer-list">
+            <li>г. Подольск, ул. Окружная, д. 2</li>
+            <li>ИП Агабабян С. Д.</li>
+            <li class="tabular">ОГРНИП 318507400018470 · ИНН 402001688881</li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="footer-title">Телефоны</h3>
+          <ul class="footer-list">
+            <li><a href="tel:+79099720022" class="tabular">+7 (909) 972-00-22 (основной)</a></li>
+            <li><a href="tel:+79099792299" class="tabular">+7 (909) 979-22-99 (доп.)</a></li>
+            <li>
+              <a href="https://wa.me/79099720022" class="ext-link ext-link-light" target="_blank" rel="noopener noreferrer">
+                <span class="vk-text">WhatsApp для замера и эскизов</span>
+                <span aria-hidden="true">↗</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="footer-title">Разделы</h3>
+          <ul class="footer-list">
+            <li><a href="#crafts">Плитка и ковка</a></li>
+            <li><a href="#estimator">Конструктор заявки</a></li>
+            <li><a href="#delivery">Доставка материалов</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>Демо-страница для podolskplitka.ru. Фото и прайс обновляются при переносе на основной домен.</span>
+        <span>Без фиктивных цен — расчёт по площади или эскизу.</span>
+      </div>
+    </div>
+  </footer>
+
+  <nav class="mobile-bar" aria-label="Быстрая связь">
+    <a href="tel:+79099720022" class="btn btn-outline-light">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+      <span>Позвонить</span>
+    </a>
+    <a href="https://wa.me/79099720022" id="mobileWa" class="btn btn-bronze" target="_blank" rel="noopener noreferrer">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+      <span>WhatsApp</span>
+    </a>
+  </nav>
+
+  <script>
+    (function () {
+      var demoStrip = document.getElementById('demoStrip');
+      var demoClose = document.getElementById('demoClose');
+      if (demoClose && demoStrip) {
+        demoClose.addEventListener('click', function () {
+          demoStrip.hidden = true;
+        });
+      }
+
+      var modeLabels = {
+        paving: 'Плитка и благоустройство',
+        forging: 'Ковка и сварка',
+        combo: 'Комплекс под ключ'
+      };
+
+      var state = {
+        mode: 'paving',
+        area: 80,
+        forge: 'Ворота',
+        materials: []
+      };
+
+      var areaGroup = document.getElementById('areaGroup');
+      var forgingGroup = document.getElementById('forgingGroup');
+      var deliveryGroup = document.getElementById('deliveryGroup');
+      var areaSlider = document.getElementById('areaSlider');
+      var areaReadout = document.getElementById('areaReadout');
+      var quoteBox = document.getElementById('quoteBox');
+      var waQuoteLink = document.getElementById('waQuoteLink');
+      var mobileWa = document.getElementById('mobileWa');
+      var copyQuoteBtn = document.getElementById('copyQuoteBtn');
+      var copyQuoteLabel = document.getElementById('copyQuoteLabel');
+
+      function buildMessage() {
+        var lines = [
+          'Здравствуйте! Нужен расчёт в ПодольскПлитка (ул. Окружная, 2).',
+          'Направление: ' + modeLabels[state.mode]
+        ];
+        if (state.mode === 'paving' || state.mode === 'combo') {
+          lines.push('Площадь: около ' + state.area + ' м²');
+        }
+        if (state.mode === 'forging' || state.mode === 'combo') {
+          lines.push('Кованое изделие: ' + state.forge);
+        }
+        if (state.mode === 'paving' || state.mode === 'combo') {
+          if (state.materials.length > 0) {
+            lines.push('Доставка материалов: ' + state.materials.join(', '));
+          } else {
+            lines.push('Доставка материалов: пока без доставки / уточню');
+          }
+        }
+        lines.push('Готов прислать фото или эскиз для точного расчёта.');
+        return lines.join('\n');
+      }
+
+      function render() {
+        areaGroup.hidden = state.mode === 'forging';
+        forgingGroup.hidden = state.mode === 'paving';
+        deliveryGroup.hidden = state.mode === 'forging';
+        areaReadout.textContent = state.area + ' м²';
+
+        var msg = buildMessage();
+        quoteBox.textContent = msg;
+        var href = 'https://wa.me/79099720022?text=' + encodeURIComponent(msg);
+        waQuoteLink.setAttribute('href', href);
+        if (mobileWa) {
+          mobileWa.setAttribute('href', href);
+        }
+      }
+
+      document.querySelectorAll('.mode-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          document.querySelectorAll('.mode-btn').forEach(function (b) {
+            b.classList.remove('is-active');
+            b.setAttribute('aria-selected', 'false');
+          });
+          btn.classList.add('is-active');
+          btn.setAttribute('aria-selected', 'true');
+          state.mode = btn.getAttribute('data-mode') || 'paving';
+          render();
+        });
+      });
+
+      if (areaSlider) {
+        areaSlider.addEventListener('input', function () {
+          state.area = Number(areaSlider.value) || 80;
+          render();
+        });
+      }
+
+      document.querySelectorAll('#forgingPills .choice-pill').forEach(function (pill) {
+        pill.addEventListener('click', function () {
+          document.querySelectorAll('#forgingPills .choice-pill').forEach(function (p) {
+            p.classList.remove('is-active');
+          });
+          pill.classList.add('is-active');
+          state.forge = pill.getAttribute('data-forge') || 'Ворота';
+          render();
+        });
+      });
+
+      document.querySelectorAll('input[name="material"]').forEach(function (cb) {
+        cb.addEventListener('change', function () {
+          var selected = [];
+          document.querySelectorAll('input[name="material"]:checked').forEach(function (checked) {
+            selected.push(checked.value);
+          });
+          state.materials = selected;
+          render();
+        });
+      });
+
+      if (copyQuoteBtn) {
+        copyQuoteBtn.addEventListener('click', function () {
+          var text = buildMessage();
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(function () {
+              copyQuoteLabel.textContent = 'Скопировано';
+              setTimeout(function () {
+                copyQuoteLabel.textContent = 'Скопировать сообщение';
+              }, 1800);
+            }).catch(function () {
+              copyQuoteLabel.textContent = 'Ошибка копирования';
+            });
+          } else {
+            var ta = document.createElement('textarea');
+            ta.value = text;
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand('copy');
+            document.body.removeChild(ta);
+            copyQuoteLabel.textContent = 'Скопировано';
+            setTimeout(function () {
+              copyQuoteLabel.textContent = 'Скопировать сообщение';
+            }, 1800);
+          }
+        });
+      }
+
+      render();
+    })();
+  </script>
+</body>
+</html>
