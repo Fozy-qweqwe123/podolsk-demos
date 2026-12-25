@@ -4,8 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="robots" content="noindex, nofollow" />
-  <title>Панель отправки в 1 клик — Подольск и юг МО (100 лидов)</title>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23141619'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23ffffff' font-family='Arial,sans-serif' font-weight='600' font-size='21'%3E100%3C/text%3E%3C/svg%3E" />
+  <title>Панель отправки в 1 клик — Подольск и юг МО (120 лидов)</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23141619'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23ffffff' font-family='Arial,sans-serif' font-weight='600' font-size='19'%3E120%3C/text%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -54,6 +54,14 @@
     .stat-box { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 14px 16px; box-shadow: var(--shadow); }
     .stat-num { font-size: 24px; font-weight: 700; font-variant-numeric: tabular-nums; line-height: 1.1; }
     .stat-lbl { font-size: 12px; color: var(--ink-muted); font-weight: 500; margin-top: 3px; }
+
+    /* Mode bar */
+    .mode-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; padding: 8px; background: var(--surface); border: 1px solid var(--line-strong); border-radius: 16px; box-shadow: var(--shadow); }
+    .mode-btn { flex: 1 1 260px; padding: 10px 14px; border-radius: 11px; font-size: 13px; font-weight: 600; color: var(--ink-secondary); background: transparent; border: 1px solid transparent; transition: 0.15s ease; text-align: center; }
+    .mode-btn:hover { color: var(--ink); background: var(--ivory); }
+    .mode-btn.active { background: var(--ink); color: #fff; }
+    .msg-reset { font-size: 11.5px; font-weight: 600; color: var(--accent); padding: 2px 8px; border-radius: 6px; }
+    .msg-reset:hover { background: var(--accent-soft); }
 
     /* Filters */
     .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; align-items: center; }
@@ -149,29 +157,36 @@
 <body>
   <div class="wrap">
     <div class="top-bar">
-      <span class="eyebrow">Личный пульт · Юг МО · 100 лидов</span>
+      <span class="eyebrow">Личный пульт · Юг МО · 120 лидов</span>
       <h1>Отправка демо в 1 клик</h1>
       <p class="subtitle">
-        Нажми «Открыть в WhatsApp» — откроется чат с нужным номером и готовым текстом. Тебе остаётся только нажать «Отправить» и отметить статус (сохраняется прямо в браузере, прогресс партий 1–9 не сбрасывается).
+        Новый режим <strong>«Без ссылки (2 строчки)»</strong> резко поднимает открываемость в WhatsApp и Telegram — сначала пишем живой вопрос про найденный баг, а демо скидываем только ответившим. Прогресс партий 1–10 не сбрасывается.
       </p>
       <div style="margin-top:12px;">
         <a class="btn btn-link" href="https://fozy-qweqwe123.github.io/podolsk-demos/redesigns.html" target="_blank" rel="noopener">Витрина «До / После» (20) ↗</a>
       </div>
 
       <div class="stats">
-        <div class="stat-box"><div class="stat-num" id="statTotal">100</div><div class="stat-lbl">Всего лидов</div></div>
+        <div class="stat-box"><div class="stat-num" id="statTotal">120</div><div class="stat-lbl">Всего лидов</div></div>
         <div class="stat-box"><div class="stat-num" id="statSent">0</div><div class="stat-lbl">Отправлено</div></div>
         <div class="stat-box"><div class="stat-num" id="statReplied">0</div><div class="stat-lbl">Ответили</div></div>
         <div class="stat-box"><div class="stat-num" id="statWon">0</div><div class="stat-lbl">Сделки</div></div>
       </div>
 
+      <div class="mode-bar" id="modeBar" role="group" aria-label="Режим текста сообщений">
+        <button type="button" class="mode-btn active" data-mode="nolink">✂️ Без ссылки (2 строчки — выше открываемость)</button>
+        <button type="button" class="mode-btn" data-mode="full">🔗 Полный текст со ссылкой (для партий с готовым демо)</button>
+      </div>
+
       <div class="filters" id="filterBar">
-        <button type="button" class="filter-btn active" data-filter="batch10">Новые 10 · Редизайн (Партия 10)</button>
-        <button type="button" class="filter-btn" data-filter="redesign">Редизайн (20)</button>
+        <button type="button" class="filter-btn active" data-filter="batch11">Новые 20 · Без ссылок (Партия 11)</button>
+        <button type="button" class="filter-btn" data-filter="nolink">Разведка без ссылок (20)</button>
+        <button type="button" class="filter-btn" data-filter="redesign">Редизайн с демо (20)</button>
+        <button type="button" class="filter-btn" data-filter="batch10">Партия 10 (10)</button>
         <button type="button" class="filter-btn" data-filter="batch8_9">Партии 8–9 (20)</button>
-        <button type="button" class="filter-btn" data-filter="batch9">Партия 9 · Редизайн 15–20к (10)</button>
+        <button type="button" class="filter-btn" data-filter="batch9">Партия 9 · Редизайн (10)</button>
         <button type="button" class="filter-btn" data-filter="batch8">Партия 8 · Без сайта (10)</button>
-        <button type="button" class="filter-btn" data-filter="all">Все (100)</button>
+        <button type="button" class="filter-btn" data-filter="all">Все (120)</button>
         <button type="button" class="filter-btn" data-filter="batch6_7">Партии 6–7 (20)</button>
         <button type="button" class="filter-btn" data-filter="batch7">Партия 7 (10)</button>
         <button type="button" class="filter-btn" data-filter="batch6">Партия 6 (10)</button>
@@ -1470,6 +1485,7 @@
           extraUrl: 'https://tokarka-plus.ru/',
           extraLabel: 'Старый сайт ↗',
           demo: BASE_URL + 'tokarka-plus/',
+          shortMessage: `Добрый день! Заходил на tokarka-plus.ru — там кнопка звонка сейчас набирает чужой номер (+7 963 764-20-11) вместо вашего. Вы в курсе про это?`,
           message: `Добрый день! Я из Подольска — заходил на ваш сайт tokarka-plus.ru и заметил критическую ошибку: на экране указан +7 991 662-91-53, а при клике с телефона звонок уходит на ДРУГОЙ номер (+7 963 764-20-11)! Плюс нет кнопок WhatsApp, чтобы скинуть фото чертежа.\n\nСразу собрал для вас новый мобильный вариант со всеми вашими ценами, верным телефоном и расчётом в WhatsApp:\n${BASE_URL}tokarka-plus/\n\nПосмотрите с телефона. Если зайдёт — перенесём прямо на ваш домен tokarka-plus.ru за 2 дня.`
         },
         {
@@ -1488,6 +1504,7 @@
           extraUrl: 'http://tehnarpodolsk.ru/',
           extraLabel: 'Старый сайт ↗',
           demo: BASE_URL + 'tehnar-podolsk/',
+          shortMessage: `Приветствую! Пытался перейти на tehnarpodolsk.ru и в ваш Telegram с сайта — сайт пишет «Не защищено», а кнопка TG даёт 404. Подсказать, что там поправить?`,
           message: `Приветствую! У вас мощные 4.8 (300+ оценок), но сайт tehnarpodolsk.ru сильно подводит: браузеры пишут «Не защищено» (нет HTTPS), а кнопка Telegram вообще ведёт на ошибку 404.\n\nСобрал новый современный концепт — с защищённым HTTPS, рабочей кнопкой Telegram, WhatsApp и подбором услуги:\n${BASE_URL}tehnar-podolsk/\n\nГляньте с телефона — если понравится, поставим ваши фото работ и перенесём на ваш домен.`
         },
         {
@@ -1505,6 +1522,7 @@
           extraUrl: 'https://avtodreamstyle.ru/',
           extraLabel: 'Старый сайт ↗',
           demo: BASE_URL + 'avtodreamstyle/',
+          shortMessage: `Здравствуйте! Открывал avtodreamstyle.ru с телефона — там нет мобильной версии и ссылка «Детейлинг» ведёт на «Автовинил». Вы сейчас сайтом занимаетесь?`,
           message: `Здравствуйте! У студии «Автодримстайл» топовая репутация (5.0 / 285+ оценок), но сайт avtodreamstyle.ru застрял в 2014 году: нет мобильной версии, телефон не кликается, а ссылка «Детейлинг» ведёт на страницу «Автовинил».\n\nСделал современный мобильный макет с вашими услугами, актуальными диапазонами цен и расчётом в WhatsApp:\n${BASE_URL}avtodreamstyle/\n\nОткройте с телефона — если уровень ваш, аккуратно обновим сайт на вашем домене.`
         },
         {
@@ -1523,6 +1541,7 @@
           extraUrl: 'https://akpp-domodedovo.ru/',
           extraLabel: 'Старый сайт ↗',
           demo: BASE_URL + 'akpp-domodedovo/',
+          shortMessage: `Доброго дня! Зашёл на akpp-domodedovo.ru со смартфона — в шапке висит чужая форма «Логин/Пароль» и номер не нажимается. Подскажите, сайт у вас живой?`,
           message: `Доброго дня! Открыл akpp-domodedovo.ru с телефона — там вообще нет мобильной версии, в шапке висит «Логин / Пароль» от старого движка, а номер телефона даже нельзя нажать одним тапом.\n\nСобрал новый понятный сайт со всеми вашими реальными ценами (диагностика 1 500 ₽, переборка от 20 000 ₽) и записью в WhatsApp:\n${BASE_URL}akpp-domodedovo/\n\nПосмотрите с мобильного. Зайдёт — перенесём прямо на akpp-domodedovo.ru.`
         },
         {
@@ -1541,6 +1560,7 @@
           extraUrl: 'https://24remont-kotlov.ru/',
           extraLabel: 'Старый сайт ↗',
           demo: BASE_URL + '24remont-kotlov/',
+          shortMessage: `Добрый день! На 24remont-kotlov.ru прямо сверху на главной вылезли PHP-ошибки, а кнопка WhatsApp ведёт на другой номер (188-06-37). Вы знаете об этом?`,
           message: `Добрый день! Я рядом в Подольске — глянул 24remont-kotlov.ru и увидел, что сверху прямо на главной вылезли технические ошибки PHP (включая путь на сервере), а кнопка WhatsApp ведёт на другой номер (+7 926 188-06-37) вместо 309-24-24.\n\nСобрал чистый аварийный лендинг 24/7 с вашими ценами, верным WhatsApp и Telegram:\n${BASE_URL}24remont-kotlov/\n\nПосмотрите с телефона — можем безболезненно заменить старый сайт на вашем домене.`
         },
         {
@@ -1558,6 +1578,7 @@
           extraUrl: 'http://otoplenie-chehov.ru/',
           extraLabel: 'Старый сайт ↗',
           demo: BASE_URL + 'otoplenie-chehov/',
+          shortMessage: `Здравствуйте! Пробовал открыть otoplenie-chehov.ru — браузер блокирует его как «Не защищено» (нет HTTPS). Пользуетесь этим сайтом сейчас?`,
           message: `Здравствуйте! Заходил на otoplenie-chehov.ru — сейчас он не открывается по HTTPS (браузеры пугают клиентов плашкой «Не защищено»), движок 2018 года и нет кнопки WhatsApp.\n\nСделал новый спокойный инженерный вариант с защищённым HTTPS, вашими ценами на монтаж и быстрым расчётом сметы в WhatsApp:\n${BASE_URL}otoplenie-chehov/\n\nГляньте с телефона — если понравится, перенесём прямо на ваш домен.`
         },
         {
@@ -1576,6 +1597,7 @@
           extraUrl: 'https://www.plitka-klimovsk.ru/',
           extraLabel: 'Старый сайт ↗',
           demo: BASE_URL + 'plitka-klimovsk/',
+          shortMessage: `Добрый день! Я из Подольска — глянул plitka-klimovsk.ru с телефона: каталог пустой, вёрстка сжата в узкую полосу и номер не кликается. Актуален ещё этот сайт?`,
           message: `Добрый вечер! Я из Подольска — смотрел ваш сайт plitka-klimovsk.ru: на телефоне он открывается мелкой полосой (нет мобильной версии), раздел каталога пустой, а телефоны нельзя нажать.\n\nСобрал новый современный вариант уже с вашими заводскими ценами от 750 ₽/м² и калькулятором площади с заявкой в WhatsApp:\n${BASE_URL}plitka-klimovsk/\n\nПосмотрите с телефона — если зайдёт, добавим фото вашей плитки и выкатим на ваш домен.`
         },
         {
@@ -1593,6 +1615,7 @@
           extraUrl: 'https://elektrikpodolsk.ru/',
           extraLabel: 'Старый сайт ↗',
           demo: BASE_URL + 'elektrik-podolsk/',
+          shortMessage: `Дмитрий, здравствуйте! Я тоже из Подольска — на elektrikpodolsk.ru вы просите писать в WhatsApp, но самой кнопки нет и прайс 2021 года. Не планировали обновить?`,
           message: `Дмитрий, добрый день! Я тоже из Подольска — видел ваш elektrikpodolsk.ru. Вы прямо пишете «пишите в ватсап», но на сайте нет ни одной кликабельной кнопки WhatsApp, плюс бесплатный хостинг uCoz и старый прайс 2021 года.\n\nСобрал аккуратный современный сайт без uCoz с удобной кнопкой WhatsApp и расчётом объекта:\n${BASE_URL}elektrik-podolsk/\n\nГляньте с телефона — понравится, обновим ваш домен под ключ.`
         },
         {
@@ -1611,6 +1634,7 @@
           extraUrl: 'https://xn----7sbhbmq8almx9aw.xn--p1ai/',
           extraLabel: 'Старый сайт ↗',
           demo: BASE_URL + 'granit-chehov/',
+          shortMessage: `Павел, добрый день! На сайте гранит-чехов.рф сейчас не открывается галерея фото из-за ошибок и нет мобильной версии. Вы в курсе про это?`,
           message: `Павел, здравствуйте! Смотрел ваш сайт гранит-чехов.рф — он сейчас без мобильной версии (ширина 821 px), копирайт 2010–2015, а из-за ошибок скриптов ломается просмотр фото памятников.\n\nСобрал спокойный, достойный вариант, который красиво работает на телефоне, с удобной заявкой в WhatsApp:\n${BASE_URL}granit-chehov/\n\nОткройте как будет удобно — если подойдёт, аккуратно перенесём на ваш домен с реальными фото.`
         },
         {
@@ -1630,6 +1654,7 @@
           extraUrl: 'https://portnoy13.ru/',
           extraLabel: 'Старый сайт ↗',
           demo: BASE_URL + 'portnoy13-mebel/',
+          shortMessage: `Приветствую! Заметил, что на portnoy13.ru в заголовке для Яндекса до сих пор стоит «г. Видное» вместо Домодедово и нет кнопки WhatsApp. Сайтом кто-то занимается?`,
           message: `Приветствую! Увидел «Портной 13» в Домодедово (5.0 / 50 оценок), но на portnoy13.ru в заголовке для Яндекса до сих пор стоит «г. Видное», шаблон Megagroup и нет кнопки WhatsApp для фото диванов.\n\nСобрал тёплый современный вариант с исправленным SEO под Домодедово, Telegram и оценкой по фото прямо в WhatsApp:\n${BASE_URL}portnoy13-mebel/\n\nПосмотрите с телефона — если зайдёт, поставим ваши работы и обновим домен.`
         },
         {
@@ -1647,6 +1672,7 @@
           extraUrl: 'https://gswan.ru/',
           extraLabel: 'Старый сайт ↗',
           demo: BASE_URL + 'gswan-pokraska/',
+          shortMessage: `Здравствуйте! На gswan.ru на страницах цен до сих пор висит заглушка «страница на модерации» и телефон в шапке не нажимается. Подсказать, что там поправить?`,
           message: `Добрый день! Я из Подольска, зашёл на gswan.ru — там сейчас на страницах цен по пескострую и металлоконструкциям висит «Приносим свои извенения, страница на модерации», телефон в шапке некликабельный, копирайт 2021 года и нет кнопки WhatsApp.\n\nСобрал обновлённый вариант с выбором цвета RAL Classic, текстуры (муар, антик, шагрень) и расчётом заказа прямо в WhatsApp:\n${BASE_URL}gswan-pokraska/\n\nУдобнее открыть с телефона — если понравится, за 2 дня перенесу на ваш домен gswan.ru, хостинг 0 ₽/мес.`
         },
         {
@@ -1664,6 +1690,7 @@
           extraUrl: 'http://maxi-auto.pro/',
           extraLabel: 'Старый сайт ↗',
           demo: BASE_URL + 'maxi-auto-podolsk/',
+          shortMessage: `Добрый день! Сам из Подольска — на maxi-auto.pro сейчас слетел сертификат HTTPS («Не защищено») и торчат куски кода «-->». Вы в курсе?`,
           message: `Здравствуйте! Сам из Подольска — смотрел ваш сайт maxi-auto.pro: сейчас он открывается с ошибкой сертификата HTTPS («Подключение не защищено»), в коде торчат обрывки HTML-комментариев «-->» и нет кнопки WhatsApp для фото повреждений.\n\nСделал современный безопасный вариант под все 3 цеха (слесарный от 500 ₽, кузовной/покраска, сварка пластика) с записью в WhatsApp:\n${BASE_URL}maxi-auto-podolsk/\n\nГляньте с телефона — при желании перенесём на maxi-auto.pro за пару дней без ежемесячной платы за хостинг.`
         },
         {
@@ -1682,6 +1709,7 @@
           extraUrl: 'https://podolskplitka.ru/',
           extraLabel: 'Старый сайт ↗',
           demo: BASE_URL + 'podolskplitka/',
+          shortMessage: `Приветствую! Заглядывал на podolskplitka.ru — там ещё старая кодировка, опечатка «СБербанк» и нет ни одной кнопки WhatsApp. Планируете обновлять сайт к сезону?`,
           message: `Приветствую! Заглянул на ваш podolskplitka.ru — сайт ещё на старой кодировке windows-1251, в реквизитах опечатка «СБербанк», нет ни одной формы заявки и кнопки WhatsApp, куда удобно скидывать размеры участка или эскиз ковки.\n\nНабросал солидный новый вариант с калькулятором площади (плитка, ковка, комплекс под ключ) и заявкой сразу в WhatsApp:\n${BASE_URL}podolskplitka/\n\nОткройте с телефона — если зайдёт, заменю фото на ваши объекты и перенесу на podolskplitka.ru за 2 дня.`
         },
         {
@@ -1699,6 +1727,7 @@
           extraUrl: 'https://www.papa-rama.ru/',
           extraLabel: 'Старый сайт ↗',
           demo: BASE_URL + 'papa-rama/',
+          shortMessage: `Здравствуйте! На papa-rama.ru в ссылках есть опечатка remon-okon и нет кнопки WhatsApp для фото поломки окна. Вы сейчас им пользуетесь?`,
           message: `Добрый день! Проверял сайты оконных мастеров по югу МО и зашёл на papa-rama.ru — в заголовке h1 стоит просто номер телефона, в ссылках проскакивает опечатка URL remon-okon, а кнопки WhatsApp, чтобы клиент скинул фото поломки, нет.\n\nСобрал чистый быстрый концепт с вашими реальными ценами (регулировка от 250 ₽, уплотнитель от 600 ₽, стеклопакеты от 2 500 ₽) и удобным калькулятором в WhatsApp:\n${BASE_URL}papa-rama/\n\nПосмотрите с телефона — понравится, обновим ваш домен под ключ за 2 дня, хостинг бесплатный.`
         },
         {
@@ -1716,6 +1745,7 @@
           extraUrl: 'https://www.salon-portieras.ru/',
           extraLabel: 'Старый сайт ↗',
           demo: BASE_URL + 'salon-portieras/',
+          shortMessage: `Добрый день! Открыл salon-portieras.ru со смартфона — страница сжата под компьютер (1100 px), битая ссылка звонка и 7 одинаковых форм. Занимаетесь сайтом сейчас?`,
           message: `Здравствуйте! У вашего салона в Домодедово отличный рейтинг 4.9, но salon-portieras.ru сейчас жёстко зафиксирован под ширину 1100 px (на телефоне всё мелко), на странице 7 одинаковых форм подряд, битая ссылка звонка и нет WhatsApp.\n\nСделал воздушный журнальный редизайн под телефон — с выбором 6 направлений (от штор до электропривода) и записью на бесплатный замер в WhatsApp:\n${BASE_URL}salon-portieras/\n\nПосмотрите с телефона. Если понравится — подставим фото ваших проектов и перенесём на ваш домен за 2 дня.`
         },
         {
@@ -1734,6 +1764,7 @@
           extraUrl: 'https://profkliningservis.ru/',
           extraLabel: 'Старый сайт ↗',
           demo: BASE_URL + 'profkliningservis/',
+          shortMessage: `Здравствуйте! На profkliningservis.ru прямо в шапке торчит технический мусор «-->», в заголовке «услугидля» и битая ссылка звонка. Вам актуально это поправить?`,
           message: `Добрый день! Нашёл «ПрофКлинингСервис» (4.9 на картах) и открыл profkliningservis.ru — в самом верху страницы виден технический мусор «-->», в главном заголовке склеено «услугидля», копирайт © 2020 и нет кнопок WhatsApp/Telegram.\n\nСобрал свежий современный вариант с вашими ставками (от 45 ₽/м², квартиры от 2 000 ₽, коттеджи от 2 500 ₽, окна от 250 ₽) и удобным расчётом в WhatsApp:\n${BASE_URL}profkliningservis/\n\nУдобнее открыть с телефона — если зайдёт, перенесу на profkliningservis.ru за 2 дня без абонплаты за хостинг.`
         },
         {
@@ -1751,6 +1782,7 @@
           extraUrl: 'https://sp-chekhov.ru/',
           extraLabel: 'Старый сайт ↗',
           demo: BASE_URL + 'sp-chekhov/',
+          shortMessage: `Добрый день! Смотрел sp-chekhov.ru с телефона — номер в шапке не нажимается, а в коде забыт тестовый +7 999 999-99-99. Сайтом кто-то сейчас занимается?`,
           message: `Здравствуйте! Заходил на сайт sp-chekhov.ru — сейчас телефон в шапке не нажимается с мобильного, в коде остался забытый тестовый номер +7 999 999-99-99, и нет WhatsApp для спокойного обсуждения проекта.\n\nСобрал сдержанный, аккуратный вариант под ваш каталог памятников, оград и благоустройства с деликатной заявкой в WhatsApp:\n${BASE_URL}sp-chekhov/\n\nОткройте, когда будет минутка — если такой формат ближе, бережно перенесём на ваш домен с реальными фото работ.`
         },
         {
@@ -1768,6 +1800,7 @@
           extraUrl: 'https://vidnye-shtory.ru/',
           extraLabel: 'Старый сайт ↗',
           demo: BASE_URL + 'vidnye-shtory/',
+          shortMessage: `Здравствуйте! Заходил на vidnye-shtory.ru — там 80+ пунктов меню подряд, копирайт 2020 и в главном заголовке стоит просто «с 10:00 до 20:00». Не думали освежить?`,
           message: `Добрый день! Видел ваш салон штор в ТЦ «Красный Камень» (4.6) и сайт vidnye-shtory.ru — он очень тяжёлый (275 КБ и больше 80 пунктов меню подряд), копирайт © 2020, в заголовке h1 стоит просто «с 10:00 до 20:00», а WhatsApp не подключён.\n\nПодготовил лёгкий современный концепт — выбор комнаты и стиля штор за 2 клика и запись дизайнера с тканями в WhatsApp:\n${BASE_URL}vidnye-shtory/\n\nГляньте с телефона — если нравится, поставлю ваши фото и обновлю vidnye-shtory.ru за 2 дня.`
         },
         {
@@ -1786,6 +1819,7 @@
           extraUrl: 'https://klining-centr.ru/',
           extraLabel: 'Старый сайт ↗',
           demo: BASE_URL + 'klining-centr/',
+          shortMessage: `Приветствую! На klining-centr.ru в самой шапке текстом торчит кусок кода data-lazy-src, а кнопка Telegram с лишней «@» ведёт не туда. Вы знаете об этом?`,
           message: `Приветствую! Отличные отзывы у «Клининг Центра» (5.0), но на klining-centr.ru прямо в шапке текстом торчит кусок кода «data-lazy-src="/img/18680713.png"», в меню опечатка «Уборка поле ремонта», а ссылка Telegram с «@» ведёт не туда и нет WhatsApp.\n\nСобрал чистый мобильный вариант с калькулятором площади и рабочими кнопками WhatsApp и Telegram:\n${BASE_URL}klining-centr/\n\nПосмотрите с телефона — если зайдёт, за 2 дня перенесу на ваш домен без ежемесячной платы за хостинг.`
         },
         {
@@ -1803,13 +1837,376 @@
           extraUrl: 'http://podolck-master.ru/',
           extraLabel: 'Старый сайт ↗',
           demo: BASE_URL + 'podolck-master/',
+          shortMessage: `Добрый день! Пробовал открыть podolck-master.ru с телефона — по HTTPS он не грузится (ошибка SSL) и мобильной версии нет совсем. Сайт ещё рабочий у вас?`,
           message: `Добрый день! Я из Подольска — пробовал открыть podolck-master.ru: по HTTPS сайт вообще не грузится (ошибка SSL), мобильной версии нет совсем (табличная вёрстка из 2010-х) и нет кнопки WhatsApp, чтобы срочно прислать модель или код ошибки.\n\nСобрал быстрый мобильный редизайн с защищённым HTTPS, выбором техники/поломки, списком ваших районов выезда и вызовом мастера в 1 клик:\n${BASE_URL}podolck-master/\n\nУдобнее открыть с телефона — если понравится, перенесу прямо на podolck-master.ru за 2 дня (хостинг 0 ₽/мес).`
+        },
+        // ===== BATCH 11 (#101–#120): NO-LINK 2-LINE BUG HOOKS =====
+        {
+          id: 'ooostoavto',
+          batch: 11,
+          idx: 101,
+          name: 'ООО «СТО Авто Домодедово»',
+          cat: 'nolink',
+          niche: 'Автосервис, кузовной, покраска, шиномонтаж · баг: пустые tel:',
+          rating: '4.8 (150+ оценок, «Хорошее место»)',
+          address: 'г. Домодедово, ул. Огнеупорный завод, стр. 5',
+          phone: '79265868033',
+          phoneDisplay: '+7 (926) 586-80-33',
+          altPhone: '+7 (926) 321-02-45',
+          vk: '',
+          extraUrl: 'https://ooostoavto.ru',
+          extraLabel: 'Старый сайт ↗',
+          demo: '',
+          message: `Сергей Павлович, добрый день! Открыл ooostoavto.ru с телефона — обе кнопки звонка пустые (tel:/), вызов вообще не запускается. Вы в курсе про это?`
+        },
+        {
+          id: 'vidnoe-ads',
+          batch: 11,
+          idx: 102,
+          name: 'Genesis PRO (A.D.S. Service)',
+          cat: 'nolink',
+          niche: 'Кузовной ремонт, покраска, пескоструй, антикор · баг: tel: +1 123...',
+          rating: '4.9–5.0 («Хорошее место»)',
+          address: 'г. Видное, д. Дыдылдино, д. 38А',
+          phone: '79800053072',
+          phoneDisplay: '+7 (980) 005-30-72',
+          tg: 'https://t.me/genesistgauto',
+          vk: '',
+          extraUrl: 'https://vidnoe-ads.ru',
+          extraLabel: 'Старый сайт ↗',
+          demo: '',
+          message: `Здравствуйте! На vidnoe-ads.ru кнопка «+7» в записи набирает американский номер +1 123 456 78 90, а мобилка зажата в 1280 px. Подсказать, где именно это сидит?`
+        },
+        {
+          id: 'mrsstroy',
+          batch: 11,
+          idx: 103,
+          name: 'MRS-Stroy (Бани и срубы)',
+          cat: 'nolink',
+          niche: 'Строительство и отделка бань и домов · баг: вшиты чужие скрипты',
+          rating: 'Локальная бригада (Чехов)',
+          address: 'г. Чехов, д. Крюково, 12в',
+          phone: '79014646879',
+          phoneDisplay: '+7 (901) 464-68-79',
+          altPhone: '+7 (926) 257-65-45',
+          tg: 'https://t.me/mrs_stroy',
+          vk: '',
+          extraUrl: 'https://mrsstroy.ru/',
+          extraLabel: 'Старый сайт ↗',
+          demo: '',
+          message: `Приветствую! Увидел, что на mrsstroy.ru прямо в верхнее меню вшиты чужие скрипты (winterberrycanto.co) и у пунктов «Проекты» и «Услуги» торчат значки «">». Вы знаете, что сайт подхватил мусор?`
+        },
+        {
+          id: 'unoservice',
+          batch: 11,
+          idx: 104,
+          name: 'Техцентр «UNO»',
+          cat: 'nolink',
+          niche: 'Автосервис, кузовной, шиномонтаж, 3D развал · баг: сломан TG + разные номера',
+          rating: '4.5–4.6 (1400+ оценок)',
+          address: 'Подольск, мкр. Климовск, п. Подольской МИС, ул. Климовская, 68',
+          phone: '79104083041',
+          phoneDisplay: '+7 (910) 408-30-41',
+          altPhone: '+7 (916) 970-75-43',
+          vk: '',
+          extraUrl: 'https://unoservice.ru',
+          extraLabel: 'Старый сайт ↗',
+          demo: '',
+          message: `Доброго дня! На unoservice.ru ссылка «написать нам в Telegram» сейчас сломана (открывает битый звонок вместо TG), а номер кузовного на главной (75-43) и в контактах (70-53) не совпадает. Подсказать детали?`
+        },
+        {
+          id: 'tonservis-serp',
+          batch: 11,
+          idx: 105,
+          name: '«ТонСервис»',
+          cat: 'nolink',
+          niche: 'Жалюзи и рулонные шторы · баг: звонит на ЧУЖОЙ номер',
+          rating: 'Офис в Серпухове',
+          address: 'Серпухов, пр. Мишина, д. 12Б, оф. 2-5',
+          phone: '79035023253',
+          phoneDisplay: '+7 (903) 502-32-53',
+          vk: '',
+          extraUrl: 'https://xn--b1afkreofeb.xn--p1ai/',
+          extraLabel: 'Старый сайт ↗',
+          demo: '',
+          message: `Здравствуйте! Зашёл на тонсервис.рф — на экране указан +7 (903) 502-32-53, но клик с телефона набирает совсем другой номер (+7 980 146-85-36). Это ваш второй или ошибка?`
+        },
+        {
+          id: 'elektric-pro',
+          batch: 11,
+          idx: 106,
+          name: 'ИП Нищаков «Elektric-pro»',
+          cat: 'nolink',
+          niche: 'Электромонтаж, щиты 15 кВт, аварийный выезд 24ч · баг: звонит на чужой',
+          rating: 'Выезд Серпухов / Чехов / Подольск',
+          address: 'Серпухов, ул. Аристова, д. 1, к. 2',
+          phone: '79651082977',
+          phoneDisplay: '+7 (965) 108-29-77',
+          altPhone: '+7 (916) 301-53-31',
+          vk: '',
+          extraUrl: 'https://elektric-pro.ru/',
+          extraLabel: 'Старый сайт ↗',
+          demo: '',
+          message: `Добрый вечер! Смотрел elektric-pro.ru — на главной написан 8 (965) 108-29-77, а при нажатии звонок уходит на 8 (962) 931-86-22. Так и задумано или сбилось?`
+        },
+        {
+          id: 'serpmebel',
+          batch: 11,
+          idx: 107,
+          name: 'Мебельная фабрика «Мебельный рай»',
+          cat: 'nolink',
+          niche: 'Кухни и шкафы на заказ · баг: tel: +1 123... и мусор Tilda',
+          rating: 'ТЦ «Лето», выезд Подольск/Видное',
+          address: 'Серпухов, ул. Ворошилова, д. 139, ТЦ «Лето», 2 эт.',
+          phone: '79251523060',
+          phoneDisplay: '+7 (925) 152-30-60',
+          vk: '',
+          extraUrl: 'https://serpmebel.ru/',
+          extraLabel: 'Старый сайт ↗',
+          demo: '',
+          message: `Привет! На serpmebel.ru нажатие на номер в шапке набирает тестовый американский телефон +1 123 456 78 90, а внизу осталась надпись FLICKR CREDITS. Вы сами Тильду ведёте?`
+        },
+        {
+          id: 'color4u',
+          batch: 11,
+          idx: 108,
+          name: '«Color4U» (Порошковая покраска)',
+          cat: 'nolink',
+          niche: 'Порошковая покраска дисков и металла, пескоструй · баг: нет SSL + спам-ссылка',
+          rating: 'Подольск, Б. Серпуховская, 25',
+          phone: '79850709470',
+          phoneDisplay: '+7 (985) 070-94-70',
+          vk: '',
+          extraUrl: 'http://www.color4u.ru/',
+          extraLabel: 'Старый сайт ↗',
+          demo: '',
+          message: `Добрый день! Я из Подольска — на color4u.ru слетел HTTPS («Не защищено»), а в коде каждой страницы спрятана чужая ссылка на smmscore.com. Вы проверяли сайт недавно?`
+        },
+        {
+          id: 'pgazservice',
+          batch: 11,
+          idx: 109,
+          name: 'ООО «ПодольскГазСервис»',
+          cat: 'nolink',
+          niche: 'Ремонт и обслуживание газовых котлов (ВДГО) · баг: 2 номера в 1 tel:',
+          rating: 'Подольск, Климовск, Щербинка',
+          address: 'г. Подольск, ул. Лобачева, д. 13, оф. 203',
+          phone: '79636731771',
+          phoneDisplay: '+7 (963) 673-17-71',
+          altPhone: '+7 (985) 739-01-32',
+          vk: '',
+          extraUrl: 'https://pgazservice.ru/',
+          extraLabel: 'Старый сайт ↗',
+          demo: '',
+          message: `Здравствуйте! На pgazservice.ru в одну кнопку звонка склеены сразу два номера через точку с запятой — на айфонах и андроидах вызов сбрасывается. Подсказать, как поправить?`
+        },
+        {
+          id: 'kolodecpodolsk',
+          batch: 11,
+          idx: 110,
+          name: '«Подольск-Колодец»',
+          cat: 'nolink',
+          niche: 'Копка, чистка и ремонт колодцев, септики · баг: «Услуги» = 404',
+          rating: 'Локальная бригада (Подольск)',
+          address: 'г. Подольск, Первомайская ул., д. 11',
+          phone: '79265431086',
+          phoneDisplay: '+7 (926) 543-10-86',
+          vk: 'https://vk.com/stroykolodec',
+          extraUrl: 'https://kolodecpodolsk.ru/',
+          extraLabel: 'Старый сайт ↗',
+          demo: '',
+          message: `Добрый день! Пытался посмотреть прайс на kolodecpodolsk.ru — главный пункт меню «Услуги» сейчас открывает ошибку 404. Сайт ещё поддерживаете?`
+        },
+        {
+          id: 'annavet',
+          batch: 11,
+          idx: 111,
+          name: 'Ветеринарная клиника «АннА»',
+          cat: 'nolink',
+          niche: 'Ветеринарная клиника · баг: битые tel:/ со слэшем',
+          rating: 'Климовск, Симферопольская, 47',
+          address: 'Подольск, мкр. Климовск, ул. Симферопольская, д. 47',
+          phone: '79060101551',
+          phoneDisplay: '+7 (906) 010-15-51',
+          altPhone: '+7 (965) 209-34-84',
+          tg: 'https://t.me/AnnaVet89060101551',
+          vk: 'https://vk.com/annavetclinic',
+          extraUrl: 'https://annavet.ru/',
+          extraLabel: 'Старый сайт ↗',
+          demo: '',
+          message: `Здравствуйте! Заметил на annavet.ru, что обе кнопки звонка поломаны — внутри лишний слэш (tel:/8906...), поэтому с мобильного клиенты не могут просто тапнуть и позвонить. Знаете про это?`
+        },
+        {
+          id: 'absolutcervice',
+          batch: 11,
+          idx: 112,
+          name: '«Абсолютсервис»',
+          cat: 'nolink',
+          niche: 'Ремонт холодильников, стиралок, ТВ, кофемашин · баг: код Verification в шапке',
+          rating: '3 филиала (Подольск, Домодедово, Видное)',
+          address: 'г. Подольск, ул. Юбилейная, д. 11 (+ Дмд, Видное)',
+          phone: '79036244901',
+          phoneDisplay: '+7 (903) 624-49-01',
+          altPhone: '+7 (926) 887-49-09',
+          vk: '',
+          extraUrl: 'https://absolutcervice.ru/',
+          extraLabel: 'Старый сайт ↗',
+          demo: '',
+          message: `Приветствую! На absolutcervice.ru прямо сверху над шапкой текстом торчит служебный код «Verification: 6b30b6e9438955b2», а в контактах пусто под «Подписывайся на нас». Есть кому поправить?`
+        },
+        {
+          id: 'ugevakuator',
+          batch: 11,
+          idx: 113,
+          name: '«Юг Эвакуатор»',
+          cat: 'nolink',
+          niche: 'Эвакуатор 24/7 по югу МО · баг: сломаны tel: + нет WA/TG',
+          rating: '5.0 (Яндекс Карты)',
+          address: 'Подольск, мкр. Климовск, ул. Вокзальная, д. 2',
+          phone: '79067995351',
+          phoneDisplay: '+7 (906) 799-53-51',
+          altPhone: '+7 (926) 474-89-53',
+          vk: 'https://vk.com/ugevakuator',
+          extraUrl: 'https://ugevakuator.ru',
+          extraLabel: 'Старый сайт ↗',
+          demo: '',
+          message: `Добрый день! На ugevakuator.ru в ссылках звонка ошибка (tel:7906... без «+», а у текста вообще «tel:Москва и МО»), плюс нет кнопки WhatsApp/Telegram для геоточки с трассы. Подсказать?`
+        },
+        {
+          id: 'jaluzi-domodedovo',
+          batch: 11,
+          idx: 114,
+          name: '«Жалюзи в Домодедово»',
+          cat: 'nolink',
+          niche: 'Жалюзи и рулонные шторы · баг: нет SSL + другой номер в TG',
+          rating: 'Домодедово, Каширское ш., 99Б',
+          address: 'г. Домодедово, Каширское шоссе, д. 99Б',
+          phone: '79637103081',
+          phoneDisplay: '+7 (963) 710-30-81',
+          tg: 'https://t.me/+79670225737',
+          vk: '',
+          extraUrl: 'http://www.jaluzi-domodedovo.ru/',
+          extraLabel: 'Старый сайт ↗',
+          demo: '',
+          message: `Здравствуйте! Сайт jaluzi-domodedovo.ru сейчас не открывается по HTTPS (ошибка SSL), а кнопка Telegram уводит на другой номер (+7 967...). Так и должно быть?`
+        },
+        {
+          id: 'vettime',
+          batch: 11,
+          idx: 115,
+          name: 'Ветеринарная клиника «ВетТайм»',
+          cat: 'nolink',
+          niche: 'Ветеринарная клиника доктора Назарова · баг: нет мобилки и tel:',
+          rating: 'Чехов, ул. Пушкина, д. 18',
+          address: 'г. Чехов, ул. Пушкина, д. 18',
+          phone: '79852010303',
+          phoneDisplay: '+7 (985) 201-03-03',
+          vk: 'https://vk.com/vettime_chekhov',
+          extraUrl: 'https://vettime.ru/',
+          extraLabel: 'Старый сайт ↗',
+          demo: '',
+          message: `Доброго дня! Открывал vettime.ru с телефона — сайт без мобильной версии, номера нельзя нажать для звонка, в заголовке просто «Главная» и © 2018. Вы им пользуетесь сейчас?`
+        },
+        {
+          id: 'dor-stroy-chehov',
+          batch: 11,
+          idx: 116,
+          name: '«Дор-Строй-Чехов»',
+          cat: 'nolink',
+          niche: 'Асфальтирование, крошка, бордюры · баг: нет мобилки + width:undefinedpx',
+          rating: 'Выезд Чехов / Серпухов / Подольск',
+          address: 'г. Чехов, Симферопольское шоссе, д. 8Б',
+          phone: '79167093063',
+          phoneDisplay: '+7 (916) 709-30-63',
+          altPhone: '+7 (915) 399-39-35',
+          vk: '',
+          extraUrl: 'https://dor-stroy-chehov.ru/',
+          extraLabel: 'Старый сайт ↗',
+          demo: '',
+          message: `Приветствую! На dor-stroy-chehov.ru нет мобильной версии (не адаптирован под смартфон), в блоке WhatsApp ошибка в коде и сам движок ещё 2014 года. Планируете обновлять к весне?`
+        },
+        {
+          id: 'cmplus',
+          batch: 11,
+          idx: 117,
+          name: '«КОМПЬЮТЕР+»',
+          cat: 'nolink',
+          niche: 'Ремонт ПК, ноутбуков, мониторов и ТВ · баг: 51 таблица, нет мобилки',
+          rating: 'Климовск, ул. Победы, д. 4',
+          address: 'Подольск, мкр. Климовск, ул. Победы, д. 4',
+          phone: '79262282648',
+          phoneDisplay: '+7 (926) 228-26-48',
+          vk: 'https://vk.com/cmplus',
+          extraUrl: 'https://cmplus.ru/',
+          extraLabel: 'Старый сайт ↗',
+          demo: '',
+          message: `Добрый день! Сосед из Подольска — заходил на cmplus.ru с телефона: сайт держится на 51 старой таблице без мобильной версии и без кнопки WhatsApp/Telegram. Актуален он ещё для вас?`
+        },
+        {
+          id: 'ecoservice-podolsk',
+          batch: 11,
+          idx: 118,
+          name: 'ООО «ЭКОСЕРВИС»',
+          cat: 'nolink',
+          niche: 'Септики, канализация, откачка, колодцы · баг: мусор ---!> в меню',
+          rating: 'Подольск, Климовск, Домодедово',
+          address: 'г. Подольск, ул. Ленина, д. 1, оф. 219',
+          phone: '79637778686',
+          phoneDisplay: '+7 (963) 777-86-86',
+          vk: '',
+          extraUrl: 'https://ecoservice-podolsk.ru/',
+          extraLabel: 'Старый сайт ↗',
+          demo: '',
+          message: `Здравствуйте! На ecoservice-podolsk.ru прямо в меню вылезли символы «---!>», больше 50 элементов грузятся по старому HTTP и нет кнопок мессенджеров. Подсказать, что там сломано?`
+        },
+        {
+          id: 'avtoshkola-karvet',
+          batch: 11,
+          idx: 119,
+          name: 'Автошкола «Карвет»',
+          cat: 'nolink',
+          niche: 'Автошкола (категории A, B, C) · баг: опечатки «КАВЕТ» и «категрии»',
+          rating: 'Серпухов, ул. Химиков, д. 1',
+          phone: '79851124205',
+          phoneDisplay: '+7 (985) 112-42-05',
+          altPhone: '+7 (926) 131-28-30',
+          vk: '',
+          extraUrl: 'https://xn----7sbahcr6aizbelmmi0a8a6b.xn--p1ai/',
+          extraLabel: 'Старый сайт ↗',
+          demo: '',
+          message: `Добрый день! Увидел, что на сайте автошкола-серпухов.рф в заголовке для Яндекса сразу две опечатки — «Автошкола КАВЕТ — категрии А,В,С», и телефоны не кликаются. Не замечали?`
+        },
+        {
+          id: 'prestigeshinka',
+          batch: 11,
+          idx: 120,
+          name: 'Автотехцентр и шиномонтаж «Престиж»',
+          cat: 'nolink',
+          niche: 'Шиномонтаж, диски, аргон, глушители, покраска · баг: битый tel:%20',
+          rating: '4.9 (750+ оценок, «Хорошее место»)',
+          address: 'Подольск, мкр. Климовск, ул. Суворова, д. 2Р',
+          phone: '79262748378',
+          phoneDisplay: '+7 (926) 274-83-78',
+          altPhone: '+7 (925) 433-89-45',
+          vk: '',
+          extraUrl: 'https://prestigeshinka.ru',
+          extraLabel: 'Старый сайт ↗',
+          demo: '',
+          message: `Здравствуйте! У вас мощные 4.9 (750+ оценок), но на prestigeshinka.ru главная кнопка звонка с битым пробелом (tel:%20+7...), в контактах телефоны вообще не кликаются и нет кнопок WhatsApp/TG. Сайтом кто-то занимается?`
         }
       ];
 
       const SCRIPTS = [
         {
-          title: '«Сколько стоит редизайн?» (Партии 9–10)',
+          title: 'Шаг 2 · Ответили на короткое сообщение (Партия 11 — демо ещё нет)',
+          text: 'Да, случайно увидел когда смотрел локальные компании. Если актуально — могу за 15–20 минут бесплатно набросать современный мобильный макет под ваш домен (без этих ошибок и с удобной заявкой в WhatsApp/Telegram) и скинуть ссылку посмотреть. Сделать?'
+        },
+        {
+          title: 'Шаг 2 · Ответили на короткое сообщение (Партии 9–10 — демо УЖЕ готово)',
+          text: 'Да, случайно увидел — я как раз уже набросал для примера, как это можно исправить и освежить под телефон: [ВСТАВЬ ССЫЛКУ ИЗ КНОПКИ «ДЕМО»]. Глянете за минутку? Если понравится — перенесу на ваш домен за 2 дня, хостинг 0 ₽/мес.'
+        },
+        {
+          title: '«Сколько стоит редизайн?» (Партии 9–11)',
           text: 'Полный перенос и обновление на вашем же домене .ru — 15 000 ₽ под ключ (без предоплаты до того, как посмотрите готовый вариант со всеми правками и одобрите).\nВходит: современная мобильная версия, защищённый HTTPS, исправление всех ошибок старого сайта, рабочие кнопки звонка / WhatsApp / Telegram, ваши реальные фото и прайс, базовая настройка под поиск Яндекса.\nХостинг настрою без ежемесячной абонплаты (0 ₽/мес), платите только за продление своего домена раз в год. Могу выдать официальный чек самозанятого.'
         },
         {
@@ -1838,9 +2235,14 @@
       try { store = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}'); } catch { store = {}; }
       const saveStore = () => localStorage.setItem(STORAGE_KEY, JSON.stringify(store));
       const getStatus = id => (store[id] && store[id].status) || 'new';
-      const getMsg = lead => (store[lead.id] && typeof store[lead.id].message === 'string') ? store[lead.id].message : lead.message;
+      const getMsg = lead => {
+        if (store[lead.id] && typeof store[lead.id].message === 'string') return store[lead.id].message;
+        if (msgMode === 'nolink' && lead.shortMessage) return lead.shortMessage;
+        return lead.message;
+      };
 
-      let activeFilter = 'batch10';
+      let msgMode = 'nolink';
+      let activeFilter = 'batch11';
       const container = document.getElementById('leadsContainer');
       const toast = document.getElementById('toast');
       let toastTimer;
@@ -1864,6 +2266,7 @@
         const filtered = LEADS.filter(lead => {
           const st = getStatus(lead.id);
           if (activeFilter === 'all') return true;
+          if (activeFilter === 'batch11') return lead.batch === 11;
           if (activeFilter === 'batch10') return lead.batch === 10;
           if (activeFilter === 'batch8_9') return lead.batch === 8 || lead.batch === 9;
           if (activeFilter === 'batch9') return lead.batch === 9;
@@ -1911,15 +2314,16 @@
             </div>
 
             <div class="msg-label">
-              <span>Текст сообщения (можно отредактировать — ссылка WhatsApp обновится)</span>
+              <span>${lead.shortMessage ? (msgMode === 'nolink' ? 'Короткий заход БЕЗ ссылки (2 строчки)' : 'Полный текст со ссылкой на демо') : 'Короткий текст (БЕЗ ссылки — выше открываемость)'}</span>
+              ${(store[lead.id] && typeof store[lead.id].message === 'string') ? `<button type="button" class="msg-reset" data-reset-msg="${lead.id}">Сбросить правку</button>` : ''}
             </div>
             <textarea class="msg-box" data-id="${lead.id}"></textarea>
 
             <div class="actions">
               <a class="btn btn-wa" href="${waHref}" target="_blank" rel="noopener" data-wa="${lead.id}">Открыть в WhatsApp</a>
-              <a class="btn btn-tg" href="${tgHref}" target="_blank" rel="noopener">Telegram</a>
+              <a class="btn btn-tg" href="${tgHref}" target="_blank" rel="noopener" data-tg="${lead.id}">Telegram</a>
               <button type="button" class="btn btn-soft" data-copy="${lead.id}">Скопировать текст</button>
-              <a class="btn btn-link" href="${lead.demo}" target="_blank" rel="noopener">Демо ↗</a>
+              ${lead.demo ? `<a class="btn btn-link" href="${lead.demo}" target="_blank" rel="noopener">Демо ↗</a>` : `<span class="btn btn-soft" style="cursor:default;opacity:0.75;">Демо после ответа</span>`}
               ${lead.vk ? `<a class="btn btn-link" href="${lead.vk}" target="_blank" rel="noopener">VK ↗</a>` : ''}
               ${lead.extraUrl ? `<a class="btn btn-link" href="${lead.extraUrl}" target="_blank" rel="noopener">${lead.extraLabel}</a>` : ''}
             </div>
@@ -1933,6 +2337,19 @@
           const textarea = card.querySelector('textarea');
           textarea.value = msg;
           const waBtn = card.querySelector(`[data-wa="${lead.id}"]`);
+          const tgBtn = card.querySelector(`[data-tg="${lead.id}"]`);
+          const resetMsgBtn = card.querySelector(`[data-reset-msg="${lead.id}"]`);
+
+          if (resetMsgBtn) {
+            resetMsgBtn.addEventListener('click', () => {
+              if (store[lead.id]) {
+                delete store[lead.id].message;
+                saveStore();
+              }
+              render();
+              showToast('Текст сброшен к шаблону');
+            });
+          }
 
           textarea.addEventListener('input', () => {
             store[lead.id] = { ...(store[lead.id] || {}), message: textarea.value };
@@ -1940,13 +2357,16 @@
             waBtn.href = `https://wa.me/${lead.phone}?text=${encodeURIComponent(textarea.value)}`;
           });
 
-          waBtn.addEventListener('click', () => {
+          const markSentIfNew = () => {
             if (getStatus(lead.id) === 'new') {
               store[lead.id] = { ...(store[lead.id] || {}), status: 'sent' };
               saveStore();
               setTimeout(() => { updateStats(); render(); }, 400);
             }
-          });
+          };
+
+          waBtn.addEventListener('click', markSentIfNew);
+          tgBtn.addEventListener('click', markSentIfNew);
 
           card.querySelector(`[data-copy="${lead.id}"]`).addEventListener('click', async () => {
             try {
@@ -1973,6 +2393,16 @@
 
         updateStats();
       }
+
+      document.querySelectorAll('.mode-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.mode-btn').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          msgMode = btn.dataset.mode;
+          render();
+          showToast(msgMode === 'nolink' ? 'Режим: 2 строчки БЕЗ ссылки' : 'Режим: полный текст со ссылкой');
+        });
+      });
 
       document.querySelectorAll('.filter-btn').forEach(btn => {
         btn.addEventListener('click', () => {
