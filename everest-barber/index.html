@@ -1,0 +1,1590 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Эверест Барбершоп — Видное, ул. Ольховая, 4</title>
+  <meta name="description" content="Эверест Барбершоп в Видном: мужские и детские стрижки, оформление бороды, комплекс, королевское бритьё опасной бритвой. Рейтинг 5.0 на Яндекс Картах.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%230F1E36'/%3E%3Cpath d='M10 48L27 18l9 15 6-9 12 24H10z' fill='%23F4F7FA'/%3E%3Cpath d='M27 18l6.2 10.4-3.8 2.2-2.4-2.8-3 2.4-2.5-2.6L27 18z' fill='%232563EB'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800;900&family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #F4F7FA;
+      --surface: #FFFFFF;
+      --surface-alt: #EAF0F6;
+      --navy: #0F1E36;
+      --navy-deep: #091426;
+      --navy-soft: #1B2E4E;
+      --ink: #132238;
+      --muted: #516278;
+      --line: #D4DEE9;
+      --line-dark: rgba(255, 255, 255, 0.14);
+      --accent: #2563EB;
+      --accent-hover: #1D4ED8;
+      --accent-soft: #E8F0FE;
+      --font-display: 'Montserrat', sans-serif;
+      --font-body: 'Onest', sans-serif;
+      --container: 1180px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      overflow-x: clip;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.55;
+      color: var(--ink);
+      background-color: var(--bg);
+      overflow-x: clip;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+      height: auto;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .price {
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+      font-weight: 700;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--container);
+      margin: 0 auto;
+      padding-left: 24px;
+      padding-right: 24px;
+    }
+
+    /* Demo Disclaimer Strip */
+    .demo-strip {
+      background: var(--navy-deep);
+      color: #DCE6F2;
+      font-size: 13px;
+      line-height: 1.4;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .demo-strip.is-hidden {
+      display: none;
+    }
+
+    .demo-strip-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 8px 0;
+    }
+
+    .demo-strip-text {
+      margin: 0;
+    }
+
+    .demo-strip-btn {
+      background: transparent;
+      border: 1px solid rgba(220, 230, 242, 0.35);
+      color: #FFFFFF;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 12px;
+      border-radius: 2px;
+      white-space: nowrap;
+      transition: background 0.18s ease, border-color 0.18s ease;
+    }
+
+    .demo-strip-btn:hover {
+      background: rgba(255, 255, 255, 0.12);
+      border-color: #FFFFFF;
+    }
+
+    /* Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(244, 247, 250, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 70px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+      flex-shrink: 1;
+    }
+
+    .brand-mark {
+      width: 36px;
+      height: 36px;
+      flex-shrink: 0;
+      display: grid;
+      place-items: center;
+      background: var(--navy);
+      clip-path: polygon(0 0, 100% 0, 100% 78%, 78% 100%, 0 100%);
+    }
+
+    .brand-copy {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      line-height: 1.1;
+    }
+
+    .brand-name {
+      font-family: var(--font-display);
+      font-size: 17px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--navy);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-sub {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--navy);
+    }
+
+    .nav-links a {
+      position: relative;
+      padding: 4px 0;
+      transition: color 0.18s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--accent);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-family: var(--font-display);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 13px 22px;
+      border: 1.5px solid transparent;
+      border-radius: 2px;
+      white-space: nowrap;
+      transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease, transform 0.12s ease;
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #FFFFFF;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+    }
+
+    .btn-navy {
+      background: var(--navy);
+      color: #FFFFFF;
+    }
+
+    .btn-navy:hover {
+      background: var(--navy-soft);
+    }
+
+    .btn-outline {
+      background: transparent;
+      border-color: var(--navy);
+      color: var(--navy);
+    }
+
+    .btn-outline:hover {
+      background: var(--navy);
+      color: #FFFFFF;
+    }
+
+    .btn-outline-light {
+      background: transparent;
+      border-color: rgba(255, 255, 255, 0.35);
+      color: #FFFFFF;
+    }
+
+    .btn-outline-light:hover {
+      border-color: #FFFFFF;
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .header-cta {
+      padding: 10px 16px;
+      font-size: 12px;
+    }
+
+    /* Hero */
+    .hero {
+      position: relative;
+      padding: 52px 0 48px;
+      background:
+        linear-gradient(135deg, rgba(37, 99, 235, 0.04) 0%, transparent 45%),
+        var(--bg);
+      overflow-x: clip;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
+      gap: 44px;
+      align-items: center;
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-display);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 18px;
+    }
+
+    .hero-eyebrow::before {
+      content: "";
+      width: 28px;
+      height: 2px;
+      background: var(--accent);
+    }
+
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(34px, 4.9vw, 58px);
+      font-weight: 900;
+      line-height: 1.04;
+      letter-spacing: -0.02em;
+      text-transform: uppercase;
+      color: var(--navy);
+      margin: 0 0 20px;
+    }
+
+    .hero-title span {
+      color: var(--accent);
+    }
+
+    .hero-lead {
+      font-size: 17px;
+      line-height: 1.6;
+      color: var(--muted);
+      max-width: 520px;
+      margin: 0 0 28px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+
+    .hero-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px 28px;
+      padding-top: 22px;
+      border-top: 1px solid var(--line);
+      font-size: 14px;
+      color: var(--navy);
+    }
+
+    .hero-meta-item {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .hero-meta-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .hero-meta-val {
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .media-frame {
+      margin: 0;
+    }
+
+    .media-box {
+      position: relative;
+      background: var(--navy);
+      border: 1px solid var(--line);
+      padding: 10px;
+    }
+
+    .media-box::after {
+      content: "";
+      position: absolute;
+      right: -10px;
+      bottom: -10px;
+      width: 68%;
+      height: 10px;
+      background: var(--accent);
+      z-index: -1;
+    }
+
+    .media-box img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+    }
+
+    .media-caption {
+      margin-top: 14px;
+      padding-left: 12px;
+      border-left: 2px solid var(--accent);
+      font-size: 13px;
+      line-height: 1.45;
+      color: var(--muted);
+    }
+
+    /* Fact Strip */
+    .fact-band {
+      background: var(--navy);
+      color: #FFFFFF;
+      border-top: 3px solid var(--accent);
+    }
+
+    .fact-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+    }
+
+    .fact-cell {
+      padding: 26px 22px;
+      border-right: 1px solid var(--line-dark);
+    }
+
+    .fact-cell:last-child {
+      border-right: none;
+    }
+
+    .fact-num {
+      font-family: var(--font-display);
+      font-size: 28px;
+      font-weight: 800;
+      line-height: 1.1;
+      color: #FFFFFF;
+      font-variant-numeric: tabular-nums;
+      margin-bottom: 6px;
+    }
+
+    .fact-num .star {
+      color: #60A5FA;
+    }
+
+    .fact-label {
+      font-size: 13px;
+      color: #C2D1E4;
+      line-height: 1.4;
+    }
+
+    /* Section Head */
+    .section {
+      padding: 76px 0;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 24px;
+      margin-bottom: 36px;
+      padding-bottom: 18px;
+      border-bottom: 2px solid var(--navy);
+    }
+
+    .section-kicker {
+      font-family: var(--font-display);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(26px, 3.4vw, 38px);
+      font-weight: 800;
+      line-height: 1.12;
+      text-transform: uppercase;
+      letter-spacing: -0.01em;
+      color: var(--navy);
+      margin: 0;
+    }
+
+    .section-note {
+      max-width: 340px;
+      font-size: 14px;
+      color: var(--muted);
+      margin: 0;
+    }
+
+    /* Price Matrix */
+    .price-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0;
+      border: 1px solid var(--line);
+      background: var(--surface);
+    }
+
+    .price-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 24px 26px;
+      border-bottom: 1px solid var(--line);
+      border-right: 1px solid var(--line);
+    }
+
+    .price-row:nth-child(2n) {
+      border-right: none;
+    }
+
+    .price-row:nth-last-child(-n+2) {
+      border-bottom: none;
+    }
+
+    .price-info {
+      min-width: 0;
+    }
+
+    .price-name {
+      font-family: var(--font-display);
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--navy);
+      margin: 0 0 6px;
+    }
+
+    .price-desc {
+      font-size: 14px;
+      color: var(--muted);
+      margin: 0;
+      line-height: 1.45;
+    }
+
+    .price-val {
+      font-family: var(--font-display);
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--accent);
+      text-align: right;
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+      flex-shrink: 0;
+      padding-top: 2px;
+    }
+
+    .price-val-muted {
+      font-family: var(--font-body);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+      white-space: nowrap;
+      text-align: right;
+      flex-shrink: 0;
+      padding-top: 4px;
+    }
+
+    /* Interactive Picker Band */
+    .picker-section {
+      background: var(--navy);
+      color: #FFFFFF;
+      padding: 76px 0;
+      position: relative;
+      overflow-x: clip;
+    }
+
+    .picker-section .section-head {
+      border-bottom-color: var(--line-dark);
+    }
+
+    .picker-section .section-kicker {
+      color: #60A5FA;
+    }
+
+    .picker-section .section-title {
+      color: #FFFFFF;
+    }
+
+    .picker-section .section-note {
+      color: #BDD0E6;
+    }
+
+    .picker-layout {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 32px;
+      align-items: start;
+    }
+
+    .picker-cards {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .service-pick {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      text-align: left;
+      width: 100%;
+      padding: 18px;
+      background: var(--navy-soft);
+      border: 1.5px solid rgba(255, 255, 255, 0.14);
+      border-radius: 2px;
+      color: #FFFFFF;
+      transition: border-color 0.18s ease, background 0.18s ease;
+    }
+
+    .service-pick:hover {
+      border-color: #60A5FA;
+    }
+
+    .service-pick.is-selected {
+      background: #1E3A6D;
+      border-color: #60A5FA;
+      box-shadow: inset 4px 0 0 #2563EB;
+    }
+
+    .service-pick-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .service-pick-title {
+      font-family: var(--font-display);
+      font-size: 14px;
+      font-weight: 700;
+      line-height: 1.3;
+      color: #FFFFFF;
+    }
+
+    .pick-check {
+      width: 20px;
+      height: 20px;
+      flex-shrink: 0;
+      border: 1.5px solid rgba(255, 255, 255, 0.45);
+      display: grid;
+      place-items: center;
+      font-size: 12px;
+      font-weight: 800;
+      color: transparent;
+      background: transparent;
+      transition: all 0.15s ease;
+    }
+
+    .service-pick.is-selected .pick-check {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #FFFFFF;
+    }
+
+    .service-pick-price {
+      font-family: var(--font-display);
+      font-size: 15px;
+      font-weight: 700;
+      color: #93C5FD;
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .slot-group {
+      margin-top: 22px;
+      padding-top: 20px;
+      border-top: 1px solid var(--line-dark);
+    }
+
+    .slot-label {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #BDD0E6;
+      margin-bottom: 10px;
+      display: block;
+    }
+
+    .slot-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .slot-pill {
+      padding: 9px 14px;
+      background: transparent;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: #DCE6F2;
+      font-size: 13px;
+      font-weight: 600;
+      border-radius: 2px;
+      transition: all 0.15s ease;
+    }
+
+    .slot-pill:hover {
+      border-color: #FFFFFF;
+      color: #FFFFFF;
+    }
+
+    .slot-pill.is-active {
+      background: #FFFFFF;
+      border-color: #FFFFFF;
+      color: var(--navy);
+    }
+
+    .summary-panel {
+      background: var(--surface);
+      color: var(--ink);
+      padding: 28px;
+      border-top: 4px solid var(--accent);
+    }
+
+    .summary-title {
+      font-family: var(--font-display);
+      font-size: 18px;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: var(--navy);
+      margin: 0 0 14px;
+    }
+
+    .summary-body {
+      font-size: 14px;
+      line-height: 1.55;
+      color: var(--ink);
+      background: var(--bg);
+      border: 1px solid var(--line);
+      padding: 16px;
+      margin-bottom: 16px;
+      min-height: 92px;
+    }
+
+    .summary-total-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 0 18px;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 18px;
+    }
+
+    .summary-total-label {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .summary-total-value {
+      font-family: var(--font-display);
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--navy);
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .summary-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .summary-actions .btn {
+      width: 100%;
+    }
+
+    .summary-hint {
+      margin: 12px 0 0;
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+
+    /* Detail & Space */
+    .split-detail {
+      display: grid;
+      grid-template-columns: 0.95fr 1.05fr;
+      gap: 44px;
+      align-items: center;
+    }
+
+    .detail-box {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      padding: 10px;
+    }
+
+    .detail-box img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+    }
+
+    .feature-list {
+      list-style: none;
+      margin: 24px 0 28px;
+      padding: 0;
+      display: grid;
+      gap: 14px;
+    }
+
+    .feature-list li {
+      display: grid;
+      grid-template-columns: 28px 1fr;
+      gap: 12px;
+      align-items: start;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .feature-list li:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .feature-idx {
+      font-family: var(--font-display);
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--accent);
+      font-variant-numeric: tabular-nums;
+      padding-top: 3px;
+    }
+
+    .feature-text strong {
+      display: block;
+      color: var(--navy);
+      margin-bottom: 2px;
+    }
+
+    .feature-text span {
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    /* VK Link - underline strictly on .vk-text */
+    .vk-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 600;
+      font-size: 15px;
+      color: var(--navy);
+      text-decoration: none;
+    }
+
+    .vk-link .vk-badge {
+      width: 34px;
+      height: 34px;
+      display: inline-grid;
+      place-items: center;
+      background: var(--navy);
+      color: #FFFFFF;
+      border-radius: 2px;
+      flex-shrink: 0;
+      text-decoration: none;
+    }
+
+    .vk-text {
+      text-decoration: underline;
+      text-underline-offset: 4px;
+      text-decoration-color: var(--accent);
+    }
+
+    .vk-link:hover .vk-text {
+      color: var(--accent);
+    }
+
+    /* Contacts */
+    .contact-section {
+      background: var(--surface-alt);
+      border-top: 1px solid var(--line);
+      padding: 68px 0;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .contact-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .contact-card-label {
+      font-family: var(--font-display);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    .contact-card-main {
+      font-family: var(--font-display);
+      font-size: 19px;
+      font-weight: 800;
+      color: var(--navy);
+      line-height: 1.3;
+    }
+
+    .contact-card-sub {
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.5;
+      margin: 0;
+    }
+
+    /* Footer */
+    .site-footer {
+      background: var(--navy-deep);
+      color: #A9BDD4;
+      padding: 28px 0;
+      font-size: 13px;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .footer-brand {
+      font-family: var(--font-display);
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #FFFFFF;
+    }
+
+    /* Mobile Bottom Bar */
+    .mobile-bar {
+      display: none;
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 50;
+      background: var(--navy);
+      border-top: 2px solid var(--accent);
+      padding: 10px 12px;
+      gap: 8px;
+    }
+
+    .mobile-bar a {
+      flex: 1;
+      text-align: center;
+      padding: 11px 8px;
+      font-family: var(--font-display);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      border-radius: 2px;
+      white-space: nowrap;
+    }
+
+    .mobile-bar-call {
+      background: transparent;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      color: #FFFFFF;
+    }
+
+    .mobile-bar-book {
+      background: var(--accent);
+      color: #FFFFFF;
+    }
+
+    /* Responsive */
+    @media (max-width: 960px) {
+      .nav-links {
+        display: none;
+      }
+
+      .hero-grid,
+      .picker-layout,
+      .split-detail {
+        grid-template-columns: 1fr;
+      }
+
+      .fact-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .fact-cell:nth-child(2) {
+        border-right: none;
+      }
+
+      .fact-cell:nth-child(-n+2) {
+        border-bottom: 1px solid var(--line-dark);
+      }
+
+      .price-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .price-row {
+        border-right: none;
+      }
+
+      .price-row:nth-last-child(2) {
+        border-bottom: 1px solid var(--line);
+      }
+
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 768px) {
+      body {
+        padding-bottom: 72px;
+      }
+
+      .mobile-bar {
+        display: flex;
+      }
+
+      .section,
+      .picker-section,
+      .contact-section {
+        padding: 52px 0;
+      }
+
+      .section-head {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+      }
+
+      .picker-cards {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 639px) {
+      .container {
+        padding-left: 16px;
+        padding-right: 16px;
+      }
+
+      .header-inner {
+        min-height: 60px;
+        gap: 10px;
+      }
+
+      .brand {
+        min-width: 0;
+        flex-shrink: 1;
+        gap: 8px;
+      }
+
+      .brand-mark {
+        width: 30px;
+        height: 30px;
+      }
+
+      .brand-name {
+        font-size: 14px;
+        letter-spacing: 0.04em;
+      }
+
+      .brand-sub {
+        font-size: 10px;
+        letter-spacing: 0.05em;
+      }
+
+      .header-cta {
+        padding: 8px 11px;
+        font-size: 11px;
+        letter-spacing: 0.03em;
+      }
+
+      .hero {
+        padding: 32px 0 36px;
+      }
+
+      .hero-actions .btn {
+        width: 100%;
+      }
+
+      .media-box::after {
+        display: none;
+      }
+
+      .fact-cell {
+        padding: 18px 16px;
+      }
+
+      .fact-num {
+        font-size: 22px;
+      }
+
+      .price-row {
+        padding: 18px 16px;
+        gap: 10px;
+      }
+
+      .price-name {
+        font-size: 15px;
+      }
+
+      .price-val {
+        font-size: 16px;
+      }
+
+      .summary-panel {
+        padding: 20px;
+      }
+
+      .demo-strip-inner {
+        gap: 10px;
+      }
+
+      .demo-strip-text {
+        font-size: 12px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="demo-strip" id="demoStrip" role="region" aria-label="Уведомление о демо-версии">
+    <div class="container demo-strip-inner">
+      <p class="demo-strip-text">Демо-версия сайта для «Эверест Барбершоп» (Видное). Данные собраны из открытых источников.</p>
+      <button type="button" class="demo-strip-btn" id="hideDemoBtn">Скрыть</button>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="Эверест Барбершоп — на главную">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <path d="M2 19L9.5 6l4.2 7.2L16.5 9 22 19H2z" fill="#F4F7FA"/>
+            <path d="M9.5 6l2.8 4.8-1.8 1-1-1.3-1.4 1.1-1.1-1.2L9.5 6z" fill="#60A5FA"/>
+          </svg>
+        </span>
+        <span class="brand-copy">
+          <span class="brand-name">Эверест</span>
+          <span class="brand-sub">Барбершоп · Видное</span>
+        </span>
+      </a>
+
+      <nav class="nav-links" aria-label="Навигация">
+        <a href="#services">Прайс</a>
+        <a href="#calculator">Подбор услуг</a>
+        <a href="#atmosphere">Атмосфера</a>
+        <a href="#contacts">Контакты</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="https://n448855.yclients.com/" target="_blank" rel="noopener" class="btn btn-primary header-cta">Онлайн-запись</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="hero-eyebrow">Видное · ул. Ольховая, 4</div>
+          <h1 class="hero-title">Точная форма.<br>Уровень <span>Эверест</span></h1>
+          <p class="hero-lead">Мужской барбершоп на Ольховой: классические и современные стрижки, моделирование бороды, комплексный уход и королевское бритьё опасной бритвой. Без суеты и лишнего пафоса.</p>
+          <div class="hero-actions">
+            <a href="https://n448855.yclients.com/" target="_blank" rel="noopener" class="btn btn-primary">Записаться в YCLIENTS</a>
+            <a href="#calculator" class="btn btn-outline">Подобрать услуги</a>
+          </div>
+          <div class="hero-meta-row">
+            <div class="hero-meta-item">
+              <span class="hero-meta-label">Рейтинг Яндекс Карт</span>
+              <span class="hero-meta-val tabular">5.0 · ~95–170+ оценок</span>
+            </div>
+            <div class="hero-meta-item">
+              <span class="hero-meta-label">График</span>
+              <span class="hero-meta-val tabular">Ежедневно 10:00–21:00</span>
+            </div>
+            <div class="hero-meta-item">
+              <span class="hero-meta-label">Телефон</span>
+              <a href="tel:+79776243472" class="hero-meta-val tabular">+7 (977) 624-34-72</a>
+            </div>
+          </div>
+        </div>
+
+        <figure class="media-frame">
+          <div class="media-box">
+            <img src="./assets/hero.jpg" alt="Интерьер мужского барбершопа Эверест в Видном">
+          </div>
+          <figcaption class="media-caption">Чистая геометрия, светлое рабочее пространство и точная проработка деталей. Видное, ул. Ольховая, 4 (цокольный этаж).</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="fact-band" aria-label="Ключевые показатели">
+      <div class="container fact-grid">
+        <div class="fact-cell">
+          <div class="fact-num"><span class="star">★</span> 5.0</div>
+          <div class="fact-label">Средняя оценка гостей (~95–170+ оценок на Яндекс Картах)</div>
+        </div>
+        <div class="fact-cell">
+          <div class="fact-num">10:00–21:00</div>
+          <div class="fact-label">Работаем ежедневно без выходных и перерывов</div>
+        </div>
+        <div class="fact-cell">
+          <div class="fact-num">от 800&nbsp;₽</div>
+          <div class="fact-label">Мужская и детская стрижка (до 10 лет)</div>
+        </div>
+        <div class="fact-cell">
+          <div class="fact-num">YCLIENTS</div>
+          <div class="fact-label">Мгновенная онлайн-запись к мастеру на удобное время</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="services">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">Прейскурант</div>
+            <h2 class="section-title">Услуги и стоимость</h2>
+          </div>
+          <p class="section-note">Актуальные базовые цены барбершопа. Точную стоимость сложных работ и наличие окон можно уточнить при записи.</p>
+        </div>
+
+        <div class="price-grid">
+          <div class="price-row">
+            <div class="price-info">
+              <h3 class="price-name">Мужская стрижка</h3>
+              <p class="price-desc">Подбор формы с учётом роста волос и типа лица, мытьё головы и укладка.</p>
+            </div>
+            <div class="price-val">от 800&nbsp;₽</div>
+          </div>
+
+          <div class="price-row">
+            <div class="price-info">
+              <h3 class="price-name">Комплекс (стрижка + борода)</h3>
+              <p class="price-desc">Полный образ за один визит: мужская стрижка и оформление бороды.</p>
+            </div>
+            <div class="price-val">1&nbsp;500–2&nbsp;500&nbsp;₽</div>
+          </div>
+
+          <div class="price-row">
+            <div class="price-info">
+              <h3 class="price-name">Стрижка машинкой</h3>
+              <p class="price-desc">Короткая практичная стрижка с аккуратной окантовкой.</p>
+            </div>
+            <div class="price-val">от 500&nbsp;₽</div>
+          </div>
+
+          <div class="price-row">
+            <div class="price-info">
+              <h3 class="price-name">Оформление бороды</h3>
+              <p class="price-desc">Моделирование длины и контура, выравнивание линий и финишный уход.</p>
+            </div>
+            <div class="price-val">от 700&nbsp;₽</div>
+          </div>
+
+          <div class="price-row">
+            <div class="price-info">
+              <h3 class="price-name">Детская стрижка (до 10 лет)</h3>
+              <p class="price-desc">Аккуратная стрижка для юных гостей в спокойной обстановке.</p>
+            </div>
+            <div class="price-val">от 800&nbsp;₽</div>
+          </div>
+
+          <div class="price-row">
+            <div class="price-info">
+              <h3 class="price-name">Королевское бритьё опасной бритвой</h3>
+              <p class="price-desc">Классический ритуал распаривания и чистого бритья опасной бритвой.</p>
+            </div>
+            <div class="price-val-muted">по записи</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="picker-section" id="calculator">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">Интерактивный подбор</div>
+            <h2 class="section-title">Соберите свой визит</h2>
+          </div>
+          <p class="section-note">Отметьте нужные услуги и удобное время — заявка для WhatsApp сформируется автоматически, либо перейдите сразу в YCLIENTS.</p>
+        </div>
+
+        <div class="picker-layout">
+          <div>
+            <div class="picker-cards" id="serviceCards">
+              <button type="button" class="service-pick is-selected" data-id="haircut" data-name="Мужская стрижка" data-min="800" data-max="800" data-from="true" aria-pressed="true">
+                <div class="service-pick-top">
+                  <span class="service-pick-title">Мужская стрижка</span>
+                  <span class="pick-check" aria-hidden="true">✓</span>
+                </div>
+                <span class="service-pick-price">от 800&nbsp;₽</span>
+              </button>
+
+              <button type="button" class="service-pick" data-id="machine" data-name="Стрижка машинкой" data-min="500" data-max="500" data-from="true" aria-pressed="false">
+                <div class="service-pick-top">
+                  <span class="service-pick-title">Стрижка машинкой</span>
+                  <span class="pick-check" aria-hidden="true">✓</span>
+                </div>
+                <span class="service-pick-price">от 500&nbsp;₽</span>
+              </button>
+
+              <button type="button" class="service-pick" data-id="kids" data-name="Детская стрижка (до 10 лет)" data-min="800" data-max="800" data-from="true" aria-pressed="false">
+                <div class="service-pick-top">
+                  <span class="service-pick-title">Детская (до 10 лет)</span>
+                  <span class="pick-check" aria-hidden="true">✓</span>
+                </div>
+                <span class="service-pick-price">от 800&nbsp;₽</span>
+              </button>
+
+              <button type="button" class="service-pick" data-id="beard" data-name="Оформление бороды" data-min="700" data-max="700" data-from="true" aria-pressed="false">
+                <div class="service-pick-top">
+                  <span class="service-pick-title">Оформление бороды</span>
+                  <span class="pick-check" aria-hidden="true">✓</span>
+                </div>
+                <span class="service-pick-price">от 700&nbsp;₽</span>
+              </button>
+
+              <button type="button" class="service-pick" data-id="complex" data-name="Комплекс (стрижка + борода)" data-min="1500" data-max="2500" data-from="false" aria-pressed="false">
+                <div class="service-pick-top">
+                  <span class="service-pick-title">Комплекс (стрижка + борода)</span>
+                  <span class="pick-check" aria-hidden="true">✓</span>
+                </div>
+                <span class="service-pick-price">1&nbsp;500–2&nbsp;500&nbsp;₽</span>
+              </button>
+
+              <button type="button" class="service-pick" data-id="shave" data-name="Королевское бритьё опасной бритвой" data-min="0" data-max="0" data-unpriced="true" aria-pressed="false">
+                <div class="service-pick-top">
+                  <span class="service-pick-title">Королевское бритьё</span>
+                  <span class="pick-check" aria-hidden="true">✓</span>
+                </div>
+                <span class="service-pick-price">уточнить цену</span>
+              </button>
+            </div>
+
+            <div class="slot-group">
+              <span class="slot-label">Удобное время визита (10:00–21:00)</span>
+              <div class="slot-pills" id="slotPills">
+                <button type="button" class="slot-pill is-active" data-slot="Сегодня, ближайшее окно">Ближайшее окно</button>
+                <button type="button" class="slot-pill" data-slot="Утро (10:00–13:00)">Утро 10–13</button>
+                <button type="button" class="slot-pill" data-slot="День (13:00–17:00)">День 13–17</button>
+                <button type="button" class="slot-pill" data-slot="Вечер (17:00–21:00)">Вечер 17–21</button>
+              </div>
+            </div>
+          </div>
+
+          <aside class="summary-panel" aria-live="polite">
+            <h3 class="summary-title">Ваш выбор</h3>
+            <div class="summary-body" id="summaryText"></div>
+            <div class="summary-total-row">
+              <span class="summary-total-label">Ориентир по прайсу</span>
+              <span class="summary-total-value" id="summaryTotal">от 800&nbsp;₽</span>
+            </div>
+            <div class="summary-actions">
+              <a href="https://wa.me/79776243472" target="_blank" rel="noopener" class="btn btn-navy" id="waLink">Записаться в WhatsApp</a>
+              <a href="https://n448855.yclients.com/" target="_blank" rel="noopener" class="btn btn-primary">Выбрать мастера в YCLIENTS</a>
+            </div>
+            <p class="summary-hint">Сообщение открывается в WhatsApp с выбранным набором услуг и временем. Онлайн-запись в YCLIENTS показывает свободные слоты сразу.</p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="atmosphere">
+      <div class="container split-detail">
+        <figure class="media-frame">
+          <div class="detail-box">
+            <img src="./assets/detail.jpg" alt="Инструменты барбера и процесс стрижки">
+          </div>
+          <figcaption class="media-caption">Работаем с чистыми линиями, свежим инструментом и вниманием к деталям каждого визита.</figcaption>
+        </figure>
+
+        <div>
+          <div class="section-kicker">Подход</div>
+          <h2 class="section-title" style="margin-bottom: 14px;">Без лишнего шума — только результат</h2>
+          <p style="color: var(--muted); margin: 0;">Эверест создан для тех, кто ценит предсказуемый высокий уровень сервиса, спокойную мужскую атмосферу и понятную запись рядом с домом.</p>
+
+          <ul class="feature-list">
+            <li>
+              <span class="feature-idx">01</span>
+              <div class="feature-text">
+                <strong>Рейтинг 5.0 в Видном</strong>
+                <span>Высокая оценка гостей (~95–170+ оценок на Яндекс Картах) за качество стрижек и отношение к клиентам.</span>
+              </div>
+            </li>
+            <li>
+              <span class="feature-idx">02</span>
+              <div class="feature-text">
+                <strong>Удобный цокольный вход</strong>
+                <span>Ул. Ольховая, 4 — легко добраться из любого района Видного, работаем ежедневно с 10:00 до 21:00.</span>
+              </div>
+            </li>
+            <li>
+              <span class="feature-idx">03</span>
+              <div class="feature-text">
+                <strong>Быстрая запись в 2 клика</strong>
+                <span>Свободное время доступно в системе YCLIENTS, а по вопросам можно написать в WhatsApp или сообщество VK.</span>
+              </div>
+            </li>
+          </ul>
+
+          <a href="https://vk.com/everest_barbershop" target="_blank" rel="noopener" class="vk-link">
+            <span class="vk-badge" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12.78 17.5c-5.47 0-8.59-3.75-8.72-9.99h2.74c.09 4.58 2.11 6.52 3.71 6.92V7.51h2.58v3.95c1.58-.17 3.24-1.97 3.8-3.95h2.58c-.43 2.44-2.23 4.24-3.51 4.98 1.28.6 3.33 2.17 4.11 5.01h-2.84c-.61-1.9-2.13-3.37-4.14-3.57v3.57h-.31z"/>
+              </svg>
+            </span>
+            <span class="vk-text">ВКонтакте</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact-section" id="contacts">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">Контакты</div>
+            <h2 class="section-title">Как нас найти</h2>
+          </div>
+          <p class="section-note">Ждём вас каждый день. Рекомендуем бронировать время заранее через YCLIENTS.</p>
+        </div>
+
+        <div class="contact-grid">
+          <div class="contact-card">
+            <span class="contact-card-label">Адрес</span>
+            <div class="contact-card-main">Видное, ул. Ольховая, 4</div>
+            <p class="contact-card-sub">Цокольный этаж. Удобный вход со стороны улицы.</p>
+          </div>
+
+          <div class="contact-card">
+            <span class="contact-card-label">Режим работы</span>
+            <div class="contact-card-main tabular">10:00–21:00</div>
+            <p class="contact-card-sub">Ежедневно, без выходных.</p>
+          </div>
+
+          <div class="contact-card">
+            <span class="contact-card-label">Связь и запись</span>
+            <a href="tel:+79776243472" class="contact-card-main tabular">+7 (977) 624-34-72</a>
+            <p class="contact-card-sub">
+              <a href="https://wa.me/79776243472" target="_blank" rel="noopener" class="vk-text">WhatsApp</a> ·
+              <a href="https://n448855.yclients.com/" target="_blank" rel="noopener" class="vk-text">YCLIENTS</a> ·
+              <a href="https://vk.com/everest_barbershop" target="_blank" rel="noopener" class="vk-text">ВКонтакте</a>
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span class="footer-brand">Эверест Барбершоп</span>
+      <span>Видное, ул. Ольховая, 4 · Ежедневно 10:00–21:00 · +7 (977) 624-34-72</span>
+    </div>
+  </footer>
+
+  <nav class="mobile-bar" aria-label="Быстрые действия">
+    <a href="tel:+79776243472" class="mobile-bar-call">Позвонить</a>
+    <a href="https://n448855.yclients.com/" target="_blank" rel="noopener" class="mobile-bar-book">Записаться</a>
+  </nav>
+
+  <script>
+    (function () {
+      const strip = document.getElementById('demoStrip');
+      const hideBtn = document.getElementById('hideDemoBtn');
+      if (hideBtn && strip) {
+        hideBtn.addEventListener('click', function () {
+          strip.classList.add('is-hidden');
+        });
+      }
+
+      const cards = Array.from(document.querySelectorAll('#serviceCards .service-pick'));
+      const slotPills = Array.from(document.querySelectorAll('#slotPills .slot-pill'));
+      const summaryText = document.getElementById('summaryText');
+      const summaryTotal = document.getElementById('summaryTotal');
+      const waLink = document.getElementById('waLink');
+
+      let activeSlot = 'Сегодня, ближайшее окно';
+
+      function formatRub(num) {
+        return num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, '\u00A0');
+      }
+
+      function updateSummary() {
+        const selected = cards.filter(function (c) {
+          return c.classList.contains('is-selected');
+        });
+
+        if (selected.length === 0) {
+          summaryText.textContent = 'Выберите хотя бы одну услугу из списка слева, чтобы сформировать заявку на запись.';
+          summaryTotal.textContent = '—';
+          const fallbackMsg = 'Здравствуйте! Хочу записаться в Эверест Барбершоп (ул. Ольховая, 4). Удобное время: ' + activeSlot + '.';
+          waLink.href = 'https://wa.me/79776243472?text=' + encodeURIComponent(fallbackMsg);
+          return;
+        }
+
+        const names = selected.map(function (c) {
+          return c.dataset.name;
+        });
+
+        let minSum = 0;
+        let maxSum = 0;
+        let hasFrom = false;
+        let hasUnpriced = false;
+
+        selected.forEach(function (c) {
+          if (c.dataset.unpriced === 'true') {
+            hasUnpriced = true;
+            return;
+          }
+          minSum += parseInt(c.dataset.min, 10) || 0;
+          maxSum += parseInt(c.dataset.max, 10) || 0;
+          if (c.dataset.from === 'true') {
+            hasFrom = true;
+          }
+        });
+
+        let totalStr = '';
+        if (minSum === 0 && hasUnpriced) {
+          totalStr = 'цена по записи';
+        } else if (minSum === maxSum) {
+          totalStr = (hasFrom ? 'от ' : '') + formatRub(minSum) + '\u00A0₽' + (hasUnpriced ? ' + бритьё' : '');
+        } else {
+          totalStr = formatRub(minSum) + '–' + formatRub(maxSum) + '\u00A0₽' + (hasUnpriced ? ' + бритьё' : '');
+        }
+
+        summaryTotal.textContent = totalStr;
+        summaryText.textContent = 'Услуги: ' + names.join(', ') + '. Предпочтительное время: ' + activeSlot + '.';
+
+        const msg = 'Здравствуйте! Хочу записаться в Эверест Барбершоп (Видное, ул. Ольховая, 4).\n' +
+          'Услуги: ' + names.join(', ') + '.\n' +
+          'Время: ' + activeSlot + '.\n' +
+          'Ориентир по прайсу: ' + totalStr.replace(/\u00A0/g, ' ') + '.';
+
+        waLink.href = 'https://wa.me/79776243472?text=' + encodeURIComponent(msg);
+      }
+
+      cards.forEach(function (card) {
+        card.addEventListener('click', function () {
+          card.classList.toggle('is-selected');
+          card.setAttribute('aria-pressed', card.classList.contains('is-selected') ? 'true' : 'false');
+          updateSummary();
+        });
+      });
+
+      slotPills.forEach(function (pill) {
+        pill.addEventListener('click', function () {
+          slotPills.forEach(function (p) {
+            p.classList.remove('is-active');
+          });
+          pill.classList.add('is-active');
+          activeSlot = pill.dataset.slot;
+          updateSummary();
+        });
+      });
+
+      updateSummary();
+    })();
+  </script>
+</body>
+</html>

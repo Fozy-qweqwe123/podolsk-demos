@@ -1,0 +1,1392 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>8 Ампер — тату-студия и пирсинг в Домодедово</title>
+  <meta name="description" content="Тату-студия 8 Ампер в Домодедово (мкр. Северный, ул. Заводская, 43). Цветные и чёрно-белые татуировки, Cover-Up, индивидуальные эскизы, пирсинг и микродермалы.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='6' fill='%230D1117'/%3E%3Cpath d='M36 10 L18 35 H31 L28 54 L46 29 H33 Z' fill='%2306B6D4'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #0D1117;
+      --bg-elevated: #161B22;
+      --bg-card-dark: #1C232D;
+      --paper: #F8FAFC;
+      --paper-line: #CBD5E1;
+      --paper-muted: #475569;
+      --text-light: #F1F5F9;
+      --text-muted: #94A3B8;
+      --cyan: #06B6D4;
+      --cyan-bright: #22D3EE;
+      --cyan-dark: #0891B2;
+      --border-dark: #2B3442;
+      --font-display: 'Oswald', 'Arial Narrow', sans-serif;
+      --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --max-w: 1200px;
+      --radius: 3px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      overflow-x: clip;
+      background-color: var(--bg-dark);
+      color: var(--text-light);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+      height: auto;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, input, textarea {
+      font: inherit;
+      color: inherit;
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .vk-text {
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      text-decoration-thickness: 1.5px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Demo disclaimer strip */
+    .demo-strip {
+      background: #06090D;
+      color: #CBD5E1;
+      font-size: 12.5px;
+      border-bottom: 1px solid var(--border-dark);
+    }
+
+    .demo-strip.is-hidden {
+      display: none;
+    }
+
+    .demo-strip-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 8px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .demo-strip-btn {
+      background: transparent;
+      border: 1px solid var(--border-dark);
+      color: var(--cyan-bright);
+      padding: 4px 12px;
+      border-radius: 2px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .demo-strip-btn:hover {
+      border-color: var(--cyan);
+      background: rgba(6, 182, 212, 0.1);
+    }
+
+    /* Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(13, 17, 23, 0.94);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-dark);
+    }
+
+    .header-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 13px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      min-width: 0;
+      flex-shrink: 1;
+    }
+
+    .brand-icon {
+      width: 34px;
+      height: 34px;
+      flex-shrink: 0;
+    }
+
+    .brand-copy {
+      min-width: 0;
+    }
+
+    .brand-name {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      line-height: 1.05;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-sub {
+      display: block;
+      font-size: 11px;
+      color: var(--text-muted);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 26px;
+      font-size: 13.5px;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--text-muted);
+    }
+
+    .nav-links a:hover {
+      color: var(--cyan-bright);
+    }
+
+    .header-cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 18px;
+      background: var(--cyan);
+      color: #061318;
+      font-family: var(--font-display);
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      border-radius: var(--radius);
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: background-color 0.2s ease;
+    }
+
+    .header-cta:hover {
+      background: var(--cyan-bright);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 14px 24px;
+      border-radius: var(--radius);
+      font-family: var(--font-display);
+      font-size: 15.5px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      border: 1px solid transparent;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+    }
+
+    .btn-cyan {
+      background: var(--cyan);
+      color: #051319;
+    }
+
+    .btn-cyan:hover {
+      background: var(--cyan-bright);
+    }
+
+    .btn-outline-dark {
+      background: transparent;
+      border-color: var(--border-dark);
+      color: var(--text-light);
+    }
+
+    .btn-outline-dark:hover {
+      border-color: var(--cyan);
+      color: var(--cyan-bright);
+    }
+
+    /* Hero */
+    .hero {
+      position: relative;
+      padding: 58px 0 68px;
+      background-image:
+        linear-gradient(rgba(6, 182, 212, 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(6, 182, 212, 0.05) 1px, transparent 1px);
+      background-size: 44px 44px;
+      border-bottom: 1px solid var(--border-dark);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+      gap: 48px;
+      align-items: center;
+    }
+
+    .volt-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 12px;
+      border: 1px solid rgba(6, 182, 212, 0.45);
+      background: rgba(6, 182, 212, 0.1);
+      color: var(--cyan-bright);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 {
+      font-family: var(--font-display);
+      font-size: clamp(44px, 6.2vw, 74px);
+      font-weight: 700;
+      text-transform: uppercase;
+      line-height: 0.98;
+      letter-spacing: 0.01em;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 span {
+      color: var(--cyan-bright);
+    }
+
+    .hero-lead {
+      font-size: 16.5px;
+      color: #CBD5E1;
+      max-width: 50ch;
+      margin-bottom: 28px;
+    }
+
+    .spec-strip {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      border: 1px solid var(--border-dark);
+      background: rgba(22, 27, 34, 0.9);
+      margin-bottom: 30px;
+    }
+
+    .spec-cell {
+      padding: 14px 16px;
+      border-right: 1px solid var(--border-dark);
+    }
+
+    .spec-cell:last-child {
+      border-right: none;
+    }
+
+    .spec-val {
+      font-family: var(--font-display);
+      font-size: 24px;
+      font-weight: 700;
+      color: #FFFFFF;
+      line-height: 1.1;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .spec-val--cyan {
+      color: var(--cyan-bright);
+    }
+
+    .spec-lbl {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    /* Figures — caption strictly BELOW image */
+    .photo-frame {
+      margin: 0;
+      border: 1px solid var(--border-dark);
+      background: var(--bg-elevated);
+      padding: 10px;
+    }
+
+    .photo-box {
+      overflow: hidden;
+      background: #080B10;
+      aspect-ratio: 4 / 5;
+    }
+
+    .photo-box--wide {
+      aspect-ratio: 4 / 3;
+    }
+
+    .photo-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .photo-frame figcaption {
+      margin-top: 10px;
+      padding: 10px 6px 4px;
+      border-top: 1px solid var(--border-dark);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .photo-frame figcaption strong {
+      color: var(--text-light);
+      font-weight: 600;
+    }
+
+    /* High-contrast Crisp Paper service sheet */
+    .paper-sheet {
+      background: var(--paper);
+      color: var(--bg-dark);
+      padding: 84px 0;
+      border-bottom: 4px solid var(--cyan);
+    }
+
+    .section-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 24px;
+      margin-bottom: 40px;
+    }
+
+    .kicker {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--cyan-dark);
+      margin-bottom: 8px;
+    }
+
+    .kicker--dark {
+      color: var(--cyan-bright);
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(32px, 4vw, 48px);
+      font-weight: 700;
+      text-transform: uppercase;
+      line-height: 1.04;
+    }
+
+    .section-desc {
+      max-width: 42ch;
+      font-size: 14.5px;
+      color: var(--paper-muted);
+    }
+
+    .section-desc--dark {
+      color: var(--text-muted);
+    }
+
+    .sheet-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      border-top: 2px solid var(--bg-dark);
+      border-left: 1px solid var(--paper-line);
+    }
+
+    .sheet-card {
+      padding: 32px 28px;
+      border-right: 1px solid var(--paper-line);
+      border-bottom: 1px solid var(--paper-line);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 22px;
+      background: #FFFFFF;
+      transition: background-color 0.2s ease;
+    }
+
+    .sheet-card:hover {
+      background: #F1F5F9;
+    }
+
+    .sheet-index {
+      display: inline-block;
+      font-family: var(--font-display);
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      color: var(--cyan-dark);
+      margin-bottom: 10px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .sheet-card h3 {
+      font-family: var(--font-display);
+      font-size: 26px;
+      font-weight: 600;
+      text-transform: uppercase;
+      line-height: 1.15;
+      margin-bottom: 10px;
+      color: var(--bg-dark);
+    }
+
+    .sheet-card p {
+      font-size: 15px;
+      color: var(--paper-muted);
+    }
+
+    .sheet-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-top: 14px;
+      border-top: 1px dashed var(--paper-line);
+    }
+
+    .price-pill {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--bg-dark);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .sheet-link {
+      font-size: 12.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--cyan-dark);
+    }
+
+    /* Obsidian estimator section */
+    .section-dark {
+      padding: 84px 0;
+      border-bottom: 1px solid var(--border-dark);
+    }
+
+    .estimator-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+      gap: 28px;
+      align-items: stretch;
+    }
+
+    .est-panel {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-dark);
+      padding: 32px;
+    }
+
+    .est-block {
+      margin-bottom: 26px;
+    }
+
+    .est-block:last-child {
+      margin-bottom: 0;
+    }
+
+    .est-label {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 14px;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--cyan-bright);
+      margin-bottom: 12px;
+    }
+
+    .volt-options {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .volt-options--sizes {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .volt-btn {
+      padding: 13px 14px;
+      background: var(--bg-dark);
+      border: 1px solid var(--border-dark);
+      color: var(--text-light);
+      font-size: 14px;
+      font-weight: 500;
+      text-align: left;
+      border-radius: var(--radius);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .volt-btn:hover {
+      border-color: var(--cyan);
+    }
+
+    .volt-btn.is-active {
+      background: rgba(6, 182, 212, 0.16);
+      border-color: var(--cyan-bright);
+      color: #FFFFFF;
+    }
+
+    .volt-options--sizes .volt-btn {
+      text-align: center;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .est-input {
+      width: 100%;
+      padding: 13px 14px;
+      background: var(--bg-dark);
+      border: 1px solid var(--border-dark);
+      border-radius: var(--radius);
+      color: var(--text-light);
+      font-size: 14.5px;
+      outline: none;
+    }
+
+    .est-input:focus {
+      border-color: var(--cyan-bright);
+    }
+
+    .est-hint {
+      margin-top: 8px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    .est-output {
+      background: #090D12;
+      border: 1px solid var(--cyan);
+      padding: 32px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .out-kicker {
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--cyan-bright);
+      margin-bottom: 10px;
+    }
+
+    .out-title {
+      font-family: var(--font-display);
+      font-size: 30px;
+      font-weight: 700;
+      text-transform: uppercase;
+      line-height: 1.08;
+      margin-bottom: 18px;
+    }
+
+    .out-rows {
+      border-top: 1px solid var(--border-dark);
+      border-bottom: 1px solid var(--border-dark);
+      padding: 16px 0;
+      display: grid;
+      gap: 12px;
+      font-size: 14px;
+    }
+
+    .out-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .out-row span:first-child {
+      color: var(--text-muted);
+    }
+
+    .out-row strong {
+      color: #FFFFFF;
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .out-note {
+      font-size: 13.5px;
+      color: #CBD5E1;
+      padding: 14px;
+      background: var(--bg-elevated);
+      border-left: 3px solid var(--cyan);
+    }
+
+    .out-note strong {
+      display: block;
+      color: var(--cyan-bright);
+      margin-bottom: 3px;
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .out-actions .btn {
+      width: 100%;
+    }
+
+    /* Detail split */
+    .split-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+      gap: 48px;
+      align-items: center;
+    }
+
+    .standards-list {
+      margin-top: 24px;
+      display: grid;
+      gap: 14px;
+    }
+
+    .std-item {
+      padding: 16px 18px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-dark);
+      border-left: 3px solid var(--cyan);
+    }
+
+    .std-item h3 {
+      font-family: var(--font-display);
+      font-size: 18px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 4px;
+    }
+
+    .std-item p {
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+
+    /* Contacts */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px;
+    }
+
+    .contact-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-dark);
+      padding: 32px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 22px;
+    }
+
+    .rating-banner {
+      display: flex;
+      align-items: baseline;
+      gap: 14px;
+    }
+
+    .rating-num {
+      font-family: var(--font-display);
+      font-size: 56px;
+      font-weight: 700;
+      color: var(--cyan-bright);
+      line-height: 1;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .vk-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 18px;
+      border: 1px solid var(--border-dark);
+      background: var(--bg-dark);
+      color: var(--text-light);
+      font-size: 14.5px;
+      font-weight: 600;
+      border-radius: var(--radius);
+      align-self: flex-start;
+      transition: border-color 0.2s ease, color 0.2s ease;
+    }
+
+    .vk-btn:hover {
+      border-color: var(--cyan-bright);
+      color: var(--cyan-bright);
+    }
+
+    .info-rows {
+      display: grid;
+      gap: 14px;
+    }
+
+    .info-row dt {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--cyan-bright);
+      margin-bottom: 3px;
+    }
+
+    .info-row dd {
+      font-size: 15.5px;
+      color: #FFFFFF;
+    }
+
+    .info-row dd a:hover {
+      color: var(--cyan-bright);
+    }
+
+    /* Footer */
+    .site-footer {
+      background: #06090D;
+      padding: 32px 0;
+      font-size: 13.5px;
+      color: var(--text-muted);
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px 28px;
+    }
+
+    .footer-brand {
+      font-family: var(--font-display);
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #FFFFFF;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .footer-links a:hover {
+      color: var(--cyan-bright);
+    }
+
+    /* Mobile fixed bar */
+    .mobile-bar {
+      display: none;
+    }
+
+    @media (max-width: 980px) {
+      .nav-links {
+        display: none;
+      }
+
+      .hero-grid,
+      .estimator-grid,
+      .split-grid,
+      .contact-grid,
+      .sheet-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .section-head {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+
+    @media (max-width: 768px) {
+      body {
+        padding-bottom: 80px;
+      }
+
+      .mobile-bar {
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 60;
+        display: grid;
+        grid-template-columns: 1fr 1.35fr 0.9fr;
+        gap: 8px;
+        padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
+        background: rgba(13, 17, 23, 0.97);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        border-top: 1px solid var(--border-dark);
+      }
+
+      .mobile-bar a {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 11px 8px;
+        font-family: var(--font-display);
+        font-size: 13.5px;
+        font-weight: 600;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        border-radius: var(--radius);
+        white-space: nowrap;
+      }
+
+      .mb-call {
+        border: 1px solid var(--border-dark);
+        color: #FFFFFF;
+        background: var(--bg-elevated);
+      }
+
+      .mb-wa {
+        background: var(--cyan);
+        color: #051319;
+      }
+
+      .mb-vk {
+        border: 1px solid var(--border-dark);
+        color: var(--cyan-bright);
+        background: var(--bg-dark);
+      }
+
+      .volt-options {
+        grid-template-columns: 1fr;
+      }
+
+      .volt-options--sizes {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
+      .spec-strip {
+        grid-template-columns: 1fr;
+      }
+
+      .spec-cell {
+        border-right: none;
+        border-bottom: 1px solid var(--border-dark);
+      }
+
+      .spec-cell:last-child {
+        border-bottom: none;
+      }
+
+      .est-panel,
+      .est-output,
+      .contact-card,
+      .sheet-card {
+        padding: 24px 20px;
+      }
+    }
+
+    @media (max-width: 639px) {
+      .container,
+      .header-inner,
+      .demo-strip-inner {
+        padding-left: 16px;
+        padding-right: 16px;
+      }
+
+      .header-inner {
+        padding-top: 10px;
+        padding-bottom: 10px;
+        gap: 10px;
+      }
+
+      .brand {
+        gap: 8px;
+      }
+
+      .brand-icon {
+        width: 28px;
+        height: 28px;
+      }
+
+      .brand-name {
+        font-size: 18px;
+      }
+
+      .brand-sub {
+        font-size: 10px;
+      }
+
+      .header-cta {
+        padding: 8px 12px;
+        font-size: 12.5px;
+      }
+
+      .hero {
+        padding: 36px 0 44px;
+      }
+
+      .paper-sheet,
+      .section-dark {
+        padding: 56px 0;
+      }
+
+      .hero-actions .btn {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="demo-strip" id="demoStrip" role="region" aria-label="Демонстрационная версия">
+    <div class="demo-strip-inner">
+      <span>Демо-версия концепта сайта для тату-студии «8 Ампер»</span>
+      <button type="button" class="demo-strip-btn" id="demoStripClose">Скрыть</button>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="#top" class="brand">
+        <svg class="brand-icon" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <rect x="2" y="2" width="60" height="60" rx="4" fill="#161B22" stroke="#06B6D4" stroke-width="2.5"/>
+          <path d="M36 12 L19 35 H31 L28 52 L45 29 H33 Z" fill="#22D3EE"/>
+        </svg>
+        <span class="brand-copy">
+          <span class="brand-name">8 Ампер</span>
+          <span class="brand-sub">Тату-студия · Домодедово</span>
+        </span>
+      </a>
+
+      <nav class="nav-links" aria-label="Основная навигация">
+        <a href="#services">Услуги</a>
+        <a href="#estimator">Расчёт идеи</a>
+        <a href="#studio">Студия</a>
+        <a href="#contacts">Контакты</a>
+      </nav>
+
+      <a href="#estimator" class="header-cta">Оценить эскиз</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="volt-tag">Домодедово · мкр. Северный · Заводская, 43</span>
+          <h1>Тату и&nbsp;пирсинг на&nbsp;<span>полном</span> токе</h1>
+          <p class="hero-lead">
+            Цветные и чёрно-белые татуировки любого размера, Cover-Up, разработка индивидуальных эскизов,
+            все виды пирсинга и микродермалы. Работаем ежедневно по предварительной записи.
+          </p>
+
+          <div class="spec-strip">
+            <div class="spec-cell">
+              <div class="spec-val spec-val--cyan">5.0</div>
+              <div class="spec-lbl">Яндекс Карты · «Хорошее место»</div>
+            </div>
+            <div class="spec-cell">
+              <div class="spec-val">170–230+</div>
+              <div class="spec-lbl">оценок клиентов</div>
+            </div>
+            <div class="spec-cell">
+              <div class="spec-val">12:00–21:00</div>
+              <div class="spec-lbl">ежедневно по записи</div>
+            </div>
+          </div>
+
+          <div class="hero-actions">
+            <a href="https://wa.me/79936151599?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D0%B0%D1%82%D1%8C%D1%81%D1%8F%20%D0%B2%20%D1%81%D1%82%D1%83%D0%B4%D0%B8%D1%8E%208%20%D0%90%D0%BC%D0%BF%D0%B5%D1%80." target="_blank" rel="noopener noreferrer" class="btn btn-cyan">Записаться в WhatsApp</a>
+            <a href="#estimator" class="btn btn-outline-dark">Собрать заявку</a>
+          </div>
+        </div>
+
+        <figure class="photo-frame">
+          <div class="photo-box">
+            <img src="./assets/hero.jpg" alt="Атмосфера и работа мастеров тату-студии 8 Ампер" width="600" height="750">
+          </div>
+          <figcaption>
+            <strong>Студия «8 Ампер»</strong>
+            <span>1 этаж · Заводская, 43</span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="paper-sheet" id="services">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="kicker">Лист услуг студии</p>
+            <h2 class="section-title">Что делаем</h2>
+          </div>
+          <p class="section-desc">
+            Стоимость рассчитывается индивидуально: зависит от формата работы, детализации, размера и числа сеансов.
+          </p>
+        </div>
+
+        <div class="sheet-grid">
+          <article class="sheet-card">
+            <div>
+              <span class="sheet-index">01 / ТАТУ</span>
+              <h3>Цветные и&nbsp;чёрно-белые татуировки</h3>
+              <p>Реализация проектов любого размера — от небольшого символа до масштабной рукавной или спинной композиции.</p>
+            </div>
+            <div class="sheet-footer">
+              <span class="price-pill">Оценка по задаче / в WhatsApp</span>
+              <a href="#estimator" class="sheet-link">Выбрать →</a>
+            </div>
+          </article>
+
+          <article class="sheet-card">
+            <div>
+              <span class="sheet-index">02 / COVER-UP</span>
+              <h3>Перекрытие и&nbsp;коррекция</h3>
+              <p>Перекрываем старые или потерявшие вид работы, обновляем контраст, контуры и плотность пигмента.</p>
+            </div>
+            <div class="sheet-footer">
+              <span class="price-pill">Оценка по задаче / в WhatsApp</span>
+              <a href="#estimator" class="sheet-link">Выбрать →</a>
+            </div>
+          </article>
+
+          <article class="sheet-card">
+            <div>
+              <span class="sheet-index">03 / ЭСКИЗ</span>
+              <h3>Индивидуальные эскизы</h3>
+              <p>Проектируем сюжет под вашу анатомию, идею и стиль — без случайных шаблонов из поиска.</p>
+            </div>
+            <div class="sheet-footer">
+              <span class="price-pill">Оценка по задаче / в WhatsApp</span>
+              <a href="#estimator" class="sheet-link">Выбрать →</a>
+            </div>
+          </article>
+
+          <article class="sheet-card">
+            <div>
+              <span class="sheet-index">04 / ПИРСИНГ</span>
+              <h3>Все виды пирсинга и&nbsp;микродермалы</h3>
+              <p>Точная установка, внимательный разбор анатомии прокола и подробная памятка по уходу после визита.</p>
+            </div>
+            <div class="sheet-footer">
+              <span class="price-pill">Оценка по задаче / в WhatsApp</span>
+              <a href="#estimator" class="sheet-link">Выбрать →</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-dark" id="estimator">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="kicker kicker--dark">Интерактивный калькулятор заявки</p>
+            <h2 class="section-title">Эскиз и&nbsp;пирсинг</h2>
+          </div>
+          <p class="section-desc section-desc--dark">
+            Укажите формат и примерный масштаб — получите готовую карточку заявки для отправки в WhatsApp.
+          </p>
+        </div>
+
+        <div class="estimator-grid">
+          <div class="est-panel">
+            <div class="est-block">
+              <span class="est-label">1. Формат работы</span>
+              <div class="volt-options" id="serviceOptions">
+                <button type="button" class="volt-btn is-active" data-service="Ч/б татуировка">Ч/б татуировка</button>
+                <button type="button" class="volt-btn" data-service="Цветная татуировка">Цветная татуировка</button>
+                <button type="button" class="volt-btn" data-service="Cover-Up (перекрытие / коррекция)">Cover-Up (перекрытие)</button>
+                <button type="button" class="volt-btn" data-service="Индивидуальный эскиз">Индивидуальный эскиз</button>
+                <button type="button" class="volt-btn" data-service="Пирсинг">Пирсинг</button>
+                <button type="button" class="volt-btn" data-service="Микродермал">Микродермал</button>
+              </div>
+            </div>
+
+            <div class="est-block">
+              <span class="est-label">2. Примерный размер</span>
+              <div class="volt-options volt-options--sizes" id="sizeOptions">
+                <button type="button" class="volt-btn" data-size="до 10 см">до 10 см</button>
+                <button type="button" class="volt-btn is-active" data-size="10–20 см">10–20 см</button>
+                <button type="button" class="volt-btn" data-size="крупная">крупная</button>
+              </div>
+              <p class="est-hint" id="sizeHint">Для пирсинга и микродермалов размер можно не учитывать — просто уточните зону ниже.</p>
+            </div>
+
+            <div class="est-block">
+              <label class="est-label" for="estComment">3. Зона, идея или вопрос (необязательно)</label>
+              <input type="text" id="estComment" class="est-input" placeholder="Например: предплечье, стиль графика, либо прокол хеликс">
+            </div>
+          </div>
+
+          <aside class="est-output" aria-live="polite">
+            <div>
+              <p class="out-kicker">Параметры запроса</p>
+              <h3 class="out-title" id="outService">Ч/б татуировка</h3>
+              <div class="out-rows">
+                <div class="out-row">
+                  <span>Масштаб</span>
+                  <strong id="outSize">10–20 см</strong>
+                </div>
+                <div class="out-row">
+                  <span>Комментарий</span>
+                  <strong id="outComment">Не указан</strong>
+                </div>
+                <div class="out-row">
+                  <span>График студии</span>
+                  <strong>12:00–21:00</strong>
+                </div>
+              </div>
+            </div>
+
+            <div class="out-note">
+              <strong>Оценка по задаче / в WhatsApp</strong>
+              Точный расчёт стоимости и времени сеанса мастер назовёт после просмотра идеи, зоны или фото для Cover-Up.
+            </div>
+
+            <div class="out-actions">
+              <a id="waLink" href="https://wa.me/79936151599" target="_blank" rel="noopener noreferrer" class="btn btn-cyan">Отправить расчёт в WhatsApp</a>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-dark" id="studio">
+      <div class="container split-grid">
+        <figure class="photo-frame">
+          <div class="photo-box photo-box--wide">
+            <img src="./assets/detail.jpg" alt="Инструменты и подготовка к сеансу в 8 Ампер" width="720" height="540">
+          </div>
+          <figcaption>
+            <strong>Подготовка к сеансу</strong>
+            <span>мкр. Северный · по записи</span>
+          </figcaption>
+        </figure>
+
+        <div>
+          <p class="kicker kicker--dark">Подход «8 Ампер»</p>
+          <h2 class="section-title">Чёткий процесс без лишней суеты</h2>
+          <div class="standards-list">
+            <div class="std-item">
+              <h3>Запись без очередей</h3>
+              <p>Принимаем каждый день с 12:00 до 21:00 по предварительной записи — время сеанса закреплено только за вами.</p>
+            </div>
+            <div class="std-item">
+              <h3>Оценка до визита</h3>
+              <p>Разбираем идею, масштаб и возможность перекрытия заранее в WhatsApp, чтобы вы понимали план работ.</p>
+            </div>
+            <div class="std-item">
+              <h3>Сообщество ВКонтакте</h3>
+              <p>В группе студии можно посмотреть свежие работы, задать вопрос и следить за свободными окнами.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-dark" id="contacts">
+      <div class="container contact-grid">
+        <div class="contact-card">
+          <div>
+            <p class="kicker kicker--dark">Яндекс Карты</p>
+            <div class="rating-banner">
+              <span class="rating-num">5.0</span>
+              <div>
+                <div style="font-weight: 700; color: #FFFFFF;">«Хорошее место»</div>
+                <div style="font-size: 14px; color: var(--text-muted);" class="tabular">170–230+ оценок</div>
+              </div>
+            </div>
+          </div>
+          <p style="font-size: 15px; color: #CBD5E1;">
+            Подпишитесь на страницу «8 Ампер» во ВКонтакте, чтобы видеть работы и новости студии.
+          </p>
+          <a href="https://vk.com/8ampere_tattoo" target="_blank" rel="noopener noreferrer" class="vk-btn">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12.785 16.241s.288-.032.436-.194c.136-.148.132-.427.132-.427s-.02-1.304.587-1.496c.596-.19 1.362 1.26 2.174 1.816.615.422 1.082.33 1.082.33l2.175-.03s1.137-.07.598-.964c-.044-.073-.314-.661-1.618-1.869-1.366-1.265-1.183-1.06.462-3.248.999-1.332 1.399-2.145 1.274-2.493-.12-.332-.855-.244-.855-.244l-2.45.015s-.181-.025-.316.055c-.132.079-.217.262-.217.262s-.387 1.03-.904 1.907c-1.09 1.849-1.525 1.947-1.703 1.833-.414-.267-.31-1.073-.31-1.645 0-1.788.272-2.534-.528-2.728-.266-.064-.461-.107-1.14-.114-.872-.009-1.609.003-2.027.207-.278.136-.492.44-.362.458.161.021.527.099.721.363.25.341.241 1.107.241 1.107s.144 2.11-.335 2.371c-.329.18-.78-.187-1.748-1.865-.496-.859-.87-1.809-.87-1.809s-.072-.177-.201-.272c-.156-.115-.375-.151-.375-.151l-2.328.015s-.349.01-.477.162c-.114.135-.009.414-.009.414s1.823 4.265 3.887 6.415c1.893 1.971 4.041 1.841 4.041 1.841h.974z"/>
+            </svg>
+            <span class="vk-text">vk.com/8ampere_tattoo</span>
+          </a>
+        </div>
+
+        <div class="contact-card">
+          <div>
+            <p class="kicker kicker--dark">Адрес и связь</p>
+            <dl class="info-rows">
+              <div class="info-row">
+                <dt>Локация</dt>
+                <dd>Домодедово, мкр. Северный, ул. Заводская, 43 (1 эт.)</dd>
+              </div>
+              <div class="info-row">
+                <dt>Режим работы</dt>
+                <dd class="tabular">Ежедневно 12:00–21:00 (по записи)</dd>
+              </div>
+              <div class="info-row">
+                <dt>Телефон</dt>
+                <dd><a href="tel:+79936151599" class="tabular">+7&nbsp;(993)&nbsp;615-15-99</a></dd>
+              </div>
+            </dl>
+          </div>
+          <div class="hero-actions">
+            <a href="https://wa.me/79936151599" target="_blank" rel="noopener noreferrer" class="btn btn-cyan">WhatsApp</a>
+            <a href="tel:+79936151599" class="btn btn-outline-dark">Позвонить</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <div class="footer-brand">8 Ампер</div>
+        <div>Домодедово, мкр. Северный, ул. Заводская, 43 · 12:00–21:00</div>
+      </div>
+      <div class="footer-links">
+        <a href="tel:+79936151599" class="tabular">+7&nbsp;(993)&nbsp;615-15-99</a>
+        <a href="https://vk.com/8ampere_tattoo" target="_blank" rel="noopener noreferrer"><span class="vk-text">ВКонтакте</span></a>
+      </div>
+    </div>
+  </footer>
+
+  <nav class="mobile-bar" aria-label="Быстрые действия">
+    <a href="tel:+79936151599" class="mb-call">Звонок</a>
+    <a href="https://wa.me/79936151599" target="_blank" rel="noopener noreferrer" class="mb-wa">WhatsApp</a>
+    <a href="https://vk.com/8ampere_tattoo" target="_blank" rel="noopener noreferrer" class="mb-vk"><span class="vk-text">VK</span></a>
+  </nav>
+
+  <script>
+    (function () {
+      var strip = document.getElementById('demoStrip');
+      var closeBtn = document.getElementById('demoStripClose');
+      if (strip && closeBtn) {
+        closeBtn.addEventListener('click', function () {
+          strip.classList.add('is-hidden');
+        });
+      }
+
+      var state = {
+        service: 'Ч/б татуировка',
+        size: '10–20 см',
+        comment: ''
+      };
+
+      var serviceBtns = document.querySelectorAll('#serviceOptions .volt-btn');
+      var sizeBtns = document.querySelectorAll('#sizeOptions .volt-btn');
+      var sizeHint = document.getElementById('sizeHint');
+      var commentInput = document.getElementById('estComment');
+
+      var outService = document.getElementById('outService');
+      var outSize = document.getElementById('outSize');
+      var outComment = document.getElementById('outComment');
+      var waLink = document.getElementById('waLink');
+
+      function isPiercingMode() {
+        return state.service === 'Пирсинг' || state.service === 'Микродермал';
+      }
+
+      function render() {
+        var commentClean = state.comment.trim();
+        var sizeDisplay = isPiercingMode() ? 'Стандартная процедура' : state.size;
+
+        outService.textContent = state.service;
+        outSize.textContent = sizeDisplay;
+        outComment.textContent = commentClean ? commentClean : 'Не указан';
+        sizeHint.textContent = isPiercingMode()
+          ? 'Выбран ' + state.service.toLowerCase() + ' — размер не требуется, уточните желаемую зону.'
+          : 'Для пирсинга и микродермалов размер можно не учитывать — просто уточните зону ниже.';
+
+        var lines = [
+          'Здравствуйте! Хочу оценить работу в студии «8 Ампер».',
+          'Услуга: ' + state.service
+        ];
+        if (!isPiercingMode()) {
+          lines.push('Размер: ' + state.size);
+        }
+        if (commentClean) {
+          lines.push('Комментарий: ' + commentClean);
+        }
+        waLink.href = 'https://wa.me/79936151599?text=' + encodeURIComponent(lines.join('\n'));
+      }
+
+      serviceBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          serviceBtns.forEach(function (b) { b.classList.remove('is-active'); });
+          btn.classList.add('is-active');
+          state.service = btn.getAttribute('data-service') || 'Ч/б татуировка';
+          render();
+        });
+      });
+
+      sizeBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          sizeBtns.forEach(function (b) { b.classList.remove('is-active'); });
+          btn.classList.add('is-active');
+          state.size = btn.getAttribute('data-size') || '10–20 см';
+          render();
+        });
+      });
+
+      commentInput.addEventListener('input', function () {
+        state.comment = commentInput.value;
+        render();
+      });
+
+      render();
+    })();
+  </script>
+</body>
+</html>

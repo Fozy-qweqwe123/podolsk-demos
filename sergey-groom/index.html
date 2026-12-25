@@ -1,0 +1,1322 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sergey. Groom (S.Groom) — заботливый груминг собак и кошек в Домодедово</title>
+  <meta name="description" content="Груминг-ателье Sergey. Groom (ИП Аверин Сергей Алексеевич) в Домодедово: ул. Кирова, 15, корп. 2, оф. 15. Стрижка, комплекс, экспресс-линька, гигиена, вычёсывание колтунов.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2316362A'/%3E%3Cpath d='M32 48 C18 40 16 24 32 14 C48 24 46 40 32 48 Z' fill='%23F3F7F4'/%3E%3Cpath d='M32 20 V44' stroke='%23D97706' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700&family=Rubik:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #F3F7F4;
+      --surface: #E7EFE9;
+      --card: #FFFFFF;
+      --forest: #16362A;
+      --forest-mid: #24503F;
+      --text: #1B2E26;
+      --text-soft: #435A50;
+      --text-muted: #60786D;
+      --honey: #D97706;
+      --honey-dark: #B45309;
+      --border: #D2DFD6;
+      --font-display: 'Rubik', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-body: 'Nunito', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --max-w: 1160px;
+      --radius: 18px;
+      --radius-sm: 12px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      overflow-x: clip;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-body);
+      font-size: 16.5px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+      height: auto;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, input, textarea {
+      font: inherit;
+      color: inherit;
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Demo strip */
+    .demo-strip {
+      background: var(--forest);
+      color: #E7EFE9;
+      font-size: 12.5px;
+    }
+
+    .demo-strip.is-hidden {
+      display: none;
+    }
+
+    .demo-strip-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 8px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .demo-strip-btn {
+      background: transparent;
+      border: 1px solid rgba(231, 239, 233, 0.35);
+      color: #FFFFFF;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .demo-strip-btn:hover {
+      background: rgba(255, 255, 255, 0.12);
+    }
+
+    /* Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(243, 247, 244, 0.94);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 13px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      min-width: 0;
+      flex-shrink: 1;
+    }
+
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      flex-shrink: 0;
+    }
+
+    .brand-copy {
+      min-width: 0;
+    }
+
+    .brand-name {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 19px;
+      font-weight: 600;
+      color: var(--forest);
+      line-height: 1.1;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-sub {
+      display: block;
+      font-size: 11.5px;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text-soft);
+    }
+
+    .nav-links a:hover {
+      color: var(--forest);
+    }
+
+    .header-cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 18px;
+      background: var(--honey);
+      color: #FFFFFF;
+      font-family: var(--font-display);
+      font-size: 14px;
+      font-weight: 500;
+      border-radius: 999px;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: background-color 0.2s ease;
+    }
+
+    .header-cta:hover {
+      background: var(--honey-dark);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 14px 24px;
+      border-radius: 999px;
+      font-family: var(--font-display);
+      font-size: 15px;
+      font-weight: 500;
+      border: 1.5px solid transparent;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+    }
+
+    .btn-honey {
+      background: var(--honey);
+      color: #FFFFFF;
+    }
+
+    .btn-honey:hover {
+      background: var(--honey-dark);
+    }
+
+    .btn-forest {
+      background: var(--forest);
+      color: #FFFFFF;
+    }
+
+    .btn-forest:hover {
+      background: var(--forest-mid);
+    }
+
+    .btn-outline {
+      background: transparent;
+      border-color: var(--forest);
+      color: var(--forest);
+    }
+
+    .btn-outline:hover {
+      background: var(--forest);
+      color: #FFFFFF;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 52px 0 48px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+      gap: 48px;
+      align-items: center;
+    }
+
+    .pill-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      background: var(--surface);
+      color: var(--forest);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 {
+      font-family: var(--font-display);
+      font-size: clamp(36px, 4.8vw, 54px);
+      font-weight: 700;
+      line-height: 1.1;
+      color: var(--forest);
+      margin-bottom: 18px;
+    }
+
+    .hero-lead {
+      font-size: 17px;
+      color: var(--text-soft);
+      max-width: 50ch;
+      margin-bottom: 24px;
+    }
+
+    .rating-card {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px 16px;
+      background: var(--forest);
+      color: #F3F7F4;
+      padding: 14px 20px;
+      border-radius: var(--radius-sm);
+      margin-bottom: 28px;
+    }
+
+    .rating-card strong {
+      font-family: var(--font-display);
+      font-size: 24px;
+      color: #FCD34D;
+      line-height: 1;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .rating-meta {
+      font-size: 14px;
+      line-height: 1.35;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    /* Figures — caption strictly BELOW image */
+    .botanical-frame {
+      margin: 0;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px;
+      box-shadow: 0 12px 30px rgba(22, 54, 42, 0.06);
+    }
+
+    .botanical-media {
+      overflow: hidden;
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      aspect-ratio: 4 / 3;
+    }
+
+    .botanical-media--tall {
+      aspect-ratio: 4 / 4.4;
+    }
+
+    .botanical-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .botanical-frame figcaption {
+      margin-top: 12px;
+      padding: 0 4px 2px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px 16px;
+      font-size: 13.5px;
+      color: var(--text-muted);
+    }
+
+    .botanical-frame figcaption strong {
+      color: var(--forest);
+      font-family: var(--font-display);
+      font-size: 15px;
+      font-weight: 500;
+    }
+
+    /* Trust trio */
+    .trio {
+      padding: 12px 0 64px;
+    }
+
+    .trio-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .trio-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 22px;
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+    }
+
+    .trio-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: var(--surface);
+      color: var(--forest);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .trio-card h3 {
+      font-family: var(--font-display);
+      font-size: 16.5px;
+      font-weight: 600;
+      color: var(--forest);
+      margin-bottom: 4px;
+    }
+
+    .trio-card p {
+      font-size: 14px;
+      color: var(--text-soft);
+      line-height: 1.45;
+    }
+
+    /* Deep Forest services band */
+    .forest-band {
+      background: var(--forest);
+      color: #F3F7F4;
+      padding: 80px 0;
+    }
+
+    .section-head {
+      max-width: 62ch;
+      margin-bottom: 40px;
+    }
+
+    .kicker {
+      display: inline-block;
+      font-size: 12.5px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--honey-dark);
+      margin-bottom: 8px;
+    }
+
+    .kicker--light {
+      color: #FCD34D;
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(28px, 3.6vw, 40px);
+      font-weight: 700;
+      line-height: 1.15;
+      color: var(--forest);
+      margin-bottom: 10px;
+    }
+
+    .section-title--light {
+      color: #FFFFFF;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .service-card {
+      background: #FFFFFF;
+      color: var(--text);
+      border-radius: var(--radius);
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .service-card h3 {
+      font-family: var(--font-display);
+      font-size: 21px;
+      font-weight: 600;
+      color: var(--forest);
+      margin-bottom: 8px;
+    }
+
+    .service-card p {
+      font-size: 15px;
+      color: var(--text-soft);
+    }
+
+    .service-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--honey-dark);
+    }
+
+    .service-meta span {
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Regular sections */
+    .section {
+      padding: 80px 0;
+    }
+
+    .section--sage {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    /* Care story */
+    .story-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+      gap: 48px;
+      align-items: center;
+    }
+
+    .story-points {
+      margin-top: 22px;
+      list-style: none;
+      display: grid;
+      gap: 12px;
+    }
+
+    .story-points li {
+      position: relative;
+      padding-left: 26px;
+      color: var(--text-soft);
+      font-size: 15.5px;
+    }
+
+    .story-points li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 9px;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--honey);
+    }
+
+    /* Interactive Pet Care Configurator */
+    .config-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+      gap: 28px;
+      align-items: start;
+    }
+
+    .config-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 32px;
+    }
+
+    .step-block {
+      margin-bottom: 26px;
+    }
+
+    .step-block:last-child {
+      margin-bottom: 0;
+    }
+
+    .step-label {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--forest);
+      margin-bottom: 12px;
+    }
+
+    .option-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .opt-btn {
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 14.5px;
+      font-weight: 600;
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .opt-btn:hover {
+      border-color: var(--forest);
+    }
+
+    .opt-btn.is-active {
+      background: var(--forest);
+      border-color: var(--forest);
+      color: #FFFFFF;
+    }
+
+    .field-input {
+      width: 100%;
+      padding: 12px 16px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border);
+      background: var(--bg);
+      font-size: 15px;
+      outline: none;
+    }
+
+    .field-input:focus {
+      border-color: var(--forest);
+      background: #FFFFFF;
+    }
+
+    .summary-panel {
+      background: var(--forest);
+      color: #F3F7F4;
+      border-radius: var(--radius);
+      padding: 30px;
+    }
+
+    .summary-kicker {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #FCD34D;
+      margin-bottom: 8px;
+    }
+
+    .summary-panel h3 {
+      font-family: var(--font-display);
+      font-size: 24px;
+      font-weight: 600;
+      color: #FFFFFF;
+      margin-bottom: 18px;
+    }
+
+    .summary-rows {
+      border-top: 1px solid rgba(255, 255, 255, 0.16);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+      padding: 16px 0;
+      margin-bottom: 18px;
+      display: grid;
+      gap: 10px;
+      font-size: 14.5px;
+    }
+
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .summary-row span:first-child {
+      color: rgba(243, 247, 244, 0.72);
+    }
+
+    .summary-row strong {
+      text-align: right;
+      color: #FFFFFF;
+    }
+
+    .summary-callout {
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: var(--radius-sm);
+      padding: 14px;
+      font-size: 13.5px;
+      margin-bottom: 20px;
+      line-height: 1.5;
+    }
+
+    .summary-callout strong {
+      display: block;
+      color: #FCD34D;
+      margin-bottom: 3px;
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .summary-actions {
+      display: grid;
+      gap: 10px;
+    }
+
+    .summary-actions .btn {
+      width: 100%;
+    }
+
+    .btn-light-outline {
+      background: transparent;
+      border: 1.5px solid rgba(255, 255, 255, 0.35);
+      color: #FFFFFF;
+    }
+
+    .btn-light-outline:hover {
+      border-color: #FFFFFF;
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    /* FAQ */
+    .faq-list {
+      display: grid;
+      gap: 12px;
+      max-width: 820px;
+    }
+
+    .faq-item {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 18px 22px;
+    }
+
+    .faq-item summary {
+      font-family: var(--font-display);
+      font-size: 17px;
+      font-weight: 500;
+      color: var(--forest);
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .faq-item summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .faq-item summary::after {
+      content: "+";
+      font-size: 22px;
+      color: var(--honey);
+      line-height: 1;
+      flex-shrink: 0;
+    }
+
+    .faq-item[open] summary::after {
+      content: "−";
+    }
+
+    .faq-item p {
+      margin-top: 12px;
+      font-size: 15px;
+      color: var(--text-soft);
+    }
+
+    /* Contacts footer */
+    .site-footer {
+      background: var(--forest);
+      color: #E7EFE9;
+      padding: 52px 0 36px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) minmax(0, 0.8fr);
+      gap: 32px;
+      padding-bottom: 32px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .footer-title {
+      font-family: var(--font-display);
+      font-size: 22px;
+      font-weight: 600;
+      color: #FFFFFF;
+      margin-bottom: 8px;
+    }
+
+    .footer-label {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: #FCD34D;
+      margin-bottom: 8px;
+    }
+
+    .footer-bottom {
+      padding-top: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px 24px;
+      font-size: 13.5px;
+      color: rgba(231, 239, 233, 0.72);
+    }
+
+    /* Mobile fixed bar */
+    .mobile-bar {
+      display: none;
+    }
+
+    @media (max-width: 980px) {
+      .nav-links {
+        display: none;
+      }
+
+      .hero-grid,
+      .story-grid,
+      .config-grid,
+      .services-grid,
+      .trio-grid,
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 768px) {
+      body {
+        padding-bottom: 82px;
+      }
+
+      .mobile-bar {
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 60;
+        display: grid;
+        grid-template-columns: 1fr 1.3fr;
+        gap: 10px;
+        padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
+        background: rgba(243, 247, 244, 0.96);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        border-top: 1px solid var(--border);
+      }
+
+      .mobile-bar a {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 12px 10px;
+        border-radius: 999px;
+        font-family: var(--font-display);
+        font-size: 14px;
+        font-weight: 500;
+        white-space: nowrap;
+      }
+
+      .mb-call {
+        border: 1.5px solid var(--forest);
+        color: var(--forest);
+        background: #FFFFFF;
+      }
+
+      .mb-wa {
+        background: var(--honey);
+        color: #FFFFFF;
+      }
+
+      .option-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .config-card,
+      .summary-panel,
+      .service-card {
+        padding: 22px;
+      }
+    }
+
+    @media (max-width: 639px) {
+      .container,
+      .header-inner,
+      .demo-strip-inner {
+        padding-left: 16px;
+        padding-right: 16px;
+      }
+
+      .header-inner {
+        padding-top: 11px;
+        padding-bottom: 11px;
+        gap: 10px;
+      }
+
+      .brand {
+        gap: 8px;
+      }
+
+      .brand-mark {
+        width: 32px;
+        height: 32px;
+      }
+
+      .brand-name {
+        font-size: 16.5px;
+      }
+
+      .brand-sub {
+        font-size: 10.5px;
+      }
+
+      .header-cta {
+        padding: 8px 13px;
+        font-size: 12.5px;
+      }
+
+      .hero {
+        padding: 32px 0 36px;
+      }
+
+      .forest-band,
+      .section {
+        padding: 56px 0;
+      }
+
+      .hero-actions .btn {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="demo-strip" id="demoStrip" role="region" aria-label="Демонстрационная версия">
+    <div class="demo-strip-inner">
+      <span>Демо-версия концепта сайта для груминг-ателье «Sergey. Groom»</span>
+      <button type="button" class="demo-strip-btn" id="demoStripClose">Скрыть</button>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="#top" class="brand">
+        <svg class="brand-mark" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <rect width="64" height="64" rx="18" fill="#16362A"/>
+          <path d="M32 48 C18 40 17 24 32 14 C47 24 46 40 32 48 Z" fill="#F3F7F4"/>
+          <path d="M32 21 V43" stroke="#D97706" stroke-width="3" stroke-linecap="round"/>
+        </svg>
+        <span class="brand-copy">
+          <span class="brand-name">Sergey. Groom</span>
+          <span class="brand-sub">S.Groom · Домодедово</span>
+        </span>
+      </a>
+
+      <nav class="nav-links" aria-label="Основная навигация">
+        <a href="#services">Услуги</a>
+        <a href="#about">О подходе</a>
+        <a href="#configurator">Подбор ухода</a>
+        <a href="#faq">Вопросы</a>
+      </nav>
+
+      <a href="https://wa.me/79257017372?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D0%B0%D1%82%D1%8C%20%D0%BF%D0%B8%D1%82%D0%BE%D0%BC%D1%86%D0%B0%20%D0%B2%20Sergey.%20Groom." target="_blank" rel="noopener noreferrer" class="header-cta">Записаться</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="pill-tag">ИП Аверин Сергей Алексеевич · Домодедово</span>
+          <h1>Спокойный и&nbsp;бережный груминг для собак и&nbsp;кошек</h1>
+          <p class="hero-lead">
+            Комплексный уход, стрижка, экспресс-линька, вычёсывание колтунов и аккуратные гигиенические процедуры
+            без спешки и лишнего стресса.
+          </p>
+
+          <div class="rating-card">
+            <strong>5.0</strong>
+            <div class="rating-meta">
+              <div style="font-weight: 700; color: #FFFFFF;">«Хорошее место» · Яндекс Карты</div>
+              <div class="tabular">138 оценок · 125 отзывов</div>
+            </div>
+          </div>
+
+          <div class="hero-actions">
+            <a href="https://wa.me/79257017372" target="_blank" rel="noopener noreferrer" class="btn btn-honey">Написать в WhatsApp</a>
+            <a href="#configurator" class="btn btn-outline">Подобрать уход</a>
+          </div>
+        </div>
+
+        <figure class="botanical-frame">
+          <div class="botanical-media botanical-media--tall">
+            <img src="./assets/hero.jpg" alt="Уход за питомцем в ателье Sergey. Groom" width="600" height="660">
+          </div>
+          <figcaption>
+            <strong>Sergey. Groom (S.Groom)</strong>
+            <span>ул. Кирова, 15, корп. 2 · оф. 15</span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="trio" aria-label="Преимущества ателье">
+      <div class="container trio-grid">
+        <div class="trio-card">
+          <div class="trio-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>
+            </svg>
+          </div>
+          <div>
+            <h3>Ежедневно 10:00–21:00</h3>
+            <p>Принимаем по предварительной записи, чтобы каждому питомцу было спокойно и комфортно.</p>
+          </div>
+        </div>
+
+        <div class="trio-card">
+          <div class="trio-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 21s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.5-7 10-7 10z"/>
+            </svg>
+          </div>
+          <div>
+            <h3>Для собак и&nbsp;кошек</h3>
+            <p>Индивидуальный ритм работы с учётом характера, размера и состояния шерсти.</p>
+          </div>
+        </div>
+
+        <div class="trio-card">
+          <div class="trio-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 21s-6-5.3-6-10a6 6 0 1 1 12 0c0 4.7-6 10-6 10z"/><circle cx="12" cy="11" r="2"/>
+            </svg>
+          </div>
+          <div>
+            <h3>Удобный ориентир</h3>
+            <p>ул. Кирова, 15, корп. 2, оф. 15 — вход под вывеской Ozon.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="forest-band" id="services">
+      <div class="container">
+        <div class="section-head">
+          <span class="kicker kicker--light">Услуги ателье</span>
+          <h2 class="section-title section-title--light">Полный уход за шерстью и&nbsp;гигиеной</h2>
+          <p style="color: rgba(243, 247, 244, 0.8);">
+            Точную стоимость называем в WhatsApp после уточнения породы, размера и состояния шерсти.
+          </p>
+        </div>
+
+        <div class="services-grid">
+          <article class="service-card">
+            <div>
+              <h3>Стрижка и&nbsp;комплексный груминг собак и&nbsp;кошек</h3>
+              <p>Полноценный уход, аккуратная стрижка и приведение шерсти в опрятный, удобный для жизни вид.</p>
+            </div>
+            <div class="service-meta">
+              <span>Оценка по задаче</span>
+              <a href="#configurator" style="color: var(--forest);">Выбрать →</a>
+            </div>
+          </article>
+
+          <article class="service-card">
+            <div>
+              <h3>Экспресс-линька</h3>
+              <p>Бережное вычёсывание отмершего подшёрстка, чтобы дома стало заметно чище, а кожа питомца дышала.</p>
+            </div>
+            <div class="service-meta">
+              <span>Оценка по задаче</span>
+              <a href="#configurator" style="color: var(--forest);">Выбрать →</a>
+            </div>
+          </article>
+
+          <article class="service-card">
+            <div>
+              <h3>Вычёсывание колтунов</h3>
+              <p>Аккуратная работа со спутанной шерстью — стараемся сохранить длину везде, где это комфортно питомцу.</p>
+            </div>
+            <div class="service-meta">
+              <span>Оценка по задаче</span>
+              <a href="#configurator" style="color: var(--forest);">Выбрать →</a>
+            </div>
+          </article>
+
+          <article class="service-card">
+            <div>
+              <h3>Гигиенические процедуры</h3>
+              <p>Деликатный уход за когтями, ушами и гигиеническими зонами для регулярной профилактики.</p>
+            </div>
+            <div class="service-meta">
+              <span>Оценка по задаче</span>
+              <a href="#configurator" style="color: var(--forest);">Выбрать →</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="about">
+      <div class="container story-grid">
+        <figure class="botanical-frame">
+          <div class="botanical-media">
+            <img src="./assets/detail.jpg" alt="Инструменты и заботливый процесс ухода в Sergey. Groom" width="720" height="540">
+          </div>
+          <figcaption>
+            <strong>Спокойная рабочая зона</strong>
+            <span>Вход под вывеской Ozon</span>
+          </figcaption>
+        </figure>
+
+        <div>
+          <span class="kicker">Почему выбирают нас</span>
+          <h2 class="section-title">Доверие хозяев и&nbsp;спокойствие питомцев</h2>
+          <p style="color: var(--text-soft); margin-bottom: 14px;">
+            В Sergey. Groom мы работаем по записи, уделяя всё внимание одному питомцу.
+            Репутация подтверждена 138 оценками и 125 отзывами на Яндекс Картах со средним баллом 5.0.
+          </p>
+          <ul class="story-points">
+            <li>Подскажем оптимальную процедуру, если вы сомневаетесь между комплексом и экспресс-линькой.</li>
+            <li>Согласуем примерную длительность визита до прихода, чтобы вы удобно спланировали день.</li>
+            <li>Работаем как с миниатюрными, так и с крупными собаками, а также с кошками.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--sage" id="configurator">
+      <div class="container">
+        <div class="section-head">
+          <span class="kicker">Конфигуратор визита</span>
+          <h2 class="section-title">Подберите уход для своего питомца</h2>
+          <p style="color: var(--text-soft);">
+            Отметьте размер питомца, нужную процедуру и породу — мы подготовим сообщение для быстрой оценки в WhatsApp.
+          </p>
+        </div>
+
+        <div class="config-grid">
+          <div class="config-card">
+            <div class="step-block">
+              <span class="step-label">1. Кто придёт на визит?</span>
+              <div class="option-grid" id="petOptions">
+                <button type="button" class="opt-btn is-active" data-pet="Малая собака">Малая собака</button>
+                <button type="button" class="opt-btn" data-pet="Средняя собака">Средняя собака</button>
+                <button type="button" class="opt-btn" data-pet="Крупная собака">Крупная собака</button>
+                <button type="button" class="opt-btn" data-pet="Кошка">Кошка</button>
+              </div>
+            </div>
+
+            <div class="step-block">
+              <span class="step-label">2. Какая процедура нужна?</span>
+              <div class="option-grid" id="careOptions">
+                <button type="button" class="opt-btn is-active" data-care="Комплексный груминг / стрижка">Комплекс / стрижка</button>
+                <button type="button" class="opt-btn" data-care="Экспресс-линька">Экспресс-линька</button>
+                <button type="button" class="opt-btn" data-care="Гигиенические процедуры (когти, уши)">Гигиена (когти, уши)</button>
+                <button type="button" class="opt-btn" data-care="Вычёсывание колтунов">Вычес колтунов</button>
+              </div>
+            </div>
+
+            <div class="step-block">
+              <label class="step-label" for="breedInput">3. Порода</label>
+              <input type="text" id="breedInput" class="field-input" placeholder="Например: шпиц, йорк, корги, мейн-кун">
+            </div>
+          </div>
+
+          <aside class="summary-panel" aria-live="polite">
+            <p class="summary-kicker">Заявка на запись</p>
+            <h3 id="sumPet">Малая собака</h3>
+
+            <div class="summary-rows">
+              <div class="summary-row">
+                <span>Процедура</span>
+                <strong id="sumCare">Комплексный груминг / стрижка</strong>
+              </div>
+              <div class="summary-row">
+                <span>Порода</span>
+                <strong id="sumBreed">Уточню в чате</strong>
+              </div>
+              <div class="summary-row">
+                <span>Часы работы</span>
+                <strong class="tabular">10:00–21:00</strong>
+              </div>
+            </div>
+
+            <div class="summary-callout">
+              <strong>Оценка по задаче / в WhatsApp</strong>
+              Стоимость зависит от породы, веса и состояния шерсти — назовём ориентир и подберём окно.
+            </div>
+
+            <div class="summary-actions">
+              <a id="waOrder" href="https://wa.me/79257017372" target="_blank" rel="noopener noreferrer" class="btn btn-honey">Узнать цену в WhatsApp</a>
+              <a href="tel:+79257017372" class="btn btn-light-outline tabular">Позвонить +7&nbsp;(925)&nbsp;701-73-72</a>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="faq">
+      <div class="container">
+        <div class="section-head">
+          <span class="kicker">Частые вопросы</span>
+          <h2 class="section-title">Полезно перед первым визитом</h2>
+        </div>
+
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>Как найти вход в Sergey. Groom?</summary>
+            <p>Наш адрес: Домодедово, ул. Кирова, 15, корп. 2, офис 15. Вход находится прямо под вывеской Ozon.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Как рассчитывается стоимость процедур?</summary>
+            <p>Оценка делается индивидуально в WhatsApp или по телефону: учитываем вид питомца, породу, объём шерсти и наличие колтунов.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Нужно ли записываться заранее?</summary>
+            <p>Да, мы работаем ежедневно с 10:00 до 21:00 строго по записи — так в ателье сохраняется спокойная обстановка.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="contacts">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-title">Sergey. Groom (S.Groom)</div>
+          <p style="font-size: 14.5px; color: rgba(231, 239, 233, 0.82); max-width: 38ch;">
+            ИП Аверин Сергей Алексеевич. Бережный груминг собак и кошек в Домодедово.
+          </p>
+        </div>
+        <div>
+          <div class="footer-label">Адрес и вход</div>
+          <p style="font-size: 15px;">Домодедово, ул. Кирова, 15, корп. 2, оф. 15<br>вход под вывеской Ozon</p>
+        </div>
+        <div>
+          <div class="footer-label">Связь и график</div>
+          <p style="font-size: 15px;">
+            <a href="tel:+79257017372" class="tabular" style="color: #FFFFFF; font-weight: 700;">+7&nbsp;(925)&nbsp;701-73-72</a><br>
+            <span class="tabular">Ежедневно 10:00–21:00</span>
+          </p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>Рейтинг 5.0 на Яндекс Картах · 138 оценок · 125 отзывов</span>
+        <span>Запись по телефону и в WhatsApp</span>
+      </div>
+    </div>
+  </footer>
+
+  <nav class="mobile-bar" aria-label="Быстрые действия">
+    <a href="tel:+79257017372" class="mb-call">Позвонить</a>
+    <a href="https://wa.me/79257017372" target="_blank" rel="noopener noreferrer" class="mb-wa">WhatsApp</a>
+  </nav>
+
+  <script>
+    (function () {
+      var strip = document.getElementById('demoStrip');
+      var closeBtn = document.getElementById('demoStripClose');
+      if (strip && closeBtn) {
+        closeBtn.addEventListener('click', function () {
+          strip.classList.add('is-hidden');
+        });
+      }
+
+      var state = {
+        pet: 'Малая собака',
+        care: 'Комплексный груминг / стрижка',
+        breed: ''
+      };
+
+      var petBtns = document.querySelectorAll('#petOptions .opt-btn');
+      var careBtns = document.querySelectorAll('#careOptions .opt-btn');
+      var breedInput = document.getElementById('breedInput');
+
+      var sumPet = document.getElementById('sumPet');
+      var sumCare = document.getElementById('sumCare');
+      var sumBreed = document.getElementById('sumBreed');
+      var waOrder = document.getElementById('waOrder');
+
+      function update() {
+        var breedClean = state.breed.trim();
+        sumPet.textContent = state.pet;
+        sumCare.textContent = state.care;
+        sumBreed.textContent = breedClean ? breedClean : 'Уточню в чате';
+
+        var lines = [
+          'Здравствуйте! Хочу узнать стоимость и записаться в Sergey. Groom.',
+          'Питомец: ' + state.pet,
+          'Процедура: ' + state.care
+        ];
+        if (breedClean) {
+          lines.push('Порода: ' + breedClean);
+        }
+        waOrder.href = 'https://wa.me/79257017372?text=' + encodeURIComponent(lines.join('\n'));
+      }
+
+      petBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          petBtns.forEach(function (b) { b.classList.remove('is-active'); });
+          btn.classList.add('is-active');
+          state.pet = btn.getAttribute('data-pet') || 'Малая собака';
+          update();
+        });
+      });
+
+      careBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          careBtns.forEach(function (b) { b.classList.remove('is-active'); });
+          btn.classList.add('is-active');
+          state.care = btn.getAttribute('data-care') || 'Комплексный груминг / стрижка';
+          update();
+        });
+      });
+
+      breedInput.addEventListener('input', function () {
+        state.breed = breedInput.value;
+        update();
+      });
+
+      update();
+    })();
+  </script>
+</body>
+</html>

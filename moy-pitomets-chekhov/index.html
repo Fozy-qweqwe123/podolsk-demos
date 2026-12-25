@@ -1,0 +1,1342 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Мой питомец — груминг-салон в Чехове (мкр. Губернский)</title>
+  <meta name="description" content="Салон «Мой питомец» в Чехове (мкр. Губернский, ул. Земская, 21): породный и выставочный груминг, стрижка собак и кошек, стриппинг, тримминг, экспресс-линька и гигиена.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='32' fill='%23E06D53'/%3E%3Ccircle cx='22' cy='24' r='5' fill='%23FCF9F4'/%3E%3Ccircle cx='32' cy='18' r='5' fill='%23FCF9F4'/%3E%3Ccircle cx='42' cy='24' r='5' fill='%23FCF9F4'/%3E%3Cpath d='M32 30 C23 30 18 39 22 45 C25 49 39 49 42 45 C46 39 41 30 32 30 Z' fill='%23FCF9F4'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700&family=Onest:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #FCF9F4;
+      --biscuit: #F3EBDF;
+      --card: #FFFFFF;
+      --pine: #1F3A32;
+      --pine-soft: #3B554D;
+      --pine-muted: #5B7169;
+      --coral: #E06D53;
+      --coral-dark: #C8573E;
+      --border: #E5D9CA;
+      --font-display: 'Onest', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-body: 'Nunito', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --max-w: 1180px;
+      --radius: 22px;
+      --radius-sm: 14px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      overflow-x: clip;
+      background: var(--bg);
+      color: var(--pine);
+      font-family: var(--font-body);
+      font-size: 16.5px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+      height: auto;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, input, textarea {
+      font: inherit;
+      color: inherit;
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .vk-text {
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      text-decoration-thickness: 1.5px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Demo disclaimer */
+    .demo-strip {
+      background: var(--pine);
+      color: #F7F1E7;
+      font-size: 12.5px;
+    }
+
+    .demo-strip.is-hidden {
+      display: none;
+    }
+
+    .demo-strip-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 8px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .demo-strip-btn {
+      background: transparent;
+      border: 1px solid rgba(247, 241, 231, 0.35);
+      color: #FFFFFF;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .demo-strip-btn:hover {
+      background: rgba(255, 255, 255, 0.12);
+    }
+
+    /* Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(252, 249, 244, 0.94);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 13px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+      flex-shrink: 1;
+    }
+
+    .brand-icon {
+      width: 36px;
+      height: 36px;
+      flex-shrink: 0;
+    }
+
+    .brand-copy {
+      min-width: 0;
+    }
+
+    .brand-name {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 19px;
+      font-weight: 700;
+      color: var(--pine);
+      line-height: 1.1;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-sub {
+      display: block;
+      font-size: 11.5px;
+      color: var(--pine-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--pine-soft);
+    }
+
+    .nav-links a:hover {
+      color: var(--coral-dark);
+    }
+
+    .header-cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 18px;
+      background: var(--coral);
+      color: #FFFFFF;
+      font-family: var(--font-display);
+      font-size: 14px;
+      font-weight: 600;
+      border-radius: 999px;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: background-color 0.2s ease;
+    }
+
+    .header-cta:hover {
+      background: var(--coral-dark);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 14px 24px;
+      border-radius: 999px;
+      font-family: var(--font-display);
+      font-size: 15px;
+      font-weight: 600;
+      border: 1.5px solid transparent;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+    }
+
+    .btn-coral {
+      background: var(--coral);
+      color: #FFFFFF;
+    }
+
+    .btn-coral:hover {
+      background: var(--coral-dark);
+    }
+
+    .btn-pine {
+      background: var(--pine);
+      color: #FFFFFF;
+    }
+
+    .btn-pine:hover {
+      background: #2C4E44;
+    }
+
+    .btn-outline {
+      background: transparent;
+      border-color: var(--pine);
+      color: var(--pine);
+    }
+
+    .btn-outline:hover {
+      background: var(--pine);
+      color: #FFFFFF;
+    }
+
+    /* Distinct magazine-boutique hero */
+    .hero {
+      padding: 48px 0 60px;
+    }
+
+    .hero-top {
+      text-align: center;
+      max-width: 780px;
+      margin: 0 auto 40px;
+    }
+
+    .rating-pill {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 8px 12px;
+      padding: 7px 16px;
+      border-radius: 999px;
+      background: var(--biscuit);
+      border: 1px solid var(--border);
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--pine);
+      margin-bottom: 20px;
+    }
+
+    .rating-pill .score {
+      color: var(--coral-dark);
+      font-family: var(--font-display);
+      font-size: 16px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .hero h1 {
+      font-family: var(--font-display);
+      font-size: clamp(36px, 5vw, 56px);
+      font-weight: 700;
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+      color: var(--pine);
+      margin-bottom: 18px;
+    }
+
+    .hero h1 span {
+      color: var(--coral);
+    }
+
+    .hero-lead {
+      font-size: 17.5px;
+      color: var(--pine-soft);
+      max-width: 58ch;
+      margin: 0 auto 28px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    /* Dual gallery showcase — captions strictly BELOW images */
+    .duo-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+      gap: 22px;
+      align-items: stretch;
+    }
+
+    .oat-figure {
+      margin: 0;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .oat-media {
+      overflow: hidden;
+      border-radius: var(--radius-sm);
+      background: var(--biscuit);
+      flex: 1 1 auto;
+      aspect-ratio: 16 / 10;
+    }
+
+    .oat-media--side {
+      aspect-ratio: 4 / 3.5;
+    }
+
+    .oat-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .oat-figure figcaption {
+      margin-top: 12px;
+      padding: 0 4px 2px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 6px 14px;
+      font-size: 13.5px;
+      color: var(--pine-muted);
+    }
+
+    .oat-figure figcaption strong {
+      font-family: var(--font-display);
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--pine);
+    }
+
+    /* Sections */
+    .section {
+      padding: 76px 0;
+    }
+
+    .section--biscuit {
+      background: var(--biscuit);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 24px;
+      margin-bottom: 36px;
+    }
+
+    .kicker {
+      display: inline-block;
+      font-size: 12.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--coral-dark);
+      margin-bottom: 8px;
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(28px, 3.6vw, 40px);
+      font-weight: 700;
+      line-height: 1.15;
+      color: var(--pine);
+    }
+
+    .section-note {
+      max-width: 40ch;
+      font-size: 15px;
+      color: var(--pine-soft);
+      text-align: right;
+    }
+
+    /* Ticket-style service menu */
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .menu-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .menu-card--accent {
+      background: var(--pine);
+      border-color: var(--pine);
+      color: #FCF9F4;
+    }
+
+    .menu-card h3 {
+      font-family: var(--font-display);
+      font-size: 21px;
+      font-weight: 600;
+      color: var(--pine);
+      margin-bottom: 8px;
+    }
+
+    .menu-card--accent h3 {
+      color: #FFFFFF;
+    }
+
+    .menu-card p {
+      font-size: 15px;
+      color: var(--pine-soft);
+    }
+
+    .menu-card--accent p {
+      color: rgba(252, 249, 244, 0.84);
+    }
+
+    .menu-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--border);
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--coral-dark);
+    }
+
+    .menu-card--accent .menu-foot {
+      border-top-color: rgba(252, 249, 244, 0.22);
+      color: #FCD5C9;
+    }
+
+    .menu-foot span {
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Interactive Breed & Grooming Quiz */
+    .quiz-shell {
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
+      gap: 24px;
+      align-items: start;
+    }
+
+    .quiz-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 30px;
+    }
+
+    .quiz-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding-bottom: 18px;
+      margin-bottom: 24px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .quiz-tab {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--pine-soft);
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .quiz-tab.is-active {
+      background: var(--coral);
+      border-color: var(--coral);
+      color: #FFFFFF;
+    }
+
+    .quiz-panel {
+      display: none;
+    }
+
+    .quiz-panel.is-active {
+      display: block;
+    }
+
+    .quiz-prompt {
+      font-family: var(--font-display);
+      font-size: 20px;
+      font-weight: 600;
+      color: var(--pine);
+      margin-bottom: 14px;
+    }
+
+    .choice-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .choice-grid--three {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .choice-btn {
+      padding: 13px 14px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border);
+      background: var(--bg);
+      color: var(--pine);
+      font-size: 14.5px;
+      font-weight: 600;
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .choice-btn:hover {
+      border-color: var(--coral);
+    }
+
+    .choice-btn.is-active {
+      background: #FDECE7;
+      border-color: var(--coral);
+      color: var(--pine);
+    }
+
+    .field-stack {
+      display: grid;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .field-label {
+      display: block;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--pine);
+      margin-bottom: 6px;
+    }
+
+    .field-input {
+      width: 100%;
+      padding: 12px 16px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border);
+      background: var(--bg);
+      font-size: 15px;
+      outline: none;
+    }
+
+    .field-input:focus {
+      border-color: var(--coral);
+      background: #FFFFFF;
+    }
+
+    .quiz-nav {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 8px;
+    }
+
+    .quiz-summary {
+      background: var(--biscuit);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+    }
+
+    .quiz-summary h3 {
+      font-family: var(--font-display);
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--pine);
+      margin-bottom: 16px;
+    }
+
+    .sum-list {
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 0;
+      margin-bottom: 16px;
+      display: grid;
+      gap: 10px;
+      font-size: 14.5px;
+    }
+
+    .sum-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .sum-row span:first-child {
+      color: var(--pine-muted);
+    }
+
+    .sum-row strong {
+      text-align: right;
+      color: var(--pine);
+    }
+
+    .sum-estimate {
+      background: var(--card);
+      border-left: 4px solid var(--coral);
+      border-radius: 10px;
+      padding: 13px 14px;
+      font-size: 13.5px;
+      color: var(--pine-soft);
+      margin-bottom: 18px;
+    }
+
+    .sum-estimate strong {
+      display: block;
+      color: var(--pine);
+      font-size: 14.5px;
+      margin-bottom: 2px;
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .sum-actions {
+      display: grid;
+      gap: 10px;
+    }
+
+    .sum-actions .btn {
+      width: 100%;
+    }
+
+    /* Location band */
+    .location-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 36px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: 36px;
+      align-items: center;
+    }
+
+    .landmark-badge {
+      display: inline-block;
+      padding: 8px 14px;
+      background: #FDECE7;
+      color: var(--coral-dark);
+      border-radius: 999px;
+      font-size: 13.5px;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    .loc-details {
+      display: grid;
+      gap: 12px;
+      font-size: 15.5px;
+    }
+
+    .loc-details dt {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--pine-muted);
+    }
+
+    .loc-details dd a:hover {
+      color: var(--coral-dark);
+    }
+
+    .vk-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 20px;
+      border-radius: 999px;
+      border: 1.5px solid var(--pine);
+      color: var(--pine);
+      font-weight: 700;
+      font-size: 14.5px;
+      align-self: flex-start;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .vk-pill:hover {
+      background: var(--pine);
+      color: #FFFFFF;
+    }
+
+    /* Footer */
+    .site-footer {
+      background: var(--pine);
+      color: #F3EBDF;
+      padding: 36px 0;
+      font-size: 14px;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px 28px;
+    }
+
+    .footer-brand {
+      font-family: var(--font-display);
+      font-size: 20px;
+      font-weight: 700;
+      color: #FFFFFF;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .footer-links a:hover {
+      color: #FCD5C9;
+    }
+
+    /* Mobile sticky bar */
+    .mobile-bar {
+      display: none;
+    }
+
+    @media (max-width: 980px) {
+      .nav-links {
+        display: none;
+      }
+
+      .duo-grid,
+      .menu-grid,
+      .quiz-shell,
+      .location-card {
+        grid-template-columns: 1fr;
+      }
+
+      .section-head {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .section-note {
+        text-align: left;
+      }
+    }
+
+    @media (max-width: 768px) {
+      body {
+        padding-bottom: 82px;
+      }
+
+      .mobile-bar {
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 60;
+        display: grid;
+        grid-template-columns: 1fr 1.35fr 0.85fr;
+        gap: 8px;
+        padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
+        background: rgba(252, 249, 244, 0.96);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        border-top: 1px solid var(--border);
+      }
+
+      .mobile-bar a {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 11px 8px;
+        border-radius: 999px;
+        font-family: var(--font-display);
+        font-size: 13.5px;
+        font-weight: 600;
+        white-space: nowrap;
+      }
+
+      .mb-call {
+        border: 1.5px solid var(--pine);
+        color: var(--pine);
+        background: #FFFFFF;
+      }
+
+      .mb-wa {
+        background: var(--coral);
+        color: #FFFFFF;
+      }
+
+      .mb-vk {
+        border: 1.5px solid var(--border);
+        color: var(--pine);
+        background: var(--biscuit);
+      }
+
+      .choice-grid,
+      .choice-grid--three {
+        grid-template-columns: 1fr;
+      }
+
+      .quiz-card,
+      .quiz-summary,
+      .location-card {
+        padding: 22px;
+      }
+    }
+
+    @media (max-width: 639px) {
+      .container,
+      .header-inner,
+      .demo-strip-inner {
+        padding-left: 16px;
+        padding-right: 16px;
+      }
+
+      .header-inner {
+        padding-top: 11px;
+        padding-bottom: 11px;
+        gap: 10px;
+      }
+
+      .brand {
+        gap: 8px;
+      }
+
+      .brand-icon {
+        width: 30px;
+        height: 30px;
+      }
+
+      .brand-name {
+        font-size: 17px;
+      }
+
+      .brand-sub {
+        font-size: 10.5px;
+      }
+
+      .header-cta {
+        padding: 8px 12px;
+        font-size: 12.5px;
+      }
+
+      .hero {
+        padding: 32px 0 42px;
+      }
+
+      .section {
+        padding: 54px 0;
+      }
+
+      .hero-actions .btn {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="demo-strip" id="demoStrip" role="region" aria-label="Демонстрационная версия">
+    <div class="demo-strip-inner">
+      <span>Демо-версия концепта сайта для салона «Мой питомец»</span>
+      <button type="button" class="demo-strip-btn" id="demoStripClose">Скрыть</button>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="#top" class="brand">
+        <svg class="brand-icon" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <rect width="64" height="64" rx="32" fill="#E06D53"/>
+          <circle cx="22" cy="24" r="5" fill="#FCF9F4"/>
+          <circle cx="32" cy="18" r="5" fill="#FCF9F4"/>
+          <circle cx="42" cy="24" r="5" fill="#FCF9F4"/>
+          <path d="M32 30 C23 30 18 39 22 45 C25 49 39 49 42 45 C46 39 41 30 32 30 Z" fill="#FCF9F4"/>
+        </svg>
+        <span class="brand-copy">
+          <span class="brand-name">Мой питомец</span>
+          <span class="brand-sub">Чехов · мкр. Губернский</span>
+        </span>
+      </a>
+
+      <nav class="nav-links" aria-label="Основная навигация">
+        <a href="#services">Услуги</a>
+        <a href="#quiz">Подбор породы</a>
+        <a href="#location">Как найти</a>
+      </nav>
+
+      <a href="https://wa.me/79163220070?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D0%B0%D1%82%D1%8C%20%D0%BF%D0%B8%D1%82%D0%BE%D0%BC%D1%86%D0%B0%20%D0%B2%20%D1%81%D0%B0%D0%BB%D0%BE%D0%BD%20%C2%AB%D0%9C%D0%BE%D0%B9%20%D0%BF%D0%B8%D1%82%D0%BE%D0%BC%D0%B5%D1%86%C2%BB." target="_blank" rel="noopener noreferrer" class="header-cta">Записаться</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container">
+        <div class="hero-top">
+          <div class="rating-pill">
+            <span class="score">5.0</span>
+            <span>230+ оценок</span>
+            <span>·</span>
+            <span>«Хорошее место» · Яндекс Карты</span>
+          </div>
+          <h1>Уютный салон груминга рядом с&nbsp;<span>лесом</span> в&nbsp;Губернском</h1>
+          <p class="hero-lead">
+            Породный и выставочный груминг, стрижка собак и кошек, стриппинг, тримминг, экспресс-линька и
+            гигиенические процедуры. Принимаем ежедневно с 10:00 до 18:00 по записи.
+          </p>
+          <div class="hero-actions">
+            <a href="https://wa.me/79163220070" target="_blank" rel="noopener noreferrer" class="btn btn-coral">Записаться в WhatsApp</a>
+            <a href="https://vk.com/chehov_groom" target="_blank" rel="noopener noreferrer" class="btn btn-outline"><span class="vk-text">Группа ВКонтакте</span></a>
+          </div>
+        </div>
+
+        <div class="duo-grid">
+          <figure class="oat-figure">
+            <div class="oat-media">
+              <img src="./assets/hero.jpg" alt="Груминг в салоне Мой питомец в Чехове" width="760" height="475">
+            </div>
+            <figcaption>
+              <strong>Салон «Мой питомец»</strong>
+              <span>Чехов, ул. Земская, 21 · 1 этаж</span>
+            </figcaption>
+          </figure>
+
+          <figure class="oat-figure">
+            <div class="oat-media oat-media--side">
+              <img src="./assets/detail.jpg" alt="Уходовые процедуры для собак и кошек" width="540" height="472">
+            </div>
+            <figcaption>
+              <strong>Забота о шерсти и породе</strong>
+              <span>Ежедневно 10:00–18:00</span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--biscuit" id="services">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="kicker">Меню салона</span>
+            <h2 class="section-title">Услуги для собак и&nbsp;кошек</h2>
+          </div>
+          <p class="section-note">
+            Итоговую стоимость уточняем перед записью: учитываем породу, задачу и состояние шерсти.
+          </p>
+        </div>
+
+        <div class="menu-grid">
+          <article class="menu-card">
+            <div>
+              <h3>Породный и&nbsp;выставочный груминг</h3>
+              <p>Подготовка силуэта и шерсти с учётом особенностей породы — как для повседневной опрятности, так и для ринга.</p>
+            </div>
+            <div class="menu-foot">
+              <span>Оценка по задаче</span>
+              <a href="#quiz">Выбрать в квизе →</a>
+            </div>
+          </article>
+
+          <article class="menu-card">
+            <div>
+              <h3>Стрижка собак и&nbsp;кошек</h3>
+              <p>Комфортные повседневные стрижки и комплексный уход с бережным отношением к характеру питомца.</p>
+            </div>
+            <div class="menu-foot">
+              <span>Оценка по задаче</span>
+              <a href="#quiz">Выбрать в квизе →</a>
+            </div>
+          </article>
+
+          <article class="menu-card">
+            <div>
+              <h3>Стриппинг и&nbsp;тримминг</h3>
+              <p>Правильный уход за жесткошёрстными породами для сохранения структуры шерсти и аккуратного вида.</p>
+            </div>
+            <div class="menu-foot">
+              <span>Оценка по задаче</span>
+              <a href="#quiz">Выбрать в квизе →</a>
+            </div>
+          </article>
+
+          <article class="menu-card">
+            <div>
+              <h3>Экспресс-линька</h3>
+              <p>Аккуратное вычёсывание лишнего подшёрстка в период сезонной смены шерсти.</p>
+            </div>
+            <div class="menu-foot">
+              <span>Оценка по задаче</span>
+              <a href="#quiz">Выбрать в квизе →</a>
+            </div>
+          </article>
+
+          <article class="menu-card">
+            <div>
+              <h3>Гигиенические процедуры</h3>
+              <p>Регулярный поддерживающий уход, чтобы лапы, уши и шерсть оставались чистыми между большими визитами.</p>
+            </div>
+            <div class="menu-foot">
+              <span>Оценка по задаче</span>
+              <a href="#quiz">Выбрать в квизе →</a>
+            </div>
+          </article>
+
+          <article class="menu-card menu-card--accent">
+            <div>
+              <h3>Подберём уход по породе</h3>
+              <p>Если не уверены, какая процедура подойдёт вашему хвостику, напишите нам породу и возраст — подскажем лучший вариант.</p>
+            </div>
+            <div class="menu-foot">
+              <span>В WhatsApp или ВКонтакте</span>
+              <a href="https://wa.me/79163220070" target="_blank" rel="noopener noreferrer">Спросить →</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="quiz">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="kicker">Квиз подбора</span>
+            <h2 class="section-title">Узнайте, какой уход нужен вашему питомцу</h2>
+          </div>
+          <p class="section-note">
+            Два коротких шага — и готовый текст заявки для WhatsApp уже собран.
+          </p>
+        </div>
+
+        <div class="quiz-shell">
+          <div class="quiz-card">
+            <div class="quiz-tabs" role="tablist" aria-label="Шаги квиза">
+              <button type="button" class="quiz-tab is-active" data-step="1">1. Услуга</button>
+              <button type="button" class="quiz-tab" data-step="2">2. Питомец и порода</button>
+            </div>
+
+            <div class="quiz-panel is-active" data-panel="1">
+              <p class="quiz-prompt">Какая процедура интересует?</p>
+              <div class="choice-grid" id="quizServices">
+                <button type="button" class="choice-btn is-active" data-service="Комплекс">Комплекс</button>
+                <button type="button" class="choice-btn" data-service="Породный и выставочный груминг">Породный и выставочный груминг</button>
+                <button type="button" class="choice-btn" data-service="Стриппинг / тримминг">Стриппинг / тримминг</button>
+                <button type="button" class="choice-btn" data-service="Экспресс-линька">Экспресс-линька</button>
+                <button type="button" class="choice-btn" data-service="Гигиенические процедуры">Гигиенические процедуры</button>
+              </div>
+              <div class="quiz-nav">
+                <span></span>
+                <button type="button" class="btn btn-coral" id="toStep2">Далее →</button>
+              </div>
+            </div>
+
+            <div class="quiz-panel" data-panel="2">
+              <p class="quiz-prompt">Расскажите о питомце</p>
+              <div class="choice-grid choice-grid--three" id="quizPets">
+                <button type="button" class="choice-btn is-active" data-pet="Собака">Собака</button>
+                <button type="button" class="choice-btn" data-pet="Кошка">Кошка</button>
+                <button type="button" class="choice-btn" data-pet="Щенок / котёнок">Щенок / котёнок</button>
+              </div>
+
+              <div class="field-stack">
+                <div>
+                  <label class="field-label" for="quizBreed">Порода питомца</label>
+                  <input type="text" id="quizBreed" class="field-input" placeholder="Например: пудель, джек-рассел, корги, британец">
+                </div>
+                <div>
+                  <label class="field-label" for="quizNote">Пожелания или возраст (необязательно)</label>
+                  <input type="text" id="quizNote" class="field-input" placeholder="Например: первый визит, нужна подготовка к выставке">
+                </div>
+              </div>
+
+              <div class="quiz-nav">
+                <button type="button" class="btn btn-outline" id="backToStep1">← Назад</button>
+                <a id="quizWaInline" href="https://wa.me/79163220070" target="_blank" rel="noopener noreferrer" class="btn btn-coral">Отправить</a>
+              </div>
+            </div>
+          </div>
+
+          <aside class="quiz-summary" aria-live="polite">
+            <h3>Ваша подборка</h3>
+            <div class="sum-list">
+              <div class="sum-row">
+                <span>Услуга</span>
+                <strong id="qSumService">Комплекс</strong>
+              </div>
+              <div class="sum-row">
+                <span>Питомец</span>
+                <strong id="qSumPet">Собака</strong>
+              </div>
+              <div class="sum-row">
+                <span>Порода</span>
+                <strong id="qSumBreed">Уточню в чате</strong>
+              </div>
+              <div class="sum-row">
+                <span>Комментарий</span>
+                <strong id="qSumNote">Без уточнений</strong>
+              </div>
+            </div>
+
+            <div class="sum-estimate">
+              <strong>Оценка по задаче / в WhatsApp</strong>
+              Мастер уточнит детали и предложит удобное время с 10:00 до 18:00.
+            </div>
+
+            <div class="sum-actions">
+              <a id="quizWaMain" href="https://wa.me/79163220070" target="_blank" rel="noopener noreferrer" class="btn btn-coral">Отправить в WhatsApp</a>
+              <a href="https://vk.com/chehov_groom" target="_blank" rel="noopener noreferrer" class="btn btn-outline"><span class="vk-text">Написать ВКонтакте</span></a>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--biscuit" id="location">
+      <div class="container">
+        <div class="location-card">
+          <div>
+            <span class="landmark-badge">Вход с обратной стороны дома со стороны леса</span>
+            <h2 class="section-title" style="margin-bottom: 18px;">Ждём вас в&nbsp;мкр.&nbsp;Губернский</h2>
+            <dl class="loc-details">
+              <div>
+                <dt>Адрес</dt>
+                <dd>Чехов, мкр. Губернский, ул. Земская, 21 (1 этаж)</dd>
+              </div>
+              <div>
+                <dt>Часы работы</dt>
+                <dd class="tabular">Ежедневно 10:00–18:00 (по записи)</dd>
+              </div>
+              <div>
+                <dt>Телефон</dt>
+                <dd><a href="tel:+79163220070" class="tabular" style="font-weight: 700;">+7&nbsp;(916)&nbsp;322-00-70</a></dd>
+              </div>
+            </dl>
+          </div>
+
+          <div style="display: flex; flex-direction: column; gap: 18px;">
+            <div style="background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 20px;">
+              <div style="font-family: var(--font-display); font-size: 40px; font-weight: 700; color: var(--coral); line-height: 1;" class="tabular">5.0</div>
+              <div style="font-weight: 700; color: var(--pine); margin-top: 4px;">«Хорошее место» · Яндекс Карты</div>
+              <div style="font-size: 14px; color: var(--pine-muted);" class="tabular">230+ оценок от хозяев питомцев</div>
+            </div>
+
+            <a href="https://vk.com/chehov_groom" target="_blank" rel="noopener noreferrer" class="vk-pill">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12.785 16.241s.288-.032.436-.194c.136-.148.132-.427.132-.427s-.02-1.304.587-1.496c.596-.19 1.362 1.26 2.174 1.816.615.422 1.082.33 1.082.33l2.175-.03s1.137-.07.598-.964c-.044-.073-.314-.661-1.618-1.869-1.366-1.265-1.183-1.06.462-3.248.999-1.332 1.399-2.145 1.274-2.493-.12-.332-.855-.244-.855-.244l-2.45.015s-.181-.025-.316.055c-.132.079-.217.262-.217.262s-.387 1.03-.904 1.907c-1.09 1.849-1.525 1.947-1.703 1.833-.414-.267-.31-1.073-.31-1.645 0-1.788.272-2.534-.528-2.728-.266-.064-.461-.107-1.14-.114-.872-.009-1.609.003-2.027.207-.278.136-.492.44-.362.458.161.021.527.099.721.363.25.341.241 1.107.241 1.107s.144 2.11-.335 2.371c-.329.18-.78-.187-1.748-1.865-.496-.859-.87-1.809-.87-1.809s-.072-.177-.201-.272c-.156-.115-.375-.151-.375-.151l-2.328.015s-.349.01-.477.162c-.114.135-.009.414-.009.414s1.823 4.265 3.887 6.415c1.893 1.971 4.041 1.841 4.041 1.841h.974z"/>
+              </svg>
+              <span class="vk-text">vk.com/chehov_groom</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <div class="footer-brand">Мой питомец</div>
+        <div>Чехов, мкр. Губернский, ул. Земская, 21 · 10:00–18:00</div>
+      </div>
+      <div class="footer-links">
+        <a href="tel:+79163220070" class="tabular">+7&nbsp;(916)&nbsp;322-00-70</a>
+        <a href="https://vk.com/chehov_groom" target="_blank" rel="noopener noreferrer"><span class="vk-text">ВКонтакте</span></a>
+      </div>
+    </div>
+  </footer>
+
+  <nav class="mobile-bar" aria-label="Быстрые действия">
+    <a href="tel:+79163220070" class="mb-call">Позвонить</a>
+    <a href="https://wa.me/79163220070" target="_blank" rel="noopener noreferrer" class="mb-wa">WhatsApp</a>
+    <a href="https://vk.com/chehov_groom" target="_blank" rel="noopener noreferrer" class="mb-vk"><span class="vk-text">VK</span></a>
+  </nav>
+
+  <script>
+    (function () {
+      var strip = document.getElementById('demoStrip');
+      var closeBtn = document.getElementById('demoStripClose');
+      if (strip && closeBtn) {
+        closeBtn.addEventListener('click', function () {
+          strip.classList.add('is-hidden');
+        });
+      }
+
+      var state = {
+        service: 'Комплекс',
+        pet: 'Собака',
+        breed: '',
+        note: ''
+      };
+
+      var tabs = document.querySelectorAll('.quiz-tab');
+      var panels = document.querySelectorAll('.quiz-panel');
+      var serviceBtns = document.querySelectorAll('#quizServices .choice-btn');
+      var petBtns = document.querySelectorAll('#quizPets .choice-btn');
+      var breedInput = document.getElementById('quizBreed');
+      var noteInput = document.getElementById('quizNote');
+
+      var qSumService = document.getElementById('qSumService');
+      var qSumPet = document.getElementById('qSumPet');
+      var qSumBreed = document.getElementById('qSumBreed');
+      var qSumNote = document.getElementById('qSumNote');
+      var quizWaMain = document.getElementById('quizWaMain');
+      var quizWaInline = document.getElementById('quizWaInline');
+
+      function setStep(step) {
+        tabs.forEach(function (t) {
+          t.classList.toggle('is-active', t.getAttribute('data-step') === String(step));
+        });
+        panels.forEach(function (p) {
+          p.classList.toggle('is-active', p.getAttribute('data-panel') === String(step));
+        });
+      }
+
+      function render() {
+        var breedClean = state.breed.trim();
+        var noteClean = state.note.trim();
+
+        qSumService.textContent = state.service;
+        qSumPet.textContent = state.pet;
+        qSumBreed.textContent = breedClean ? breedClean : 'Уточню в чате';
+        qSumNote.textContent = noteClean ? noteClean : 'Без уточнений';
+
+        var lines = [
+          'Здравствуйте! Хочу уточнить стоимость и записаться в «Мой питомец».',
+          'Услуга: ' + state.service,
+          'Питомец: ' + state.pet
+        ];
+        if (breedClean) {
+          lines.push('Порода: ' + breedClean);
+        }
+        if (noteClean) {
+          lines.push('Комментарий: ' + noteClean);
+        }
+        var url = 'https://wa.me/79163220070?text=' + encodeURIComponent(lines.join('\n'));
+        quizWaMain.href = url;
+        quizWaInline.href = url;
+      }
+
+      tabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          setStep(tab.getAttribute('data-step'));
+        });
+      });
+
+      document.getElementById('toStep2').addEventListener('click', function () {
+        setStep(2);
+      });
+
+      document.getElementById('backToStep1').addEventListener('click', function () {
+        setStep(1);
+      });
+
+      serviceBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          serviceBtns.forEach(function (b) { b.classList.remove('is-active'); });
+          btn.classList.add('is-active');
+          state.service = btn.getAttribute('data-service') || 'Комплекс';
+          render();
+        });
+      });
+
+      petBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          petBtns.forEach(function (b) { b.classList.remove('is-active'); });
+          btn.classList.add('is-active');
+          state.pet = btn.getAttribute('data-pet') || 'Собака';
+          render();
+        });
+      });
+
+      breedInput.addEventListener('input', function () {
+        state.breed = breedInput.value;
+        render();
+      });
+
+      noteInput.addEventListener('input', function () {
+        state.note = noteInput.value;
+        render();
+      });
+
+      render();
+    })();
+  </script>
+</body>
+</html>

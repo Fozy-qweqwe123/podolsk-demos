@@ -1,0 +1,1056 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Шлифовка ГБЦ и Сварка аргоном — мастер Сергей, Домодедово</title>
+  <meta name="description" content="Опрессовка ГБЦ от 1 500 ₽, шлифовка ГБЦ от 2 000 ₽, аргонно-дуговая сварка от 1 000 ₽. Домодедово, д. Немцово, 28." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='8' fill='%231B2028'/%3E%3Cpath d='M14 42h36M14 28h36' stroke='%23F4F5F7' stroke-width='4'/%3E%3Ccircle cx='32' cy='20' r='5' fill='%230891B2'/%3E%3Cpath d='M24 35l8-11 8 11' stroke='%230891B2' stroke-width='4' fill='none' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --canvas: #F4F5F7;
+      --white: #FFFFFF;
+      --iron: #1B2028;
+      --iron-soft: #2B3340;
+      --muted: #525B69;
+      --line: #CFD5DE;
+      --cyan: #0891B2;
+      --cyan-dark: #0E7490;
+      --cyan-tint: #ECFEFF;
+      --font-display: 'Oswald', 'Golos Text', sans-serif;
+      --font-body: 'Golos Text', system-ui, -apple-system, sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      overflow-x: clip;
+      background: var(--canvas);
+      color: var(--iron);
+      font-family: var(--font-body);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+      height: auto;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .text-link {
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .price {
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+      font-weight: 700;
+    }
+
+    .num {
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Demo strip */
+    .demo-strip {
+      background: var(--iron);
+      color: #D5DCE4;
+      font-size: 13px;
+      border-bottom: 1px solid #313947;
+    }
+
+    .demo-strip.is-hidden {
+      display: none;
+    }
+
+    .demo-strip__inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 8px 0;
+    }
+
+    .demo-strip__btn {
+      background: transparent;
+      border: 1px solid #596579;
+      color: #FFFFFF;
+      border-radius: 3px;
+      padding: 4px 11px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    /* Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--white);
+      border-bottom: 2px solid var(--iron);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 68px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+      flex-shrink: 1;
+    }
+
+    .brand__square {
+      width: 34px;
+      height: 34px;
+      background: var(--iron);
+      border-bottom: 3px solid var(--cyan);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .brand__text {
+      min-width: 0;
+    }
+
+    .brand__name {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 19px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      line-height: 1.05;
+      color: var(--iron);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand__sub {
+      display: block;
+      font-size: 11.5px;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .header-nav {
+      display: flex;
+      gap: 24px;
+      font-size: 14px;
+      font-weight: 500;
+      color: #374151;
+    }
+
+    .header-nav a:hover {
+      color: var(--cyan-dark);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-shrink: 0;
+    }
+
+    .header-phone {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--iron);
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 11px 20px;
+      border-radius: 3px;
+      font-family: var(--font-display);
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      border: 1px solid transparent;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn--cyan {
+      background: var(--cyan);
+      color: #FFFFFF;
+    }
+
+    .btn--cyan:hover {
+      background: var(--cyan-dark);
+    }
+
+    .btn--iron {
+      background: var(--iron);
+      color: #FFFFFF;
+    }
+
+    .btn--iron:hover {
+      background: var(--iron-soft);
+    }
+
+    .btn--outline {
+      background: var(--white);
+      color: var(--iron);
+      border-color: var(--iron);
+    }
+
+    .btn--outline:hover {
+      background: var(--canvas);
+    }
+
+    .btn--sm {
+      padding: 8px 14px;
+      font-size: 13.5px;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 46px 0 54px;
+      border-bottom: 1px solid var(--line);
+      background: var(--white);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.04fr 0.96fr;
+      gap: 38px;
+      align-items: center;
+    }
+
+    .spec-tag {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: var(--cyan-dark);
+      border-left: 3px solid var(--cyan);
+      padding-left: 10px;
+      margin-bottom: 14px;
+    }
+
+    .hero h1 {
+      margin: 0 0 16px;
+      font-family: var(--font-display);
+      font-size: clamp(34px, 4.8vw, 56px);
+      line-height: 1.02;
+      text-transform: uppercase;
+      letter-spacing: 0.01em;
+      color: var(--iron);
+    }
+
+    .hero__lead {
+      margin: 0 0 24px;
+      font-size: 16.5px;
+      color: var(--muted);
+      max-width: 520px;
+    }
+
+    .hero__cta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+
+    .hero-ledger {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      border: 1px solid var(--line);
+      background: var(--canvas);
+    }
+
+    .ledger-cell {
+      padding: 13px 14px;
+      border-right: 1px solid var(--line);
+    }
+
+    .ledger-cell:last-child {
+      border-right: none;
+    }
+
+    .ledger-cell__k {
+      display: block;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      margin-bottom: 3px;
+    }
+
+    .ledger-cell__v {
+      font-family: var(--font-display);
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--iron);
+    }
+
+    .hero-photo {
+      margin: 0;
+      border: 1px solid var(--iron);
+      background: var(--canvas);
+    }
+
+    .hero-photo img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+    }
+
+    .hero-photo figcaption {
+      padding: 11px 14px;
+      font-size: 12.5px;
+      color: var(--muted);
+      border-top: 1px solid var(--line);
+      background: var(--white);
+    }
+
+    /* Sections */
+    .section {
+      padding: 60px 0;
+    }
+
+    .section--white {
+      background: var(--white);
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .section h2 {
+      margin: 0 0 10px;
+      font-family: var(--font-display);
+      font-size: clamp(28px, 3.4vw, 40px);
+      line-height: 1.06;
+      text-transform: uppercase;
+      color: var(--iron);
+    }
+
+    .section-desc {
+      margin: 0 0 28px;
+      color: var(--muted);
+      max-width: 600px;
+      font-size: 15px;
+    }
+
+    /* Price Ledger */
+    .prices-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 32px;
+      align-items: start;
+    }
+
+    .ledger-table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--white);
+      border: 1px solid var(--iron);
+    }
+
+    .ledger-table th,
+    .ledger-table td {
+      padding: 18px 18px;
+      text-align: left;
+      border-bottom: 1px solid var(--line);
+      vertical-align: top;
+    }
+
+    .ledger-table thead th {
+      background: var(--iron);
+      color: #FFFFFF;
+      font-family: var(--font-display);
+      font-size: 13.5px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .ledger-table td:last-child,
+    .ledger-table th:last-child {
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    .op-name {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 20px;
+      font-weight: 600;
+      color: var(--iron);
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    .op-desc {
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+
+    .op-price {
+      font-family: var(--font-display);
+      font-size: 22px;
+      color: var(--cyan-dark);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .detail-frame {
+      margin: 0;
+      border: 1px solid var(--line);
+      background: var(--white);
+    }
+
+    .detail-frame img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+    }
+
+    .detail-frame figcaption {
+      padding: 12px 14px;
+      font-size: 13px;
+      color: var(--muted);
+      border-top: 1px solid var(--line);
+    }
+
+    .ledger-note {
+      margin-top: 14px;
+      padding: 13px 16px;
+      background: var(--cyan-tint);
+      border: 1px solid #A5F3FC;
+      font-size: 13.5px;
+      color: #164E63;
+    }
+
+    /* Calculator */
+    .calc-sheet {
+      background: var(--canvas);
+      border: 2px solid var(--iron);
+      padding: 34px;
+    }
+
+    .calc-grid {
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
+      gap: 30px;
+      align-items: start;
+    }
+
+    .calc-option {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      background: var(--white);
+      border: 1px solid var(--line);
+      padding: 14px 16px;
+      margin-bottom: 10px;
+      cursor: pointer;
+    }
+
+    .calc-option input {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--cyan);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .calc-option__left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .calc-option__title {
+      font-weight: 600;
+      font-size: 15px;
+      color: var(--iron);
+    }
+
+    .calc-input-label {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--iron);
+      margin: 18px 0 8px;
+    }
+
+    .calc-input {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1px solid var(--line);
+      background: var(--white);
+      font-family: var(--font-body);
+      font-size: 14.5px;
+      color: var(--iron);
+    }
+
+    .calc-output {
+      background: var(--iron);
+      color: #FFFFFF;
+      padding: 26px;
+      border-top: 4px solid var(--cyan);
+    }
+
+    .calc-output__k {
+      font-family: var(--font-display);
+      font-size: 12.5px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #67E8F9;
+      margin-bottom: 6px;
+    }
+
+    .calc-total {
+      font-family: var(--font-display);
+      font-size: 38px;
+      font-weight: 700;
+      line-height: 1.05;
+      margin-bottom: 14px;
+      color: #FFFFFF;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .calc-summary {
+      margin: 0 0 18px;
+      font-size: 14.5px;
+      color: #D1D5DB;
+      line-height: 1.6;
+    }
+
+    .calc-output .btn {
+      width: 100%;
+      padding: 13px 18px;
+    }
+
+    /* Contacts */
+    .contact-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+
+    .contact-box {
+      background: var(--white);
+      border: 1px solid var(--line);
+      padding: 26px;
+    }
+
+    .contact-box--accent {
+      background: var(--iron);
+      color: #FFFFFF;
+      border-color: var(--iron);
+    }
+
+    .kv {
+      margin-bottom: 14px;
+    }
+
+    .kv:last-child {
+      margin-bottom: 0;
+    }
+
+    .kv__k {
+      display: block;
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--muted);
+      margin-bottom: 3px;
+    }
+
+    .contact-box--accent .kv__k {
+      color: #9CA3AF;
+    }
+
+    .kv__v {
+      font-size: 16px;
+      font-weight: 600;
+    }
+
+    /* Footer */
+    .site-footer {
+      background: #13171D;
+      color: #9CA3AF;
+      padding: 24px 0;
+      font-size: 13px;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    /* Mobile Bar */
+    .mobile-bar {
+      display: none;
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 50;
+      background: var(--iron);
+      border-top: 2px solid var(--cyan);
+      padding: 10px 12px;
+      gap: 10px;
+    }
+
+    .mobile-bar a {
+      flex: 1;
+      text-align: center;
+      padding: 11px 10px;
+      border-radius: 3px;
+      font-family: var(--font-display);
+      font-size: 14px;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+    }
+
+    .mobile-bar__call {
+      background: #2C3542;
+      color: #FFFFFF;
+    }
+
+    .mobile-bar__wa {
+      background: var(--cyan);
+      color: #FFFFFF;
+    }
+
+    @media (max-width: 960px) {
+      .header-nav,
+      .header-phone {
+        display: none;
+      }
+
+      .hero-grid,
+      .prices-grid,
+      .calc-grid,
+      .contact-row {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 768px) {
+      body {
+        padding-bottom: 72px;
+      }
+
+      .mobile-bar {
+        display: flex;
+      }
+    }
+
+    @media (max-width: 639px) {
+      .container {
+        padding: 0 16px;
+      }
+
+      .header-inner {
+        gap: 8px;
+        min-height: 58px;
+      }
+
+      .brand__square {
+        width: 28px;
+        height: 28px;
+      }
+
+      .brand__name {
+        font-size: 14px;
+      }
+
+      .brand__sub {
+        font-size: 10.5px;
+      }
+
+      .header-actions .btn--sm {
+        padding: 7px 10px;
+        font-size: 12px;
+      }
+
+      .hero {
+        padding: 30px 0 38px;
+      }
+
+      .hero-ledger {
+        grid-template-columns: 1fr;
+      }
+
+      .ledger-cell {
+        border-right: none;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .ledger-cell:last-child {
+        border-bottom: none;
+      }
+
+      .ledger-table th,
+      .ledger-table td {
+        padding: 14px 12px;
+      }
+
+      .op-name {
+        font-size: 17px;
+      }
+
+      .op-price {
+        font-size: 18px;
+      }
+
+      .calc-sheet {
+        padding: 18px 14px;
+      }
+
+      .calc-option {
+        padding: 12px;
+      }
+
+      .section {
+        padding: 44px 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="demo-strip" id="demoStrip">
+    <div class="container demo-strip__inner">
+      <span>Демонстрационная страница мастерской. Указаны базовые стартовые цены, итог — после осмотра детали.</span>
+      <button type="button" class="demo-strip__btn" id="hideDemoBtn">Скрыть</button>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top">
+        <span class="brand__square" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+            <path d="M4 18h16M4 11h16" stroke="#F4F5F7" stroke-width="2.4"/>
+            <circle cx="12" cy="5.5" r="2.5" fill="#0891B2"/>
+          </svg>
+        </span>
+        <span class="brand__text">
+          <span class="brand__name">ГБЦ &amp; Аргон · Сергей</span>
+          <span class="brand__sub">Домодедово, д. Немцово, 28</span>
+        </span>
+      </a>
+
+      <nav class="header-nav" aria-label="Навигация">
+        <a href="#prices">Цены</a>
+        <a href="#calc">Калькулятор</a>
+        <a href="#contacts">Контакты</a>
+      </nav>
+
+      <div class="header-actions">
+        <a class="header-phone" href="tel:+79916285163">+7 (991) 628-51-63</a>
+        <a class="btn btn--cyan btn--sm" href="#calc">Расчёт</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="spec-tag">Механообработка и аргон · мастер Сергей</span>
+          <h1>Шлифовка ГБЦ и сварка аргоном в Домодедово</h1>
+          <p class="hero__lead">
+            Точная плоскостная шлифовка и опрессовка головок блока цилиндров, а также аргонно-дуговая сварка деталей. Работаем в д. Немцово, 28 по предварительной записи.
+          </p>
+          <div class="hero__cta">
+            <a class="btn btn--cyan" href="#calc">Рассчитать смету и написать Сергею</a>
+            <a class="btn btn--outline" href="tel:+79916285163">Позвонить <span class="num">+7&nbsp;(991)&nbsp;628-51-63</span></a>
+          </div>
+          <div class="hero-ledger">
+            <div class="ledger-cell">
+              <span class="ledger-cell__k">Опрессовка ГБЦ</span>
+              <span class="ledger-cell__v price">от 1&nbsp;500&nbsp;₽</span>
+            </div>
+            <div class="ledger-cell">
+              <span class="ledger-cell__k">Шлифовка ГБЦ</span>
+              <span class="ledger-cell__v price">от 2&nbsp;000&nbsp;₽</span>
+            </div>
+            <div class="ledger-cell">
+              <span class="ledger-cell__k">Аргон (TIG)</span>
+              <span class="ledger-cell__v price">от 1&nbsp;000&nbsp;₽</span>
+            </div>
+          </div>
+        </div>
+
+        <figure class="hero-photo">
+          <img src="./assets/hero.jpg" alt="Плоскостная шлифовка головки блока цилиндров на станке" />
+          <figcaption>Фрезеровка и шлифовка плоскости головки блока цилиндров в мастерской в д. Немцово.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section" id="prices">
+      <div class="container">
+        <div class="spec-tag">Подтверждённый прайс</div>
+        <h2>Базовые расценки на операции</h2>
+        <p class="section-desc">Честные стартовые цены. Окончательная стоимость зависит от габаритов, материала и состояния конкретной детали.</p>
+
+        <div class="prices-grid">
+          <div>
+            <table class="ledger-table">
+              <thead>
+                <tr>
+                  <th>Операция</th>
+                  <th>Стартовая цена</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>
+                    <span class="op-name">Опрессовка ГБЦ</span>
+                    <span class="op-desc">Проверка головки блока цилиндров на герметичность и выявление скрытых трещин.</span>
+                  </td>
+                  <td><span class="op-price price">от 1&nbsp;500&nbsp;₽</span></td>
+                </tr>
+                <tr>
+                  <td>
+                    <span class="op-name">Шлифовка ГБЦ</span>
+                    <span class="op-desc">Выравнивание привалочной плоскости головки блока цилиндров перед сборкой двигателя.</span>
+                  </td>
+                  <td><span class="op-price price">от 2&nbsp;000&nbsp;₽</span></td>
+                </tr>
+                <tr>
+                  <td>
+                    <span class="op-name">Аргонно-дуговая сварка</span>
+                    <span class="op-desc">Ремонт трещин, наплавка и восстановление алюминиевых и металлических деталей аргоном.</span>
+                  </td>
+                  <td><span class="op-price price">от 1&nbsp;000&nbsp;₽</span></td>
+                </tr>
+              </tbody>
+            </table>
+
+            <div class="ledger-note">
+              <strong>Режим работы:</strong> по предварительной записи. Перед визитом можно прислать фото детали в WhatsApp, чтобы Сергей подтвердил возможность работ и ориентир по времени.
+            </div>
+          </div>
+
+          <figure class="detail-frame">
+            <img src="./assets/detail.jpg" alt="Процесс аргонно-дуговой сварки алюминиевой детали" />
+            <figcaption>Аргонно-дуговая сварка (TIG) деталей двигателя, корпусов и алюминиевых узлов.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--white" id="calc">
+      <div class="container">
+        <div class="calc-sheet">
+          <div class="spec-tag">Интерактивный расчёт</div>
+          <h2>Калькулятор работ ГБЦ и аргона</h2>
+          <p class="section-desc" style="margin-bottom: 24px;">Отметьте нужные операции и укажите деталь — посчитаем базовую стартовую сумму и подготовим сообщение для Сергея.</p>
+
+          <div class="calc-grid">
+            <div>
+              <label class="calc-option">
+                <span class="calc-option__left">
+                  <input type="checkbox" class="calc-check" data-label="Опрессовка ГБЦ" data-price="1500" checked />
+                  <span class="calc-option__title">Опрессовка ГБЦ</span>
+                </span>
+                <span class="price">от 1&nbsp;500&nbsp;₽</span>
+              </label>
+
+              <label class="calc-option">
+                <span class="calc-option__left">
+                  <input type="checkbox" class="calc-check" data-label="Шлифовка ГБЦ" data-price="2000" checked />
+                  <span class="calc-option__title">Шлифовка ГБЦ</span>
+                </span>
+                <span class="price">от 2&nbsp;000&nbsp;₽</span>
+              </label>
+
+              <label class="calc-option">
+                <span class="calc-option__left">
+                  <input type="checkbox" class="calc-check" data-label="Аргонно-дуговая сварка" data-price="1000" />
+                  <span class="calc-option__title">Аргонно-дуговая сварка</span>
+                </span>
+                <span class="price">от 1&nbsp;000&nbsp;₽</span>
+              </label>
+
+              <label class="calc-input-label" for="partInput">Деталь / двигатель (по желанию)</label>
+              <input class="calc-input" id="partInput" type="text" placeholder="Например: ГБЦ 4-цил., алюминий или поддон картера" />
+            </div>
+
+            <div class="calc-output">
+              <div class="calc-output__k">Базовый ориентир</div>
+              <div class="calc-total price" id="calcTotal">от 3&nbsp;500&nbsp;₽</div>
+              <p class="calc-summary" id="calcSummary">Выбрано: Опрессовка ГБЦ, Шлифовка ГБЦ. Итоговая стоимость подтверждается мастером после осмотра детали.</p>
+              <a class="btn btn--cyan" id="waLink" href="https://wa.me/79916285163" target="_blank" rel="noopener noreferrer">Написать Сергею в WhatsApp</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="contacts">
+      <div class="container contact-row">
+        <div class="contact-box">
+          <div class="spec-tag">Адрес мастерской</div>
+          <h2 style="font-size: 28px; margin-bottom: 16px;">Домодедово, д. Немцово, 28</h2>
+          <div class="kv">
+            <span class="kv__k">Мастер</span>
+            <span class="kv__v">Сергей</span>
+          </div>
+          <div class="kv">
+            <span class="kv__k">Режим приёма</span>
+            <span class="kv__v">По предварительной записи</span>
+          </div>
+          <div class="kv">
+            <span class="kv__k">Рейтинг Яндекс Карт</span>
+            <span class="kv__v">4.3</span>
+          </div>
+        </div>
+
+        <div class="contact-box contact-box--accent">
+          <div class="spec-tag" style="color: #67E8F9; border-color: #67E8F9;">Прямой контакт</div>
+          <h2 style="color: #FFFFFF; font-size: 28px; margin-bottom: 16px;">Запись и оценка по фото</h2>
+          <div class="kv">
+            <span class="kv__k">Телефон / WhatsApp</span>
+            <a class="kv__v num text-link" href="tel:+79916285163">+7 (991) 628-51-63</a>
+          </div>
+          <div style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 22px;">
+            <a class="btn btn--cyan" href="tel:+79916285163">Позвонить</a>
+            <a class="btn btn--iron" style="border-color: #64748B;" id="waContactLink" href="https://wa.me/79916285163" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>Шлифовка ГБЦ и Сварка аргоном · мастер Сергей · Домодедово, д. Немцово, 28</span>
+      <span>Стартовые цены носят информационный характер.</span>
+    </div>
+  </footer>
+
+  <nav class="mobile-bar" aria-label="Быстрая связь">
+    <a class="mobile-bar__call" href="tel:+79916285163">Позвонить</a>
+    <a class="mobile-bar__wa" id="mobileWaLink" href="https://wa.me/79916285163" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+  </nav>
+
+  <script>
+    (function () {
+      const strip = document.getElementById('demoStrip');
+      const hideBtn = document.getElementById('hideDemoBtn');
+      if (hideBtn && strip) {
+        hideBtn.addEventListener('click', function () {
+          strip.classList.add('is-hidden');
+        });
+      }
+
+      const checks = document.querySelectorAll('.calc-check');
+      const partInput = document.getElementById('partInput');
+      const calcTotal = document.getElementById('calcTotal');
+      const calcSummary = document.getElementById('calcSummary');
+      const waLink = document.getElementById('waLink');
+      const waContactLink = document.getElementById('waContactLink');
+      const mobileWaLink = document.getElementById('mobileWaLink');
+
+      function formatPrice(num) {
+        return num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, '\u00A0');
+      }
+
+      function updateCalc() {
+        const chosen = [];
+        let sum = 0;
+
+        checks.forEach(function (ch) {
+          if (ch.checked) {
+            chosen.push(ch.getAttribute('data-label'));
+            sum += Number(ch.getAttribute('data-price')) || 0;
+          }
+        });
+
+        const part = partInput.value.trim();
+
+        if (chosen.length === 0) {
+          calcTotal.textContent = 'По запросу';
+          calcSummary.textContent = 'Выберите хотя бы одну операцию выше или просто опишите деталь Сергею в WhatsApp.';
+          const fallbackMsg = 'Сергей, здравствуйте! Нужно уточнить работы по ГБЦ или сварке аргоном.' + (part ? ' Деталь: ' + part + '.' : '');
+          const url = 'https://wa.me/79916285163?text=' + encodeURIComponent(fallbackMsg);
+          waLink.setAttribute('href', url);
+          if (waContactLink) waContactLink.setAttribute('href', url);
+          if (mobileWaLink) mobileWaLink.setAttribute('href', url);
+          return;
+        }
+
+        const formatted = 'от ' + formatPrice(sum) + '\u00A0₽';
+        calcTotal.textContent = formatted;
+        calcSummary.textContent = 'Выбрано: ' + chosen.join(', ') + (part ? '. Деталь: ' + part : '') + '. Итоговая цена уточняется после осмотра.';
+
+        let msg = 'Сергей, здравствуйте! Интересует: ' + chosen.join(', ') + ' (ориентир ' + formatted + ').';
+        if (part) {
+          msg += ' Деталь: ' + part + '.';
+        }
+        msg += ' Подскажите, когда можно привезти по записи?';
+
+        const url = 'https://wa.me/79916285163?text=' + encodeURIComponent(msg);
+        waLink.setAttribute('href', url);
+        if (waContactLink) waContactLink.setAttribute('href', url);
+        if (mobileWaLink) mobileWaLink.setAttribute('href', url);
+      }
+
+      checks.forEach(function (ch) {
+        ch.addEventListener('change', updateCalc);
+      });
+      partInput.addEventListener('input', updateCalc);
+      updateCalc();
+    })();
+  </script>
+</body>
+</html>

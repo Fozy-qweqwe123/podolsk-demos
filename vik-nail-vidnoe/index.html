@@ -1,0 +1,1497 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Вик Нейл (Vik Nail) — 2 студии маникюра и красоты в Видном</title>
+  <meta name="description" content="Две студии Вик Нейл в Видном: Битцевский проезд, 17 (рядом с ТЦ «Ларец») и ул. Берёзовая, 11. Маникюр, педикюр в 4 руки, брови, ресницы, депиляция. Рейтинг 5.0.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%234D7C5F'/%3E%3Cpath d='M9 21c0-6.5 4.8-11.2 14-12-1 9.2-5.7 14-12.2 14-1 0-1.8-.8-1.8-2z' fill='%23F8F7F4'/%3E%3Cpath d='M10 21l7-7' stroke='%234D7C5F' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #F8F7F4;
+      --bg-stone: #EFECE6;
+      --surface: #FFFFFF;
+      --ink: #1F2E28;
+      --ink-muted: #4A5A53;
+      --ink-soft: #6A7A73;
+      --sage: #4D7C5F;
+      --sage-hover: #3D654C;
+      --sage-tint: #E6EFE9;
+      --sand: #B08968;
+      --sand-tint: #F4EDE5;
+      --border: #DDD7CE;
+      --border-strong: #C9C1B5;
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 22px;
+      --font-head: 'Cormorant Garamond', Georgia, serif;
+      --font-body: 'Manrope', system-ui, -apple-system, sans-serif;
+      --shadow-sm: 0 2px 10px rgba(31, 46, 40, 0.04);
+      --shadow-md: 0 16px 38px rgba(31, 46, 40, 0.07);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      overflow-x: clip;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.58;
+      -webkit-font-smoothing: antialiased;
+      scroll-behavior: smooth;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: var(--font-head);
+      margin: 0;
+      color: var(--ink);
+      font-weight: 600;
+      line-height: 1.08;
+    }
+
+    p {
+      margin: 0;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+      height: auto;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: inherit;
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .price-tag {
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .vk-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      color: var(--ink);
+      font-weight: 600;
+      text-decoration: none;
+      transition: color 0.15s ease;
+    }
+
+    .vk-link:hover {
+      color: var(--sage);
+    }
+
+    .vk-text {
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      text-decoration-color: var(--sage);
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Demo disclaimer strip */
+    .demo-strip {
+      background: var(--ink);
+      color: #EAE8E2;
+      font-size: 13px;
+      line-height: 1.4;
+    }
+
+    .demo-strip.is-hidden {
+      display: none;
+    }
+
+    .demo-strip-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 9px 0;
+    }
+
+    .demo-strip-text {
+      color: #D2D9D5;
+      min-width: 0;
+    }
+
+    .demo-strip-text strong {
+      color: #FFFFFF;
+    }
+
+    .demo-strip-close {
+      flex-shrink: 0;
+      background: rgba(255, 255, 255, 0.13);
+      color: #FFFFFF;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 6px;
+      padding: 4px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.15s ease;
+    }
+
+    .demo-strip-close:hover {
+      background: rgba(255, 255, 255, 0.24);
+    }
+
+    /* Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(248, 247, 244, 0.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 70px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+      flex-shrink: 1;
+    }
+
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: var(--sage);
+      color: var(--bg);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .brand-copy {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .brand-name {
+      font-family: var(--font-head);
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      line-height: 1;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-sub {
+      font-size: 11px;
+      color: var(--ink-soft);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin-top: 2px;
+    }
+
+    .header-nav {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .header-nav a {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--ink-muted);
+      white-space: nowrap;
+      transition: color 0.15s ease;
+    }
+
+    .header-nav a:hover {
+      color: var(--sage);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .header-studio-pill {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--sage);
+      background: var(--sage-tint);
+      border: 1px solid rgba(77, 124, 95, 0.25);
+      border-radius: 999px;
+      padding: 5px 12px;
+      white-space: nowrap;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 22px;
+      border-radius: var(--radius-sm);
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid transparent;
+      white-space: nowrap;
+      transition: background 0.16s ease, border-color 0.16s ease, transform 0.16s ease;
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn-sm {
+      padding: 9px 15px;
+      font-size: 13px;
+    }
+
+    .btn-primary {
+      background: var(--sage);
+      color: #FFFFFF;
+    }
+
+    .btn-primary:hover {
+      background: var(--sage-hover);
+    }
+
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--ink);
+      border-color: var(--border-strong);
+    }
+
+    .btn-secondary:hover {
+      background: var(--bg-stone);
+      border-color: var(--sage);
+    }
+
+    /* Hero: image left, airy copy right */
+    .hero {
+      padding: 48px 0 64px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 0.94fr) minmax(0, 1.06fr);
+      gap: 48px;
+      align-items: center;
+    }
+
+    .photo-card {
+      margin: 0;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 10px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .photo-card img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      border-radius: 14px;
+    }
+
+    .photo-caption {
+      padding: 12px 6px 4px;
+      font-size: 13px;
+      color: var(--ink-soft);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .hero-eyebrow {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--sand);
+      margin-bottom: 14px;
+    }
+
+    .hero h1 {
+      font-size: clamp(36px, 4.8vw, 58px);
+      margin-bottom: 16px;
+      letter-spacing: -0.01em;
+    }
+
+    .hero h1 em {
+      font-style: italic;
+      color: var(--sage);
+      font-weight: 500;
+    }
+
+    .hero-lead {
+      font-size: 16px;
+      color: var(--ink-muted);
+      margin-bottom: 24px;
+      max-width: 520px;
+    }
+
+    /* Quick studio switcher inside hero */
+    .switcher-label {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--ink-soft);
+      margin-bottom: 8px;
+    }
+
+    .segmented-switch {
+      display: inline-grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      background: var(--bg-stone);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 5px;
+      margin-bottom: 14px;
+      width: 100%;
+      max-width: 460px;
+    }
+
+    .seg-btn {
+      padding: 10px 12px;
+      border-radius: 7px;
+      border: none;
+      background: transparent;
+      color: var(--ink-muted);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      text-align: center;
+    }
+
+    .seg-btn.is-active {
+      background: var(--surface);
+      color: var(--ink);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .active-address-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--sage-tint);
+      border: 1px solid rgba(77, 124, 95, 0.28);
+      color: var(--ink);
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 24px;
+    }
+
+    .active-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--sage);
+      flex-shrink: 0;
+    }
+
+    .hero-cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+
+    .hero-facts {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 20px;
+      font-size: 13px;
+      color: var(--ink-soft);
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+    }
+
+    .hero-facts strong {
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Sections */
+    .section {
+      padding: 72px 0;
+    }
+
+    .section-stone {
+      background: var(--bg-stone);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-head {
+      max-width: 650px;
+      margin-bottom: 36px;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--sand);
+      margin-bottom: 8px;
+    }
+
+    .section-head h2 {
+      font-size: clamp(30px, 3.6vw, 44px);
+      margin-bottom: 10px;
+    }
+
+    .section-head p {
+      color: var(--ink-muted);
+      font-size: 16px;
+    }
+
+    /* 2-Studio Interactive Cards */
+    .studios-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .studio-card {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      transition: border-color 0.16s ease, box-shadow 0.16s ease, transform 0.16s ease;
+      position: relative;
+    }
+
+    .studio-card:hover {
+      border-color: var(--sage);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .studio-card.is-active {
+      border-color: var(--sage);
+      background: linear-gradient(180deg, #FFFFFF 0%, #F1F6F2 100%);
+      box-shadow: var(--shadow-md);
+    }
+
+    .studio-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .studio-num {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--sand);
+    }
+
+    .studio-status {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      color: var(--ink-soft);
+      background: var(--bg);
+      white-space: nowrap;
+    }
+
+    .studio-card.is-active .studio-status {
+      background: var(--sage);
+      border-color: var(--sage);
+      color: #FFFFFF;
+    }
+
+    .studio-card h3 {
+      font-size: 28px;
+      line-height: 1.15;
+    }
+
+    .studio-note {
+      font-size: 14px;
+      color: var(--ink-muted);
+    }
+
+    .studio-meta {
+      margin-top: auto;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 13px;
+      color: var(--ink-soft);
+    }
+
+    .studio-select-hint {
+      font-weight: 700;
+      color: var(--sage);
+    }
+
+    /* Services split */
+    .services-split {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+      gap: 44px;
+      align-items: center;
+    }
+
+    .service-rows {
+      border-top: 1px solid var(--border);
+    }
+
+    .service-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 16px;
+      padding: 20px 0;
+      border-bottom: 1px solid var(--border);
+      align-items: start;
+    }
+
+    .service-row h3 {
+      font-size: 24px;
+      margin-bottom: 4px;
+    }
+
+    .service-row p {
+      font-size: 14px;
+      color: var(--ink-muted);
+    }
+
+    .service-tag {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--sage);
+      background: var(--sage-tint);
+      padding: 5px 11px;
+      border-radius: 999px;
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+      margin-top: 4px;
+    }
+
+    /* Interactive Booking Builder */
+    .booking-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+      gap: 24px;
+      align-items: start;
+    }
+
+    .booking-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .booking-step + .booking-step {
+      margin-top: 24px;
+      padding-top: 22px;
+      border-top: 1px solid var(--border);
+    }
+
+    .step-title {
+      font-family: var(--font-head);
+      font-size: 24px;
+      margin-bottom: 12px;
+    }
+
+    .chip-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+    }
+
+    .chip {
+      padding: 9px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--bg);
+      color: var(--ink);
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .chip:hover {
+      border-color: var(--sage);
+      background: var(--sage-tint);
+    }
+
+    .chip.is-active {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: #FFFFFF;
+    }
+
+    .slot-row {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .slot-btn {
+      padding: 11px 10px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--bg);
+      color: var(--ink);
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .slot-btn:hover {
+      border-color: var(--sage);
+      background: var(--sage-tint);
+    }
+
+    .slot-btn.is-active {
+      background: var(--sage);
+      border-color: var(--sage);
+      color: #FFFFFF;
+    }
+
+    .summary-panel {
+      background: var(--ink);
+      color: #F4F3EF;
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      box-shadow: var(--shadow-md);
+      position: sticky;
+      top: 90px;
+    }
+
+    .summary-panel h3 {
+      color: #FFFFFF;
+      font-size: 28px;
+      margin-bottom: 14px;
+    }
+
+    .selected-studio-banner {
+      background: rgba(77, 124, 95, 0.28);
+      border: 1px solid rgba(154, 198, 170, 0.35);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+      margin-bottom: 18px;
+    }
+
+    .selected-studio-banner span {
+      display: block;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #C3D9CB;
+      margin-bottom: 2px;
+    }
+
+    .selected-studio-banner strong {
+      font-size: 15px;
+      color: #FFFFFF;
+    }
+
+    .summary-lines {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 18px;
+      font-size: 14px;
+    }
+
+    .summary-line {
+      padding-bottom: 10px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .summary-line-key {
+      display: block;
+      font-size: 12px;
+      color: #AEBCB5;
+      margin-bottom: 2px;
+    }
+
+    .summary-line-val {
+      color: #FFFFFF;
+      font-weight: 600;
+    }
+
+    .summary-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    .btn-wa-dark {
+      width: 100%;
+      background: var(--sage);
+      color: #FFFFFF;
+    }
+
+    .btn-wa-dark:hover {
+      background: #5C9170;
+    }
+
+    .btn-call-dark {
+      width: 100%;
+      background: rgba(255, 255, 255, 0.09);
+      color: #FFFFFF;
+      border-color: rgba(255, 255, 255, 0.22);
+    }
+
+    .btn-call-dark:hover {
+      background: rgba(255, 255, 255, 0.17);
+    }
+
+    .summary-vk {
+      margin-top: 14px;
+      text-align: center;
+    }
+
+    .summary-vk .vk-link {
+      color: #DCE8E0;
+      font-size: 13px;
+    }
+
+    .summary-vk .vk-text {
+      text-decoration-color: #9FC4AC;
+    }
+
+    /* Reputation strip */
+    .reputation-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .rep-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 22px 18px;
+      text-align: center;
+    }
+
+    .rep-num {
+      font-family: var(--font-head);
+      font-size: 38px;
+      font-weight: 600;
+      color: var(--ink);
+      line-height: 1;
+      font-variant-numeric: tabular-nums;
+      margin-bottom: 6px;
+    }
+
+    .rep-cap {
+      font-size: 13px;
+      color: var(--ink-soft);
+    }
+
+    /* Contacts */
+    .contacts-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .contact-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .contact-box-label {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--sand);
+    }
+
+    .contact-box h3 {
+      font-size: 24px;
+    }
+
+    .contact-box p {
+      font-size: 14px;
+      color: var(--ink-muted);
+    }
+
+    /* Footer */
+    .site-footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 0;
+      font-size: 13px;
+      color: var(--ink-soft);
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    /* Mobile bottom bar */
+    .mobile-bar {
+      display: none;
+    }
+
+    @media (max-width: 1024px) {
+      .hero-grid,
+      .services-split,
+      .booking-grid,
+      .contacts-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .summary-panel {
+        position: static;
+      }
+
+      .header-nav,
+      .header-studio-pill {
+        display: none;
+      }
+
+      .reputation-strip {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 768px) {
+      body {
+        padding-bottom: 76px;
+      }
+
+      .studios-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .mobile-bar {
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 50;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+        padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
+        background: rgba(248, 247, 244, 0.97);
+        backdrop-filter: blur(12px);
+        border-top: 1px solid var(--border);
+        box-shadow: 0 -4px 18px rgba(31, 46, 40, 0.08);
+      }
+
+      .mobile-bar .btn {
+        width: 100%;
+        padding: 12px;
+        font-size: 14px;
+      }
+    }
+
+    @media (max-width: 639px) {
+      .container {
+        padding: 0 16px;
+      }
+
+      .header-inner {
+        min-height: 60px;
+        gap: 10px;
+      }
+
+      .brand-mark {
+        width: 30px;
+        height: 30px;
+      }
+
+      .brand-name {
+        font-size: 18px;
+      }
+
+      .brand-sub {
+        font-size: 11px;
+      }
+
+      .header-actions .btn-sm {
+        padding: 8px 12px;
+        font-size: 12.5px;
+      }
+
+      .hero {
+        padding: 32px 0 46px;
+      }
+
+      .hero-grid {
+        gap: 28px;
+      }
+
+      .section {
+        padding: 52px 0;
+      }
+
+      .studio-card,
+      .booking-card,
+      .summary-panel,
+      .contact-box {
+        padding: 20px;
+      }
+
+      .service-row {
+        grid-template-columns: 1fr;
+        gap: 8px;
+      }
+
+      .service-tag {
+        justify-self: start;
+      }
+
+      .segmented-switch {
+        max-width: 100%;
+      }
+
+      .seg-btn {
+        font-size: 12px;
+        padding: 9px 8px;
+      }
+
+      .demo-strip-inner {
+        font-size: 12px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="demo-strip" id="demoStrip">
+    <div class="container demo-strip-inner">
+      <div class="demo-strip-text">
+        <strong>Демо-концепт сайта</strong> для сети студий «Вик Нейл» (Видное) — адреса, график и услуги взяты из открытых источников.
+      </div>
+      <button type="button" class="demo-strip-close" id="demoStripClose" aria-label="Скрыть уведомление">Скрыть</button>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="Вик Нейл — на главную">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M5 18c0-5.5 4.2-10 13-11-.8 8.8-5.3 13-10.8 13-1.2 0-2.2-.8-2.2-2z"/>
+          </svg>
+        </span>
+        <span class="brand-copy">
+          <span class="brand-name">Вик Нейл</span>
+          <span class="brand-sub">2 студии в Видном</span>
+        </span>
+      </a>
+
+      <nav class="header-nav" aria-label="Навигация">
+        <a href="#studios">Студии</a>
+        <a href="#services">Услуги</a>
+        <a href="#booking">Запись</a>
+        <a href="#contacts">Контакты</a>
+      </nav>
+
+      <div class="header-actions">
+        <span class="header-studio-pill" id="headerStudioPill">Битцевский пр., 17</span>
+        <a href="#booking" class="btn btn-primary btn-sm">Записаться</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <figure class="photo-card">
+          <img src="./assets/hero.jpg" alt="Светлая минималистичная студия маникюра и ухода Вик Нейл в Видном" loading="eager">
+          <figcaption class="photo-caption">
+            <span>Эстетика спокойствия · Видное</span>
+            <span class="tabular">10:00–22:00</span>
+          </figcaption>
+        </figure>
+
+        <div>
+          <div class="hero-eyebrow">Видное · 2 студии · ежедневно 10:00–22:00</div>
+          <h1>Вик Нейл — бережный уход в <em>двух студиях</em> Видного</h1>
+          <p class="hero-lead">
+            Маникюр и педикюр (в том числе в 4 руки), укрепление и наращивание ногтей, оформление и ламинирование бровей и ресниц, депиляция. Выберите удобный адрес — запись сформируется именно в эту студию.
+          </p>
+
+          <div class="switcher-label">Выберите студию</div>
+          <div class="segmented-switch" role="group" aria-label="Быстрый выбор студии">
+            <button type="button" class="seg-btn is-active" data-studio-id="bitsa">Битцевский пр., 17</button>
+            <button type="button" class="seg-btn" data-studio-id="berezovaya">ул. Берёзовая, 11</button>
+          </div>
+
+          <div>
+            <div class="active-address-badge" aria-live="polite">
+              <span class="active-dot" aria-hidden="true"></span>
+              <span id="heroAddressBadge">Выбрано: Битцевский проезд, 17 (рядом с ТЦ «Ларец»)</span>
+            </div>
+          </div>
+
+          <div class="hero-cta-row">
+            <a href="https://wa.me/79854497685" id="heroWaLink" class="btn btn-primary" target="_blank" rel="noopener">Записаться в WhatsApp</a>
+            <a href="tel:+79854497685" class="btn btn-secondary tabular">+7 (985) 449-76-85</a>
+          </div>
+
+          <div class="hero-facts">
+            <span><strong>5.0</strong> на Яндекс Картах</span>
+            <span><strong>200+</strong> оценок · «Хорошее место»</span>
+            <span>
+              <a href="https://vk.com/public_vik_nail_vidnoe" class="vk-link" target="_blank" rel="noopener">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.785 16.241s.288-.032.436-.194c.136-.148.132-.427.132-.427s-.02-1.304.587-1.496c.598-.188 1.366 1.259 2.181 1.815.616.42 1.084.328 1.084.328l2.178-.03s1.14-.07.599-.964c-.044-.073-.314-.661-1.618-1.869-1.365-1.265-1.182-1.06.462-3.248.999-1.332 1.398-2.145 1.273-2.493-.119-.332-.856-.244-.856-.244l-2.452.015s-.182-.025-.317.056c-.132.079-.217.263-.217.263s-.388 1.03-.905 1.906c-1.091 1.849-1.528 1.947-1.707 1.832-.415-.268-.311-1.077-.311-1.652 0-1.795.272-2.543-.53-2.737-.266-.064-.462-.106-1.142-.113-.873-.009-1.611.003-2.029.208-.278.136-.492.44-.362.457.162.021.529.099.723.363.251.341.242 1.107.242 1.107s.144 2.11-.336 2.371c-.33.18-.782-.187-1.753-1.865-.498-.859-.873-1.809-.873-1.809s-.072-.177-.202-.272c-.157-.115-.377-.152-.377-.152l-2.331.015s-.35.01-.478.162c-.114.135-.009.414-.009.414s1.825 4.271 3.892 6.424c1.895 1.974 4.047 1.845 4.047 1.845h.974z"/></svg>
+                <span class="vk-text">ВКонтакте</span>
+              </a>
+            </span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-stone" id="studios">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Два адреса в Видном</span>
+          <h2>Переключитесь на ближайшую студию</h2>
+          <p>Активный выбор синхронизируется с карточками ниже, верхней панелью и ссылкой для записи в WhatsApp.</p>
+        </div>
+
+        <div class="studios-grid" role="group" aria-label="Карточки студий Вик Нейл">
+          <button type="button" class="studio-card is-active" data-studio-card="bitsa">
+            <div class="studio-card-top">
+              <span class="studio-num">Студия 01</span>
+              <span class="studio-status" data-status-for="bitsa">Выбрана</span>
+            </div>
+            <h3>Битцевский проезд, 17</h3>
+            <p class="studio-note">Удобное расположение рядом с ТЦ «Ларец» — легко совместить визит с делами и покупками.</p>
+            <div class="studio-meta">
+              <span class="tabular">Ежедневно 10:00–22:00</span>
+              <span class="studio-select-hint">Выбрать адрес</span>
+            </div>
+          </button>
+
+          <button type="button" class="studio-card" data-studio-card="berezovaya">
+            <div class="studio-card-top">
+              <span class="studio-num">Студия 02</span>
+              <span class="studio-status" data-status-for="berezovaya">Выбрать</span>
+            </div>
+            <h3>ул. Берёзовая, 11</h3>
+            <p class="studio-note">Расположена на 1 этаже — комфортный вход и спокойная атмосфера для неспешного ухода.</p>
+            <div class="studio-meta">
+              <span class="tabular">Ежедневно 10:00–22:00</span>
+              <span class="studio-select-hint">Выбрать адрес</span>
+            </div>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="services">
+      <div class="container services-split">
+        <div>
+          <div class="section-head" style="margin-bottom: 24px;">
+            <span class="eyebrow">Услуги студии</span>
+            <h2>Естественная эстетика без лишней суеты</h2>
+            <p>Вы можете записаться на одну процедуру или сэкономить время, выбрав маникюр и педикюр в 4 руки.</p>
+          </div>
+
+          <div class="service-rows">
+            <div class="service-row">
+              <div>
+                <h3>Маникюр и педикюр</h3>
+                <p>Классический уход, аккуратное покрытие и услуга в 4 руки для экономии вашего времени.</p>
+              </div>
+              <span class="service-tag price-tag">По записи</span>
+            </div>
+            <div class="service-row">
+              <div>
+                <h3>Укрепление и наращивание ногтей</h3>
+                <p>Поддерживаем естественную пластину или создаём деликатную комфортную длину.</p>
+              </div>
+              <span class="service-tag price-tag">По записи</span>
+            </div>
+            <div class="service-row">
+              <div>
+                <h3>Брови и ресницы</h3>
+                <p>Оформление и ламинирование для аккуратного, ухоженного и естественного образа.</p>
+              </div>
+              <span class="service-tag price-tag">По записи</span>
+            </div>
+            <div class="service-row">
+              <div>
+                <h3>Депиляция</h3>
+                <p>Деликатные процедуры для гладкости и комфорта кожи в спокойной обстановке.</p>
+              </div>
+              <span class="service-tag price-tag">По записи</span>
+            </div>
+          </div>
+        </div>
+
+        <figure class="photo-card">
+          <img src="./assets/detail.jpg" alt="Аккуратные детали работы мастера и уход за руками в студии Вик Нейл" loading="lazy">
+          <figcaption class="photo-caption">
+            <span>Минимализм и бережное отношение</span>
+            <span>Vik Nail</span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section section-stone" id="booking">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Запись онлайн</span>
+          <h2>Сформируйте сообщение для администратора</h2>
+          <p>Выбранная студия автоматически подставляется в текст обращения в WhatsApp.</p>
+        </div>
+
+        <div class="booking-grid">
+          <div class="booking-card">
+            <div class="booking-step">
+              <div class="step-title">1. Адрес студии</div>
+              <div class="segmented-switch" role="group" aria-label="Выбор студии для записи" style="max-width: 100%; margin-bottom: 0;">
+                <button type="button" class="seg-btn is-active" data-studio-id="bitsa">Битцевский пр., 17 (ТЦ «Ларец»)</button>
+                <button type="button" class="seg-btn" data-studio-id="berezovaya">ул. Берёзовая, 11 (1 этаж)</button>
+              </div>
+            </div>
+
+            <div class="booking-step">
+              <div class="step-title">2. Процедуры (можно несколько)</div>
+              <div class="chip-list" id="serviceChips" role="group" aria-label="Выбор услуг">
+                <button type="button" class="chip is-active" data-svc="Маникюр">Маникюр</button>
+                <button type="button" class="chip" data-svc="Педикюр">Педикюр</button>
+                <button type="button" class="chip" data-svc="Маникюр + педикюр в 4 руки">В 4 руки (маникюр + педикюр)</button>
+                <button type="button" class="chip" data-svc="Укрепление / наращивание ногтей">Укрепление / наращивание</button>
+                <button type="button" class="chip" data-svc="Оформление и ламинирование бровей">Брови</button>
+                <button type="button" class="chip" data-svc="Ламинирование ресниц">Ресницы</button>
+                <button type="button" class="chip" data-svc="Депиляция">Депиляция</button>
+              </div>
+            </div>
+
+            <div class="booking-step">
+              <div class="step-title">3. Когда удобнее прийти?</div>
+              <div class="slot-row" id="timeChips" role="group" aria-label="Время визита">
+                <button type="button" class="slot-btn" data-time="Утром">Утром</button>
+                <button type="button" class="slot-btn is-active" data-time="Днём">Днём</button>
+                <button type="button" class="slot-btn" data-time="Вечером">Вечером</button>
+              </div>
+            </div>
+          </div>
+
+          <aside class="summary-panel" aria-live="polite">
+            <h3>Ваша заявка</h3>
+
+            <div class="selected-studio-banner">
+              <span>Выбранная студия</span>
+              <strong id="summaryStudio">Битцевский проезд, 17 (рядом с ТЦ «Ларец»)</strong>
+            </div>
+
+            <div class="summary-lines">
+              <div class="summary-line">
+                <span class="summary-line-key">Процедуры</span>
+                <span class="summary-line-val" id="summaryServices">Маникюр</span>
+              </div>
+              <div class="summary-line">
+                <span class="summary-line-key">Время дня</span>
+                <span class="summary-line-val" id="summaryTime">Днём</span>
+              </div>
+              <div class="summary-line">
+                <span class="summary-line-key">График работы</span>
+                <span class="summary-line-val tabular">Ежедневно, 10:00–22:00</span>
+              </div>
+            </div>
+
+            <div class="summary-actions">
+              <a href="https://wa.me/79854497685" id="bookingWaLink" class="btn btn-wa-dark" target="_blank" rel="noopener">Отправить заявку в WhatsApp</a>
+              <a href="tel:+79854497685" class="btn btn-call-dark tabular">+7 (985) 449-76-85</a>
+            </div>
+
+            <div class="summary-vk">
+              <a href="https://vk.com/public_vik_nail_vidnoe" class="vk-link" target="_blank" rel="noopener">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.785 16.241s.288-.032.436-.194c.136-.148.132-.427.132-.427s-.02-1.304.587-1.496c.598-.188 1.366 1.259 2.181 1.815.616.42 1.084.328 1.084.328l2.178-.03s1.14-.07.599-.964c-.044-.073-.314-.661-1.618-1.869-1.365-1.265-1.182-1.06.462-3.248.999-1.332 1.398-2.145 1.273-2.493-.119-.332-.856-.244-.856-.244l-2.452.015s-.182-.025-.317.056c-.132.079-.217.263-.217.263s-.388 1.03-.905 1.906c-1.091 1.849-1.528 1.947-1.707 1.832-.415-.268-.311-1.077-.311-1.652 0-1.795.272-2.543-.53-2.737-.266-.064-.462-.106-1.142-.113-.873-.009-1.611.003-2.029.208-.278.136-.492.44-.362.457.162.021.529.099.723.363.251.341.242 1.107.242 1.107s.144 2.11-.336 2.371c-.33.18-.782-.187-1.753-1.865-.498-.859-.873-1.809-.873-1.809s-.072-.177-.202-.272c-.157-.115-.377-.152-.377-.152l-2.331.015s-.35.01-.478.162c-.114.135-.009.414-.009.414s1.825 4.271 3.892 6.424c1.895 1.974 4.047 1.845 4.047 1.845h.974z"/></svg>
+                <span class="vk-text">Новости и работы ВКонтакте</span>
+              </a>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="reputation-strip">
+          <div class="rep-box">
+            <div class="rep-num">5.0</div>
+            <div class="rep-cap">рейтинг Яндекс Карты</div>
+          </div>
+          <div class="rep-box">
+            <div class="rep-num">200+</div>
+            <div class="rep-cap">оценок гостей</div>
+          </div>
+          <div class="rep-box">
+            <div class="rep-num">2</div>
+            <div class="rep-cap">студии в Видном</div>
+          </div>
+          <div class="rep-box">
+            <div class="rep-num" style="font-size: 26px; padding-top: 6px;">Хорошее место</div>
+            <div class="rep-cap">отметка Яндекс Карт</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-stone" id="contacts">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Контакты</span>
+          <h2>Адреса обеих студий и связь</h2>
+          <p>Единый номер телефона и WhatsApp для записи на любой из двух адресов.</p>
+        </div>
+
+        <div class="contacts-grid">
+          <div class="contact-box">
+            <span class="contact-box-label">Студия 1</span>
+            <h3>Битцевский проезд, 17</h3>
+            <p>Рядом с ТЦ «Ларец», город Видное. Ежедневно с 10:00 до 22:00.</p>
+          </div>
+          <div class="contact-box">
+            <span class="contact-box-label">Студия 2</span>
+            <h3>ул. Берёзовая, 11</h3>
+            <p>1 этаж, город Видное. Ежедневно с 10:00 до 22:00.</p>
+          </div>
+          <div class="contact-box">
+            <span class="contact-box-label">Связь</span>
+            <h3 class="tabular"><a href="tel:+79854497685">+7 (985) 449-76-85</a></h3>
+            <p>
+              <a href="https://vk.com/public_vik_nail_vidnoe" class="vk-link" target="_blank" rel="noopener">
+                <span class="vk-text">vk.com/public_vik_nail_vidnoe</span>
+              </a>
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>© <span id="yearNow"></span> Вик Нейл (Vik Nail) · Видное: Битцевский пр., 17 и ул. Берёзовая, 11</div>
+      <div class="tabular">Ежедневно 10:00–22:00 · +7 (985) 449-76-85</div>
+    </div>
+  </footer>
+
+  <div class="mobile-bar" role="navigation" aria-label="Быстрые действия">
+    <a href="tel:+79854497685" class="btn btn-secondary">Позвонить</a>
+    <a href="https://wa.me/79854497685" id="mobileWaLink" class="btn btn-primary" target="_blank" rel="noopener">WhatsApp</a>
+  </div>
+
+  <script>
+    (function () {
+      var yearEl = document.getElementById('yearNow');
+      if (yearEl) {
+        yearEl.textContent = String(new Date().getFullYear());
+      }
+
+      var strip = document.getElementById('demoStrip');
+      var stripClose = document.getElementById('demoStripClose');
+      if (strip && stripClose) {
+        stripClose.addEventListener('click', function () {
+          strip.classList.add('is-hidden');
+        });
+      }
+
+      var studios = {
+        bitsa: {
+          short: 'Битцевский пр., 17',
+          full: 'Битцевский проезд, 17 (рядом с ТЦ «Ларец»)'
+        },
+        berezovaya: {
+          short: 'ул. Берёзовая, 11',
+          full: 'ул. Берёзовая, 11 (1 этаж)'
+        }
+      };
+
+      var state = {
+        studioId: 'bitsa',
+        services: ['Маникюр'],
+        time: 'Днём'
+      };
+
+      var headerStudioPill = document.getElementById('headerStudioPill');
+      var heroAddressBadge = document.getElementById('heroAddressBadge');
+      var summaryStudio = document.getElementById('summaryStudio');
+      var summaryServices = document.getElementById('summaryServices');
+      var summaryTime = document.getElementById('summaryTime');
+      var heroWaLink = document.getElementById('heroWaLink');
+      var bookingWaLink = document.getElementById('bookingWaLink');
+      var mobileWaLink = document.getElementById('mobileWaLink');
+      var serviceChips = document.getElementById('serviceChips');
+      var timeChips = document.getElementById('timeChips');
+
+      function render() {
+        var studio = studios[state.studioId];
+
+        if (headerStudioPill) {
+          headerStudioPill.textContent = studio.short;
+        }
+        if (heroAddressBadge) {
+          heroAddressBadge.textContent = 'Выбрано: ' + studio.full;
+        }
+        if (summaryStudio) {
+          summaryStudio.textContent = studio.full;
+        }
+
+        document.querySelectorAll('[data-studio-id]').forEach(function (btn) {
+          btn.classList.toggle('is-active', btn.getAttribute('data-studio-id') === state.studioId);
+        });
+
+        document.querySelectorAll('[data-studio-card]').forEach(function (card) {
+          var isActive = card.getAttribute('data-studio-card') === state.studioId;
+          card.classList.toggle('is-active', isActive);
+        });
+
+        document.querySelectorAll('[data-status-for]').forEach(function (badge) {
+          var isActive = badge.getAttribute('data-status-for') === state.studioId;
+          badge.textContent = isActive ? 'Выбрана' : 'Выбрать';
+        });
+
+        var svcText = state.services.length > 0
+          ? state.services.join(', ')
+          : 'пока не выбраны (поможем подобрать)';
+
+        if (summaryServices) {
+          summaryServices.textContent = svcText;
+        }
+        if (summaryTime) {
+          summaryTime.textContent = state.time;
+        }
+
+        var message = 'Здравствуйте! Хочу записаться в «Вик Нейл» (Видное).\n'
+          + 'Студия: ' + studio.full + '\n'
+          + 'Процедуры: ' + svcText + '\n'
+          + 'Удобное время: ' + state.time;
+
+        var href = 'https://wa.me/79854497685?text=' + encodeURIComponent(message);
+        if (heroWaLink) heroWaLink.setAttribute('href', href);
+        if (bookingWaLink) bookingWaLink.setAttribute('href', href);
+        if (mobileWaLink) mobileWaLink.setAttribute('href', href);
+      }
+
+      document.querySelectorAll('[data-studio-id]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          state.studioId = btn.getAttribute('data-studio-id');
+          render();
+        });
+      });
+
+      document.querySelectorAll('[data-studio-card]').forEach(function (card) {
+        card.addEventListener('click', function () {
+          state.studioId = card.getAttribute('data-studio-card');
+          render();
+        });
+      });
+
+      if (serviceChips) {
+        serviceChips.addEventListener('click', function (e) {
+          var btn = e.target.closest('button[data-svc]');
+          if (!btn) return;
+          var svc = btn.getAttribute('data-svc');
+          var idx = state.services.indexOf(svc);
+          if (idx >= 0) {
+            state.services.splice(idx, 1);
+            btn.classList.remove('is-active');
+          } else {
+            state.services.push(svc);
+            btn.classList.add('is-active');
+          }
+          render();
+        });
+      }
+
+      if (timeChips) {
+        timeChips.addEventListener('click', function (e) {
+          var btn = e.target.closest('button[data-time]');
+          if (!btn) return;
+          timeChips.querySelectorAll('.slot-btn').forEach(function (item) {
+            item.classList.remove('is-active');
+          });
+          btn.classList.add('is-active');
+          state.time = btn.getAttribute('data-time');
+          render();
+        });
+      }
+
+      render();
+    })();
+  </script>
+</body>
+</html>

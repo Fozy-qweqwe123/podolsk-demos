@@ -1,0 +1,1407 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Викинг (VIKING) — мужской клуб и барбершоп в Домодедово</title>
+  <meta name="description" content="Барбершоп Викинг (VIKING) в Домодедово: мкр. Северный, Каширское ш., 6 (1 этаж). Рейтинг 5.0 (~165+ отзывов). Ежедневно 10:00–22:00.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='8' fill='%2314191F'/%3E%3Cpath d='M16 16l16 34 16-34h-8l-8 18-8-18z' fill='%23B45309'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Golos+Text:wght@400;500;600;700&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --slate: #14191F;
+      --slate-2: #1C232B;
+      --slate-line: #2F3844;
+      --stone: #ECEAE4;
+      --stone-card: #F5F3EE;
+      --stone-line: #CFCBC1;
+      --bronze: #B45309;
+      --bronze-hover: #92400E;
+      --bronze-light: #D97706;
+      --ink-dark: #14191F;
+      --ink-muted: #4D5663;
+      --ink-light: #F3F1EC;
+      --ink-light-muted: #9BA5B4;
+      --font-display: 'Bebas Neue', 'Oswald', sans-serif;
+      --font-body: 'Golos Text', -apple-system, BlinkMacSystemFont, sans-serif;
+      --container: 1180px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      overflow-x: clip;
+      background: var(--stone);
+      color: var(--ink-dark);
+      font-family: var(--font-body);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+      height: auto;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--container);
+      margin: 0 auto;
+      padding-inline: 24px;
+    }
+
+    .num, .price {
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .u-text {
+      text-decoration: underline;
+      text-underline-offset: 4px;
+      text-decoration-thickness: 1.5px;
+    }
+
+    /* Demo strip */
+    .demo-strip {
+      background: var(--slate);
+      color: #D2D7DF;
+      font-size: 0.78rem;
+      border-bottom: 1px solid var(--slate-line);
+    }
+
+    .demo-strip.is-hidden {
+      display: none;
+    }
+
+    .demo-strip-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 8px 0;
+    }
+
+    .demo-strip strong {
+      color: var(--bronze-light);
+    }
+
+    .demo-strip-btn {
+      flex-shrink: 0;
+      background: transparent;
+      border: 1px solid var(--slate-line);
+      color: var(--ink-light);
+      padding: 4px 10px;
+      font-size: 0.74rem;
+      font-weight: 600;
+      transition: border-color 0.2s, color 0.2s;
+    }
+
+    .demo-strip-btn:hover {
+      border-color: var(--bronze-light);
+      color: var(--bronze-light);
+    }
+
+    /* Header — Raw Stone editorial masthead */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(236, 234, 228, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 2px solid var(--slate);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      min-height: 68px;
+      padding: 10px 0;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+      flex-shrink: 1;
+    }
+
+    .brand-emblem {
+      width: 34px;
+      height: 34px;
+      flex-shrink: 0;
+      background: var(--slate);
+      display: grid;
+      place-items: center;
+    }
+
+    .brand-emblem svg {
+      width: 20px;
+      height: 20px;
+      display: block;
+    }
+
+    .brand-copy {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .brand-name {
+      font-family: var(--font-display);
+      font-size: 1.55rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      line-height: 0.95;
+      color: var(--slate);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-sub {
+      font-size: 0.7rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--ink-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .header-nav {
+      display: flex;
+      align-items: center;
+      gap: 26px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--slate);
+    }
+
+    .header-nav a {
+      white-space: nowrap;
+      transition: color 0.18s;
+    }
+
+    .header-nav a:hover {
+      color: var(--bronze);
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-shrink: 0;
+    }
+
+    .header-phone {
+      font-size: 0.9rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      color: var(--slate);
+    }
+
+    .header-phone:hover {
+      color: var(--bronze);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 22px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      border: 2px solid transparent;
+      border-radius: 2px;
+      white-space: nowrap;
+      transition: background 0.18s, color 0.18s, border-color 0.18s;
+    }
+
+    .btn-bronze {
+      background: var(--bronze);
+      color: #FFFFFF;
+    }
+
+    .btn-bronze:hover {
+      background: var(--bronze-hover);
+      color: #FFFFFF;
+    }
+
+    .btn-slate {
+      background: var(--slate);
+      color: var(--ink-light);
+    }
+
+    .btn-slate:hover {
+      background: var(--slate-2);
+      border-color: var(--bronze);
+    }
+
+    .btn-outline-dark {
+      background: transparent;
+      border-color: var(--slate);
+      color: var(--slate);
+    }
+
+    .btn-outline-dark:hover {
+      background: var(--slate);
+      color: var(--ink-light);
+    }
+
+    .btn-outline-light {
+      background: transparent;
+      border-color: var(--slate-line);
+      color: var(--ink-light);
+    }
+
+    .btn-outline-light:hover {
+      border-color: var(--bronze-light);
+      color: var(--bronze-light);
+    }
+
+    .header-cta {
+      padding: 9px 16px;
+      font-size: 0.8rem;
+      flex-shrink: 0;
+    }
+
+    /* Editorial Nordic Poster Hero on Raw Stone */
+    .hero {
+      padding: 46px 0 60px;
+      background: var(--stone);
+    }
+
+    .hero-top {
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.7fr);
+      gap: 32px;
+      align-items: end;
+      padding-bottom: 28px;
+      border-bottom: 2px solid var(--slate);
+    }
+
+    .hero-title-wrap {
+      border-left: 6px solid var(--bronze);
+      padding-left: 22px;
+    }
+
+    .hero-kicker {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--bronze);
+      margin-bottom: 10px;
+    }
+
+    .hero h1 {
+      font-family: var(--font-display);
+      font-size: clamp(3.4rem, 7.8vw, 6.4rem);
+      font-weight: 700;
+      line-height: 0.9;
+      letter-spacing: 0.03em;
+      margin: 0;
+      color: var(--slate);
+      text-transform: uppercase;
+    }
+
+    .hero-side {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .hero-desc {
+      margin: 0;
+      font-size: 1rem;
+      color: var(--ink-muted);
+      line-height: 1.55;
+    }
+
+    .hero-ctas {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .hero-facts-bar {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      border-bottom: 1px solid var(--stone-line);
+      margin-bottom: 28px;
+    }
+
+    .hero-fact {
+      padding: 16px 16px 16px 0;
+    }
+
+    .hero-fact-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--ink-muted);
+      margin-bottom: 4px;
+    }
+
+    .hero-fact-val {
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--slate);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .media-figure {
+      margin: 0;
+    }
+
+    .media-frame {
+      border: 2px solid var(--slate);
+      overflow: hidden;
+      background: var(--slate-2);
+    }
+
+    .hero-media img {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+    }
+
+    .detail-media img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+    }
+
+    .media-caption {
+      margin-top: 10px;
+      font-size: 0.82rem;
+      color: var(--ink-muted);
+      font-weight: 500;
+    }
+
+    /* Nordic Ledger Prices — Dark Slate */
+    .band-slate {
+      background: var(--slate);
+      color: var(--ink-light);
+      padding: 76px 0;
+    }
+
+    .band-stone {
+      background: var(--stone);
+      color: var(--ink-dark);
+      padding: 76px 0;
+    }
+
+    .band-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 24px;
+      margin-bottom: 36px;
+    }
+
+    .kicker {
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--bronze);
+      margin-bottom: 6px;
+    }
+
+    .band-slate .kicker {
+      color: var(--bronze-light);
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.4rem, 4.8vw, 3.8rem);
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      line-height: 0.96;
+      text-transform: uppercase;
+      margin: 0;
+    }
+
+    .section-sub {
+      max-width: 36ch;
+      margin: 0;
+      font-size: 0.94rem;
+      color: var(--ink-muted);
+    }
+
+    .band-slate .section-sub {
+      color: var(--ink-light-muted);
+    }
+
+    .ledger {
+      border-top: 2px solid var(--slate-line);
+    }
+
+    .ledger-row {
+      display: grid;
+      grid-template-columns: 56px minmax(0, 1fr) auto;
+      gap: 20px;
+      align-items: center;
+      padding: 24px 0;
+      border-bottom: 1px solid var(--slate-line);
+    }
+
+    .ledger-index {
+      font-family: var(--font-display);
+      font-size: 1.9rem;
+      font-weight: 700;
+      color: var(--bronze-light);
+      line-height: 1;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .ledger-name {
+      font-family: var(--font-display);
+      font-size: 1.75rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      line-height: 1.08;
+      color: #FFFFFF;
+      margin: 0 0 4px;
+    }
+
+    .ledger-desc {
+      margin: 0;
+      font-size: 0.92rem;
+      color: var(--ink-light-muted);
+    }
+
+    .ledger-price {
+      font-family: var(--font-display);
+      font-size: 1.8rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      color: #FFFFFF;
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+      padding: 4px 12px;
+      border-left: 3px solid var(--bronze);
+      background: var(--slate-2);
+    }
+
+    .ledger-price-note {
+      font-family: var(--font-body);
+      font-size: 0.86rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--ink-light-muted);
+      padding: 8px 12px;
+    }
+
+    /* Interactive Booking Board — Raw Stone */
+    .board-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+      gap: 28px;
+      align-items: start;
+    }
+
+    .board-controls {
+      background: var(--stone-card);
+      border: 2px solid var(--slate);
+      padding: 28px;
+    }
+
+    .control-heading {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--bronze);
+      margin-bottom: 12px;
+    }
+
+    .service-checks {
+      display: grid;
+      gap: 10px;
+      margin-bottom: 28px;
+    }
+
+    .service-check {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 16px;
+      border: 1.5px solid var(--stone-line);
+      background: #FFFFFF;
+      cursor: pointer;
+      transition: border-color 0.18s, background 0.18s;
+    }
+
+    .service-check:hover {
+      border-color: var(--slate);
+    }
+
+    .service-check.is-selected {
+      border-color: var(--bronze);
+      background: #FAF3EC;
+    }
+
+    .service-check-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .service-check input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--bronze);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .service-check-title {
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: var(--slate);
+    }
+
+    .service-check-price {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--bronze);
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+      flex-shrink: 0;
+    }
+
+    .pref-row {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+
+    .pref-row-3 {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .pref-btn {
+      padding: 12px 10px;
+      border: 1.5px solid var(--stone-line);
+      background: #FFFFFF;
+      color: var(--slate);
+      font-weight: 600;
+      font-size: 0.88rem;
+      text-align: center;
+      transition: border-color 0.18s, background 0.18s, color 0.18s;
+    }
+
+    .pref-btn:hover {
+      border-color: var(--slate);
+    }
+
+    .pref-btn.is-active {
+      background: var(--slate);
+      border-color: var(--slate);
+      color: #FFFFFF;
+    }
+
+    /* Dark ticket panel */
+    .ticket {
+      background: var(--slate);
+      color: var(--ink-light);
+      padding: 28px;
+      border-top: 6px solid var(--bronze);
+      position: sticky;
+      top: 94px;
+    }
+
+    .ticket-title {
+      font-family: var(--font-display);
+      font-size: 2rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      margin: 0 0 18px;
+      color: #FFFFFF;
+    }
+
+    .ticket-line {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--slate-line);
+      font-size: 0.9rem;
+    }
+
+    .ticket-key {
+      color: var(--ink-light-muted);
+      flex-shrink: 0;
+    }
+
+    .ticket-val {
+      color: #FFFFFF;
+      font-weight: 600;
+      text-align: right;
+    }
+
+    .ticket-total {
+      padding: 20px 0 22px;
+    }
+
+    .ticket-total-label {
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--ink-light-muted);
+      margin-bottom: 6px;
+    }
+
+    .ticket-total-val {
+      font-family: var(--font-display);
+      font-size: 2.3rem;
+      font-weight: 700;
+      color: var(--bronze-light);
+      line-height: 1;
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .ticket-extra {
+      margin-top: 6px;
+      font-size: 0.8rem;
+      color: var(--ink-light-muted);
+      min-height: 1.2em;
+    }
+
+    .ticket .btn {
+      width: 100%;
+    }
+
+    /* Story split */
+    .story-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 44px;
+      align-items: center;
+      padding-top: 28px;
+      border-top: 2px solid var(--slate);
+    }
+
+    .club-points {
+      display: grid;
+      gap: 18px;
+    }
+
+    .club-point {
+      padding-left: 18px;
+      border-left: 3px solid var(--bronze);
+    }
+
+    .club-point h3 {
+      font-family: var(--font-display);
+      font-size: 1.45rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin: 0 0 4px;
+      color: var(--slate);
+    }
+
+    .club-point p {
+      margin: 0;
+      font-size: 0.94rem;
+      color: var(--ink-muted);
+      line-height: 1.55;
+    }
+
+    /* Contacts footer section */
+    .contacts-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+      gap: 32px;
+      align-items: stretch;
+    }
+
+    .contacts-box {
+      background: var(--slate-2);
+      border: 1px solid var(--slate-line);
+      padding: 30px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .contact-big-phone {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: var(--bronze-light);
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+      display: inline-block;
+    }
+
+    .contact-addr {
+      font-size: 1.12rem;
+      font-weight: 600;
+      color: #FFFFFF;
+      margin: 0 0 6px;
+    }
+
+    .contact-meta {
+      margin: 0;
+      font-size: 0.92rem;
+      color: var(--ink-light-muted);
+    }
+
+    .contact-btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .copy-note {
+      font-size: 0.8rem;
+      color: var(--bronze-light);
+      min-height: 1.2em;
+    }
+
+    .site-footer {
+      background: #0D1116;
+      color: var(--ink-light-muted);
+      padding: 24px 0;
+      font-size: 0.82rem;
+      border-top: 1px solid var(--slate-line);
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .mobile-bar {
+      display: none;
+    }
+
+    @media (max-width: 1024px) {
+      .header-phone {
+        display: none;
+      }
+      .hero-top,
+      .board-grid,
+      .story-grid,
+      .contacts-layout {
+        grid-template-columns: 1fr;
+        gap: 28px;
+      }
+      .ticket {
+        position: static;
+      }
+      .hero-facts-bar {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 820px) {
+      .header-nav {
+        display: none;
+      }
+      .band-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      body {
+        padding-bottom: calc(78px + env(safe-area-inset-bottom));
+      }
+      .mobile-bar {
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 50;
+        display: grid;
+        grid-template-columns: 1fr 1.25fr;
+        gap: 10px;
+        padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
+        background: rgba(20, 25, 31, 0.98);
+        border-top: 2px solid var(--bronze);
+      }
+      .mobile-bar .btn {
+        padding: 12px 10px;
+        font-size: 0.84rem;
+      }
+    }
+
+    @media (max-width: 639px) {
+      .container {
+        padding-inline: 16px;
+      }
+      .header-inner {
+        min-height: 58px;
+        gap: 10px;
+      }
+      .brand {
+        min-width: 0;
+        flex-shrink: 1;
+        gap: 8px;
+      }
+      .brand-emblem {
+        width: 30px;
+        height: 30px;
+      }
+      .brand-name {
+        font-size: 1.25rem;
+        letter-spacing: 0.06em;
+      }
+      .brand-sub {
+        font-size: 0.62rem;
+      }
+      .header-cta {
+        padding: 8px 11px;
+        font-size: 0.74rem;
+      }
+      .hero {
+        padding: 32px 0 44px;
+      }
+      .hero-title-wrap {
+        padding-left: 14px;
+        border-left-width: 4px;
+      }
+      .hero-facts-bar {
+        grid-template-columns: 1fr 1fr;
+        gap: 0 12px;
+      }
+      .band-slate,
+      .band-stone {
+        padding: 50px 0;
+      }
+      .ledger-row {
+        grid-template-columns: 38px minmax(0, 1fr);
+        gap: 12px;
+        padding: 18px 0;
+      }
+      .ledger-price {
+        grid-column: 2;
+        justify-self: start;
+        font-size: 1.45rem;
+      }
+      .ledger-name {
+        font-size: 1.38rem;
+      }
+      .board-controls,
+      .ticket,
+      .contacts-box {
+        padding: 20px;
+      }
+      .pref-row,
+      .pref-row-3 {
+        grid-template-columns: 1fr;
+      }
+      .demo-strip-text {
+        font-size: 0.72rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="demo-strip" id="demoStrip">
+    <div class="container demo-strip-inner">
+      <div class="demo-strip-text">
+        <strong>Демо-концепт</strong> страницы барбершопа «Викинг» на основе открытых данных Яндекс Карт. Цены и наличие окон уточняйте при записи.
+      </div>
+      <button type="button" class="demo-strip-btn" id="hideDemoStrip">Скрыть</button>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand">
+        <span class="brand-emblem" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none">
+            <path d="M4 4l8 16 8-16h-4l-4 8-4-8H4z" fill="#D97706"/>
+          </svg>
+        </span>
+        <span class="brand-copy">
+          <span class="brand-name">ВИКИНГ · VIKING</span>
+          <span class="brand-sub">Домодедово · Каширское ш., 6</span>
+        </span>
+      </a>
+
+      <nav class="header-nav" aria-label="Навигация">
+        <a href="#prices">Прайс</a>
+        <a href="#booking">Подбор визита</a>
+        <a href="#club">О клубе</a>
+        <a href="#contacts">Контакты</a>
+      </nav>
+
+      <div class="header-right">
+        <a href="tel:+79259048444" class="header-phone">+7 (925) 904-84-44</a>
+        <a href="https://wa.me/79259048444?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D0%B0%D1%82%D1%8C%D1%81%D1%8F%20%D0%B2%20%D0%92%D0%B8%D0%BA%D0%B8%D0%BD%D0%B3%20(%D0%9A%D0%B0%D1%88%D0%B8%D1%80%D1%81%D0%BA%D0%BE%D0%B5%20%D1%88.%2C%206)." target="_blank" rel="noopener noreferrer" class="btn btn-bronze header-cta">Запись</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container">
+        <div class="hero-top">
+          <div class="hero-title-wrap">
+            <div class="hero-kicker">Северный характер · Мкр. Северный</div>
+            <h1>ВИКИНГ<br>БАРБЕРШОП</h1>
+          </div>
+          <div class="hero-side">
+            <p class="hero-desc">
+              Мужские стрижки, оформление бороды, королевское бритьё опасной бритвой и hair tattoo. Домодедово, Каширское ш., 6, 1 этаж.
+            </p>
+            <div class="hero-ctas">
+              <a href="#booking" class="btn btn-bronze">Подобрать услуги</a>
+              <a href="#prices" class="btn btn-outline-dark">Прайс-лист</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-facts-bar">
+          <div class="hero-fact">
+            <div class="hero-fact-label">Рейтинг</div>
+            <div class="hero-fact-val">5.0 (~165+ отзывов)</div>
+          </div>
+          <div class="hero-fact">
+            <div class="hero-fact-label">Режим работы</div>
+            <div class="hero-fact-val">Ежедневно 10:00–22:00</div>
+          </div>
+          <div class="hero-fact">
+            <div class="hero-fact-label">Адрес</div>
+            <div class="hero-fact-val">Каширское ш., 6 (1 этаж)</div>
+          </div>
+          <div class="hero-fact">
+            <div class="hero-fact-label">Телефон</div>
+            <div class="hero-fact-val">+7 (925) 904-84-44</div>
+          </div>
+        </div>
+
+        <figure class="media-figure hero-media">
+          <div class="media-frame">
+            <img src="./assets/hero.jpg" alt="Атмосфера мужского барбершопа Викинг">
+          </div>
+          <figcaption class="media-caption">Пространство клуба и рабочие места — иллюстративное фото концепта.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="band-slate" id="prices">
+      <div class="container">
+        <div class="band-header">
+          <div>
+            <div class="kicker">Меню клуба</div>
+            <h2 class="section-title">Услуги и цены</h2>
+          </div>
+          <p class="section-sub">
+            Базовые расценки из открытых источников. По отдельным процедурам точную стоимость согласуем перед визитом.
+          </p>
+        </div>
+
+        <div class="ledger">
+          <div class="ledger-row">
+            <div class="ledger-index">01</div>
+            <div>
+              <h3 class="ledger-name">Мужская стрижка</h3>
+              <p class="ledger-desc">Стрижка ножницами и машинкой с аккуратным переходом и укладкой.</p>
+            </div>
+            <div class="ledger-price">от 1&nbsp;390&nbsp;₽</div>
+          </div>
+
+          <div class="ledger-row">
+            <div class="ledger-index">02</div>
+            <div>
+              <h3 class="ledger-name">Стрижка машинкой / детская</h3>
+              <p class="ledger-desc">Короткая стрижка под насадки или детская стрижка в спокойной атмосфере.</p>
+            </div>
+            <div class="ledger-price">от 1&nbsp;200&nbsp;₽</div>
+          </div>
+
+          <div class="ledger-row">
+            <div class="ledger-index">03</div>
+            <div>
+              <h3 class="ledger-name">Комплекс (стрижка + борода)</h3>
+              <p class="ledger-desc">Совместный визит для цельного образа: форма волос и чёткая линия бороды.</p>
+            </div>
+            <div class="ledger-price">от 2&nbsp;300&nbsp;₽</div>
+          </div>
+
+          <div class="ledger-row">
+            <div class="ledger-index">04</div>
+            <div>
+              <h3 class="ledger-name">Королевское бритьё опасной бритвой</h3>
+              <p class="ledger-desc">Классический ритуал влажного бритья опасной бритвой.</p>
+            </div>
+            <div class="ledger-price ledger-price-note">По запросу</div>
+          </div>
+
+          <div class="ledger-row">
+            <div class="ledger-index">05</div>
+            <div>
+              <h3 class="ledger-name">Hair tattoo</h3>
+              <p class="ledger-desc">Фигурное выбривание и графические линии любой сложности.</p>
+            </div>
+            <div class="ledger-price ledger-price-note">По запросу</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band-stone" id="booking">
+      <div class="container">
+        <div class="band-header">
+          <div>
+            <div class="kicker">Быстрый подбор</div>
+            <h2 class="section-title">Собрать заявку</h2>
+          </div>
+          <p class="section-sub">
+            Отметьте нужные услуги, выберите день и предпочтение по времени — заявка сразу откроется в WhatsApp.
+          </p>
+        </div>
+
+        <div class="board-grid">
+          <div class="board-controls">
+            <div class="control-heading">1 · Выберите услуги</div>
+            <div class="service-checks" id="serviceChecks">
+              <label class="service-check is-selected">
+                <span class="service-check-left">
+                  <input type="checkbox" checked data-name="Мужская стрижка" data-min="1390">
+                  <span class="service-check-title">Мужская стрижка</span>
+                </span>
+                <span class="service-check-price">от 1&nbsp;390&nbsp;₽</span>
+              </label>
+
+              <label class="service-check">
+                <span class="service-check-left">
+                  <input type="checkbox" data-name="Стрижка машинкой / детская" data-min="1200">
+                  <span class="service-check-title">Стрижка машинкой / детская</span>
+                </span>
+                <span class="service-check-price">от 1&nbsp;200&nbsp;₽</span>
+              </label>
+
+              <label class="service-check">
+                <span class="service-check-left">
+                  <input type="checkbox" data-name="Комплекс (стрижка + борода)" data-min="2300">
+                  <span class="service-check-title">Комплекс (стрижка + борода)</span>
+                </span>
+                <span class="service-check-price">от 2&nbsp;300&nbsp;₽</span>
+              </label>
+
+              <label class="service-check">
+                <span class="service-check-left">
+                  <input type="checkbox" data-name="Королевское бритьё опасной бритвой" data-min="0">
+                  <span class="service-check-title">Королевское бритьё опасной бритвой</span>
+                </span>
+                <span class="service-check-price">По запросу</span>
+              </label>
+
+              <label class="service-check">
+                <span class="service-check-left">
+                  <input type="checkbox" data-name="Hair tattoo" data-min="0">
+                  <span class="service-check-title">Hair tattoo</span>
+                </span>
+                <span class="service-check-price">По запросу</span>
+              </label>
+            </div>
+
+            <div class="control-heading">2 · Когда удобнее зайти</div>
+            <div class="pref-row" id="timePrefGroup">
+              <button type="button" class="pref-btn is-active" data-pref="Днём (10:00–17:00)">Днём · 10:00–17:00</button>
+              <button type="button" class="pref-btn" data-pref="Вечером (17:00–22:00)">Вечером · 17:00–22:00</button>
+            </div>
+
+            <div class="control-heading">3 · День визита</div>
+            <div class="pref-row pref-row-3" id="dayPrefGroup">
+              <button type="button" class="pref-btn is-active" data-day="Сегодня">Сегодня</button>
+              <button type="button" class="pref-btn" data-day="Завтра">Завтра</button>
+              <button type="button" class="pref-btn" data-day="В выходные">В выходные</button>
+            </div>
+          </div>
+
+          <aside class="ticket" aria-live="polite">
+            <h3 class="ticket-title">Ваш лист записи</h3>
+            <div class="ticket-line">
+              <span class="ticket-key">Услуги</span>
+              <span class="ticket-val" id="ticketServices">Мужская стрижка</span>
+            </div>
+            <div class="ticket-line">
+              <span class="ticket-key">Время</span>
+              <span class="ticket-val" id="ticketTime">Днём (10:00–17:00)</span>
+            </div>
+            <div class="ticket-line">
+              <span class="ticket-key">День</span>
+              <span class="ticket-val" id="ticketDay">Сегодня</span>
+            </div>
+            <div class="ticket-line">
+              <span class="ticket-key">Адрес</span>
+              <span class="ticket-val">Каширское ш., 6</span>
+            </div>
+
+            <div class="ticket-total">
+              <div class="ticket-total-label">Ориентир по стоимости</div>
+              <div class="ticket-total-val" id="ticketPrice">от 1&nbsp;390&nbsp;₽</div>
+              <div class="ticket-extra" id="ticketExtra"></div>
+            </div>
+
+            <a href="https://wa.me/79259048444" target="_blank" rel="noopener noreferrer" class="btn btn-bronze" id="ticketWaBtn">
+              Написать в WhatsApp
+            </a>
+          </aside>
+        </div>
+
+        <div class="story-grid" id="club" style="margin-top: 68px;">
+          <figure class="media-figure detail-media">
+            <div class="media-frame">
+              <img src="./assets/detail.jpg" alt="Инструменты и мужской уход в барбершопе">
+            </div>
+            <figcaption class="media-caption">Работа мастера и инструмент — иллюстративное фото концепта.</figcaption>
+          </figure>
+
+          <div class="club-points">
+            <div class="kicker">О барбершопе Викинг</div>
+            <div class="club-point">
+              <h3>Рейтинг 5.0 в Яндекс Картах</h3>
+              <p>Около 165+ отзывов с высшей оценкой от постоянных гостей из Домодедово.</p>
+            </div>
+            <div class="club-point">
+              <h3>Удобный 1 этаж в мкр. Северный</h3>
+              <p>Каширское шоссе, 6 — прямой вход с первого этажа, просто найти и припарковаться по дороге домой.</p>
+            </div>
+            <div class="club-point">
+              <h3>Работаем каждый день до 22:00</h3>
+              <p>Открыты с 10:00 до 22:00 без выходных — записывайтесь на дневное или вечернее окно.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band-slate" id="contacts">
+      <div class="container">
+        <div class="band-header">
+          <div>
+            <div class="kicker">Контакты</div>
+            <h2 class="section-title">Ждём на Каширском, 6</h2>
+          </div>
+          <p class="section-sub">
+            Позвоните напрямую или отправьте подобранные услуги в WhatsApp для подтверждения времени.
+          </p>
+        </div>
+
+        <div class="contacts-layout">
+          <div class="contacts-box">
+            <div>
+              <div class="kicker">Прямая связь</div>
+              <a href="tel:+79259048444" class="contact-big-phone">+7 (925) 904-84-44</a>
+              <p class="contact-meta" style="margin-top: 8px;">Ежедневно 10:00–22:00 · Без выходных</p>
+            </div>
+            <div class="contact-btns">
+              <a href="tel:+79259048444" class="btn btn-bronze">Позвонить</a>
+              <a href="https://wa.me/79259048444" target="_blank" rel="noopener noreferrer" class="btn btn-outline-light">WhatsApp</a>
+            </div>
+          </div>
+
+          <div class="contacts-box">
+            <div>
+              <div class="kicker">Локация</div>
+              <p class="contact-addr">Домодедово, мкр. Северный, Каширское ш., 6</p>
+              <p class="contact-meta">1 этаж · Удобный заезд с Каширского шоссе</p>
+            </div>
+            <div class="contact-btns">
+              <button type="button" class="btn btn-outline-light" id="copyAddressBtn">Скопировать адрес</button>
+              <a href="https://yandex.ru/maps/?text=%D0%94%D0%BE%D0%BC%D0%BE%D0%B4%D0%B5%D0%B4%D0%BE%D0%B2%D0%BE%2C+%D0%9A%D0%B0%D1%88%D0%B8%D1%80%D1%81%D0%BA%D0%BE%D0%B5+%D1%88%D0%BE%D1%81%D1%81%D0%B5%2C+6" target="_blank" rel="noopener noreferrer" class="btn btn-outline-light">Яндекс Карты</a>
+            </div>
+            <div class="copy-note" id="copyNote" aria-live="polite"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>Барбершоп «Викинг» (VIKING) · Домодедово, Каширское ш., 6</span>
+      <span class="num">+7 (925) 904-84-44 · Демо-концепт</span>
+    </div>
+  </footer>
+
+  <div class="mobile-bar" role="region" aria-label="Быстрая связь">
+    <a href="tel:+79259048444" class="btn btn-outline-light">Позвонить</a>
+    <a href="https://wa.me/79259048444" target="_blank" rel="noopener noreferrer" class="btn btn-bronze" id="mobileWaBtn">WhatsApp</a>
+  </div>
+
+  <script>
+    (function () {
+      var PHONE = '79259048444';
+      var demoStrip = document.getElementById('demoStrip');
+      var hideDemoStrip = document.getElementById('hideDemoStrip');
+      if (hideDemoStrip && demoStrip) {
+        hideDemoStrip.addEventListener('click', function () {
+          demoStrip.classList.add('is-hidden');
+        });
+      }
+
+      var checkLabels = Array.prototype.slice.call(document.querySelectorAll('#serviceChecks .service-check'));
+      var timeButtons = Array.prototype.slice.call(document.querySelectorAll('#timePrefGroup .pref-btn'));
+      var dayButtons = Array.prototype.slice.call(document.querySelectorAll('#dayPrefGroup .pref-btn'));
+
+      var ticketServices = document.getElementById('ticketServices');
+      var ticketTime = document.getElementById('ticketTime');
+      var ticketDay = document.getElementById('ticketDay');
+      var ticketPrice = document.getElementById('ticketPrice');
+      var ticketExtra = document.getElementById('ticketExtra');
+      var ticketWaBtn = document.getElementById('ticketWaBtn');
+      var mobileWaBtn = document.getElementById('mobileWaBtn');
+
+      var timePref = 'Днём (10:00–17:00)';
+      var dayPref = 'Сегодня';
+
+      function formatRubNbsp(num) {
+        return String(num).replace(/\B(?=(\d{3})+(?!\d))/g, '\u00A0');
+      }
+
+      function updateTicket() {
+        var names = [];
+        var minSum = 0;
+        var hasUnpriced = false;
+
+        checkLabels.forEach(function (label) {
+          var cb = label.querySelector('input[type="checkbox"]');
+          if (!cb) return;
+          label.classList.toggle('is-selected', cb.checked);
+          if (cb.checked) {
+            names.push(cb.getAttribute('data-name') || '');
+            var val = parseInt(cb.getAttribute('data-min') || '0', 10);
+            if (val > 0) {
+              minSum += val;
+            } else {
+              hasUnpriced = true;
+            }
+          }
+        });
+
+        var servicesText = names.length ? names.join(', ') : 'Уточню при записи';
+        var priceText = 'По запросу';
+        var extraText = '';
+
+        if (minSum > 0) {
+          priceText = 'от ' + formatRubNbsp(minSum) + '\u00A0₽';
+          if (hasUnpriced) {
+            extraText = 'Плюс услуги со стоимостью по запросу.';
+          }
+        } else if (hasUnpriced) {
+          extraText = 'Точную стоимость подтвердит администратор.';
+        }
+
+        if (ticketServices) ticketServices.textContent = servicesText;
+        if (ticketTime) ticketTime.textContent = timePref;
+        if (ticketDay) ticketDay.textContent = dayPref;
+        if (ticketPrice) ticketPrice.textContent = priceText;
+        if (ticketExtra) ticketExtra.textContent = extraText;
+
+        var msg = 'Здравствуйте! Хочу записаться в барбершоп Викинг (Каширское ш., 6).\n'
+          + 'Услуги: ' + servicesText + '\n'
+          + 'День: ' + dayPref + '\n'
+          + 'Время: ' + timePref;
+        if (minSum > 0) {
+          msg += '\nОриентир по цене: от ' + formatRubNbsp(minSum).replace(/\u00A0/g, ' ') + ' ₽';
+        }
+        var href = 'https://wa.me/' + PHONE + '?text=' + encodeURIComponent(msg);
+        if (ticketWaBtn) ticketWaBtn.href = href;
+        if (mobileWaBtn) mobileWaBtn.href = href;
+      }
+
+      checkLabels.forEach(function (label) {
+        var cb = label.querySelector('input[type="checkbox"]');
+        if (cb) {
+          cb.addEventListener('change', updateTicket);
+        }
+      });
+
+      timeButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          timeButtons.forEach(function (b) { b.classList.remove('is-active'); });
+          btn.classList.add('is-active');
+          timePref = btn.getAttribute('data-pref') || timePref;
+          updateTicket();
+        });
+      });
+
+      dayButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          dayButtons.forEach(function (b) { b.classList.remove('is-active'); });
+          btn.classList.add('is-active');
+          dayPref = btn.getAttribute('data-day') || dayPref;
+          updateTicket();
+        });
+      });
+
+      var copyBtn = document.getElementById('copyAddressBtn');
+      var copyNote = document.getElementById('copyNote');
+      if (copyBtn) {
+        copyBtn.addEventListener('click', function () {
+          var addr = 'Домодедово, мкр. Северный, Каширское ш., 6, 1 этаж';
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(addr).then(function () {
+              if (copyNote) copyNote.textContent = 'Адрес скопирован.';
+            }).catch(function () {
+              if (copyNote) copyNote.textContent = addr;
+            });
+          } else if (copyNote) {
+            copyNote.textContent = addr;
+          }
+        });
+      }
+
+      updateTicket();
+    })();
+  </script>
+</body>
+</html>

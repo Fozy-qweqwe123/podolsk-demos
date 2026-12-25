@@ -1,0 +1,971 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Автотехцентр 777 — ремонт рулевых реек в Щербинке</title>
+  <meta name="description" content="Ремонт и замена рулевых реек, обслуживание рулевого управления и сопутствующий шиномонтаж в Щербинке. Варшавское ш., 362, стр. 1." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%2314171D'/%3E%3Ccircle cx='32' cy='32' r='19' fill='none' stroke='%23FFFFFF' stroke-width='5'/%3E%3Ccircle cx='32' cy='32' r='5' fill='%23DC2626'/%3E%3Cpath d='M13 32h14M37 32h14M32 37v14' stroke='%23DC2626' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --graphite: #14171D;
+      --graphite-2: #1E222B;
+      --white: #FFFFFF;
+      --paper: #F7F8FA;
+      --ink: #14171D;
+      --muted: #525866;
+      --line: #E2E5EB;
+      --red: #DC2626;
+      --red-dark: #B91C1C;
+      --font-head: 'Montserrat', 'Golos Text', system-ui, sans-serif;
+      --font-body: 'Golos Text', system-ui, -apple-system, sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      overflow-x: clip;
+      background: var(--white);
+      color: var(--ink);
+      font-family: var(--font-body);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+      height: auto;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .text-link {
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .num {
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Demo strip */
+    .demo-strip {
+      background: #0B0D11;
+      color: #D4D7DD;
+      font-size: 13px;
+      border-bottom: 1px solid #262A33;
+    }
+
+    .demo-strip.is-hidden {
+      display: none;
+    }
+
+    .demo-strip__inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 8px 0;
+    }
+
+    .demo-strip__btn {
+      background: transparent;
+      color: #FFFFFF;
+      border: 1px solid #4B5262;
+      border-radius: 4px;
+      padding: 4px 11px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    /* Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--graphite);
+      color: #FFFFFF;
+      border-bottom: 2px solid var(--red);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 70px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+      flex-shrink: 1;
+    }
+
+    .brand__badge {
+      background: var(--red);
+      color: #FFFFFF;
+      font-family: var(--font-head);
+      font-size: 14px;
+      font-weight: 800;
+      padding: 7px 9px;
+      border-radius: 4px;
+      line-height: 1;
+      flex-shrink: 0;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .brand__meta {
+      min-width: 0;
+    }
+
+    .brand__name {
+      display: block;
+      font-family: var(--font-head);
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand__city {
+      display: block;
+      font-size: 11.5px;
+      color: #A1A7B3;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .header-nav {
+      display: flex;
+      gap: 24px;
+      font-size: 14px;
+      color: #D4D7DD;
+    }
+
+    .header-nav a:hover {
+      color: #FFFFFF;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-shrink: 0;
+    }
+
+    .header-phone {
+      font-family: var(--font-head);
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #FFFFFF;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 4px;
+      padding: 12px 20px;
+      font-family: var(--font-head);
+      font-size: 13.5px;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      border: 1px solid transparent;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn--red {
+      background: var(--red);
+      color: #FFFFFF;
+    }
+
+    .btn--red:hover {
+      background: var(--red-dark);
+    }
+
+    .btn--ghost-light {
+      background: transparent;
+      border-color: #4D5566;
+      color: #FFFFFF;
+    }
+
+    .btn--ghost-light:hover {
+      border-color: #FFFFFF;
+    }
+
+    .btn--sm {
+      padding: 9px 14px;
+      font-size: 12.5px;
+    }
+
+    /* Hero */
+    .hero {
+      background: var(--graphite);
+      color: #FFFFFF;
+      padding: 52px 0 60px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
+      gap: 42px;
+      align-items: center;
+    }
+
+    .kicker {
+      display: inline-block;
+      font-family: var(--font-head);
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #FCA5A5;
+      margin-bottom: 14px;
+    }
+
+    .hero h1 {
+      margin: 0 0 18px;
+      font-family: var(--font-head);
+      font-size: clamp(30px, 4.1vw, 46px);
+      line-height: 1.09;
+      letter-spacing: -0.025em;
+      font-weight: 800;
+    }
+
+    .hero__lead {
+      margin: 0 0 28px;
+      font-size: 16.5px;
+      color: #C7CBD4;
+      max-width: 540px;
+    }
+
+    .hero__actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 32px;
+    }
+
+    .hero-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 28px;
+      border-top: 1px solid #2A303C;
+      padding-top: 20px;
+    }
+
+    .stat__val {
+      display: block;
+      font-family: var(--font-head);
+      font-size: 20px;
+      font-weight: 800;
+      color: #FFFFFF;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .stat__lbl {
+      display: block;
+      font-size: 12.5px;
+      color: #9CA3AF;
+    }
+
+    .hero-figure {
+      margin: 0;
+      background: var(--graphite-2);
+      border: 1px solid #303746;
+      border-radius: 6px;
+      overflow: hidden;
+    }
+
+    .hero-figure img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+    }
+
+    .hero-figure figcaption {
+      padding: 12px 14px;
+      font-size: 12.5px;
+      color: #B6BCC8;
+      border-top: 1px solid #303746;
+    }
+
+    /* Sheet section */
+    .section {
+      padding: 68px 0;
+    }
+
+    .section--paper {
+      background: var(--paper);
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .section-title {
+      margin: 0 0 10px;
+      font-family: var(--font-head);
+      font-size: clamp(24px, 3vw, 34px);
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      color: var(--graphite);
+    }
+
+    .section-lead {
+      margin: 0 0 34px;
+      max-width: 620px;
+      color: var(--muted);
+      font-size: 15.5px;
+    }
+
+    .sheet-layout {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 36px;
+      align-items: start;
+    }
+
+    .service-sheet {
+      border-top: 2px solid var(--graphite);
+    }
+
+    .sheet-row {
+      display: grid;
+      grid-template-columns: 44px 1fr;
+      gap: 14px;
+      padding: 20px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .sheet-row__num {
+      font-family: var(--font-head);
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--red);
+      padding-top: 2px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .sheet-row h3 {
+      margin: 0 0 6px;
+      font-family: var(--font-head);
+      font-size: 17px;
+      color: var(--graphite);
+    }
+
+    .sheet-row p {
+      margin: 0;
+      font-size: 14.5px;
+      color: var(--muted);
+    }
+
+    .detail-figure {
+      margin: 0;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      overflow: hidden;
+      background: var(--paper);
+    }
+
+    .detail-figure img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+    }
+
+    .detail-figure figcaption {
+      padding: 12px 14px;
+      font-size: 13px;
+      color: var(--muted);
+      border-top: 1px solid var(--line);
+      background: var(--white);
+    }
+
+    .note-strip {
+      margin-top: 16px;
+      padding: 14px 16px;
+      border-left: 3px solid var(--red);
+      background: #FEF2F2;
+      color: #7F1D1D;
+      font-size: 13.5px;
+    }
+
+    /* Diagnostic Selector */
+    .diag-card {
+      background: var(--white);
+      border: 2px solid var(--graphite);
+      border-radius: 6px;
+      padding: 36px;
+    }
+
+    .diag-grid {
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
+      gap: 32px;
+      align-items: start;
+    }
+
+    .diag-step {
+      margin-bottom: 22px;
+    }
+
+    .diag-step:last-child {
+      margin-bottom: 0;
+    }
+
+    .diag-label {
+      display: block;
+      font-family: var(--font-head);
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--graphite);
+      margin-bottom: 10px;
+    }
+
+    .symptom-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .symptom-btn {
+      text-align: left;
+      background: var(--paper);
+      border: 1px solid #CFD5E0;
+      border-radius: 4px;
+      padding: 12px 14px;
+      font-family: var(--font-body);
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--ink);
+      cursor: pointer;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .symptom-btn:hover {
+      border-color: var(--graphite);
+    }
+
+    .symptom-btn.is-active {
+      background: var(--graphite);
+      border-color: var(--graphite);
+      color: #FFFFFF;
+      font-weight: 600;
+    }
+
+    .diag-input {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1px solid #CFD5E0;
+      border-radius: 4px;
+      font-family: var(--font-body);
+      font-size: 14.5px;
+      color: var(--ink);
+      background: var(--white);
+    }
+
+    .diag-input:focus {
+      outline: none;
+      border-color: var(--red);
+    }
+
+    .diag-result {
+      background: var(--graphite);
+      color: #FFFFFF;
+      border-radius: 6px;
+      padding: 26px;
+      border-top: 4px solid var(--red);
+    }
+
+    .diag-result__label {
+      font-family: var(--font-head);
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: #FCA5A5;
+      margin: 0 0 10px;
+    }
+
+    .diag-result__text {
+      margin: 0 0 18px;
+      font-size: 15px;
+      line-height: 1.6;
+      color: #F3F4F6;
+    }
+
+    .diag-result__info {
+      border-top: 1px solid #2F3542;
+      padding-top: 14px;
+      margin-bottom: 18px;
+      font-size: 13.5px;
+      color: #C7CBD4;
+      display: grid;
+      gap: 6px;
+    }
+
+    .diag-result .btn {
+      width: 100%;
+      padding: 13px 18px;
+    }
+
+    /* Address band */
+    .address-band {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+
+    .addr-card {
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: 28px;
+      background: var(--paper);
+    }
+
+    .addr-card--dark {
+      background: var(--graphite);
+      color: #FFFFFF;
+      border-color: var(--graphite);
+    }
+
+    .addr-card h3 {
+      margin: 0 0 14px;
+      font-family: var(--font-head);
+      font-size: 20px;
+    }
+
+    .addr-item {
+      margin-bottom: 14px;
+    }
+
+    .addr-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .addr-item__k {
+      display: block;
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--muted);
+      margin-bottom: 3px;
+    }
+
+    .addr-card--dark .addr-item__k {
+      color: #9CA3AF;
+    }
+
+    .addr-item__v {
+      font-size: 15.5px;
+      font-weight: 600;
+    }
+
+    /* Footer */
+    .site-footer {
+      background: #0B0D11;
+      color: #9CA3AF;
+      padding: 26px 0;
+      font-size: 13px;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    /* Mobile bar */
+    .mobile-bar {
+      display: none;
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 50;
+      background: var(--graphite);
+      border-top: 2px solid var(--red);
+      padding: 10px 12px;
+      gap: 10px;
+    }
+
+    .mobile-bar a {
+      flex: 1;
+      text-align: center;
+      padding: 11px 10px;
+      border-radius: 4px;
+      font-family: var(--font-head);
+      font-size: 13.5px;
+      font-weight: 700;
+    }
+
+    .mobile-bar__call {
+      background: #252A35;
+      color: #FFFFFF;
+    }
+
+    .mobile-bar__wa {
+      background: var(--red);
+      color: #FFFFFF;
+    }
+
+    @media (max-width: 960px) {
+      .header-nav,
+      .header-phone {
+        display: none;
+      }
+
+      .hero-grid,
+      .sheet-layout,
+      .diag-grid,
+      .address-band {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 768px) {
+      body {
+        padding-bottom: 72px;
+      }
+
+      .mobile-bar {
+        display: flex;
+      }
+    }
+
+    @media (max-width: 639px) {
+      .container {
+        padding: 0 16px;
+      }
+
+      .header-inner {
+        gap: 8px;
+        min-height: 60px;
+      }
+
+      .brand__badge {
+        font-size: 12px;
+        padding: 6px 7px;
+      }
+
+      .brand__name {
+        font-size: 14px;
+      }
+
+      .brand__city {
+        font-size: 10.5px;
+      }
+
+      .header-actions .btn--sm {
+        padding: 8px 10px;
+        font-size: 12px;
+      }
+
+      .hero {
+        padding: 34px 0 42px;
+      }
+
+      .symptom-list {
+        grid-template-columns: 1fr;
+      }
+
+      .diag-card {
+        padding: 20px 16px;
+      }
+
+      .section {
+        padding: 46px 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="demo-strip" id="demoStrip">
+    <div class="container demo-strip__inner">
+      <span>Демонстрационная страница «Автотехцентр 777». Итоговая стоимость зависит от авто и дефектовки.</span>
+      <button type="button" class="demo-strip__btn" id="hideDemoBtn">Скрыть</button>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top">
+        <span class="brand__badge">777</span>
+        <span class="brand__meta">
+          <span class="brand__name">Автотехцентр 777</span>
+          <span class="brand__city">Щербинка · рулевые рейки</span>
+        </span>
+      </a>
+
+      <nav class="header-nav" aria-label="Навигация">
+        <a href="#services">Услуги</a>
+        <a href="#selector">Подбор по симптому</a>
+        <a href="#contacts">Адреса</a>
+      </nav>
+
+      <div class="header-actions">
+        <a class="header-phone" href="tel:+79168789191">+7 (916) 878-91-91</a>
+        <a class="btn btn--red btn--sm" href="#selector">Запись</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="kicker">Специализация на рулевом управлении</span>
+          <h1>Ремонт и замена рулевых реек в Щербинке</h1>
+          <p class="hero__lead">
+            Устраняем стук, течь и люфт рулевых реек, обслуживаем узлы ГУР и ЭУР. Дополнительно выполняем сопутствующий шиномонтаж. Принимаем по предварительной записи на Варшавском шоссе, 362, стр. 1.
+          </p>
+          <div class="hero__actions">
+            <a class="btn btn--red" href="#selector">Уточнить ремонт в WhatsApp</a>
+            <a class="btn btn--ghost-light" href="tel:+79168789191">Позвонить <span class="num">+7&nbsp;(916)&nbsp;878-91-91</span></a>
+          </div>
+          <div class="hero-stats">
+            <div>
+              <span class="stat__val">4.8–4.9</span>
+              <span class="stat__lbl">Рейтинг на Яндекс Картах</span>
+            </div>
+            <div>
+              <span class="stat__val">По записи</span>
+              <span class="stat__lbl">Приём без очередей</span>
+            </div>
+            <div>
+              <span class="stat__val">Варшавское ш.</span>
+              <span class="stat__lbl">д. 362, стр. 1 (Щербинка)</span>
+            </div>
+          </div>
+        </div>
+
+        <figure class="hero-figure">
+          <img src="./assets/hero.jpg" alt="Специалист выполняет обслуживание рулевого управления и подвески автомобиля" />
+          <figcaption>Обслуживание и диагностика рулевого управления в «Автотехцентр 777», Щербинка.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section" id="services">
+      <div class="container">
+        <h2 class="section-title">Профильные услуги техцентра</h2>
+        <p class="section-lead">Короткий и понятный перечень подтверждённых работ без скрытых дописок и случайных прайсов.</p>
+
+        <div class="sheet-layout">
+          <div>
+            <div class="service-sheet">
+              <div class="sheet-row">
+                <div class="sheet-row__num">01</div>
+                <div>
+                  <h3>Ремонт рулевых реек</h3>
+                  <p>Диагностика причин стука, люфта и течи, восстановление рабочих узлов рейки и проверка на герметичность.</p>
+                </div>
+              </div>
+              <div class="sheet-row">
+                <div class="sheet-row__num">02</div>
+                <div>
+                  <h3>Замена рулевых реек</h3>
+                  <p>Снятие изношенной рейки, установка нового или восстановленного агрегата с проверкой работы рулевого механизма.</p>
+                </div>
+              </div>
+              <div class="sheet-row">
+                <div class="sheet-row__num">03</div>
+                <div>
+                  <h3>Обслуживание рулевого управления</h3>
+                  <p>Проверка узлов ГУР и ЭУР, поиск причин тугого вращения руля, замена изношенных элементов системы.</p>
+                </div>
+              </div>
+              <div class="sheet-row">
+                <div class="sheet-row__num">04</div>
+                <div>
+                  <h3>Сопутствующий шиномонтаж</h3>
+                  <p>Выполняем шиномонтажные работы при обслуживании автомобиля в техцентре по предварительной записи.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="note-strip">
+              <strong>Стоимость рассчитывается индивидуально:</strong> конструкция рейки (ГУР, ЭУР, механика) зависит от марки и года автомобиля. Напишите модель и симптом в WhatsApp — ответим по срокам и записи.
+            </div>
+          </div>
+
+          <figure class="detail-figure">
+            <img src="./assets/detail.jpg" alt="Точная работа с узлом рулевой рейки на верстаке автотехцентра" />
+            <figcaption>Разборка и дефектовка рулевого механизма перед согласованием ремонта или замены агрегата.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--paper" id="selector">
+      <div class="container">
+        <div class="diag-card">
+          <h2 class="section-title">Заявка по симптому рулевого управления</h2>
+          <p class="section-lead" style="margin-bottom: 26px;">Выберите проблему и укажите марку автомобиля — текст обращения для WhatsApp соберётся автоматически.</p>
+
+          <div class="diag-grid">
+            <div>
+              <div class="diag-step">
+                <span class="diag-label">1. Что беспокоит в рулевом</span>
+                <div class="symptom-list" id="symptomList">
+                  <button type="button" class="symptom-btn is-active" data-value="стук в рейке">Стук в рейке</button>
+                  <button type="button" class="symptom-btn" data-value="течь ГУР">Течь ГУР</button>
+                  <button type="button" class="symptom-btn" data-value="люфт или тугой руль">Люфт или тугой руль</button>
+                  <button type="button" class="symptom-btn" data-value="ремонт или замена ЭУР и ГУР">Ремонт или замена ЭУР и ГУР</button>
+                </div>
+              </div>
+
+              <div class="diag-step">
+                <label class="diag-label" for="carInput">2. Марка, модель и год автомобиля</label>
+                <input class="diag-input" id="carInput" type="text" placeholder="Например: Toyota Camry 2018 или Kia Rio" />
+              </div>
+            </div>
+
+            <div class="diag-result">
+              <p class="diag-result__label">Готовое сообщение</p>
+              <p class="diag-result__text" id="summaryText">Проблема: стук в рейке. Автомобиль: не указан. Уточним возможность ремонта или замены после осмотра.</p>
+              <div class="diag-result__info">
+                <span>Техцентр: <strong>Автотехцентр 777</strong></span>
+                <span>Адрес: <strong>Щербинка, Варшавское ш., 362, стр. 1</strong></span>
+                <span>Приём: <strong>по предварительной записи</strong></span>
+              </div>
+              <a class="btn btn--red" id="waLink" href="https://wa.me/79168789191" target="_blank" rel="noopener noreferrer">Отправить в WhatsApp</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="contacts">
+      <div class="container address-band">
+        <div class="addr-card">
+          <h3>Адрес и ориентиры</h3>
+          <div class="addr-item">
+            <span class="addr-item__k">Основной адрес</span>
+            <span class="addr-item__v">Щербинка, Варшавское шоссе, 362, стр. 1</span>
+          </div>
+          <div class="addr-item">
+            <span class="addr-item__k">Ориентир</span>
+            <span class="addr-item__v">Также привязка к Симферопольскому шоссе, 16</span>
+          </div>
+          <div class="addr-item">
+            <span class="addr-item__k">Режим приёма</span>
+            <span class="addr-item__v">По предварительной записи</span>
+          </div>
+        </div>
+
+        <div class="addr-card addr-card--dark">
+          <h3>Связь и рейтинг</h3>
+          <div class="addr-item">
+            <span class="addr-item__k">Телефон / WhatsApp</span>
+            <a class="addr-item__v num text-link" href="tel:+79168789191">+7 (916) 878-91-91</a>
+          </div>
+          <div class="addr-item">
+            <span class="addr-item__k">Оценка на Яндекс Картах</span>
+            <span class="addr-item__v">4.8–4.9</span>
+          </div>
+          <div style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 20px;">
+            <a class="btn btn--red" href="tel:+79168789191">Позвонить</a>
+            <a class="btn btn--ghost-light" id="waContactLink" href="https://wa.me/79168789191" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>Автотехцентр 777 — ремонт рулевых реек · Щербинка</span>
+      <span>Демонстрационный макет сайта.</span>
+    </div>
+  </footer>
+
+  <nav class="mobile-bar" aria-label="Быстрая связь">
+    <a class="mobile-bar__call" href="tel:+79168789191">Позвонить</a>
+    <a class="mobile-bar__wa" id="mobileWaLink" href="https://wa.me/79168789191" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+  </nav>
+
+  <script>
+    (function () {
+      const strip = document.getElementById('demoStrip');
+      const hideBtn = document.getElementById('hideDemoBtn');
+      if (hideBtn && strip) {
+        hideBtn.addEventListener('click', function () {
+          strip.classList.add('is-hidden');
+        });
+      }
+
+      let selectedSymptom = 'стук в рейке';
+      const buttons = document.querySelectorAll('#symptomList .symptom-btn');
+      const carInput = document.getElementById('carInput');
+      const summaryText = document.getElementById('summaryText');
+      const waLink = document.getElementById('waLink');
+      const waContactLink = document.getElementById('waContactLink');
+      const mobileWaLink = document.getElementById('mobileWaLink');
+
+      function update() {
+        const car = carInput.value.trim();
+        let msg = 'Здравствуйте! Автотехцентр 777 (Щербинка). Проблема: ' + selectedSymptom + '.';
+        if (car) {
+          msg += ' Автомобиль: ' + car + '.';
+        }
+        msg += ' Подскажите, когда можно записаться на диагностику и ремонт?';
+
+        summaryText.textContent = 'Проблема: ' + selectedSymptom + '. Автомобиль: ' + (car || 'не указан') + '. Нажмите кнопку ниже, чтобы отправить заявку в WhatsApp.';
+        const url = 'https://wa.me/79168789191?text=' + encodeURIComponent(msg);
+        waLink.setAttribute('href', url);
+        if (waContactLink) waContactLink.setAttribute('href', url);
+        if (mobileWaLink) mobileWaLink.setAttribute('href', url);
+      }
+
+      buttons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          buttons.forEach(function (b) { b.classList.remove('is-active'); });
+          btn.classList.add('is-active');
+          selectedSymptom = btn.getAttribute('data-value');
+          update();
+        });
+      });
+
+      carInput.addEventListener('input', update);
+      update();
+    })();
+  </script>
+</body>
+</html>

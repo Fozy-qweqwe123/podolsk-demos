@@ -1,0 +1,1192 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Barinov Detailing — бутик-студия детейлинга в Щербинке</title>
+  <meta name="description" content="Barinov Detailing в Щербинке: комплексная очистка кузова, полировка, керамика и антидождь, химчистка салона, хромирование. Приём по записи. Рейтинг 5.0 на Яндекс Картах.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%2318181B'/%3E%3Crect x='7' y='7' width='50' height='50' rx='6' fill='none' stroke='%23A16207' stroke-width='2'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='Georgia,serif' font-size='31' font-weight='700' fill='%23F4F2EE'%3EB%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --titanium: #F4F2EE;
+      --ivory: #FAF8F5;
+      --obsidian: #18181B;
+      --obsidian-soft: #232327;
+      --gold: #A16207;
+      --gold-light: #D4A14A;
+      --gold-tint: rgba(161, 98, 7, 0.11);
+      --ink: #18181B;
+      --muted: #52525B;
+      --muted-light: #A1A1AA;
+      --line: rgba(24, 24, 27, 0.14);
+      --line-light: rgba(244, 242, 238, 0.16);
+      --container: 1160px;
+      --font-display: 'Cormorant Garamond', Georgia, serif;
+      --font-body: 'Manrope', system-ui, -apple-system, sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      overflow-x: clip;
+      background: var(--titanium);
+      color: var(--ink);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.58;
+      -webkit-font-smoothing: antialiased;
+      font-variant-numeric: tabular-nums;
+      scroll-behavior: smooth;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+      height: auto;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, input {
+      font-family: inherit;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--container);
+      margin: 0 auto;
+      padding: 0 28px;
+    }
+
+    /* Demo disclaimer strip */
+    .demo-strip {
+      background: var(--obsidian);
+      color: #E4E4E7;
+      font-size: 12.5px;
+      border-bottom: 1px solid rgba(212, 161, 74, 0.35);
+      position: relative;
+      z-index: 60;
+    }
+    .demo-strip.is-hidden {
+      display: none;
+    }
+    .demo-strip__inner {
+      max-width: var(--container);
+      margin: 0 auto;
+      padding: 8px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .demo-strip__close {
+      background: transparent;
+      border: 1px solid rgba(212, 161, 74, 0.55);
+      color: #F4F2EE;
+      padding: 3px 12px;
+      border-radius: 2px;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: background 0.16s ease, border-color 0.16s ease;
+    }
+    .demo-strip__close:hover {
+      background: rgba(212, 161, 74, 0.16);
+      border-color: var(--gold-light);
+    }
+
+    /* Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(244, 242, 238, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      height: 74px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+      flex-shrink: 1;
+    }
+    .brand__monogram {
+      width: 38px;
+      height: 38px;
+      border: 1.5px solid var(--gold);
+      background: var(--obsidian);
+      color: var(--titanium);
+      font-family: var(--font-display);
+      font-size: 23px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      line-height: 1;
+    }
+    .brand__meta {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+    .brand__name {
+      font-family: var(--font-display);
+      font-size: 21px;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      line-height: 1.05;
+      color: var(--obsidian);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .brand__loc {
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--muted);
+    }
+    .nav a {
+      white-space: nowrap;
+      transition: color 0.16s ease;
+    }
+    .nav a:hover {
+      color: var(--gold);
+    }
+    .header-cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid var(--obsidian);
+      background: var(--obsidian);
+      color: var(--titanium);
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      padding: 10px 18px;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: background 0.18s ease, border-color 0.18s ease;
+    }
+    .header-cta:hover {
+      background: var(--gold);
+      border-color: var(--gold);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      padding: 14px 26px;
+      border: 1px solid transparent;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+    }
+    .btn-obsidian {
+      background: var(--obsidian);
+      color: var(--titanium);
+      border-color: var(--obsidian);
+    }
+    .btn-obsidian:hover {
+      background: var(--gold);
+      border-color: var(--gold);
+    }
+    .btn-ghost {
+      background: transparent;
+      color: var(--obsidian);
+      border-color: rgba(24, 24, 27, 0.3);
+    }
+    .btn-ghost:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+    .btn-full {
+      width: 100%;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 58px 0 78px;
+      border-bottom: 1px solid var(--line);
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.04fr) minmax(0, 0.96fr);
+      gap: 52px;
+      align-items: center;
+    }
+    .atelier-kicker {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 20px;
+    }
+    .atelier-kicker::before {
+      content: '';
+      width: 34px;
+      height: 1px;
+      background: var(--gold);
+      flex-shrink: 0;
+    }
+    .hero h1 {
+      font-family: var(--font-display);
+      font-size: clamp(40px, 5.4vw, 68px);
+      font-weight: 600;
+      line-height: 1.0;
+      letter-spacing: -0.015em;
+      color: var(--obsidian);
+      margin: 0 0 22px;
+    }
+    .hero h1 em {
+      font-style: italic;
+      color: var(--gold);
+    }
+    .hero-lead {
+      font-size: 16.5px;
+      color: var(--muted);
+      line-height: 1.66;
+      max-width: 500px;
+      margin: 0 0 28px;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 34px;
+    }
+    .hero-ledger {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      padding-top: 22px;
+      border-top: 1px solid var(--line);
+    }
+    .ledger-stat__val {
+      font-family: var(--font-display);
+      font-size: 24px;
+      font-weight: 700;
+      line-height: 1.1;
+      color: var(--obsidian);
+      margin-bottom: 4px;
+      font-variant-numeric: tabular-nums;
+    }
+    .ledger-stat__lbl {
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    /* Gallery matte frame — caption strictly below image */
+    .gallery-frame {
+      margin: 0;
+      background: var(--ivory);
+      border: 1px solid var(--line);
+      padding: 14px;
+    }
+    .gallery-frame img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+    }
+    .gallery-frame__caption {
+      padding-top: 12px;
+      margin-top: 12px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .gallery-frame__caption strong {
+      font-family: var(--font-display);
+      font-size: 16px;
+      color: var(--obsidian);
+      font-weight: 700;
+    }
+
+    /* Dark gallery philosophy */
+    .atelier-band {
+      background: var(--obsidian);
+      color: var(--titanium);
+      padding: 80px 0;
+    }
+    .atelier-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 0.96fr) minmax(0, 1.04fr);
+      gap: 52px;
+      align-items: center;
+    }
+    .gallery-frame--dark {
+      background: var(--obsidian-soft);
+      border-color: var(--line-light);
+    }
+    .gallery-frame--dark .gallery-frame__caption {
+      border-top-color: var(--line-light);
+      color: var(--muted-light);
+    }
+    .gallery-frame--dark .gallery-frame__caption strong {
+      color: var(--titanium);
+    }
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(32px, 4vw, 48px);
+      font-weight: 600;
+      line-height: 1.08;
+      margin: 0 0 16px;
+    }
+    .atelier-kicker--light {
+      color: var(--gold-light);
+    }
+    .atelier-kicker--light::before {
+      background: var(--gold-light);
+    }
+    .atelier-text {
+      font-size: 16px;
+      line-height: 1.68;
+      color: #D4D4D8;
+      margin: 0 0 28px;
+    }
+    .principles {
+      display: grid;
+      grid-template-columns: 1fr;
+      border-top: 1px solid var(--line-light);
+    }
+    .principle-row {
+      display: grid;
+      grid-template-columns: 44px 1fr;
+      gap: 14px;
+      padding: 16px 0;
+      border-bottom: 1px solid var(--line-light);
+      align-items: baseline;
+    }
+    .principle-row__num {
+      font-family: var(--font-display);
+      font-size: 19px;
+      color: var(--gold-light);
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+    }
+    .principle-row__title {
+      font-weight: 600;
+      font-size: 15px;
+      color: var(--titanium);
+      margin-bottom: 2px;
+    }
+    .principle-row__desc {
+      font-size: 13.5px;
+      color: var(--muted-light);
+      margin: 0;
+    }
+
+    /* Editorial Service Menu Ledger */
+    .menu-band {
+      padding: 82px 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .menu-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin-bottom: 36px;
+    }
+    .rate-note {
+      display: inline-block;
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+      font-size: 12.5px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      color: var(--gold);
+      background: var(--gold-tint);
+      padding: 6px 12px;
+      border: 1px solid rgba(161, 98, 7, 0.25);
+    }
+    .menu-ledger {
+      border-top: 1.5px solid var(--obsidian);
+    }
+    .menu-row {
+      display: grid;
+      grid-template-columns: 56px minmax(0, 1fr) auto;
+      gap: 22px;
+      align-items: baseline;
+      padding: 24px 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .menu-row__num {
+      font-family: var(--font-display);
+      font-size: 22px;
+      font-weight: 600;
+      color: var(--gold);
+      font-variant-numeric: tabular-nums;
+    }
+    .menu-row__title {
+      font-family: var(--font-display);
+      font-size: 26px;
+      font-weight: 600;
+      line-height: 1.15;
+      color: var(--obsidian);
+      margin: 0 0 6px;
+    }
+    .menu-row__desc {
+      font-size: 14.5px;
+      color: var(--muted);
+      margin: 0;
+      max-width: 580px;
+    }
+
+    /* Bespoke Configurator */
+    .config-band {
+      padding: 82px 0;
+      background: var(--ivory);
+      border-bottom: 1px solid var(--line);
+    }
+    .config-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: 34px;
+      align-items: start;
+      margin-top: 32px;
+    }
+    .config-form {
+      background: var(--titanium);
+      border: 1px solid var(--line);
+      padding: 28px;
+    }
+    .field-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 10px;
+    }
+    .car-input {
+      width: 100%;
+      padding: 13px 15px;
+      border: 1px solid rgba(24, 24, 27, 0.25);
+      background: var(--ivory);
+      color: var(--obsidian);
+      font-size: 15px;
+      margin-bottom: 24px;
+      border-radius: 0;
+      outline: none;
+      transition: border-color 0.16s ease;
+    }
+    .car-input:focus {
+      border-color: var(--gold);
+    }
+    .bespoke-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .bespoke-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 13px 15px;
+      border: 1px solid var(--line);
+      background: var(--ivory);
+      cursor: pointer;
+      transition: border-color 0.16s ease, background 0.16s ease;
+    }
+    .bespoke-item input {
+      position: absolute;
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+    .bespoke-item__left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .bespoke-item__box {
+      width: 18px;
+      height: 18px;
+      border: 1.5px solid rgba(24, 24, 27, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      color: transparent;
+      flex-shrink: 0;
+      transition: all 0.16s ease;
+    }
+    .bespoke-item.is-selected {
+      border-color: var(--gold);
+      background: rgba(161, 98, 7, 0.06);
+    }
+    .bespoke-item.is-selected .bespoke-item__box {
+      background: var(--obsidian);
+      border-color: var(--obsidian);
+      color: var(--gold-light);
+    }
+    .bespoke-item__name {
+      font-size: 14.5px;
+      font-weight: 600;
+      color: var(--obsidian);
+    }
+
+    .dossier {
+      background: var(--obsidian);
+      color: var(--titanium);
+      border: 1px solid rgba(212, 161, 74, 0.4);
+      padding: 28px;
+      position: sticky;
+      top: 94px;
+    }
+    .dossier__eyebrow {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      margin-bottom: 6px;
+    }
+    .dossier__title {
+      font-family: var(--font-display);
+      font-size: 28px;
+      font-weight: 600;
+      margin: 0 0 18px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--line-light);
+    }
+    .dossier__row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      padding: 8px 0;
+      font-size: 14px;
+      border-bottom: 1px solid rgba(244, 242, 238, 0.08);
+    }
+    .dossier__row span:first-child {
+      color: var(--muted-light);
+    }
+    .dossier__row strong {
+      color: var(--titanium);
+      text-align: right;
+    }
+    .dossier__summary {
+      margin: 18px 0 22px;
+      padding: 15px;
+      border-left: 2px solid var(--gold-light);
+      background: rgba(255, 255, 255, 0.04);
+      font-size: 14px;
+      line-height: 1.55;
+      color: #E4E4E7;
+      min-height: 76px;
+    }
+    .dossier__btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      padding: 14px 20px;
+      background: var(--gold-light);
+      color: var(--obsidian);
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      transition: background 0.16s ease;
+    }
+    .dossier__btn:hover {
+      background: #E2B360;
+    }
+    .dossier__note {
+      font-size: 12.5px;
+      color: var(--muted-light);
+      margin: 12px 0 0;
+      line-height: 1.5;
+    }
+
+    /* Contacts & Footer */
+    .contacts-band {
+      background: var(--obsidian);
+      color: var(--titanium);
+      padding: 76px 0 58px;
+    }
+    .contacts-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 24px;
+      margin-top: 34px;
+      padding-top: 28px;
+      border-top: 1px solid var(--line-light);
+    }
+    .contact-col__label {
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      margin-bottom: 10px;
+    }
+    .contact-col__val {
+      font-family: var(--font-display);
+      font-size: 22px;
+      font-weight: 600;
+      line-height: 1.25;
+      margin: 0 0 6px;
+      color: var(--titanium);
+      font-variant-numeric: tabular-nums;
+    }
+    .contact-col__sub {
+      font-size: 14px;
+      color: var(--muted-light);
+      margin: 0;
+      line-height: 1.55;
+    }
+
+    .site-footer {
+      background: #111113;
+      border-top: 1px solid var(--line-light);
+      padding: 22px 0;
+      font-size: 13px;
+      color: var(--muted-light);
+    }
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    /* Mobile bottom bar */
+    .mobile-bar {
+      display: none;
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 70;
+      background: rgba(24, 24, 27, 0.96);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-top: 1px solid rgba(212, 161, 74, 0.4);
+      padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
+      gap: 10px;
+    }
+    .mobile-bar__btn {
+      flex: 1 1 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 11px 10px;
+      font-size: 13.5px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+      border: 1px solid var(--line-light);
+      background: var(--obsidian-soft);
+      color: var(--titanium);
+    }
+    .mobile-bar__btn--gold {
+      background: var(--gold-light);
+      border-color: var(--gold-light);
+      color: var(--obsidian);
+    }
+
+    @media (max-width: 980px) {
+      .nav {
+        display: none;
+      }
+      .hero-grid,
+      .atelier-grid,
+      .config-grid,
+      .contacts-grid {
+        grid-template-columns: 1fr;
+      }
+      .dossier {
+        position: static;
+      }
+    }
+
+    @media (max-width: 768px) {
+      body {
+        padding-bottom: 72px;
+      }
+      .mobile-bar {
+        display: flex;
+      }
+      .hero {
+        padding: 36px 0 54px;
+      }
+      .atelier-band,
+      .menu-band,
+      .config-band,
+      .contacts-band {
+        padding: 54px 0;
+      }
+      .menu-row {
+        grid-template-columns: 1fr;
+        gap: 10px;
+        padding: 20px 0;
+      }
+      .menu-row__title {
+        font-size: 22px;
+      }
+      .hero-ledger {
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
+    }
+
+    @media (max-width: 639px) {
+      .container {
+        padding: 0 16px;
+      }
+      .demo-strip__inner {
+        padding: 8px 16px;
+        font-size: 12px;
+      }
+      .header-inner {
+        height: 62px;
+        gap: 10px;
+      }
+      .brand__monogram {
+        width: 30px;
+        height: 30px;
+        font-size: 18px;
+      }
+      .brand__name {
+        font-size: 16.5px;
+      }
+      .brand__loc {
+        font-size: 10px;
+        letter-spacing: 0.05em;
+      }
+      .header-cta {
+        padding: 8px 12px;
+        font-size: 12px;
+      }
+      .hero-actions {
+        flex-direction: column;
+      }
+      .btn {
+        width: 100%;
+      }
+      .gallery-frame__caption {
+        flex-direction: column;
+        gap: 2px;
+      }
+      .config-form,
+      .dossier {
+        padding: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="demo-strip" id="demoStrip">
+    <div class="demo-strip__inner">
+      <span>Демонстрационная страница для Barinov Detailing — индивидуальный расчёт выполняется в WhatsApp.</span>
+      <button type="button" class="demo-strip__close" id="hideDemoStrip">Скрыть</button>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="Barinov Detailing — на главную">
+        <span class="brand__monogram" aria-hidden="true">B</span>
+        <span class="brand__meta">
+          <span class="brand__name">Barinov Detailing</span>
+          <span class="brand__loc">Щербинка · По записи</span>
+        </span>
+      </a>
+
+      <nav class="nav" aria-label="Навигация">
+        <a href="#atelier">Подход</a>
+        <a href="#menu">Услуги</a>
+        <a href="#configurator">Конфигуратор</a>
+        <a href="#contacts">Контакты</a>
+      </nav>
+
+      <a class="header-cta" href="https://wa.me/79999893773?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D0%B0%D1%82%D1%8C%D1%81%D1%8F%20%D0%B2%20Barinov%20Detailing." target="_blank" rel="noopener">
+        WhatsApp
+      </a>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="atelier-kicker">Щербинка · Приём по записи</div>
+          <h1>Авторский <em>детейлинг</em> и защита кузова</h1>
+          <p class="hero-lead">
+            Бутик-студия с вниманием к каждому автомобилю: комплексная очистка кузова, полировка, керамика и антидождь, химчистка салона и хромирование.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-obsidian" href="#configurator">Собрать программу ухода</a>
+            <a class="btn btn-ghost" href="tel:+79999893773">+7&nbsp;(999)&nbsp;989-37-73</a>
+          </div>
+          <div class="hero-ledger">
+            <div>
+              <div class="ledger-stat__val">5.0</div>
+              <div class="ledger-stat__lbl">~89–90 оценок, Яндекс Карты</div>
+            </div>
+            <div>
+              <div class="ledger-stat__val">10:00–20:00</div>
+              <div class="ledger-stat__lbl">Пн–Пт · по записи</div>
+            </div>
+            <div>
+              <div class="ledger-stat__val">10:00–18:00</div>
+              <div class="ledger-stat__lbl">Сб–Вс · по записи</div>
+            </div>
+          </div>
+        </div>
+
+        <figure class="gallery-frame">
+          <img src="./assets/hero.jpg" alt="Автомобиль после детейлинга в Barinov Detailing">
+          <figcaption class="gallery-frame__caption">
+            <strong>Barinov Detailing</strong>
+            <span>Щербинка, квартал № 120, 5, стр. 1</span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="atelier-band" id="atelier">
+      <div class="container atelier-grid">
+        <figure class="gallery-frame gallery-frame--dark">
+          <img src="./assets/detail.jpg" alt="Детальная полировка и подготовка кузова в Barinov Detailing">
+          <figcaption class="gallery-frame__caption">
+            <strong>Индивидуальный цикл</strong>
+            <span>Работа с каждым авто без потока</span>
+          </figcaption>
+        </figure>
+
+        <div>
+          <div class="atelier-kicker atelier-kicker--light">Философия студии</div>
+          <h2 class="section-title">Спокойная точность вместо спешки</h2>
+          <p class="atelier-text">
+            В Barinov Detailing приём ведётся исключительно по предварительной записи. Это позволяет уделить время диагностике лака, аккуратной очистке деталей и выдержать технологию каждого покрытия.
+          </p>
+
+          <div class="principles">
+            <div class="principle-row">
+              <span class="principle-row__num">I</span>
+              <div>
+                <div class="principle-row__title">Осмотр перед началом</div>
+                <p class="principle-row__desc">Оцениваем состояние кузова, стёкол и интерьера и заранее согласовываем объём работ.</p>
+              </div>
+            </div>
+            <div class="principle-row">
+              <span class="principle-row__num">II</span>
+              <div>
+                <div class="principle-row__title">Чистая эстетика</div>
+                <p class="principle-row__desc">Работаем с сохранением глубины оттенка, заводской фактуры кожи и ровного блеска.</p>
+              </div>
+            </div>
+            <div class="principle-row">
+              <span class="principle-row__num">III</span>
+              <div>
+                <div class="principle-row__title">Личный контакт</div>
+                <p class="principle-row__desc">Прямое обсуждение вашей модели и задач в WhatsApp или по телефону.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="menu-band" id="menu">
+      <div class="container">
+        <div class="menu-head">
+          <div>
+            <div class="atelier-kicker">Меню процедур</div>
+            <h2 class="section-title" style="margin-bottom: 0;">Основные направления</h2>
+          </div>
+          <span class="rate-note">Расчёт по классу авто / в WhatsApp</span>
+        </div>
+
+        <div class="menu-ledger">
+          <article class="menu-row">
+            <span class="menu-row__num">01</span>
+            <div>
+              <h3 class="menu-row__title">Комплексная очистка кузова</h3>
+              <p class="menu-row__desc">Деликатное удаление битума, металлических вкраплений, дорожного налёта и подготовка поверхности к полировке или защите.</p>
+            </div>
+            <span class="rate-note">Расчёт по классу авто / в WhatsApp</span>
+          </article>
+
+          <article class="menu-row">
+            <span class="menu-row__num">02</span>
+            <div>
+              <h3 class="menu-row__title">Полировка кузова</h3>
+              <p class="menu-row__desc">Восстановление прозрачности лака, устранение паутинки и мелких эксплуатационных дефектов с акцентом на глубокий блеск.</p>
+            </div>
+            <span class="rate-note">Расчёт по классу авто / в WhatsApp</span>
+          </article>
+
+          <article class="menu-row">
+            <span class="menu-row__num">03</span>
+            <div>
+              <h3 class="menu-row__title">Нанесение керамики и антидождя</h3>
+              <p class="menu-row__desc">Долговременная защита лакокрасочного покрытия и гидрофобная обработка стёкол для комфортного вождения в любую погоду.</p>
+            </div>
+            <span class="rate-note">Расчёт по классу авто / в WhatsApp</span>
+          </article>
+
+          <article class="menu-row">
+            <span class="menu-row__num">04</span>
+            <div>
+              <h3 class="menu-row__title">Химчистка салона</h3>
+              <p class="menu-row__desc">Бережное очищение кожи, ткани, ковролина и элементов отделки с аккуратной сушкой и сохранением естественной фактуры.</p>
+            </div>
+            <span class="rate-note">Расчёт по классу авто / в WhatsApp</span>
+          </article>
+
+          <article class="menu-row">
+            <span class="menu-row__num">05</span>
+            <div>
+              <h3 class="menu-row__title">Хромирование</h3>
+              <p class="menu-row__desc">Специализированная работа с декоративными и кузовными элементами для получения зеркального хромированного эффекта.</p>
+            </div>
+            <span class="rate-note">Расчёт по классу авто / в WhatsApp</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="config-band" id="configurator">
+      <div class="container">
+        <div class="atelier-kicker">Индивидуальная заявка</div>
+        <h2 class="section-title">Конфигуратор детейлинга</h2>
+        <p class="hero-lead" style="max-width: 620px; margin-bottom: 0;">
+          Укажите марку и модель автомобиля и отметьте интересующие процедуры — мы подготовим точное сообщение для WhatsApp.
+        </p>
+
+        <div class="config-grid">
+          <div class="config-form">
+            <label class="field-label" for="carModelInput">Марка и модель автомобиля</label>
+            <input
+              id="carModelInput"
+              class="car-input"
+              type="text"
+              placeholder="Например, Mercedes E-Class / Porsche Macan / Toyota Camry"
+              autocomplete="off"
+            >
+
+            <span class="field-label">Выберите процедуры</span>
+            <div class="bespoke-list" id="bdTasks">
+              <label class="bespoke-item is-selected">
+                <input type="checkbox" value="Комплексная очистка кузова" checked>
+                <span class="bespoke-item__left">
+                  <span class="bespoke-item__box" aria-hidden="true">✓</span>
+                  <span class="bespoke-item__name">Комплексная очистка кузова</span>
+                </span>
+              </label>
+              <label class="bespoke-item is-selected">
+                <input type="checkbox" value="Полировка кузова" checked>
+                <span class="bespoke-item__left">
+                  <span class="bespoke-item__box" aria-hidden="true">✓</span>
+                  <span class="bespoke-item__name">Полировка кузова</span>
+                </span>
+              </label>
+              <label class="bespoke-item">
+                <input type="checkbox" value="Нанесение керамики и антидождя">
+                <span class="bespoke-item__left">
+                  <span class="bespoke-item__box" aria-hidden="true">✓</span>
+                  <span class="bespoke-item__name">Нанесение керамики и антидождя</span>
+                </span>
+              </label>
+              <label class="bespoke-item">
+                <input type="checkbox" value="Химчистка салона">
+                <span class="bespoke-item__left">
+                  <span class="bespoke-item__box" aria-hidden="true">✓</span>
+                  <span class="bespoke-item__name">Химчистка салона</span>
+                </span>
+              </label>
+              <label class="bespoke-item">
+                <input type="checkbox" value="Хромирование">
+                <span class="bespoke-item__left">
+                  <span class="bespoke-item__box" aria-hidden="true">✓</span>
+                  <span class="bespoke-item__name">Хромирование</span>
+                </span>
+              </label>
+            </div>
+          </div>
+
+          <aside class="dossier" aria-live="polite">
+            <div class="dossier__eyebrow">Карточка запроса</div>
+            <h3 class="dossier__title">Ваш визит в студию</h3>
+            <div class="dossier__row">
+              <span>Автомобиль</span>
+              <strong id="bdCarVal">Уточним в диалоге</strong>
+            </div>
+            <div class="dossier__row">
+              <span>Выбрано процедур</span>
+              <strong id="bdCount">2</strong>
+            </div>
+            <div class="dossier__row">
+              <span>Стоимость</span>
+              <strong>Расчёт в WhatsApp</strong>
+            </div>
+            <div class="dossier__summary" id="bdSummaryText">
+              Выбрано: Комплексная очистка кузова, Полировка кузова. Отправьте запрос, чтобы согласовать смету и дату визита.
+            </div>
+            <a class="dossier__btn" id="bdWaBtn" href="https://wa.me/79999893773" target="_blank" rel="noopener">
+              Запросить расчёт в WhatsApp
+            </a>
+            <p class="dossier__note">
+              Приём ведётся по записи. Пн–Пт 10:00–20:00, Сб–Вс 10:00–18:00.
+            </p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="contacts-band" id="contacts">
+      <div class="container">
+        <div class="atelier-kicker atelier-kicker--light">Запись в студию</div>
+        <h2 class="section-title">Контакты Barinov Detailing</h2>
+
+        <div class="contacts-grid">
+          <div class="contact-col">
+            <div class="contact-col__label">Адрес</div>
+            <p class="contact-col__val">Щербинка, квартал № 120,<br>5, стр. 1</p>
+            <p class="contact-col__sub">Въезд и консультация по предварительной записи</p>
+          </div>
+          <div class="contact-col">
+            <div class="contact-col__label">Часы работы</div>
+            <p class="contact-col__val">Пн–Пт: 10:00–20:00<br>Сб–Вс: 10:00–18:00</p>
+            <p class="contact-col__sub">Рейтинг 5.0 (~89–90 оценок, Яндекс Карты)</p>
+          </div>
+          <div class="contact-col">
+            <div class="contact-col__label">Телефоны</div>
+            <p class="contact-col__val"><a href="tel:+79999893773">+7&nbsp;(999)&nbsp;989-37-73</a></p>
+            <p class="contact-col__sub">Дополнительный: <a href="tel:+79637166699">+7&nbsp;(963)&nbsp;716-66-99</a></p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>© Barinov Detailing · Щербинка, квартал № 120, 5, стр. 1</span>
+      <span>Демонстрационная страница</span>
+    </div>
+  </footer>
+
+  <div class="mobile-bar" role="navigation" aria-label="Быстрая связь">
+    <a class="mobile-bar__btn" href="tel:+79999893773">Позвонить</a>
+    <a class="mobile-bar__btn mobile-bar__btn--gold" id="bdMobileWa" href="https://wa.me/79999893773" target="_blank" rel="noopener">WhatsApp</a>
+  </div>
+
+  <script>
+    (function () {
+      var strip = document.getElementById('demoStrip');
+      var hideBtn = document.getElementById('hideDemoStrip');
+      if (hideBtn && strip) {
+        hideBtn.addEventListener('click', function () {
+          strip.classList.add('is-hidden');
+        });
+      }
+
+      var carInput = document.getElementById('carModelInput');
+      var taskLabels = document.querySelectorAll('#bdTasks .bespoke-item');
+      var carValEl = document.getElementById('bdCarVal');
+      var countEl = document.getElementById('bdCount');
+      var summaryEl = document.getElementById('bdSummaryText');
+      var waBtn = document.getElementById('bdWaBtn');
+      var mobileWaBtn = document.getElementById('bdMobileWa');
+
+      function updateConfigurator() {
+        var car = carInput ? carInput.value.trim() : '';
+        var selected = [];
+
+        taskLabels.forEach(function (label) {
+          var input = label.querySelector('input');
+          var checked = Boolean(input && input.checked);
+          label.classList.toggle('is-selected', checked);
+          if (checked) selected.push(input.value);
+        });
+
+        carValEl.textContent = car || 'Уточним в диалоге';
+        countEl.textContent = String(selected.length);
+
+        var carPhrase = car ? ' для ' + car : '';
+        var message;
+
+        if (selected.length > 0) {
+          var listStr = selected.join(', ');
+          summaryEl.textContent = 'Программа' + carPhrase + ': ' + listStr + '. Согласуем точную стоимость и удобное окно по записи в WhatsApp.';
+          message = 'Здравствуйте! Хочу записаться в Barinov Detailing (Щербинка).' + (car ? ' Автомобиль: ' + car + '.' : '') + ' Интересуют процедуры: ' + listStr + '.';
+        } else {
+          summaryEl.textContent = 'Выберите процедуры слева' + (car ? ' для ' + car : '') + ', чтобы сформировать запрос в WhatsApp.';
+          message = 'Здравствуйте! Хочу проконсультироваться по записи в Barinov Detailing (Щербинка).' + (car ? ' Автомобиль: ' + car + '.' : '');
+        }
+
+        var url = 'https://wa.me/79999893773?text=' + encodeURIComponent(message);
+        if (waBtn) waBtn.href = url;
+        if (mobileWaBtn) mobileWaBtn.href = url;
+      }
+
+      if (carInput) {
+        carInput.addEventListener('input', updateConfigurator);
+      }
+
+      taskLabels.forEach(function (label) {
+        var input = label.querySelector('input');
+        if (input) input.addEventListener('change', updateConfigurator);
+      });
+
+      updateConfigurator();
+    })();
+  </script>
+</body>
+</html>

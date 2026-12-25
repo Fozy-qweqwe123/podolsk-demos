@@ -1,0 +1,1509 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Онтоп (OnTop) — барбершоп в Домодедово, ул. Кирова, 17к1</title>
+  <meta name="description" content="Барбершоп Онтоп (OnTop) в Домодедово: мкр. Центральный, ул. Кирова, 17, корп. 1. Рейтинг 5.0 (500+ оценок, Хорошее место). Ежедневно 10:00–22:00.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23111317'/%3E%3Crect x='8' y='8' width='48' height='48' rx='6' fill='none' stroke='%23F59E0B' stroke-width='4'/%3E%3Cpath d='M22 44V20h20v6H29v18z' fill='%23F59E0B'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --obsidian: #111317;
+      --obsidian-2: #191D24;
+      --obsidian-3: #222730;
+      --obsidian-line: #2C333F;
+      --light: #F7F7F5;
+      --light-card: #FFFFFF;
+      --light-line: #E0DFD9;
+      --amber: #F59E0B;
+      --amber-hover: #D97706;
+      --amber-soft: rgba(245, 158, 11, 0.14);
+      --ink-dark: #111317;
+      --ink-muted: #525866;
+      --ink-light: #F5F5F2;
+      --ink-light-muted: #A6AEBC;
+      --font-display: 'Oswald', sans-serif;
+      --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --container: 1200px;
+      --radius: 6px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      overflow-x: clip;
+      background: var(--obsidian);
+      color: var(--ink-dark);
+      font-family: var(--font-body);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+      height: auto;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--container);
+      margin: 0 auto;
+      padding-inline: 24px;
+    }
+
+    .num, .price {
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .text-link-span {
+      text-decoration: underline;
+      text-underline-offset: 4px;
+      text-decoration-thickness: 1.5px;
+    }
+
+    /* Demo disclaimer strip */
+    .demo-strip {
+      background: #1B1F27;
+      border-bottom: 1px solid var(--obsidian-line);
+      color: #D4D8E0;
+      font-size: 0.78rem;
+      line-height: 1.35;
+    }
+
+    .demo-strip.is-hidden {
+      display: none;
+    }
+
+    .demo-strip-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 8px 0;
+    }
+
+    .demo-strip-text strong {
+      color: var(--amber);
+      font-weight: 600;
+    }
+
+    .demo-strip-btn {
+      flex-shrink: 0;
+      background: transparent;
+      border: 1px solid var(--obsidian-line);
+      color: #E5E7EB;
+      border-radius: 4px;
+      padding: 4px 10px;
+      font-size: 0.74rem;
+      font-weight: 600;
+      transition: border-color 0.2s, color 0.2s;
+    }
+
+    .demo-strip-btn:hover {
+      border-color: var(--amber);
+      color: var(--amber);
+    }
+
+    /* Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(17, 19, 23, 0.96);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--obsidian-line);
+      color: var(--ink-light);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      min-height: 70px;
+      padding: 10px 0;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+      flex-shrink: 1;
+    }
+
+    .brand-mark {
+      width: 36px;
+      height: 36px;
+      flex-shrink: 0;
+      border: 2px solid var(--amber);
+      border-radius: 4px;
+      display: grid;
+      place-items: center;
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: var(--amber);
+      background: var(--obsidian-2);
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .brand-name {
+      font-family: var(--font-display);
+      font-size: 1.35rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      line-height: 1.05;
+      text-transform: uppercase;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-sub {
+      font-size: 0.72rem;
+      color: var(--ink-light-muted);
+      letter-spacing: 0.04em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .header-nav {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: #D2D6DE;
+    }
+
+    .header-nav a {
+      white-space: nowrap;
+      transition: color 0.2s;
+    }
+
+    .header-nav a:hover {
+      color: var(--amber);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-shrink: 0;
+    }
+
+    .header-phone {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--ink-light);
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+      transition: color 0.2s;
+    }
+
+    .header-phone:hover {
+      color: var(--amber);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      letter-spacing: 0.02em;
+      padding: 13px 22px;
+      border-radius: var(--radius);
+      border: 1.5px solid transparent;
+      transition: background 0.2s, border-color 0.2s, color 0.2s, transform 0.15s;
+      white-space: nowrap;
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn-amber {
+      background: var(--amber);
+      color: var(--obsidian);
+    }
+
+    .btn-amber:hover {
+      background: var(--amber-hover);
+      color: var(--obsidian);
+    }
+
+    .btn-outline-light {
+      background: transparent;
+      border-color: var(--obsidian-line);
+      color: var(--ink-light);
+    }
+
+    .btn-outline-light:hover {
+      border-color: var(--amber);
+      color: var(--amber);
+    }
+
+    .btn-outline-dark {
+      background: transparent;
+      border-color: #C5C4BC;
+      color: var(--obsidian);
+    }
+
+    .btn-outline-dark:hover {
+      border-color: var(--obsidian);
+      background: var(--obsidian);
+      color: var(--ink-light);
+    }
+
+    .header-cta {
+      padding: 10px 18px;
+      font-size: 0.86rem;
+      flex-shrink: 0;
+    }
+
+    /* Hero section — Obsidian */
+    .hero {
+      background: var(--obsidian);
+      color: var(--ink-light);
+      padding: 54px 0 64px;
+      border-bottom: 1px solid var(--obsidian-line);
+      position: relative;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+      gap: 44px;
+      align-items: center;
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--amber);
+      margin-bottom: 18px;
+    }
+
+    .hero-eyebrow::before {
+      content: "";
+      width: 28px;
+      height: 2px;
+      background: var(--amber);
+      display: inline-block;
+    }
+
+    .hero h1 {
+      font-family: var(--font-display);
+      font-size: clamp(2.85rem, 6.2vw, 5.1rem);
+      font-weight: 700;
+      line-height: 0.96;
+      letter-spacing: 0.015em;
+      text-transform: uppercase;
+      margin: 0 0 22px;
+      color: #FFFFFF;
+    }
+
+    .hero h1 span {
+      color: var(--amber);
+    }
+
+    .hero-lead {
+      font-size: 1.08rem;
+      color: #C7CDD8;
+      max-width: 50ch;
+      margin: 0 0 28px;
+      line-height: 1.6;
+    }
+
+    .hero-ctas {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 34px;
+    }
+
+    .hero-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0;
+      border-top: 1px solid var(--obsidian-line);
+      border-left: 1px solid var(--obsidian-line);
+    }
+
+    .metric-cell {
+      padding: 16px 18px;
+      border-right: 1px solid var(--obsidian-line);
+      border-bottom: 1px solid var(--obsidian-line);
+      background: var(--obsidian-2);
+    }
+
+    .metric-val {
+      font-family: var(--font-display);
+      font-size: 1.65rem;
+      font-weight: 700;
+      color: var(--amber);
+      line-height: 1.1;
+      font-variant-numeric: tabular-nums;
+      margin-bottom: 4px;
+    }
+
+    .metric-label {
+      font-size: 0.78rem;
+      color: var(--ink-light-muted);
+      line-height: 1.3;
+    }
+
+    /* Clean image figure — captions STRICTLY below image */
+    .media-figure {
+      margin: 0;
+    }
+
+    .media-frame {
+      overflow: hidden;
+      border-radius: var(--radius);
+      border: 1px solid var(--obsidian-line);
+      background: var(--obsidian-2);
+    }
+
+    .media-frame-light {
+      border-color: var(--light-line);
+      background: #E9E8E2;
+    }
+
+    .media-frame img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+    }
+
+    .media-caption {
+      margin-top: 10px;
+      font-size: 0.82rem;
+      color: var(--ink-light-muted);
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+    }
+
+    .media-caption::before {
+      content: "";
+      width: 14px;
+      height: 2px;
+      background: var(--amber);
+      flex-shrink: 0;
+      transform: translateY(-2px);
+    }
+
+    .media-caption-dark {
+      color: var(--ink-muted);
+    }
+
+    /* Band common */
+    .band-light {
+      background: var(--light);
+      color: var(--ink-dark);
+      padding: 76px 0;
+      border-bottom: 1px solid var(--light-line);
+    }
+
+    .band-dark {
+      background: var(--obsidian);
+      color: var(--ink-light);
+      padding: 76px 0;
+      border-bottom: 1px solid var(--obsidian-line);
+    }
+
+    .section-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 24px;
+      margin-bottom: 38px;
+      padding-bottom: 18px;
+      border-bottom: 2px solid currentColor;
+    }
+
+    .band-light .section-head {
+      border-color: var(--obsidian);
+    }
+
+    .band-dark .section-head {
+      border-color: var(--obsidian-line);
+    }
+
+    .section-kicker {
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #B45309;
+      margin-bottom: 6px;
+    }
+
+    .band-dark .section-kicker {
+      color: var(--amber);
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+      line-height: 1.02;
+      margin: 0;
+    }
+
+    .section-note {
+      font-size: 0.92rem;
+      max-width: 38ch;
+      margin: 0;
+      color: var(--ink-muted);
+    }
+
+    .band-dark .section-note {
+      color: var(--ink-light-muted);
+    }
+
+    /* Services grid */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0;
+      border-top: 1px solid var(--light-line);
+      border-left: 1px solid var(--light-line);
+      background: var(--light-card);
+    }
+
+    .service-row {
+      padding: 26px 28px;
+      border-right: 1px solid var(--light-line);
+      border-bottom: 1px solid var(--light-line);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      transition: background 0.18s;
+    }
+
+    .service-row:hover {
+      background: #FAF9F5;
+    }
+
+    .service-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .service-name {
+      font-family: var(--font-display);
+      font-size: 1.45rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+      line-height: 1.15;
+      margin: 0;
+      color: var(--obsidian);
+    }
+
+    .service-price {
+      font-family: var(--font-display);
+      font-size: 1.38rem;
+      font-weight: 700;
+      color: var(--obsidian);
+      background: #FDE68A;
+      padding: 4px 10px;
+      border-radius: 4px;
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+      flex-shrink: 0;
+    }
+
+    .service-price-muted {
+      font-size: 0.85rem;
+      font-family: var(--font-body);
+      font-weight: 600;
+      background: #ECEBE6;
+      color: #4B5260;
+      padding: 5px 10px;
+    }
+
+    .service-desc {
+      margin: 0;
+      font-size: 0.92rem;
+      color: var(--ink-muted);
+      line-height: 1.5;
+    }
+
+    .service-pick {
+      align-self: flex-start;
+      background: none;
+      border: none;
+      padding: 0;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--obsidian);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .service-pick:hover {
+      color: #B45309;
+    }
+
+    .services-footnote {
+      margin-top: 20px;
+      font-size: 0.85rem;
+      color: var(--ink-muted);
+    }
+
+    /* Interactive Constructor — Obsidian band */
+    .builder-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
+      gap: 28px;
+      align-items: start;
+    }
+
+    .builder-panel {
+      background: var(--obsidian-2);
+      border: 1px solid var(--obsidian-line);
+      border-radius: var(--radius);
+      padding: 28px;
+    }
+
+    .builder-step-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--amber);
+      margin-bottom: 14px;
+    }
+
+    .option-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 28px;
+    }
+
+    .option-btn {
+      text-align: left;
+      background: var(--obsidian-3);
+      border: 1.5px solid var(--obsidian-line);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      color: var(--ink-light);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      transition: border-color 0.18s, background 0.18s;
+    }
+
+    .option-btn:hover {
+      border-color: #6B7280;
+    }
+
+    .option-btn.is-active {
+      border-color: var(--amber);
+      background: var(--amber-soft);
+    }
+
+    .option-btn-title {
+      font-weight: 600;
+      font-size: 0.94rem;
+      line-height: 1.3;
+    }
+
+    .option-btn-price {
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--amber);
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .slot-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+
+    .slot-btn {
+      background: var(--obsidian-3);
+      border: 1.5px solid var(--obsidian-line);
+      border-radius: var(--radius);
+      padding: 12px 10px;
+      color: var(--ink-light);
+      font-size: 0.88rem;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      transition: border-color 0.18s, background 0.18s, color 0.18s;
+    }
+
+    .slot-btn:hover {
+      border-color: #6B7280;
+    }
+
+    .slot-btn.is-active {
+      background: var(--amber);
+      border-color: var(--amber);
+      color: var(--obsidian);
+    }
+
+    .field-label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--ink-light-muted);
+      margin-bottom: 8px;
+    }
+
+    .text-input {
+      width: 100%;
+      background: var(--obsidian);
+      border: 1.5px solid var(--obsidian-line);
+      border-radius: var(--radius);
+      color: var(--ink-light);
+      font-family: var(--font-body);
+      font-size: 0.94rem;
+      padding: 12px 14px;
+      transition: border-color 0.18s;
+    }
+
+    .text-input:focus {
+      outline: none;
+      border-color: var(--amber);
+    }
+
+    /* Summary card */
+    .summary-card {
+      background: var(--obsidian-2);
+      border: 2px solid var(--amber);
+      border-radius: var(--radius);
+      padding: 28px;
+      position: sticky;
+      top: 96px;
+    }
+
+    .summary-title {
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      margin: 0 0 18px;
+      color: #FFFFFF;
+    }
+
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--obsidian-line);
+      font-size: 0.92rem;
+    }
+
+    .summary-row-label {
+      color: var(--ink-light-muted);
+      flex-shrink: 0;
+    }
+
+    .summary-row-val {
+      color: #FFFFFF;
+      font-weight: 600;
+      text-align: right;
+    }
+
+    .summary-price-box {
+      padding: 18px 0 22px;
+    }
+
+    .summary-price-label {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--ink-light-muted);
+      margin-bottom: 6px;
+    }
+
+    .summary-price-val {
+      font-family: var(--font-display);
+      font-size: 2.15rem;
+      font-weight: 700;
+      color: var(--amber);
+      line-height: 1.05;
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .summary-card .btn {
+      width: 100%;
+    }
+
+    .summary-hint {
+      margin: 12px 0 0;
+      font-size: 0.78rem;
+      color: var(--ink-light-muted);
+      line-height: 1.45;
+    }
+
+    /* Craft / Detail split — Light band */
+    .split-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+      gap: 48px;
+      align-items: center;
+    }
+
+    .facts-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      border-top: 1px solid var(--light-line);
+    }
+
+    .fact-item {
+      display: grid;
+      grid-template-columns: 56px minmax(0, 1fr);
+      gap: 16px;
+      padding: 22px 0;
+      border-bottom: 1px solid var(--light-line);
+    }
+
+    .fact-num {
+      font-family: var(--font-display);
+      font-size: 1.7rem;
+      font-weight: 700;
+      color: #B45309;
+      line-height: 1.05;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .fact-title {
+      font-family: var(--font-display);
+      font-size: 1.3rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+      margin: 0 0 6px;
+      color: var(--obsidian);
+    }
+
+    .fact-desc {
+      margin: 0;
+      font-size: 0.94rem;
+      color: var(--ink-muted);
+      line-height: 1.55;
+    }
+
+    /* Contacts band — Dark */
+    .contacts-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .contact-card {
+      background: var(--obsidian-2);
+      border: 1px solid var(--obsidian-line);
+      border-radius: var(--radius);
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .contact-label {
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--amber);
+      margin-bottom: 8px;
+    }
+
+    .contact-value {
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      font-weight: 600;
+      line-height: 1.2;
+      color: #FFFFFF;
+      margin: 0 0 6px;
+    }
+
+    .contact-sub {
+      margin: 0;
+      font-size: 0.88rem;
+      color: var(--ink-light-muted);
+    }
+
+    .contact-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .copy-feedback {
+      font-size: 0.8rem;
+      color: var(--amber);
+      min-height: 1.2em;
+    }
+
+    /* Footer */
+    .site-footer {
+      background: #0B0D10;
+      color: var(--ink-light-muted);
+      padding: 28px 0;
+      font-size: 0.84rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    /* Mobile fixed bottom bar */
+    .mobile-bar {
+      display: none;
+    }
+
+    /* Responsive */
+    @media (max-width: 1024px) {
+      .header-nav {
+        gap: 18px;
+      }
+      .header-phone {
+        display: none;
+      }
+      .hero-grid,
+      .builder-grid,
+      .split-grid {
+        grid-template-columns: 1fr;
+        gap: 32px;
+      }
+      .summary-card {
+        position: static;
+      }
+      .contacts-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 820px) {
+      .header-nav {
+        display: none;
+      }
+      .services-grid {
+        grid-template-columns: 1fr;
+      }
+      .section-head {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      body {
+        padding-bottom: calc(78px + env(safe-area-inset-bottom));
+      }
+      .mobile-bar {
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 50;
+        display: grid;
+        grid-template-columns: 1fr 1.25fr;
+        gap: 10px;
+        padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
+        background: rgba(17, 19, 23, 0.98);
+        border-top: 1px solid var(--obsidian-line);
+        backdrop-filter: blur(10px);
+      }
+      .mobile-bar .btn {
+        padding: 12px 10px;
+        font-size: 0.88rem;
+      }
+    }
+
+    @media (max-width: 639px) {
+      .container {
+        padding-inline: 16px;
+      }
+      .header-inner {
+        min-height: 60px;
+        gap: 10px;
+      }
+      .brand {
+        min-width: 0;
+        flex-shrink: 1;
+        gap: 8px;
+      }
+      .brand-mark {
+        width: 32px;
+        height: 32px;
+        font-size: 0.95rem;
+      }
+      .brand-name {
+        font-size: 1.08rem;
+        letter-spacing: 0.04em;
+      }
+      .brand-sub {
+        font-size: 0.66rem;
+      }
+      .header-cta {
+        padding: 8px 12px;
+        font-size: 0.8rem;
+      }
+      .hero {
+        padding: 36px 0 46px;
+      }
+      .hero-metrics {
+        grid-template-columns: 1fr;
+      }
+      .band-light,
+      .band-dark {
+        padding: 52px 0;
+      }
+      .option-grid {
+        grid-template-columns: 1fr;
+      }
+      .slot-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .service-row,
+      .builder-panel,
+      .summary-card,
+      .contact-card {
+        padding: 20px;
+      }
+      .service-top {
+        flex-direction: column;
+        gap: 8px;
+      }
+      .demo-strip-inner {
+        padding: 7px 0;
+        gap: 8px;
+      }
+      .demo-strip-text {
+        font-size: 0.72rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="demo-strip" id="demoStrip">
+    <div class="container demo-strip-inner">
+      <div class="demo-strip-text">
+        <strong>Демо-концепт</strong> сайта барбершопа «Онтоп» по открытым данным Яндекс Карт. Актуальность цен уточняйте при записи.
+      </div>
+      <button type="button" class="demo-strip-btn" id="hideDemoStrip">Скрыть</button>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand">
+        <span class="brand-mark" aria-hidden="true">OT</span>
+        <span class="brand-text">
+          <span class="brand-name">Онтоп</span>
+          <span class="brand-sub">Домодедово · Кирова, 17к1</span>
+        </span>
+      </a>
+
+      <nav class="header-nav" aria-label="Навигация">
+        <a href="#services">Прайс</a>
+        <a href="#builder">Конструктор</a>
+        <a href="#about">О барбершопе</a>
+        <a href="#contacts">Контакты</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="tel:+79777777310" class="header-phone">+7 (977) 777-73-10</a>
+        <a href="https://wa.me/79777777310?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D0%B0%D1%82%D1%8C%D1%81%D1%8F%20%D0%B2%20%D0%B1%D0%B0%D1%80%D0%B1%D0%B5%D1%80%D1%88%D0%BE%D0%BF%20%D0%9E%D0%BD%D1%82%D0%BE%D0%BF." target="_blank" rel="noopener noreferrer" class="btn btn-amber header-cta">Запись</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="hero-eyebrow">Мкр. Центральный · Рядом с Ama shop</div>
+          <h1>Мужские стрижки <span>в Онтоп</span></h1>
+          <p class="hero-lead">
+            Барбершоп в центре Домодедово на улице Кирова, 17, корп. 1. Работаем ежедневно с 10:00 до 22:00 — стрижки, моделирование бороды и классическое бритьё опасной бритвой.
+          </p>
+          <div class="hero-ctas">
+            <a href="#builder" class="btn btn-amber">Собрать визит</a>
+            <a href="#services" class="btn btn-outline-light">Смотреть прайс</a>
+          </div>
+
+          <div class="hero-metrics">
+            <div class="metric-cell">
+              <div class="metric-val">5.0</div>
+              <div class="metric-label">Рейтинг на Яндекс Картах</div>
+            </div>
+            <div class="metric-cell">
+              <div class="metric-val">500+</div>
+              <div class="metric-label">Оценок и награда «Хорошее место»</div>
+            </div>
+            <div class="metric-cell">
+              <div class="metric-val">10–22</div>
+              <div class="metric-label">Работаем ежедневно без выходных</div>
+            </div>
+          </div>
+        </div>
+
+        <figure class="media-figure">
+          <div class="media-frame">
+            <img src="./assets/hero.jpg" alt="Интерьер и кресла барбершопа Онтоп">
+          </div>
+          <figcaption class="media-caption">Интерьер и рабочие кресла барбершопа «Онтоп» — иллюстративное фото концепта.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="band-light" id="services">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">Услуги и стоимость</div>
+            <h2 class="section-title">Прайс-лист Онтоп</h2>
+          </div>
+          <p class="section-note">
+            Прозрачные диапазоны по открытому прайсу. Выберите услугу, чтобы сразу рассчитать визит и открыть запись в WhatsApp.
+          </p>
+        </div>
+
+        <div class="services-grid">
+          <article class="service-row">
+            <div class="service-top">
+              <h3 class="service-name">Мужская стрижка</h3>
+              <span class="service-price">1&nbsp;300–1&nbsp;600&nbsp;₽</span>
+            </div>
+            <p class="service-desc">Классическая и современная форма с подбором под структуру волос и ростом линии.</p>
+            <button type="button" class="service-pick" data-pick-service="haircut">
+              <span class="text-link-span">Выбрать в конструкторе</span>
+              <span aria-hidden="true">→</span>
+            </button>
+          </article>
+
+          <article class="service-row">
+            <div class="service-top">
+              <h3 class="service-name">Стрижка машинкой</h3>
+              <span class="service-price">900–1&nbsp;200&nbsp;₽</span>
+            </div>
+            <p class="service-desc">Аккуратная короткая стрижка насадками с ровной окантовкой висков и затылка.</p>
+            <button type="button" class="service-pick" data-pick-service="clipper">
+              <span class="text-link-span">Выбрать в конструкторе</span>
+              <span aria-hidden="true">→</span>
+            </button>
+          </article>
+
+          <article class="service-row">
+            <div class="service-top">
+              <h3 class="service-name">Моделирование бороды</h3>
+              <span class="service-price">1&nbsp;000–1&nbsp;300&nbsp;₽</span>
+            </div>
+            <p class="service-desc">Построение геометрии, выравнивание длины и чистые контуры под форму лица.</p>
+            <button type="button" class="service-pick" data-pick-service="beard">
+              <span class="text-link-span">Выбрать в конструкторе</span>
+              <span aria-hidden="true">→</span>
+            </button>
+          </article>
+
+          <article class="service-row">
+            <div class="service-top">
+              <h3 class="service-name">Комплекс (стрижка + борода)</h3>
+              <span class="service-price">2&nbsp;200–2&nbsp;700&nbsp;₽</span>
+            </div>
+            <p class="service-desc">Полный образ за один визит: мужская стрижка и моделирование бороды в комплексе.</p>
+            <button type="button" class="service-pick" data-pick-service="combo">
+              <span class="text-link-span">Выбрать в конструкторе</span>
+              <span aria-hidden="true">→</span>
+            </button>
+          </article>
+
+          <article class="service-row">
+            <div class="service-top">
+              <h3 class="service-name">Детская стрижка (до 10 лет)</h3>
+              <span class="service-price">1&nbsp;100–1&nbsp;400&nbsp;₽</span>
+            </div>
+            <p class="service-desc">Спокойная и аккуратная стрижка для мальчиков до 10 лет в комфортной обстановке.</p>
+            <button type="button" class="service-pick" data-pick-service="kids">
+              <span class="text-link-span">Выбрать в конструкторе</span>
+              <span aria-hidden="true">→</span>
+            </button>
+          </article>
+
+          <article class="service-row">
+            <div class="service-top">
+              <h3 class="service-name">Классическое бритьё опасной бритвой</h3>
+              <span class="service-price service-price-muted">По запросу</span>
+            </div>
+            <p class="service-desc">Традиционное гладкое бритьё опасной бритвой. Точную стоимость уточним при записи.</p>
+            <button type="button" class="service-pick" data-pick-service="shave">
+              <span class="text-link-span">Уточнить в WhatsApp</span>
+              <span aria-hidden="true">→</span>
+            </button>
+          </article>
+        </div>
+
+        <p class="services-footnote">
+          Итоговая сумма зависит от категории мастера и сложности работы. Точную цену подтверждаем перед началом визита.
+        </p>
+      </div>
+    </section>
+
+    <section class="band-dark" id="builder">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">Онлайн-расчёт</div>
+            <h2 class="section-title">Конструктор визита</h2>
+          </div>
+          <p class="section-note">
+            Выберите нужную услугу и удобный интервал времени — сообщение для WhatsApp соберётся автоматически.
+          </p>
+        </div>
+
+        <div class="builder-grid">
+          <div class="builder-panel">
+            <div class="builder-step-label">Шаг 1 · Выберите услугу</div>
+            <div class="option-grid" id="serviceOptions">
+              <button type="button" class="option-btn is-active" data-id="haircut" data-label="Мужская стрижка" data-price="1&nbsp;300–1&nbsp;600&nbsp;₽" data-plain="1 300–1 600 ₽">
+                <span class="option-btn-title">Мужская стрижка</span>
+                <span class="option-btn-price">1&nbsp;300–1&nbsp;600&nbsp;₽</span>
+              </button>
+              <button type="button" class="option-btn" data-id="clipper" data-label="Стрижка машинкой" data-price="900–1&nbsp;200&nbsp;₽" data-plain="900–1 200 ₽">
+                <span class="option-btn-title">Стрижка машинкой</span>
+                <span class="option-btn-price">900–1&nbsp;200&nbsp;₽</span>
+              </button>
+              <button type="button" class="option-btn" data-id="beard" data-label="Моделирование бороды" data-price="1&nbsp;000–1&nbsp;300&nbsp;₽" data-plain="1 000–1 300 ₽">
+                <span class="option-btn-title">Моделирование бороды</span>
+                <span class="option-btn-price">1&nbsp;000–1&nbsp;300&nbsp;₽</span>
+              </button>
+              <button type="button" class="option-btn" data-id="combo" data-label="Комплекс (стрижка + борода)" data-price="2&nbsp;200–2&nbsp;700&nbsp;₽" data-plain="2 200–2 700 ₽">
+                <span class="option-btn-title">Комплекс (стрижка + борода)</span>
+                <span class="option-btn-price">2&nbsp;200–2&nbsp;700&nbsp;₽</span>
+              </button>
+              <button type="button" class="option-btn" data-id="kids" data-label="Детская стрижка (до 10 лет)" data-price="1&nbsp;100–1&nbsp;400&nbsp;₽" data-plain="1 100–1 400 ₽">
+                <span class="option-btn-title">Детская стрижка (до 10 лет)</span>
+                <span class="option-btn-price">1&nbsp;100–1&nbsp;400&nbsp;₽</span>
+              </button>
+              <button type="button" class="option-btn" data-id="shave" data-label="Классическое бритьё опасной бритвой" data-price="По запросу" data-plain="уточнить при записи">
+                <span class="option-btn-title">Классическое бритьё опасной бритвой</span>
+                <span class="option-btn-price">По запросу</span>
+              </button>
+            </div>
+
+            <div class="builder-step-label">Шаг 2 · Удобное время (10:00–22:00)</div>
+            <div class="slot-grid" id="slotOptions">
+              <button type="button" class="slot-btn" data-slot="10:00–13:00">10:00–13:00</button>
+              <button type="button" class="slot-btn is-active" data-slot="13:00–17:00">13:00–17:00</button>
+              <button type="button" class="slot-btn" data-slot="17:00–20:00">17:00–20:00</button>
+              <button type="button" class="slot-btn" data-slot="20:00–22:00">20:00–22:00</button>
+            </div>
+
+            <label class="field-label" for="guestComment">Комментарий или имя (необязательно)</label>
+            <input type="text" id="guestComment" class="text-input" placeholder="Например: Алексей, желательно сегодня вечером">
+          </div>
+
+          <aside class="summary-card" aria-live="polite">
+            <h3 class="summary-title">Ваш запрос</h3>
+            <div class="summary-row">
+              <span class="summary-row-label">Услуга</span>
+              <span class="summary-row-val" id="summaryService">Мужская стрижка</span>
+            </div>
+            <div class="summary-row">
+              <span class="summary-row-label">Интервал</span>
+              <span class="summary-row-val num" id="summarySlot">13:00–17:00</span>
+            </div>
+            <div class="summary-row">
+              <span class="summary-row-label">Адрес</span>
+              <span class="summary-row-val">ул. Кирова, 17к1</span>
+            </div>
+
+            <div class="summary-price-box">
+              <div class="summary-price-label">Ориентировочная стоимость</div>
+              <div class="summary-price-val" id="summaryPrice">1&nbsp;300–1&nbsp;600&nbsp;₽</div>
+            </div>
+
+            <a href="https://wa.me/79777777310" target="_blank" rel="noopener noreferrer" class="btn btn-amber" id="waOrderBtn">
+              Отправить заявку в WhatsApp
+            </a>
+            <p class="summary-hint">
+              Откроется WhatsApp с готовым текстом. Запись подтверждается администратором после ответа на свободное окно.
+            </p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="band-light" id="about">
+      <div class="container split-grid">
+        <figure class="media-figure">
+          <div class="media-frame media-frame-light">
+            <img src="./assets/detail.jpg" alt="Инструменты барбера и работа над формой">
+          </div>
+          <figcaption class="media-caption media-caption-dark">Детали стрижки и работа с инструментом — иллюстративное фото концепта.</figcaption>
+        </figure>
+
+        <div>
+          <div class="section-kicker">Факты о месте</div>
+          <h2 class="section-title" style="margin-bottom: 24px;">Почему выбирают Онтоп</h2>
+
+          <div class="facts-stack">
+            <div class="fact-item">
+              <div class="fact-num">5.0</div>
+              <div>
+                <h3 class="fact-title">500+ оценок и «Хорошее место»</h3>
+                <p class="fact-desc">Подтверждённый рейтинг 5.0 на Яндекс Картах и знак «Хорошее место» по отзывам гостей барбершопа.</p>
+              </div>
+            </div>
+            <div class="fact-item">
+              <div class="fact-num">02</div>
+              <div>
+                <h3 class="fact-title">Центр Домодедово</h3>
+                <p class="fact-desc">Микрорайон Центральный, ул. Кирова, 17, корп. 1 — ориентир рядом с Ama shop.</p>
+              </div>
+            </div>
+            <div class="fact-item">
+              <div class="fact-num">12ч</div>
+              <div>
+                <h3 class="fact-title">Каждый день с 10:00 до 22:00</h3>
+                <p class="fact-desc">Работаем без выходных — удобно заехать утром перед делами или после рабочего дня.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band-dark" id="contacts">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">Как добраться</div>
+            <h2 class="section-title">Контакты и запись</h2>
+          </div>
+          <p class="section-note">
+            Ждём вас ежедневно с 10:00 до 22:00. Позвоните или напишите в WhatsApp, чтобы уточнить свободное время.
+          </p>
+        </div>
+
+        <div class="contacts-grid">
+          <div class="contact-card">
+            <div>
+              <div class="contact-label">Адрес</div>
+              <p class="contact-value">ул. Кирова, 17, корп. 1</p>
+              <p class="contact-sub">Домодедово, мкр. Центральный, рядом с Ama shop</p>
+            </div>
+            <div class="contact-actions">
+              <button type="button" class="btn btn-outline-light" id="copyAddressBtn">Скопировать адрес</button>
+              <a href="https://yandex.ru/maps/?text=%D0%94%D0%BE%D0%BC%D0%BE%D0%B4%D0%B5%D0%B4%D0%BE%D0%B2%D0%BE%2C+%D1%83%D0%BB%D0%B8%D1%86%D0%B0+%D0%9A%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%2C+17+%D0%BA%D0%BE%D1%80%D0%BF%D1%83%D1%81+1" target="_blank" rel="noopener noreferrer" class="btn btn-outline-light">Яндекс Карты</a>
+            </div>
+            <div class="copy-feedback" id="copyFeedback" aria-live="polite"></div>
+          </div>
+
+          <div class="contact-card">
+            <div>
+              <div class="contact-label">Телефон</div>
+              <p class="contact-value num">+7 (977) 777-73-10</p>
+              <p class="contact-sub">Звонки и WhatsApp для записи</p>
+            </div>
+            <div class="contact-actions">
+              <a href="tel:+79777777310" class="btn btn-amber">Позвонить</a>
+              <a href="https://wa.me/79777777310" target="_blank" rel="noopener noreferrer" class="btn btn-outline-light">WhatsApp</a>
+            </div>
+          </div>
+
+          <div class="contact-card">
+            <div>
+              <div class="contact-label">Режим работы</div>
+              <p class="contact-value num">10:00–22:00</p>
+              <p class="contact-sub">Ежедневно, без выходных и перерывов</p>
+            </div>
+            <div class="contact-actions">
+              <a href="#builder" class="btn btn-outline-light">К конструктору визита</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>Барбершоп «Онтоп» (OnTop) · Домодедово, ул. Кирова, 17, корп. 1</span>
+      <span class="num">+7 (977) 777-73-10 · Демо-версия концепта</span>
+    </div>
+  </footer>
+
+  <div class="mobile-bar" role="region" aria-label="Быстрая связь">
+    <a href="tel:+79777777310" class="btn btn-outline-light">Позвонить</a>
+    <a href="https://wa.me/79777777310" target="_blank" rel="noopener noreferrer" class="btn btn-amber" id="mobileWaBtn">WhatsApp</a>
+  </div>
+
+  <script>
+    (function () {
+      var PHONE = '79777777310';
+      var demoStrip = document.getElementById('demoStrip');
+      var hideDemoStrip = document.getElementById('hideDemoStrip');
+      if (hideDemoStrip && demoStrip) {
+        hideDemoStrip.addEventListener('click', function () {
+          demoStrip.classList.add('is-hidden');
+        });
+      }
+
+      var serviceButtons = Array.prototype.slice.call(document.querySelectorAll('#serviceOptions .option-btn'));
+      var slotButtons = Array.prototype.slice.call(document.querySelectorAll('#slotOptions .slot-btn'));
+      var quickPickButtons = Array.prototype.slice.call(document.querySelectorAll('[data-pick-service]'));
+      var commentInput = document.getElementById('guestComment');
+
+      var summaryService = document.getElementById('summaryService');
+      var summarySlot = document.getElementById('summarySlot');
+      var summaryPrice = document.getElementById('summaryPrice');
+      var waOrderBtn = document.getElementById('waOrderBtn');
+      var mobileWaBtn = document.getElementById('mobileWaBtn');
+
+      var state = {
+        label: 'Мужская стрижка',
+        priceHtml: '1\u00A0300–1\u00A0600\u00A0₽',
+        pricePlain: '1 300–1 600 ₽',
+        slot: '13:00–17:00'
+      };
+
+      function updateSummary() {
+        if (summaryService) summaryService.textContent = state.label;
+        if (summarySlot) summarySlot.textContent = state.slot;
+        if (summaryPrice) summaryPrice.textContent = state.priceHtml;
+
+        var comment = commentInput ? commentInput.value.trim() : '';
+        var msg = 'Здравствуйте! Хочу записаться в барбершоп Онтоп (ул. Кирова, 17к1).\n'
+          + 'Услуга: ' + state.label + ' (' + state.pricePlain + ')\n'
+          + 'Удобный интервал: ' + state.slot;
+        if (comment) {
+          msg += '\nКомментарий: ' + comment;
+        }
+        var href = 'https://wa.me/' + PHONE + '?text=' + encodeURIComponent(msg);
+        if (waOrderBtn) waOrderBtn.href = href;
+        if (mobileWaBtn) mobileWaBtn.href = href;
+      }
+
+      function selectServiceById(id) {
+        serviceButtons.forEach(function (btn) {
+          var match = btn.getAttribute('data-id') === id;
+          btn.classList.toggle('is-active', match);
+          if (match) {
+            state.label = btn.getAttribute('data-label') || state.label;
+            state.priceHtml = btn.getAttribute('data-price') || state.priceHtml;
+            state.pricePlain = btn.getAttribute('data-plain') || state.pricePlain;
+          }
+        });
+        updateSummary();
+      }
+
+      serviceButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          selectServiceById(btn.getAttribute('data-id'));
+        });
+      });
+
+      slotButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          slotButtons.forEach(function (b) { b.classList.remove('is-active'); });
+          btn.classList.add('is-active');
+          state.slot = btn.getAttribute('data-slot') || state.slot;
+          updateSummary();
+        });
+      });
+
+      quickPickButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var id = btn.getAttribute('data-pick-service');
+          selectServiceById(id);
+          var builder = document.getElementById('builder');
+          if (builder) builder.scrollIntoView({ behavior: 'smooth' });
+        });
+      });
+
+      if (commentInput) {
+        commentInput.addEventListener('input', updateSummary);
+      }
+
+      var copyBtn = document.getElementById('copyAddressBtn');
+      var copyFeedback = document.getElementById('copyFeedback');
+      if (copyBtn) {
+        copyBtn.addEventListener('click', function () {
+          var addr = 'Домодедово, мкр. Центральный, ул. Кирова, 17, корп. 1';
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(addr).then(function () {
+              if (copyFeedback) copyFeedback.textContent = 'Адрес скопирован в буфер обмена.';
+            }).catch(function () {
+              if (copyFeedback) copyFeedback.textContent = addr;
+            });
+          } else if (copyFeedback) {
+            copyFeedback.textContent = addr;
+          }
+        });
+      }
+
+      updateSummary();
+    })();
+  </script>
+</body>
+</html>
