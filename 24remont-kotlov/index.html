@@ -1,0 +1,1341 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>24 Ремонт Котлов — Аварийный ремонт и сервис котлов 24/7</title>
+  <meta name="description" content="Концепт редизайна для «24 Ремонт Котлов» (24remont-kotlov.ru). Круглосуточный ремонт и чистка газовых котлов Protherm, Buderus, Vaillant, Viessmann. Ознобишино, Подольск, до 50 км от МКАД." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230F223A'/%3E%3Cpath d='M33 12c2 9-4 13-1 20 3 5 9 4 10-2 4 6 5 15-1 21-6 6-18 6-23-1-5-7-3-16 4-22 2 5 6 6 7 3 1-5-2-12 4-19z' fill='%23DC2626'/%3E%3Cpath d='M31 35c1 4-2 6 0 10 1 3 5 3 7 0 2-3 1-7-1-9 0 3-3 4-4 2-1-2 0-3-2-3z' fill='%23FAF9F6'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Onest:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #FAF9F6;
+      --surface: #FFFFFF;
+      --surface-warm: #F3EFE8;
+      --ink: #0F223A;
+      --ink-soft: #3B4C63;
+      --muted: #64748B;
+      --border: #E5E0D6;
+      --border-strong: #D1C9BA;
+      --alert: #DC2626;
+      --alert-hover: #B91C1C;
+      --flame: #C2410C;
+      --flame-bg: #FFF1EB;
+      --navy: #0F223A;
+      --navy-soft: #17304F;
+      --wa: #15803D;
+      --tg: #0284C7;
+      --radius: 14px;
+      --radius-sm: 10px;
+      --container: 1180px;
+      --shadow: 0 12px 32px rgba(15, 34, 58, 0.08);
+      --shadow-sm: 0 4px 14px rgba(15, 34, 58, 0.06);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      overflow-x: clip;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      font-size: 16px;
+      line-height: 1.55;
+      overflow-x: clip;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, h4, .display {
+      font-family: 'Onest', 'Inter', sans-serif;
+      letter-spacing: -0.025em;
+      line-height: 1.12;
+      margin: 0;
+    }
+
+    p { margin: 0; }
+    a { color: inherit; text-decoration: none; }
+    img { display: block; max-width: 100%; height: auto; }
+    button, input, select { font-family: inherit; }
+
+    .tnum { font-variant-numeric: tabular-nums; }
+    .price { white-space: nowrap; font-variant-numeric: tabular-nums; }
+
+    .container {
+      width: 100%;
+      max-width: var(--container);
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Demo strip */
+    .demo-strip {
+      background: var(--navy);
+      color: #F8FAFC;
+      border-bottom: 2px solid var(--alert);
+      font-size: 13px;
+      line-height: 1.4;
+      position: relative;
+      z-index: 60;
+    }
+
+    .demo-strip.is-hidden {
+      display: none;
+    }
+
+    .demo-strip__inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 9px 20px;
+      max-width: var(--container);
+      margin: 0 auto;
+    }
+
+    .demo-strip__text {
+      min-width: 0;
+    }
+
+    .demo-strip__text strong {
+      color: #FDE68A;
+      font-weight: 600;
+    }
+
+    .demo-strip__btn {
+      flex-shrink: 0;
+      background: rgba(255, 255, 255, 0.12);
+      color: #FFFFFF;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      border-radius: 6px;
+      padding: 4px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+
+    .demo-strip__btn:hover {
+      background: rgba(255, 255, 255, 0.22);
+    }
+
+    /* Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(250, 249, 246, 0.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .site-header__inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 70px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      min-width: 0;
+      flex-shrink: 1;
+    }
+
+    .brand__mark {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: var(--navy);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(220, 38, 38, 0.22);
+    }
+
+    .brand__copy {
+      min-width: 0;
+    }
+
+    .brand__title {
+      font-family: 'Onest', sans-serif;
+      font-weight: 800;
+      font-size: 17px;
+      line-height: 1.15;
+      color: var(--ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand__sub {
+      font-size: 12px;
+      color: var(--flame);
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .header-nav {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--ink-soft);
+    }
+
+    .header-nav a:hover {
+      color: var(--alert);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+
+    .header-phone {
+      font-family: 'Onest', sans-serif;
+      font-weight: 700;
+      font-size: 15px;
+      color: var(--ink);
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 20px;
+      border-radius: 10px;
+      font-family: 'Onest', 'Inter', sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      line-height: 1;
+      border: 1px solid transparent;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: transform 0.14s ease, background 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease;
+    }
+
+    .btn:active { transform: translateY(1px); }
+
+    .btn--alert {
+      background: var(--alert);
+      color: #FFFFFF;
+      box-shadow: 0 6px 18px rgba(220, 38, 38, 0.25);
+    }
+
+    .btn--alert:hover {
+      background: var(--alert-hover);
+    }
+
+    .btn--navy {
+      background: var(--navy);
+      color: #FFFFFF;
+    }
+
+    .btn--navy:hover {
+      background: var(--navy-soft);
+    }
+
+    .btn--wa {
+      background: var(--wa);
+      color: #FFFFFF;
+    }
+
+    .btn--wa:hover {
+      background: #166534;
+    }
+
+    .btn--tg {
+      background: var(--tg);
+      color: #FFFFFF;
+    }
+
+    .btn--tg:hover {
+      background: #0369A1;
+    }
+
+    .btn--outline {
+      background: var(--surface);
+      color: var(--ink);
+      border-color: var(--border-strong);
+    }
+
+    .btn--outline:hover {
+      border-color: var(--ink);
+    }
+
+    .btn--sm {
+      padding: 9px 14px;
+      font-size: 13px;
+      border-radius: 8px;
+    }
+
+    .btn--lg {
+      padding: 15px 24px;
+      font-size: 16px;
+    }
+
+    /* Emergency Hero */
+    .hero {
+      padding: 36px 0 56px;
+      background:
+        radial-gradient(circle at 88% 12%, rgba(220, 38, 38, 0.08), transparent 40%),
+        radial-gradient(circle at 10% 80%, rgba(194, 65, 12, 0.06), transparent 38%),
+        var(--bg);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .hero__grid {
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
+      gap: 40px;
+      align-items: center;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 14px;
+      background: var(--flame-bg);
+      border: 1px solid #FDBA74;
+      color: var(--flame);
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 18px;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--alert);
+      box-shadow: 0 0 0 4px rgba(220, 38, 38, 0.18);
+      flex-shrink: 0;
+    }
+
+    .hero__title {
+      font-size: clamp(32px, 4.6vw, 52px);
+      font-weight: 800;
+      color: var(--ink);
+      margin-bottom: 16px;
+    }
+
+    .hero__title span {
+      color: var(--alert);
+    }
+
+    .hero__lead {
+      font-size: 18px;
+      color: var(--ink-soft);
+      max-width: 560px;
+      margin-bottom: 24px;
+    }
+
+    .hero__cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+
+    .hero__facts {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      padding-top: 22px;
+      border-top: 1px solid var(--border);
+    }
+
+    .fact-card strong {
+      display: block;
+      font-family: 'Onest', sans-serif;
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .fact-card span {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .media-figure {
+      margin: 0;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+
+    .media-figure__frame {
+      aspect-ratio: 4 / 3;
+      overflow: hidden;
+      background: var(--navy);
+    }
+
+    .media-figure img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .media-figure figcaption {
+      padding: 13px 16px;
+      font-size: 13px;
+      color: var(--ink-soft);
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .media-figure figcaption strong {
+      color: var(--ink);
+    }
+
+    /* Brands strip */
+    .brands-strip {
+      background: var(--navy);
+      color: #FFFFFF;
+      padding: 20px 0;
+    }
+
+    .brands-strip__inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .brands-strip__label {
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #CBD5E1;
+      font-weight: 600;
+    }
+
+    .brands-list {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .brand-chip {
+      padding: 7px 16px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      font-family: 'Onest', sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+
+    /* Sections */
+    .section {
+      padding: 68px 0;
+    }
+
+    .section--warm {
+      background: var(--surface-warm);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-head {
+      max-width: 680px;
+      margin-bottom: 34px;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: var(--alert);
+      margin-bottom: 10px;
+    }
+
+    .section-title {
+      font-size: clamp(26px, 3.4vw, 38px);
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+
+    .section-sub {
+      color: var(--ink-soft);
+      font-size: 16px;
+    }
+
+    /* Price matrix */
+    .price-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    .price-table {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .price-row {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 16px;
+      align-items: center;
+      padding: 18px 22px;
+      border-bottom: 1px solid var(--border);
+      transition: background 0.15s ease;
+    }
+
+    .price-row:last-child {
+      border-bottom: 0;
+    }
+
+    .price-row:hover {
+      background: #FCFBF8;
+    }
+
+    .price-row--highlight {
+      background: var(--flame-bg);
+    }
+
+    .price-row__title {
+      font-family: 'Onest', sans-serif;
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 3px;
+    }
+
+    .price-row__desc {
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .price-row__val {
+      font-family: 'Onest', sans-serif;
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--alert);
+      text-align: right;
+    }
+
+    .price-note {
+      padding: 14px 22px;
+      background: var(--surface-warm);
+      font-size: 13px;
+      color: var(--ink-soft);
+      border-top: 1px solid var(--border);
+    }
+
+    /* 24/7 Dispatch Selector */
+    .dispatch-card {
+      background: var(--navy);
+      color: #FFFFFF;
+      border-radius: var(--radius);
+      padding: 28px;
+      box-shadow: var(--shadow);
+      border: 1px solid #1E3A5F;
+    }
+
+    .dispatch-card__head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 20px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .dispatch-card__title {
+      font-size: 22px;
+      font-weight: 800;
+    }
+
+    .dispatch-badge {
+      padding: 5px 10px;
+      background: rgba(220, 38, 38, 0.22);
+      border: 1px solid rgba(248, 113, 113, 0.45);
+      color: #FECACA;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .field {
+      margin-bottom: 18px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: #CBD5E1;
+      margin-bottom: 8px;
+    }
+
+    .chip-group {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .chip-btn {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: #E2E8F0;
+      border-radius: 9px;
+      padding: 10px 12px;
+      font-size: 13px;
+      font-weight: 600;
+      text-align: left;
+      cursor: pointer;
+      transition: background 0.14s ease, border-color 0.14s ease;
+    }
+
+    .chip-btn:hover {
+      background: rgba(255, 255, 255, 0.12);
+    }
+
+    .chip-btn.is-active {
+      background: var(--alert);
+      border-color: var(--alert);
+      color: #FFFFFF;
+    }
+
+    .select-input {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 9px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: var(--navy-soft);
+      color: #FFFFFF;
+      font-size: 14px;
+    }
+
+    .select-input option {
+      background: var(--navy);
+      color: #FFFFFF;
+    }
+
+    .dispatch-summary {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 10px;
+      padding: 16px;
+      margin: 20px 0 18px;
+    }
+
+    .dispatch-summary__row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      font-size: 14px;
+      color: #CBD5E1;
+      margin-bottom: 6px;
+    }
+
+    .dispatch-summary__row:last-child {
+      margin-bottom: 0;
+      padding-top: 8px;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      color: #FFFFFF;
+      font-weight: 700;
+    }
+
+    .dispatch-summary__total {
+      font-family: 'Onest', sans-serif;
+      font-size: 24px;
+      font-weight: 800;
+      color: #FDE68A;
+    }
+
+    .dispatch-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    /* Steps + Detail */
+    .split-feature {
+      display: grid;
+      grid-template-columns: 0.92fr 1.08fr;
+      gap: 40px;
+      align-items: center;
+    }
+
+    .steps-list {
+      display: grid;
+      gap: 14px;
+    }
+
+    .step-item {
+      display: grid;
+      grid-template-columns: 44px 1fr;
+      gap: 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 18px;
+    }
+
+    .step-num {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      background: var(--flame-bg);
+      color: var(--alert);
+      font-family: 'Onest', sans-serif;
+      font-size: 19px;
+      font-weight: 800;
+      display: grid;
+      place-items: center;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .step-item h3 {
+      font-size: 17px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .step-item p {
+      font-size: 14px;
+      color: var(--ink-soft);
+    }
+
+    /* Coverage / Footer */
+    .coverage-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .info-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 22px;
+    }
+
+    .info-card__kicker {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--flame);
+      margin-bottom: 8px;
+    }
+
+    .info-card h3 {
+      font-size: 19px;
+      margin-bottom: 6px;
+    }
+
+    .info-card p {
+      font-size: 14px;
+      color: var(--ink-soft);
+    }
+
+    .site-footer {
+      background: var(--navy);
+      color: #CBD5E1;
+      padding: 44px 0 36px;
+      margin-top: 20px;
+    }
+
+    .footer__grid {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 28px;
+      flex-wrap: wrap;
+      padding-bottom: 24px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .footer__brand {
+      font-family: 'Onest', sans-serif;
+      font-size: 20px;
+      font-weight: 800;
+      color: #FFFFFF;
+      margin-bottom: 6px;
+    }
+
+    .footer__phone {
+      font-family: 'Onest', sans-serif;
+      font-size: 24px;
+      font-weight: 800;
+      color: #FFFFFF;
+      display: inline-block;
+      margin-bottom: 10px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .footer__bottom {
+      padding-top: 18px;
+      font-size: 13px;
+      color: #94A3B8;
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    /* Mobile Bar */
+    .mobile-bar {
+      display: none;
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 70;
+      background: rgba(15, 34, 58, 0.97);
+      backdrop-filter: blur(10px);
+      border-top: 2px solid var(--alert);
+      padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
+      gap: 8px;
+    }
+
+    .mobile-bar .btn {
+      flex: 1;
+      padding: 12px 10px;
+      font-size: 14px;
+    }
+
+    /* Responsive */
+    @media (max-width: 980px) {
+      .header-nav,
+      .header-phone {
+        display: none;
+      }
+
+      .hero__grid,
+      .price-grid,
+      .split-feature {
+        grid-template-columns: 1fr;
+      }
+
+      .coverage-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 767px) {
+      .mobile-bar {
+        display: flex;
+      }
+
+      body {
+        padding-bottom: 78px;
+      }
+
+      .section {
+        padding: 48px 0;
+      }
+
+      .dispatch-actions {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 639px) {
+      .demo-strip__inner {
+        padding: 8px 14px;
+        font-size: 12px;
+      }
+
+      .site-header__inner {
+        min-height: 60px;
+        gap: 8px;
+      }
+
+      .container {
+        padding: 0 14px;
+      }
+
+      .brand__mark {
+        width: 34px;
+        height: 34px;
+      }
+
+      .brand__title {
+        font-size: 15px;
+      }
+
+      .brand__sub {
+        font-size: 11px;
+      }
+
+      .site-header .btn {
+        padding: 8px 11px;
+        font-size: 12px;
+      }
+
+      .hero {
+        padding: 24px 0 40px;
+      }
+
+      .hero__facts {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 8px;
+      }
+
+      .fact-card strong {
+        font-size: 16px;
+      }
+
+      .fact-card span {
+        font-size: 11px;
+      }
+
+      .price-row {
+        padding: 15px 16px;
+      }
+
+      .price-row__title {
+        font-size: 16px;
+      }
+
+      .price-row__val {
+        font-size: 19px;
+      }
+
+      .dispatch-card {
+        padding: 20px 16px;
+      }
+
+      .chip-group {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="demo-strip" id="demoStrip">
+    <div class="demo-strip__inner">
+      <div class="demo-strip__text">
+        <strong>Концепт редизайна</strong> для «24 Ремонт Котлов» (24remont-kotlov.ru) — перенесём на ваш домен с мобильной версией и заявками в WhatsApp
+      </div>
+      <button type="button" class="demo-strip__btn" id="hideDemoStrip">Скрыть</button>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a href="#top" class="brand">
+        <span class="brand__mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <path d="M12.5 2.5C13.5 6.8 10 8.5 11.5 12c1 2.2 3.8 1.8 4.4-1 2.1 2.7 2.5 7-.6 9.6-3 2.5-8.4 2.4-10.6-.7-2.2-3.2-1.3-7.6 1.8-10.2.8 2.1 2.6 2.7 3.1 1.3.7-2.2-1-5.4 2.9-8.5Z" fill="#DC2626"/>
+            <path d="M11.6 13.8c.4 1.6-.9 2.6 0 4.1.6 1.1 2.2 1.1 2.9-.1.8-1.2.4-2.8-.4-3.7-.1 1.1-1.3 1.5-1.7.7-.3-.6-.1-1-.8-1Z" fill="#FAF9F6"/>
+          </svg>
+        </span>
+        <span class="brand__copy">
+          <span class="brand__title">24 Ремонт Котлов</span>
+          <span class="brand__sub">Дежурный мастер · 24/7</span>
+        </span>
+      </a>
+
+      <nav class="header-nav" aria-label="Навигация">
+        <a href="#prices">Цены</a>
+        <a href="#dispatch">Вызов 24/7</a>
+        <a href="#process">Как работаем</a>
+        <a href="#contacts">Контакты</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="tel:+79263092424" class="header-phone">+7 (926) 309-24-24</a>
+        <a href="#dispatch" class="btn btn--alert btn--sm">
+          <span>Вызвать 24/7</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero__grid">
+        <div>
+          <div class="status-pill">
+            <span class="status-dot" aria-hidden="true"></span>
+            Круглосуточный аварийный выезд · до 50 км от МКАД
+          </div>
+          <h1 class="hero__title">Срочный ремонт котлов <span>24/7</span> с выездом из Подольска</h1>
+          <p class="hero__lead">
+            Диагностика, ремонт автоматики, чистка настенных и напольных котлов Protherm, Buderus, Vaillant и Viessmann. Выезжаем из с. Ознобишино, 10 лет практического опыта.
+          </p>
+          <div class="hero__cta-row">
+            <a href="https://wa.me/79263092424?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%9D%D1%83%D0%B6%D0%B5%D0%BD%20%D1%81%D1%80%D0%BE%D1%87%D0%BD%D1%8B%D0%B9%20%D1%80%D0%B5%D0%BC%D0%BE%D0%BD%D1%82%20%D0%BA%D0%BE%D1%82%D0%BB%D0%B0." class="btn btn--wa btn--lg" target="_blank" rel="noopener">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.6 14.1c-.2.7-1.4 1.3-1.9 1.4-.5.1-1.1.1-1.8-.1a14 14 0 0 1-5.6-3.7 7.6 7.6 0 0 1-1.7-3.9c0-.9.5-1.5.9-1.8.2-.2.5-.3.8-.3h.6c.2 0 .4 0 .6.5l.8 1.9c.1.2.1.4 0 .6l-.4.5c-.2.2-.3.4-.1.7.2.4.9 1.4 1.9 2.3 1.3 1.1 2.3 1.4 2.7 1.6.3.1.5.1.7-.1l.7-.8c.2-.2.4-.2.6-.1l1.8.9c.3.1.5.2.5.4.1.2.1.6-.1 1Z"/></svg>
+              <span>WhatsApp 24/7</span>
+            </a>
+            <a href="https://t.me/remkotlov" class="btn btn--tg btn--lg" target="_blank" rel="noopener">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.9 4.6 18.7 19.6c-.2 1-.9 1.3-1.8.8l-4.9-3.6-2.4 2.3c-.3.3-.5.5-1 .5l.3-5 9.1-8.2c.4-.4-.1-.6-.6-.2L6.2 13.3 1.4 11.8c-1-.3-1-1 .2-1.5L20.5 3c.9-.3 1.7.2 1.4 1.6Z"/></svg>
+              <span>Telegram</span>
+            </a>
+            <a href="#dispatch" class="btn btn--outline btn--lg">
+              <span>Подобрать выезд</span>
+            </a>
+          </div>
+          <div class="hero__facts">
+            <div class="fact-card">
+              <strong>24/7</strong>
+              <span>без выходных и праздников</span>
+            </div>
+            <div class="fact-card">
+              <strong>10 лет</strong>
+              <span>опыт ремонта котлов</span>
+            </div>
+            <div class="fact-card">
+              <strong>50 км</strong>
+              <span>выезд от МКАД</span>
+            </div>
+          </div>
+        </div>
+
+        <figure class="media-figure">
+          <div class="media-figure__frame">
+            <img src="./assets/hero.jpg" alt="Сервисный инженер проводит диагностику газового котла" />
+          </div>
+          <figcaption>
+            <span><strong>База выезда:</strong> с. Ознобишино, 107 (3 км от Подольска)</span>
+            <span class="price">Диагностика 2&nbsp;500&nbsp;₽</span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <div class="brands-strip">
+      <div class="container brands-strip__inner">
+        <span class="brands-strip__label">Обслуживаем и ремонтируем</span>
+        <div class="brands-list">
+          <span class="brand-chip">Protherm</span>
+          <span class="brand-chip">Buderus</span>
+          <span class="brand-chip">Vaillant</span>
+          <span class="brand-chip">Viessmann</span>
+        </div>
+      </div>
+    </div>
+
+    <section class="section" id="prices">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Прозрачный прайс</span>
+          <h2 class="section-title">Фиксированные цены на основные работы</h2>
+          <p class="section-sub">Стоимость указана по действующему прайсу сервиса. Окончательный объём работ согласовывается после диагностики на объекте.</p>
+        </div>
+
+        <div class="price-grid">
+          <div class="price-table" role="table" aria-label="Прайс-лист 24 Ремонт Котлов">
+            <div class="price-row" role="row">
+              <div>
+                <div class="price-row__title">Диагностика котла</div>
+                <div class="price-row__desc">Поиск неисправности, проверка ошибок, датчиков и контуров</div>
+              </div>
+              <div class="price-row__val price">2&nbsp;500&nbsp;₽</div>
+            </div>
+            <div class="price-row" role="row">
+              <div>
+                <div class="price-row__title">Настройка автоматики</div>
+                <div class="price-row__desc">Калибровка режимов, параметров горения и погодозависимой логики</div>
+              </div>
+              <div class="price-row__val price">3&nbsp;500&nbsp;₽</div>
+            </div>
+            <div class="price-row" role="row">
+              <div>
+                <div class="price-row__title">Чистка настенного котла</div>
+                <div class="price-row__desc">Техобслуживание горелки, электродов, теплообменника и камеры</div>
+              </div>
+              <div class="price-row__val price">5&nbsp;000&nbsp;₽</div>
+            </div>
+            <div class="price-row price-row--highlight" role="row">
+              <div>
+                <div class="price-row__title">Ремонт котла</div>
+                <div class="price-row__desc">Восстановление работоспособности узлов настенного и напольного оборудования</div>
+              </div>
+              <div class="price-row__val price">5&nbsp;500&nbsp;₽</div>
+            </div>
+            <div class="price-row" role="row">
+              <div>
+                <div class="price-row__title">Чистка напольного котла</div>
+                <div class="price-row__desc">Полное сервисное обслуживание чугунного/стального теплообменника и горелки</div>
+              </div>
+              <div class="price-row__val price">7&nbsp;000&nbsp;₽</div>
+            </div>
+            <div class="price-note">
+              Цены указаны за работу мастера. Запасные части (при необходимости замены) согласовываются отдельно до начала ремонта.
+            </div>
+          </div>
+
+          <aside class="dispatch-card" id="dispatch" aria-label="Интерактивный подбор вызова 24/7">
+            <div class="dispatch-card__head">
+              <div>
+                <h3 class="dispatch-card__title">Вызов мастера 24/7</h3>
+              </div>
+              <span class="dispatch-badge">Онлайн-заявка</span>
+            </div>
+
+            <div class="field">
+              <label>Какая услуга требуется?</label>
+              <div class="chip-group" id="serviceGroup">
+                <button type="button" class="chip-btn is-active" data-service="Диагностика котла" data-price="2500">Диагностика · 2&nbsp;500&nbsp;₽</button>
+                <button type="button" class="chip-btn" data-service="Настройка автоматики" data-price="3500">Автоматика · 3&nbsp;500&nbsp;₽</button>
+                <button type="button" class="chip-btn" data-service="Чистка настенного котла" data-price="5000">Чистка настенного · 5&nbsp;000&nbsp;₽</button>
+                <button type="button" class="chip-btn" data-service="Ремонт котла" data-price="5500">Ремонт котла · 5&nbsp;500&nbsp;₽</button>
+                <button type="button" class="chip-btn" data-service="Чистка напольного котла" data-price="7000" style="grid-column: 1 / -1;">Чистка напольного котла · 7&nbsp;000&nbsp;₽</button>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="boilerBrand">Марка котла</label>
+              <select id="boilerBrand" class="select-input">
+                <option value="Protherm">Protherm</option>
+                <option value="Buderus">Buderus</option>
+                <option value="Vaillant">Vaillant</option>
+                <option value="Viessmann">Viessmann</option>
+                <option value="Другая марка">Другая марка (уточню при звонке)</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="zoneSelect">Когда нужен выезд?</label>
+              <select id="zoneSelect" class="select-input">
+                <option value="Срочно, сегодня (24/7)">Срочно, сегодня (24/7)</option>
+                <option value="В ближайший удобный день">В ближайший удобный день</option>
+                <option value="Ночной аварийный выезд">Ночной аварийный выезд</option>
+              </select>
+            </div>
+
+            <div class="dispatch-summary">
+              <div class="dispatch-summary__row">
+                <span>Услуга</span>
+                <strong id="sumService">Диагностика котла</strong>
+              </div>
+              <div class="dispatch-summary__row">
+                <span>Марка</span>
+                <strong id="sumBrand">Protherm</strong>
+              </div>
+              <div class="dispatch-summary__row">
+                <span>Ориентир по прайсу</span>
+                <span class="dispatch-summary__total price" id="sumPrice">2&nbsp;500&nbsp;₽</span>
+              </div>
+            </div>
+
+            <div class="dispatch-actions">
+              <a id="waDispatchBtn" href="https://wa.me/79263092424" target="_blank" rel="noopener" class="btn btn--wa">
+                <span>Отправить в WhatsApp</span>
+              </a>
+              <a id="tgDispatchBtn" href="https://t.me/remkotlov" target="_blank" rel="noopener" class="btn btn--tg">
+                <span>Написать в Telegram</span>
+              </a>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--warm" id="process">
+      <div class="container split-feature">
+        <figure class="media-figure">
+          <div class="media-figure__frame">
+            <img src="./assets/detail.jpg" alt="Обслуживание и настройка узлов котельной и автоматики" />
+          </div>
+          <figcaption>
+            <span><strong>Опыт 10 лет</strong> с котельным оборудованием</span>
+            <span>Protherm · Buderus · Vaillant · Viessmann</span>
+          </figcaption>
+        </figure>
+
+        <div>
+          <span class="eyebrow">Порядок работы</span>
+          <h2 class="section-title" style="margin-bottom: 22px;">Быстрый выезд без лишних звонков</h2>
+          <div class="steps-list">
+            <div class="step-item">
+              <div class="step-num">01</div>
+              <div>
+                <h3>Описываете проблему в WhatsApp, Telegram или по телефону</h3>
+                <p>Называете марку котла, код ошибки (если есть) и населённый пункт в радиусе до 50 км от МКАД.</p>
+              </div>
+            </div>
+            <div class="step-item">
+              <div class="step-num">02</div>
+              <div>
+                <h3>Выезд мастера 24/7</h3>
+                <p>Стартуем из с. Ознобишино, 107 (3 км от Подольска). Работаем круглосуточно, включая выходные.</p>
+              </div>
+            </div>
+            <div class="step-item">
+              <div class="step-num">03</div>
+              <div>
+                <h3>Диагностика, согласование и ремонт</h3>
+                <p>Проверяем узел, называем точную стоимость по прайсу и выполняем ремонт, чистку или настройку автоматики.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="contacts">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Контакты и география</span>
+          <h2 class="section-title">Работаем круглосуточно по югу Подмосковья</h2>
+        </div>
+        <div class="coverage-grid">
+          <div class="info-card">
+            <div class="info-card__kicker">База выезда</div>
+            <h3>с. Ознобишино, 107</h3>
+            <p>3 км от Подольска. Оперативный выезд до 50 км от МКАД.</p>
+          </div>
+          <div class="info-card">
+            <div class="info-card__kicker">Режим работы</div>
+            <h3>Круглосуточно, 24/7</h3>
+            <p>Принимаем аварийные вызовы днём, ночью, в выходные и праздничные дни.</p>
+          </div>
+          <div class="info-card">
+            <div class="info-card__kicker">Прямая связь</div>
+            <h3 class="tnum">+7 (926) 309-24-24</h3>
+            <p>Звонки, WhatsApp и Telegram (<a href="https://t.me/remkotlov" target="_blank" rel="noopener" style="color: var(--tg); font-weight: 600;">@remkotlov</a>).</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer__grid">
+        <div>
+          <div class="footer__brand">24 Ремонт Котлов</div>
+          <p>с. Ознобишино, 107 (3 км от Подольска) · выезд до 50 км от МКАД</p>
+          <p style="margin-top: 4px;">Опыт 10 лет · Protherm, Buderus, Vaillant, Viessmann</p>
+        </div>
+        <div>
+          <a href="tel:+79263092424" class="footer__phone">+7 (926) 309-24-24</a>
+          <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+            <a href="https://wa.me/79263092424" target="_blank" rel="noopener" class="btn btn--wa btn--sm"><span>WhatsApp</span></a>
+            <a href="https://t.me/remkotlov" target="_blank" rel="noopener" class="btn btn--tg btn--sm"><span>Telegram</span></a>
+          </div>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <span>Концепт редизайна для 24remont-kotlov.ru</span>
+        <span>Работаем 24/7 без выходных</span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="mobile-bar" role="region" aria-label="Быстрые действия">
+    <a href="tel:+79263092424" class="btn btn--alert"><span>Позвонить</span></a>
+    <a id="mobileWaBtn" href="https://wa.me/79263092424" target="_blank" rel="noopener" class="btn btn--wa"><span>WhatsApp</span></a>
+    <a id="mobileTgBtn" href="https://t.me/remkotlov" target="_blank" rel="noopener" class="btn btn--tg"><span>TG</span></a>
+  </div>
+
+  <script>
+    (function () {
+      const strip = document.getElementById('demoStrip');
+      const hideBtn = document.getElementById('hideDemoStrip');
+      if (hideBtn && strip) {
+        hideBtn.addEventListener('click', function () {
+          strip.classList.add('is-hidden');
+        });
+      }
+
+      const serviceButtons = Array.from(document.querySelectorAll('#serviceGroup .chip-btn'));
+      const brandSelect = document.getElementById('boilerBrand');
+      const zoneSelect = document.getElementById('zoneSelect');
+      const sumService = document.getElementById('sumService');
+      const sumBrand = document.getElementById('sumBrand');
+      const sumPrice = document.getElementById('sumPrice');
+      const waBtn = document.getElementById('waDispatchBtn');
+      const tgBtn = document.getElementById('tgDispatchBtn');
+      const mobileWaBtn = document.getElementById('mobileWaBtn');
+      const mobileTgBtn = document.getElementById('mobileTgBtn');
+
+      let selectedService = 'Диагностика котла';
+      let selectedPrice = 2500;
+
+      function formatRub(n) {
+        return n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, '\u00A0') + '\u00A0₽';
+      }
+
+      function syncLinks() {
+        const brand = brandSelect.value;
+        const when = zoneSelect.value;
+        sumService.textContent = selectedService;
+        sumBrand.textContent = brand;
+        sumPrice.textContent = formatRub(selectedPrice);
+
+        const message =
+          'Здравствуйте! Нужен выезд мастера (24remont-kotlov.ru).\n' +
+          'Услуга: ' + selectedService + ' (' + formatRub(selectedPrice) + ')\n' +
+          'Котёл: ' + brand + '\n' +
+          'Когда: ' + when;
+
+        const encoded = encodeURIComponent(message);
+        const waUrl = 'https://wa.me/79263092424?text=' + encoded;
+        const tgUrl = 'https://t.me/remkotlov?text=' + encoded;
+
+        waBtn.href = waUrl;
+        tgBtn.href = tgUrl;
+        if (mobileWaBtn) mobileWaBtn.href = waUrl;
+        if (mobileTgBtn) mobileTgBtn.href = tgUrl;
+      }
+
+      serviceButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          serviceButtons.forEach(function (b) { b.classList.remove('is-active'); });
+          btn.classList.add('is-active');
+          selectedService = btn.getAttribute('data-service');
+          selectedPrice = Number(btn.getAttribute('data-price'));
+          syncLinks();
+        });
+      });
+
+      brandSelect.addEventListener('change', syncLinks);
+      zoneSelect.addEventListener('change', syncLinks);
+      syncLinks();
+    })();
+  </script>
+</body>
+</html>

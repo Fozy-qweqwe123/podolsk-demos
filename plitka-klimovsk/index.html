@@ -1,0 +1,1159 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Тротуарная плитка в Климовске — Прямой прайс и укладка</title>
+  <meta name="description" content="Концепт редизайна для «Тротуарная плитка в Климовске» (plitka-klimovsk.ru). Плитка Кирпич, Версаль, Старый город, Английский булыжник, бордюр и укладка под ключ. Подольск, Климовск, ул. Суворова, 2Д." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%231F2421'/%3E%3Crect x='10' y='12' width='20' height='12' rx='2' fill='%23B44B2A'/%3E%3Crect x='34' y='12' width='20' height='12' rx='2' fill='%23E5DFD3'/%3E%3Crect x='10' y='28' width='12' height='12' rx='2' fill='%23E5DFD3'/%3E%3Crect x='26' y='28' width='28' height='12' rx='2' fill='%23B44B2A'/%3E%3Crect x='10' y='44' width='28' height='10' rx='2' fill='%23B44B2A'/%3E%3Crect x='42' y='44' width='12' height='10' rx='2' fill='%23E5DFD3'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #F5F3EE;
+      --stone: #EAE5DC;
+      --card: #FFFFFF;
+      --ink: #1F2421;
+      --ink-soft: #434B46;
+      --muted: #69726C;
+      --terra: #B44B2A;
+      --terra-dark: #933B1F;
+      --terra-soft: #F9EBE6;
+      --border: #D6D0C4;
+      --wa: #1A6E3E;
+      --radius: 6px;
+      --container: 1180px;
+      --shadow: 0 10px 28px rgba(31, 36, 33, 0.08);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; overflow-x: clip; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: 'Golos Text', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      font-size: 16px;
+      line-height: 1.55;
+      overflow-x: clip;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, .oswald {
+      font-family: 'Oswald', 'Golos Text', sans-serif;
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+      line-height: 1.08;
+      margin: 0;
+    }
+
+    p { margin: 0; }
+    a { color: inherit; text-decoration: none; }
+    img { display: block; max-width: 100%; height: auto; }
+    button, input, select { font-family: inherit; }
+
+    .tnum { font-variant-numeric: tabular-nums; }
+    .price { white-space: nowrap; font-variant-numeric: tabular-nums; }
+
+    .container {
+      width: 100%;
+      max-width: var(--container);
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Demo strip */
+    .demo-strip {
+      background: var(--ink);
+      color: #F5F3EE;
+      border-bottom: 2px solid var(--terra);
+      font-size: 13px;
+      position: relative;
+      z-index: 60;
+    }
+    .demo-strip.is-hidden { display: none; }
+    .demo-strip__inner {
+      max-width: var(--container);
+      margin: 0 auto;
+      padding: 9px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .demo-strip__text strong { color: #F5B49A; font-weight: 600; }
+    .demo-strip__btn {
+      flex-shrink: 0;
+      background: rgba(255, 255, 255, 0.12);
+      color: #FFFFFF;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 4px;
+      padding: 4px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* Header */
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(245, 243, 238, 0.96);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .header__inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      min-height: 70px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      min-width: 0;
+      flex-shrink: 1;
+    }
+    .brand__logo {
+      width: 38px;
+      height: 38px;
+      border-radius: 5px;
+      background: var(--ink);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    .brand__copy { min-width: 0; }
+    .brand__title {
+      font-family: 'Oswald', sans-serif;
+      font-size: 18px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      line-height: 1.1;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .brand__sub {
+      font-size: 11px;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink-soft);
+    }
+    .nav a:hover { color: var(--terra); }
+    .header__right {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-shrink: 0;
+    }
+    .header__phone {
+      font-family: 'Oswald', sans-serif;
+      font-size: 17px;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: var(--radius);
+      font-family: 'Oswald', 'Golos Text', sans-serif;
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      line-height: 1;
+      border: 1px solid transparent;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.14s ease, transform 0.12s ease;
+    }
+    .btn:active { transform: translateY(1px); }
+    .btn--terra { background: var(--terra); color: #FFFFFF; }
+    .btn--terra:hover { background: var(--terra-dark); }
+    .btn--dark { background: var(--ink); color: #FFFFFF; }
+    .btn--dark:hover { background: #313834; }
+    .btn--wa { background: var(--wa); color: #FFFFFF; }
+    .btn--wa:hover { background: #145730; }
+    .btn--outline {
+      background: var(--card);
+      color: var(--ink);
+      border-color: var(--ink);
+    }
+    .btn--outline:hover { background: var(--ink); color: #FFFFFF; }
+    .btn--sm { padding: 10px 14px; font-size: 13px; }
+    .btn--lg { padding: 15px 26px; font-size: 16px; }
+
+    /* Hero */
+    .hero {
+      padding: 36px 0 52px;
+      border-bottom: 1px solid var(--border);
+    }
+    .hero__grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 36px;
+      align-items: center;
+    }
+    .kicker {
+      display: inline-block;
+      background: var(--terra-soft);
+      border-left: 3px solid var(--terra);
+      padding: 5px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--terra);
+      margin-bottom: 16px;
+    }
+    .hero__title {
+      font-size: clamp(36px, 5vw, 58px);
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+    .hero__title span { color: var(--terra); }
+    .hero__lead {
+      font-size: 17px;
+      color: var(--ink-soft);
+      max-width: 530px;
+      margin-bottom: 24px;
+    }
+    .hero__btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+    .hero__meta-row {
+      display: flex;
+      gap: 24px;
+      flex-wrap: wrap;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+      font-size: 14px;
+      color: var(--ink-soft);
+    }
+    .hero__meta-row strong {
+      display: block;
+      font-family: 'Oswald', sans-serif;
+      font-size: 20px;
+      color: var(--ink);
+      letter-spacing: 0.02em;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .photo-box {
+      margin: 0;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+    .photo-box__frame {
+      aspect-ratio: 4 / 3;
+      overflow: hidden;
+      background: var(--stone);
+    }
+    .photo-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .photo-box figcaption {
+      padding: 12px 16px;
+      border-top: 1px solid var(--border);
+      font-size: 13px;
+      color: var(--ink-soft);
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    /* Factory bar */
+    .fact-bar {
+      background: var(--ink);
+      color: #F5F3EE;
+      padding: 20px 0;
+    }
+    .fact-bar__grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 18px;
+    }
+    .fact-bar__item strong {
+      display: block;
+      font-family: 'Oswald', sans-serif;
+      font-size: 22px;
+      color: #F5B49A;
+      font-variant-numeric: tabular-nums;
+    }
+    .fact-bar__item span {
+      font-size: 13px;
+      color: #D2D7D3;
+    }
+
+    /* Sections */
+    .section { padding: 64px 0; }
+    .section--stone {
+      background: var(--stone);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .section__head {
+      margin-bottom: 32px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    .section__title {
+      font-size: clamp(28px, 3.8vw, 42px);
+      font-weight: 700;
+    }
+    .section__sub {
+      color: var(--ink-soft);
+      max-width: 440px;
+      font-size: 15px;
+    }
+
+    /* Tile catalog */
+    .tiles-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .tile-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: border-color 0.14s ease, transform 0.14s ease;
+    }
+    .tile-card:hover {
+      border-color: var(--terra);
+      transform: translateY(-2px);
+    }
+    .tile-card__pattern {
+      height: 112px;
+      background: var(--stone);
+      border-bottom: 1px solid var(--border);
+      display: grid;
+      place-items: center;
+      padding: 14px;
+    }
+    .tile-card__body {
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      justify-content: space-between;
+    }
+    .tile-card h3 {
+      font-size: 22px;
+      margin-bottom: 6px;
+    }
+    .tile-card p {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+    .tile-card__price {
+      font-family: 'Oswald', sans-serif;
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--terra);
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+
+    .install-strip {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: 20px;
+    }
+    .install-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--ink);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+    }
+    .install-card--accent {
+      border-left-color: var(--terra);
+    }
+    .install-card h4 {
+      font-size: 16px;
+      font-family: 'Golos Text', sans-serif;
+      text-transform: none;
+      letter-spacing: 0;
+      margin-bottom: 2px;
+    }
+    .install-card span {
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .install-card strong {
+      font-family: 'Oswald', sans-serif;
+      font-size: 22px;
+      color: var(--ink);
+    }
+
+    /* Calculator */
+    .calc-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 24px;
+      align-items: start;
+    }
+    .calc-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+    }
+    .field { margin-bottom: 22px; }
+    .field:last-child { margin-bottom: 0; }
+    .field__head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 10px;
+      font-weight: 700;
+      font-size: 14px;
+    }
+    .area-input-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .area-input-row input[type="range"] {
+      flex: 1;
+      accent-color: var(--terra);
+    }
+    .num-input {
+      width: 92px;
+      padding: 9px 10px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      font-family: 'Oswald', sans-serif;
+      font-size: 19px;
+      text-align: center;
+      font-variant-numeric: tabular-nums;
+      color: var(--ink);
+      background: var(--bg);
+    }
+    .option-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .option-grid--3 {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    .opt-btn {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 11px 12px;
+      text-align: left;
+      cursor: pointer;
+      transition: background 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+    }
+    .opt-btn strong {
+      display: block;
+      font-size: 14px;
+      color: var(--ink);
+    }
+    .opt-btn span {
+      display: block;
+      font-family: 'Oswald', sans-serif;
+      font-size: 15px;
+      color: var(--terra);
+      margin-top: 2px;
+    }
+    .opt-btn.is-active {
+      background: var(--ink);
+      border-color: var(--ink);
+    }
+    .opt-btn.is-active strong { color: #FFFFFF; }
+    .opt-btn.is-active span { color: #F5B49A; }
+
+    .result-box {
+      background: var(--ink);
+      color: #F5F3EE;
+      border-radius: var(--radius);
+      padding: 28px;
+      border-top: 4px solid var(--terra);
+      box-shadow: var(--shadow);
+    }
+    .result-box h3 {
+      font-size: 24px;
+      margin-bottom: 18px;
+    }
+    .res-line {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 9px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      font-size: 14px;
+      color: #D2D7D3;
+    }
+    .res-line strong { color: #FFFFFF; }
+    .res-total {
+      padding: 18px 0 20px;
+    }
+    .res-total span {
+      display: block;
+      font-size: 13px;
+      color: #B8C0BA;
+      margin-bottom: 4px;
+    }
+    .res-total strong {
+      font-family: 'Oswald', sans-serif;
+      font-size: 38px;
+      line-height: 1;
+      color: #F5B49A;
+    }
+
+    /* Split detail */
+    .split-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      align-items: center;
+    }
+    .phone-list {
+      display: grid;
+      gap: 12px;
+      margin: 22px 0;
+    }
+    .phone-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .phone-card strong {
+      font-family: 'Oswald', sans-serif;
+      font-size: 22px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Footer */
+    .footer {
+      background: var(--ink);
+      color: #D2D7D3;
+      padding: 42px 0 34px;
+    }
+    .footer__top {
+      display: flex;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+      padding-bottom: 22px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+    }
+    .footer__brand {
+      font-family: 'Oswald', sans-serif;
+      font-size: 22px;
+      color: #FFFFFF;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+    .footer__bottom {
+      padding-top: 16px;
+      font-size: 13px;
+      color: #9CA6A0;
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    /* Mobile Bar */
+    .mobile-bar {
+      display: none;
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 70;
+      background: rgba(31, 36, 33, 0.97);
+      border-top: 2px solid var(--terra);
+      padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
+      gap: 8px;
+    }
+    .mobile-bar .btn { flex: 1; padding: 12px 10px; font-size: 14px; }
+
+    @media (max-width: 1024px) {
+      .tiles-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .fact-bar__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .install-strip { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 920px) {
+      .nav, .header__phone { display: none; }
+      .hero__grid, .calc-grid, .split-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 767px) {
+      .mobile-bar { display: flex; }
+      body { padding-bottom: 78px; }
+      .section { padding: 48px 0; }
+      .option-grid--3 { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 639px) {
+      .container { padding: 0 14px; }
+      .demo-strip__inner { padding: 8px 14px; font-size: 12px; }
+      .header__inner { min-height: 60px; gap: 8px; }
+      .brand__logo { width: 34px; height: 34px; }
+      .brand__title { font-size: 15px; }
+      .brand__sub { font-size: 11px; }
+      .header .btn { padding: 9px 11px; font-size: 12px; }
+      .tiles-grid { grid-template-columns: 1fr; }
+      .option-grid { grid-template-columns: 1fr; }
+      .calc-box, .result-box { padding: 20px 16px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="demo-strip" id="demoStrip">
+    <div class="demo-strip__inner">
+      <div class="demo-strip__text">
+        <strong>Концепт редизайна</strong> для «Тротуарная плитка в Климовске» (plitka-klimovsk.ru) — перенесём на ваш домен с мобильной версией и заявками в WhatsApp
+      </div>
+      <button type="button" class="demo-strip__btn" id="hideDemoStrip">Скрыть</button>
+    </div>
+  </div>
+
+  <header class="header">
+    <div class="container header__inner">
+      <a href="#top" class="brand">
+        <span class="brand__logo" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <rect x="2" y="3" width="9" height="5" rx="1" fill="#B44B2A"/>
+            <rect x="13" y="3" width="9" height="5" rx="1" fill="#EAE5DC"/>
+            <rect x="2" y="10" width="5" height="5" rx="1" fill="#EAE5DC"/>
+            <rect x="9" y="10" width="13" height="5" rx="1" fill="#B44B2A"/>
+            <rect x="2" y="17" width="13" height="4" rx="1" fill="#B44B2A"/>
+            <rect x="17" y="17" width="5" height="4" rx="1" fill="#EAE5DC"/>
+          </svg>
+        </span>
+        <span class="brand__copy">
+          <span class="brand__title">Плитка в Климовске</span>
+          <span class="brand__sub">ул. Суворова, 2Д · 09:00–20:00</span>
+        </span>
+      </a>
+
+      <nav class="nav" aria-label="Меню">
+        <a href="#catalog">Каталог</a>
+        <a href="#calculator">Калькулятор м²</a>
+        <a href="#contacts">Контакты</a>
+      </nav>
+
+      <div class="header__right">
+        <a href="tel:+79260411144" class="header__phone">+7 (926) 041-11-44</a>
+        <a href="#calculator" class="btn btn--terra btn--sm"><span>Расчёт м²</span></a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero__grid">
+        <div>
+          <span class="kicker">Склад и укладка в Климовске</span>
+          <h1 class="hero__title">Тротуарная плитка и <span>укладка под ключ</span> от&nbsp;750&nbsp;₽/м²</h1>
+          <p class="hero__lead">
+            Популярные коллекции «Кирпич», «Версаль», «Старый город» и «Английский булыжник». Поможем рассчитать площадь участка, бордюр и стоимость укладки с материалами или без.
+          </p>
+          <div class="hero__btns">
+            <a href="#calculator" class="btn btn--terra btn--lg"><span>Рассчитать площадь</span></a>
+            <a href="https://wa.me/79260411144?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%98%D0%BD%D1%82%D0%B5%D1%80%D0%B5%D1%81%D1%83%D0%B5%D1%82%20%D1%82%D1%80%D0%BE%D1%82%D1%83%D0%B0%D1%80%D0%BD%D0%B0%D1%8F%20%D0%BF%D0%BB%D0%B8%D1%82%D0%BA%D0%B0%20%D0%B8%20%D1%83%D0%BA%D0%BB%D0%B0%D0%B4%D0%BA%D0%B0." target="_blank" rel="noopener" class="btn btn--wa btn--lg">
+              <span>WhatsApp</span>
+            </a>
+          </div>
+          <div class="hero__meta-row">
+            <div>
+              <strong>4.3 / ~36</strong>
+              <span>оценок покупателей</span>
+            </div>
+            <div>
+              <strong>09:00–20:00</strong>
+              <span>ежедневно</span>
+            </div>
+            <div>
+              <strong>от 750 ₽/м²</strong>
+              <span>заводской прайс</span>
+            </div>
+          </div>
+        </div>
+
+        <figure class="photo-box">
+          <div class="photo-box__frame">
+            <img src="./assets/hero.jpg" alt="Укладка тротуарной плитки на участке в Климовске" />
+          </div>
+          <figcaption>
+            <span><strong>Адрес:</strong> Подольск, мкр. Климовск, ул. Суворова, 2Д</span>
+            <span class="price">Укладка под ключ от&nbsp;1&nbsp;800&nbsp;₽/м²</span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <div class="fact-bar">
+      <div class="container fact-bar__grid">
+        <div class="fact-bar__item">
+          <strong class="price">750&nbsp;₽/м²</strong>
+          <span>плитка «Кирпич»</span>
+        </div>
+        <div class="fact-bar__item">
+          <strong class="price">от&nbsp;400&nbsp;₽/м.п.</strong>
+          <span>бордюр садовый / дорожный</span>
+        </div>
+        <div class="fact-bar__item">
+          <strong class="price">от&nbsp;1&nbsp;500&nbsp;₽/м²</strong>
+          <span>укладка без материалов</span>
+        </div>
+        <div class="fact-bar__item">
+          <strong class="price">от&nbsp;1&nbsp;800&nbsp;₽/м²</strong>
+          <span>укладка под ключ</span>
+        </div>
+      </div>
+    </div>
+
+    <section class="section" id="catalog">
+      <div class="container">
+        <div class="section__head">
+          <h2 class="section__title">Прайс на плитку и работы</h2>
+          <p class="section__sub">Подтверждённые цены из прайса plitka-klimovsk.ru — без скрытых позиций и наценок.</p>
+        </div>
+
+        <div class="tiles-grid">
+          <article class="tile-card">
+            <div class="tile-card__pattern" aria-hidden="true">
+              <svg width="160" height="80" viewBox="0 0 160 80">
+                <rect x="4" y="6" width="48" height="20" rx="2" fill="#B44B2A" opacity="0.88"/>
+                <rect x="56" y="6" width="48" height="20" rx="2" fill="#C97053" opacity="0.85"/>
+                <rect x="108" y="6" width="48" height="20" rx="2" fill="#B44B2A" opacity="0.82"/>
+                <rect x="28" y="30" width="48" height="20" rx="2" fill="#8C8376"/>
+                <rect x="80" y="30" width="48" height="20" rx="2" fill="#B44B2A" opacity="0.9"/>
+                <rect x="4" y="54" width="48" height="20" rx="2" fill="#C97053" opacity="0.8"/>
+                <rect x="56" y="54" width="48" height="20" rx="2" fill="#8C8376"/>
+                <rect x="108" y="54" width="48" height="20" rx="2" fill="#B44B2A" opacity="0.86"/>
+              </svg>
+            </div>
+            <div class="tile-card__body">
+              <div>
+                <h3>Кирпич</h3>
+                <p>Классическая прямоугольная геометрия для дорожек, отмостки и парковки.</p>
+              </div>
+              <div class="tile-card__price price">750&nbsp;₽/м²</div>
+            </div>
+          </article>
+
+          <article class="tile-card">
+            <div class="tile-card__pattern" aria-hidden="true">
+              <svg width="160" height="80" viewBox="0 0 160 80">
+                <rect x="6" y="6" width="32" height="32" rx="3" fill="#B44B2A" opacity="0.88"/>
+                <rect x="42" y="6" width="32" height="32" rx="3" fill="#A69C8E"/>
+                <rect x="78" y="6" width="32" height="32" rx="3" fill="#C97053" opacity="0.88"/>
+                <rect x="114" y="6" width="40" height="32" rx="3" fill="#8C8376"/>
+                <rect x="6" y="42" width="40" height="32" rx="3" fill="#8C8376"/>
+                <rect x="50" y="42" width="32" height="32" rx="3" fill="#B44B2A" opacity="0.84"/>
+                <rect x="86" y="42" width="32" height="32" rx="3" fill="#A69C8E"/>
+                <rect x="122" y="42" width="32" height="32" rx="3" fill="#B44B2A" opacity="0.9"/>
+              </svg>
+            </div>
+            <div class="tile-card__body">
+              <div>
+                <h3>Версаль</h3>
+                <p>Аккуратный квадратный формат с выразительным рисунком швов.</p>
+              </div>
+              <div class="tile-card__price price">800&nbsp;₽/м²</div>
+            </div>
+          </article>
+
+          <article class="tile-card">
+            <div class="tile-card__pattern" aria-hidden="true">
+              <svg width="160" height="80" viewBox="0 0 160 80">
+                <rect x="6" y="6" width="24" height="22" rx="5" fill="#B44B2A"/>
+                <rect x="34" y="6" width="36" height="22" rx="5" fill="#8C8376"/>
+                <rect x="74" y="6" width="28" height="22" rx="5" fill="#C97053"/>
+                <rect x="106" y="6" width="48" height="22" rx="5" fill="#B44B2A" opacity="0.85"/>
+                <rect x="6" y="32" width="44" height="20" rx="5" fill="#A69C8E"/>
+                <rect x="54" y="32" width="26" height="20" rx="5" fill="#B44B2A"/>
+                <rect x="84" y="32" width="40" height="20" rx="5" fill="#8C8376"/>
+                <rect x="128" y="32" width="26" height="20" rx="5" fill="#C97053"/>
+                <rect x="6" y="56" width="32" height="18" rx="5" fill="#C97053"/>
+                <rect x="42" y="56" width="44" height="18" rx="5" fill="#B44B2A"/>
+                <rect x="90" y="56" width="30" height="18" rx="5" fill="#A69C8E"/>
+                <rect x="124" y="56" width="30" height="18" rx="5" fill="#8C8376"/>
+              </svg>
+            </div>
+            <div class="tile-card__body">
+              <div>
+                <h3>Старый город</h3>
+                <p>Мультиформатный комплект со скруглёнными краями для мощения дворов.</p>
+              </div>
+              <div class="tile-card__price price">1&nbsp;200&nbsp;₽/м²</div>
+            </div>
+          </article>
+
+          <article class="tile-card">
+            <div class="tile-card__pattern" aria-hidden="true">
+              <svg width="160" height="80" viewBox="0 0 160 80">
+                <rect x="4" y="6" width="34" height="30" rx="4" fill="#6F746F"/>
+                <rect x="42" y="6" width="34" height="30" rx="4" fill="#B44B2A" opacity="0.86"/>
+                <rect x="80" y="6" width="34" height="30" rx="4" fill="#8C8376"/>
+                <rect x="118" y="6" width="38" height="30" rx="4" fill="#6F746F"/>
+                <rect x="16" y="40" width="38" height="32" rx="4" fill="#B44B2A" opacity="0.9"/>
+                <rect x="58" y="40" width="38" height="32" rx="4" fill="#8C8376"/>
+                <rect x="100" y="40" width="44" height="32" rx="4" fill="#6F746F"/>
+              </svg>
+            </div>
+            <div class="tile-card__body">
+              <div>
+                <h3>Английский булыжник</h3>
+                <p>Рельефный формат для въездных групп, площадок и фасадного благоустройства.</p>
+              </div>
+              <div class="tile-card__price price">1&nbsp;400&nbsp;₽/м²</div>
+            </div>
+          </article>
+        </div>
+
+        <div class="install-strip">
+          <div class="install-card">
+            <div>
+              <h4>Укладка без материалов</h4>
+              <span>Монтаж вашей или выбранной плитки</span>
+            </div>
+            <strong class="price">от&nbsp;1&nbsp;500&nbsp;₽/м²</strong>
+          </div>
+          <div class="install-card install-card--accent">
+            <div>
+              <h4>Укладка под ключ</h4>
+              <span>Полный цикл работ по мощению</span>
+            </div>
+            <strong class="price">от&nbsp;1&nbsp;800&nbsp;₽/м²</strong>
+          </div>
+          <div class="install-card">
+            <div>
+              <h4>Установка бордюра</h4>
+              <span>Фиксация контура дорожек и площадок</span>
+            </div>
+            <strong class="price">от&nbsp;400&nbsp;₽/м.п.</strong>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--stone" id="calculator">
+      <div class="container">
+        <div class="section__head">
+          <h2 class="section__title">Калькулятор плитки и укладки</h2>
+          <p class="section__sub">Укажите площадь в м², форму плитки и нужный формат работ — получите расчёт и отправьте заявку в WhatsApp.</p>
+        </div>
+
+        <div class="calc-grid">
+          <div class="calc-box">
+            <div class="field">
+              <div class="field__head">
+                <label for="areaRange">Площадь мощения, м²</label>
+                <span class="tnum" style="color: var(--terra);"><span id="areaBadge">60</span> м²</span>
+              </div>
+              <div class="area-input-row">
+                <input type="range" id="areaRange" min="10" max="500" step="5" value="60" />
+                <input type="number" id="areaNum" class="num-input" min="1" max="2000" value="60" aria-label="Площадь в квадратных метрах" />
+              </div>
+            </div>
+
+            <div class="field">
+              <div class="field__head"><span>Выберите плитку</span></div>
+              <div class="option-grid" id="tileOptions">
+                <button type="button" class="opt-btn is-active" data-tile="Кирпич" data-rate="750">
+                  <strong>«Кирпич»</strong>
+                  <span class="price">750&nbsp;₽/м²</span>
+                </button>
+                <button type="button" class="opt-btn" data-tile="Версаль" data-rate="800">
+                  <strong>«Версаль»</strong>
+                  <span class="price">800&nbsp;₽/м²</span>
+                </button>
+                <button type="button" class="opt-btn" data-tile="Старый город" data-rate="1200">
+                  <strong>«Старый город»</strong>
+                  <span class="price">1&nbsp;200&nbsp;₽/м²</span>
+                </button>
+                <button type="button" class="opt-btn" data-tile="Английский булыжник" data-rate="1400">
+                  <strong>«Английский булыжник»</strong>
+                  <span class="price">1&nbsp;400&nbsp;₽/м²</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="field">
+              <div class="field__head"><span>Формат заказа</span></div>
+              <div class="option-grid option-grid--3" id="modeOptions">
+                <button type="button" class="opt-btn" data-mode="tile" data-label="Только плитка" data-work="0">
+                  <strong>Только плитка</strong>
+                  <span class="price">без укладки</span>
+                </button>
+                <button type="button" class="opt-btn" data-mode="work" data-label="Плитка + укладка без мат." data-work="1500">
+                  <strong>Без материалов</strong>
+                  <span class="price">от&nbsp;1&nbsp;500&nbsp;₽/м²</span>
+                </button>
+                <button type="button" class="opt-btn is-active" data-mode="turnkey" data-label="Укладка под ключ" data-work="1800">
+                  <strong>Под ключ</strong>
+                  <span class="price">от&nbsp;1&nbsp;800&nbsp;₽/м²</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="field">
+              <div class="field__head">
+                <label for="curbRange">Бордюр (по желанию), м.п.</label>
+                <span class="tnum" style="color: var(--terra);"><span id="curbBadge">20</span> м.п. · от&nbsp;400&nbsp;₽/м.п.</span>
+              </div>
+              <input type="range" id="curbRange" min="0" max="200" step="2" value="20" style="width: 100%; accent-color: var(--terra);" />
+            </div>
+          </div>
+
+          <aside class="result-box" aria-live="polite">
+            <h3>Итог по расчёту</h3>
+            <div class="res-line">
+              <span>Плитка</span>
+              <strong id="resTileName">«Кирпич» (60 м²)</strong>
+            </div>
+            <div class="res-line">
+              <span>Стоимость плитки</span>
+              <strong class="price" id="resTileCost">45&nbsp;000&nbsp;₽</strong>
+            </div>
+            <div class="res-line">
+              <span>Формат работ</span>
+              <strong class="price" id="resWorkCost">от&nbsp;108&nbsp;000&nbsp;₽</strong>
+            </div>
+            <div class="res-line">
+              <span>Бордюр (<span id="resCurbLen">20</span> м.п.)</span>
+              <strong class="price" id="resCurbCost">от&nbsp;8&nbsp;000&nbsp;₽</strong>
+            </div>
+            <div class="res-total">
+              <span id="resTotalCaption">Ориентир с плиткой, работой и бордюром</span>
+              <strong class="price" id="resTotalSum">от&nbsp;161&nbsp;000&nbsp;₽</strong>
+            </div>
+            <a id="waPavingBtn" href="https://wa.me/79260411144" target="_blank" rel="noopener" class="btn btn--wa btn--lg" style="width: 100%;">
+              <span>Отправить расчёт в WhatsApp</span>
+            </a>
+            <p style="font-size: 12px; color: #B8C0BA; margin-top: 12px;">
+              Для формата «Под ключ» итоговая смета зависит от состояния основания и объёма сыпучих материалов — уточним после замера.
+            </p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="contacts">
+      <div class="container split-grid">
+        <div>
+          <span class="kicker">Прямые контакты</span>
+          <h2 class="section__title" style="margin-bottom: 12px;">Подольск, мкр. Климовск, ул. Суворова, 2Д</h2>
+          <p class="section__sub" style="max-width: 480px;">Работаем ежедневно с 09:00 до 20:00. Позвоните или отправьте размеры участка в WhatsApp — быстро сориентируем по наличию и срокам.</p>
+          <div class="phone-list">
+            <div class="phone-card">
+              <div>
+                <div style="font-size: 12px; color: var(--muted); font-weight: 600;">Основной номер и WhatsApp</div>
+                <strong>+7 (926) 041-11-44</strong>
+              </div>
+              <a href="tel:+79260411144" class="btn btn--dark btn--sm"><span>Позвонить</span></a>
+            </div>
+            <div class="phone-card">
+              <div>
+                <div style="font-size: 12px; color: var(--muted); font-weight: 600;">Дополнительный телефон</div>
+                <strong>+7 (916) 250-11-21</strong>
+              </div>
+              <a href="tel:+79162501121" class="btn btn--outline btn--sm"><span>Позвонить</span></a>
+            </div>
+          </div>
+        </div>
+
+        <figure class="photo-box">
+          <div class="photo-box__frame">
+            <img src="./assets/detail.jpg" alt="Образцы уложенной тротуарной плитки и бордюрного камня" />
+          </div>
+          <figcaption>
+            <span><strong>Склад в Климовске</strong> · ежедневно 09:00–20:00</span>
+            <span>Рейтинг 4.3 (~36 оценок)</span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__top">
+        <div>
+          <div class="footer__brand">Тротуарная плитка в Климовске</div>
+          <p>Подольск, мкр. Климовск, ул. Суворова, 2Д · 09:00–20:00</p>
+        </div>
+        <div style="display: flex; gap: 10px; flex-wrap: wrap; align-items: center;">
+          <a href="tel:+79260411144" class="btn btn--terra btn--sm"><span>+7 (926) 041-11-44</span></a>
+          <a href="https://wa.me/79260411144" target="_blank" rel="noopener" class="btn btn--wa btn--sm"><span>WhatsApp</span></a>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <span>Концепт редизайна для plitka-klimovsk.ru</span>
+        <span>Доп. номер: +7 (916) 250-11-21</span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="mobile-bar" role="region" aria-label="Быстрые действия">
+    <a href="tel:+79260411144" class="btn btn--terra"><span>Позвонить</span></a>
+    <a id="mobileWaBtn" href="https://wa.me/79260411144" target="_blank" rel="noopener" class="btn btn--wa"><span>WhatsApp</span></a>
+  </div>
+
+  <script>
+    (function () {
+      const strip = document.getElementById('demoStrip');
+      document.getElementById('hideDemoStrip').addEventListener('click', function () {
+        strip.classList.add('is-hidden');
+      });
+
+      const areaRange = document.getElementById('areaRange');
+      const areaNum = document.getElementById('areaNum');
+      const areaBadge = document.getElementById('areaBadge');
+      const curbRange = document.getElementById('curbRange');
+      const curbBadge = document.getElementById('curbBadge');
+      const tileBtns = Array.from(document.querySelectorAll('#tileOptions .opt-btn'));
+      const modeBtns = Array.from(document.querySelectorAll('#modeOptions .opt-btn'));
+
+      const resTileName = document.getElementById('resTileName');
+      const resTileCost = document.getElementById('resTileCost');
+      const resWorkCost = document.getElementById('resWorkCost');
+      const resCurbLen = document.getElementById('resCurbLen');
+      const resCurbCost = document.getElementById('resCurbCost');
+      const resTotalSum = document.getElementById('resTotalSum');
+      const resTotalCaption = document.getElementById('resTotalCaption');
+      const waBtn = document.getElementById('waPavingBtn');
+      const mobileWaBtn = document.getElementById('mobileWaBtn');
+
+      let tileName = 'Кирпич';
+      let tileRate = 750;
+      let mode = 'turnkey';
+      let modeLabel = 'Укладка под ключ';
+      let workRate = 1800;
+
+      function fmt(n) {
+        return n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, '\u00A0') + '\u00A0₽';
+      }
+
+      function sync() {
+        const area = Math.max(1, Number(areaNum.value) || 1);
+        const curb = Number(curbRange.value) || 0;
+        areaBadge.textContent = area;
+        curbBadge.textContent = curb;
+
+        const tileCost = area * tileRate;
+        const workCost = mode === 'tile' ? 0 : area * workRate;
+        const curbCost = curb * 400;
+        const total = tileCost + workCost + curbCost;
+
+        resTileName.textContent = '«' + tileName + '» (' + area + ' м²)';
+        resTileCost.textContent = fmt(tileCost);
+        resWorkCost.textContent = mode === 'tile' ? 'без укладки' : 'от\u00A0' + fmt(workCost);
+        resCurbLen.textContent = curb;
+        resCurbCost.textContent = curb > 0 ? 'от\u00A0' + fmt(curbCost) : '0\u00A0₽';
+        resTotalSum.textContent = (mode === 'tile' && curb === 0 ? '' : 'от\u00A0') + fmt(total);
+        resTotalCaption.textContent = mode === 'tile'
+          ? 'Стоимость плитки' + (curb > 0 ? ' и бордюра' : '')
+          : 'Ориентир: плитка + ' + modeLabel.toLowerCase() + (curb > 0 ? ' + бордюр' : '');
+
+        const text =
+          'Здравствуйте! Расчёт с сайта plitka-klimovsk.ru:\n' +
+          '• Плитка: «' + tileName + '» (' + tileRate + ' ₽/м²)\n' +
+          '• Площадь: ' + area + ' м²\n' +
+          '• Режим: ' + modeLabel + '\n' +
+          '• Бордюр: ' + curb + ' м.п.\n' +
+          '• Ориентир: ' + (mode === 'tile' && curb === 0 ? fmt(total) : 'от ' + fmt(total));
+
+        const url = 'https://wa.me/79260411144?text=' + encodeURIComponent(text);
+        waBtn.href = url;
+        if (mobileWaBtn) mobileWaBtn.href = url;
+      }
+
+      areaRange.addEventListener('input', function () {
+        areaNum.value = areaRange.value;
+        sync();
+      });
+
+      areaNum.addEventListener('input', function () {
+        const v = Math.min(500, Math.max(10, Number(areaNum.value) || 10));
+        areaRange.value = v;
+        sync();
+      });
+
+      curbRange.addEventListener('input', sync);
+
+      tileBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          tileBtns.forEach(function (b) { b.classList.remove('is-active'); });
+          btn.classList.add('is-active');
+          tileName = btn.getAttribute('data-tile');
+          tileRate = Number(btn.getAttribute('data-rate'));
+          sync();
+        });
+      });
+
+      modeBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          modeBtns.forEach(function (b) { b.classList.remove('is-active'); });
+          btn.classList.add('is-active');
+          mode = btn.getAttribute('data-mode');
+          modeLabel = btn.getAttribute('data-label');
+          workRate = Number(btn.getAttribute('data-work'));
+          sync();
+        });
+      });
+
+      sync();
+    })();
+  </script>
+</body>
+</html>

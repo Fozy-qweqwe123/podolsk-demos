@@ -1,0 +1,1079 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Мастерская Алексея Бобровского — ремонт обуви и реставрация кожи в Чехове</title>
+  <meta name="description" content="Ремонт обуви, замена молний, набойки и профилактика, реставрация сумок и кожгалантереи в Чехове. Молодёжная ул., 1, оф. 105. Рейтинг 4.9–5.0, свыше 100 оценок." />
+  <meta name="theme-color" content="#F6F2EB" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23241913'/%3E%3Crect x='6' y='6' width='52' height='52' rx='10' fill='none' stroke='%239A4D1F' stroke-width='2.5' stroke-dasharray='5 3'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-family='Georgia,serif' font-size='28' font-weight='700' fill='%23F6F2EB'%3E%D0%91%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #F6F2EB;
+      --surface: #FFFDF9;
+      --surface-warm: #EDE6DA;
+      --ink: #241913;
+      --ink-soft: #5A483D;
+      --accent: #9A4D1F;
+      --accent-hover: #7D3B15;
+      --accent-soft: rgba(154, 77, 31, 0.1);
+      --line: rgba(36, 25, 19, 0.14);
+      --line-strong: rgba(36, 25, 19, 0.28);
+      --font-display: 'Playfair Display', Georgia, serif;
+      --font-body: 'Golos Text', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --radius: 10px;
+      --shadow-soft: 0 14px 36px rgba(36, 25, 19, 0.08);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      overflow-x: clip;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    img { display: block; max-width: 100%; height: auto; }
+    a { color: inherit; text-decoration: none; }
+    button, input, textarea, select { font-family: inherit; }
+
+    .container {
+      width: min(1180px, 100% - 40px);
+      margin-inline: auto;
+    }
+
+    .tabular { font-variant-numeric: tabular-nums; }
+    .price-token {
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Demo strip */
+    .demo-strip {
+      background: var(--ink);
+      color: #F6F2EB;
+      font-size: 13px;
+      line-height: 1.35;
+      border-bottom: 1px solid rgba(246, 242, 235, 0.16);
+    }
+    .demo-strip.is-hidden { display: none; }
+    .demo-strip-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 9px 0;
+    }
+    .demo-strip-text {
+      color: rgba(246, 242, 235, 0.88);
+      min-width: 0;
+    }
+    .demo-strip-btn {
+      flex-shrink: 0;
+      background: transparent;
+      color: #F6F2EB;
+      border: 1px solid rgba(246, 242, 235, 0.36);
+      border-radius: 6px;
+      padding: 4px 10px;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.18s ease, border-color 0.18s ease;
+    }
+    .demo-strip-btn:hover {
+      background: rgba(246, 242, 235, 0.12);
+      border-color: #F6F2EB;
+    }
+
+    /* Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(246, 242, 235, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
+    }
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 14px 0;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+      flex-shrink: 1;
+    }
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      border-radius: 8px;
+      background: var(--ink);
+      color: var(--bg);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      font-family: var(--font-display);
+      font-size: 20px;
+      font-weight: 700;
+      border: 1px solid var(--accent);
+      box-shadow: inset 0 0 0 2px rgba(246, 242, 235, 0.18);
+    }
+    .brand-text {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+    }
+    .brand-title {
+      font-family: var(--font-display);
+      font-size: 18px;
+      font-weight: 700;
+      line-height: 1.15;
+      color: var(--ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .brand-sub {
+      font-size: 12px;
+      color: var(--ink-soft);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--ink-soft);
+    }
+    .nav a:hover { color: var(--accent); }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 20px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      line-height: 1;
+      border: 1px solid transparent;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: transform 0.15s ease, background 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+    }
+    .btn:active { transform: translateY(1px); }
+    .btn-primary {
+      background: var(--accent);
+      color: #FFFDF9;
+    }
+    .btn-primary:hover { background: var(--accent-hover); }
+    .btn-dark {
+      background: var(--ink);
+      color: #F6F2EB;
+    }
+    .btn-dark:hover { background: #3A291F; }
+    .btn-outline {
+      background: transparent;
+      border-color: var(--line-strong);
+      color: var(--ink);
+    }
+    .btn-outline:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: var(--accent-soft);
+    }
+    .header-cta {
+      flex-shrink: 0;
+      padding: 10px 16px;
+      font-size: 13px;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 46px 0 56px;
+      border-bottom: 1px solid var(--line);
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
+      gap: 44px;
+      align-items: start;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 16px;
+    }
+    .eyebrow::before {
+      content: "";
+      width: 24px;
+      height: 1px;
+      background: var(--accent);
+    }
+    h1 {
+      font-family: var(--font-display);
+      font-size: clamp(34px, 4.6vw, 56px);
+      font-weight: 600;
+      line-height: 1.08;
+      letter-spacing: -0.015em;
+      margin: 0 0 18px;
+      color: var(--ink);
+    }
+    h1 em {
+      font-style: italic;
+      color: var(--accent);
+      font-weight: 500;
+    }
+    .hero-lead {
+      font-size: 17px;
+      line-height: 1.6;
+      color: var(--ink-soft);
+      margin: 0 0 26px;
+      max-width: 54ch;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 32px;
+    }
+    .hero-ledger {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      border-top: 1px solid var(--line-strong);
+      border-bottom: 1px solid var(--line-strong);
+      padding: 16px 0;
+      gap: 18px;
+    }
+    .ledger-cell strong {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.15;
+    }
+    .ledger-cell span {
+      display: block;
+      font-size: 13px;
+      color: var(--ink-soft);
+      margin-top: 4px;
+    }
+
+    /* Editorial figure */
+    .photo-plate {
+      margin: 0;
+      background: var(--surface);
+      padding: 12px 12px 16px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-soft);
+    }
+    .photo-frame {
+      overflow: hidden;
+      border-radius: 6px;
+      background: var(--surface-warm);
+      aspect-ratio: 4 / 3;
+    }
+    .photo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .photo-plate figcaption {
+      margin-top: 12px;
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 13px;
+      color: var(--ink-soft);
+      border-top: 1px dashed rgba(36, 25, 19, 0.22);
+      padding-top: 10px;
+    }
+    .photo-plate figcaption strong {
+      color: var(--ink);
+      font-weight: 600;
+      flex-shrink: 0;
+    }
+
+    /* Sections */
+    .section {
+      padding: 68px 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .section-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 24px;
+      margin-bottom: 36px;
+    }
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(28px, 3.2vw, 40px);
+      font-weight: 600;
+      line-height: 1.15;
+      margin: 0;
+      color: var(--ink);
+    }
+    .section-note {
+      max-width: 42ch;
+      font-size: 15px;
+      color: var(--ink-soft);
+      margin: 0;
+    }
+
+    /* Services ledger */
+    .service-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+    .service-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+    }
+    .service-card::before {
+      content: "";
+      position: absolute;
+      inset: 8px;
+      border: 1px dashed rgba(154, 77, 31, 0.18);
+      border-radius: 6px;
+      pointer-events: none;
+    }
+    .service-num {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-size: 15px;
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+    .service-card h3 {
+      font-family: var(--font-display);
+      font-size: 24px;
+      font-weight: 600;
+      margin: 0 0 10px;
+      color: var(--ink);
+    }
+    .service-card p {
+      margin: 0 0 18px;
+      font-size: 15px;
+      color: var(--ink-soft);
+    }
+    .service-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-top: 14px;
+      border-top: 1px solid var(--line);
+      font-size: 13px;
+      color: var(--ink-soft);
+    }
+    .service-meta span:last-child {
+      color: var(--accent);
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    /* Craft split */
+    .craft-split {
+      display: grid;
+      grid-template-columns: 0.92fr 1.08fr;
+      gap: 44px;
+      align-items: center;
+    }
+    .craft-list {
+      list-style: none;
+      margin: 22px 0 0;
+      padding: 0;
+      display: grid;
+      gap: 16px;
+    }
+    .craft-list li {
+      display: grid;
+      grid-template-columns: 32px 1fr;
+      gap: 14px;
+      align-items: start;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--line);
+    }
+    .craft-list li:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+    .step-badge {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 1px solid var(--accent);
+      color: var(--accent);
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 14px;
+      display: grid;
+      place-items: center;
+      margin-top: 2px;
+    }
+    .craft-list strong {
+      display: block;
+      font-size: 16px;
+      color: var(--ink);
+      margin-bottom: 3px;
+    }
+    .craft-list span {
+      font-size: 14px;
+      color: var(--ink-soft);
+    }
+
+    /* Estimator */
+    .estimator-wrap {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 28px;
+      align-items: start;
+    }
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 28px;
+    }
+    .panel-summary {
+      background: var(--ink);
+      color: #F6F2EB;
+      border-color: var(--ink);
+      position: sticky;
+      top: 90px;
+    }
+    .field-group { margin-bottom: 22px; }
+    .field-group:last-child { margin-bottom: 0; }
+    .field-label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink-soft);
+      margin-bottom: 10px;
+    }
+    .chip-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+    }
+    .chip-btn {
+      padding: 10px 14px;
+      border-radius: 8px;
+      background: var(--bg);
+      border: 1px solid var(--line-strong);
+      color: var(--ink);
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+    .chip-btn:hover { border-color: var(--accent); }
+    .chip-btn.is-active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #FFFDF9;
+    }
+    .toggle-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 12px 14px;
+      background: var(--bg);
+      border: 1px dashed rgba(154, 77, 31, 0.42);
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 14px;
+    }
+    .toggle-row input {
+      margin-top: 3px;
+      accent-color: var(--accent);
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+    }
+    .text-input {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--line-strong);
+      background: #FFFDF9;
+      color: var(--ink);
+      font-size: 15px;
+      resize: vertical;
+    }
+    .text-input:focus {
+      outline: 2px solid rgba(154, 77, 31, 0.25);
+      border-color: var(--accent);
+    }
+
+    .summary-kicker {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #D8A47F;
+      margin-bottom: 10px;
+      font-weight: 600;
+    }
+    .summary-title {
+      font-family: var(--font-display);
+      font-size: 26px;
+      font-weight: 600;
+      margin: 0 0 14px;
+      line-height: 1.2;
+    }
+    .summary-preview {
+      background: rgba(246, 242, 235, 0.07);
+      border: 1px solid rgba(246, 242, 235, 0.16);
+      border-radius: 8px;
+      padding: 14px;
+      font-size: 14px;
+      line-height: 1.55;
+      color: rgba(246, 242, 235, 0.92);
+      margin-bottom: 18px;
+      white-space: pre-line;
+    }
+    .summary-actions {
+      display: grid;
+      gap: 10px;
+    }
+    .btn-light-outline {
+      background: transparent;
+      border-color: rgba(246, 242, 235, 0.34);
+      color: #F6F2EB;
+    }
+    .btn-light-outline:hover {
+      background: rgba(246, 242, 235, 0.12);
+      border-color: #F6F2EB;
+    }
+    .summary-note {
+      font-size: 12.5px;
+      color: rgba(246, 242, 235, 0.68);
+      margin: 14px 0 0;
+    }
+
+    /* Info & FAQ */
+    .contacts-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+    .info-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 22px;
+    }
+    .info-card h3 {
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--accent);
+      margin: 0 0 10px;
+      font-weight: 600;
+    }
+    .info-card p {
+      margin: 0;
+      font-size: 15px;
+      color: var(--ink);
+    }
+    .info-card p + p {
+      margin-top: 6px;
+      color: var(--ink-soft);
+      font-size: 14px;
+    }
+    .info-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 12px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--accent);
+      border-bottom: 1px solid rgba(154, 77, 31, 0.35);
+      padding-bottom: 2px;
+    }
+    .info-link:hover { border-color: var(--accent); }
+
+    .site-footer {
+      padding: 28px 0 40px;
+      font-size: 13px;
+      color: var(--ink-soft);
+    }
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    /* Mobile fixed bar */
+    .mobile-bar {
+      display: none;
+    }
+
+    @media (max-width: 960px) {
+      .nav { display: none; }
+      .hero-grid,
+      .craft-split,
+      .estimator-wrap { grid-template-columns: 1fr; }
+      .panel-summary { position: static; }
+      .contacts-grid { grid-template-columns: 1fr; }
+      .section-head {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      body { padding-bottom: 78px; }
+      .service-grid { grid-template-columns: 1fr; }
+      .mobile-bar {
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 60;
+        background: rgba(36, 25, 19, 0.97);
+        backdrop-filter: blur(8px);
+        padding: 10px 14px calc(10px + env(safe-area-inset-bottom, 0px));
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+        border-top: 1px solid rgba(246, 242, 235, 0.16);
+      }
+      .mobile-bar .btn {
+        width: 100%;
+        padding: 12px 10px;
+        font-size: 13.5px;
+      }
+    }
+
+    @media (max-width: 639px) {
+      .container { width: min(1180px, 100% - 28px); }
+      .header-inner { gap: 10px; padding: 11px 0; }
+      .brand-mark { width: 32px; height: 32px; font-size: 17px; }
+      .brand-title { font-size: 15px; }
+      .brand-sub { font-size: 11px; }
+      .header-cta { padding: 9px 12px; font-size: 12.5px; }
+      .hero { padding: 28px 0 42px; }
+      .hero-ledger { grid-template-columns: 1fr; gap: 12px; }
+      .ledger-cell {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 12px;
+      }
+      .ledger-cell span { margin-top: 0; text-align: right; }
+      .section { padding: 48px 0; }
+      .panel { padding: 20px; }
+      .demo-strip-inner { padding: 8px 0; font-size: 12px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="demo-strip" id="demoStrip" role="region" aria-label="Уведомление о демонстрации">
+    <div class="container demo-strip-inner">
+      <span class="demo-strip-text">Демо-версия сайта для мастерской. Цены на работы уточняются мастером после осмотра или по фото.</span>
+      <button type="button" class="demo-strip-btn" id="demoStripClose">Скрыть</button>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand">
+        <span class="brand-mark" aria-hidden="true">Б</span>
+        <span class="brand-text">
+          <span class="brand-title">Мастерская Алексея Бобровского</span>
+          <span class="brand-sub">Обувь и кожгалантерея · Чехов</span>
+        </span>
+      </a>
+      <nav class="nav" aria-label="Основная навигация">
+        <a href="#services">Услуги</a>
+        <a href="#process">Как работаем</a>
+        <a href="#estimate">Оценка по фото</a>
+        <a href="#contacts">Контакты</a>
+      </nav>
+      <a href="#estimate" class="btn btn-primary header-cta">Оценка по фото</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow">Чехов · Молодёжная ул., 1</span>
+          <h1>Бережный ремонт обуви и <em>реставрация кожи</em></h1>
+          <p class="hero-lead">
+            Восстанавливаем любимую пару, сумки и изделия из кожи вручную: ставим набойки и профилактику, меняем молнии и аккуратно возвращаем изделию опрятный вид. Перед визитом можно прислать фото для предварительной оценки.
+          </p>
+          <div class="hero-actions">
+            <a href="https://wa.me/79161049244?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BF%D1%80%D0%B8%D1%81%D0%BB%D0%B0%D1%82%D1%8C%20%D1%84%D0%BE%D1%82%D0%BE%20%D0%B8%D0%B7%D0%B4%D0%B5%D0%BB%D0%B8%D1%8F%20%D0%B4%D0%BB%D1%8F%20%D0%BE%D1%86%D0%B5%D0%BD%D0%BA%D0%B8%20%D1%80%D0%B5%D0%BC%D0%BE%D0%BD%D1%82%D0%B0." class="btn btn-primary" target="_blank" rel="noopener">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+              Написать в WhatsApp
+            </a>
+            <a href="https://t.me/alexey_master_bobrovsky" class="btn btn-outline" target="_blank" rel="noopener">
+              Telegram мастера
+            </a>
+          </div>
+          <div class="hero-ledger">
+            <div class="ledger-cell">
+              <strong class="tabular">4.9–5.0</strong>
+              <span>100+ оценок клиентов</span>
+            </div>
+            <div class="ledger-cell">
+              <strong>Хорошее место</strong>
+              <span>Отметка на картах</span>
+            </div>
+            <div class="ledger-cell">
+              <strong class="tabular">оф. 105</strong>
+              <span>1 этаж, Молодёжная, 1</span>
+            </div>
+          </div>
+        </div>
+
+        <figure class="photo-plate">
+          <div class="photo-frame">
+            <img src="./assets/hero.jpg" alt="Мастерская по ремонту обуви и изделий из кожи" width="800" height="600" />
+          </div>
+          <figcaption>
+            <span>Ручная работа с обувью, сумками и кожей</span>
+            <strong>Чехов</strong>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section" id="services">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title">Основные работы</h2>
+          <p class="section-note">Стоимость зависит от материала, степени износа и фурнитуры — точную сумму называем после осмотра или по фотографиям.</p>
+        </div>
+
+        <div class="service-grid">
+          <article class="service-card">
+            <div>
+              <div class="service-num">I · Обувь</div>
+              <h3>Ремонт обуви</h3>
+              <p>Восстановление швов, задников, подошвы, подклейка и укрепление узлов повседневной и сезонной обуви.</p>
+            </div>
+            <div class="service-meta">
+              <span>Мужская, женская, детская</span>
+              <span>Оценка по фото</span>
+            </div>
+          </article>
+
+          <article class="service-card">
+            <div>
+              <div class="service-num">II · Защита подошвы</div>
+              <h3>Набойки и профилактика</h3>
+              <p>Установка износостойких набоек и тонкой профилактики для защиты кожаной подошвы от влаги и скольжения.</p>
+            </div>
+            <div class="service-meta">
+              <span>Аккуратная подгонка края</span>
+              <span>Оценка по осмотру</span>
+            </div>
+          </article>
+
+          <article class="service-card">
+            <div>
+              <div class="service-num">III · Фурнитура</div>
+              <h3>Замена молний</h3>
+              <p>Подбор и бережная переустановка молний, бегунков и застёжек на сапогах, ботинках, сумках и портфелях.</p>
+            </div>
+            <div class="service-meta">
+              <span>С попаданием в цвет строчки</span>
+              <span>Оценка по фото</span>
+            </div>
+          </article>
+
+          <article class="service-card">
+            <div>
+              <div class="service-num">IV · Кожгалантерея</div>
+              <h3>Реставрация сумок и кожи</h3>
+              <p>Ремонт ручек, ремней и кантов, укрепление креплений, восстановление поверхности кожаных аксессуаров.</p>
+            </div>
+            <div class="service-meta">
+              <span>Сумки, ремни, кошельки</span>
+              <span>Оценка по фото</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="process">
+      <div class="container craft-split">
+        <figure class="photo-plate">
+          <div class="photo-frame">
+            <img src="./assets/detail.jpg" alt="Инструменты и детали реставрации кожаного изделия" width="800" height="600" />
+          </div>
+          <figcaption>
+            <span>Внимание к швам, кромке и оттенку фурнитуры</span>
+            <strong>Осмотр перед работой</strong>
+          </figcaption>
+        </figure>
+
+        <div>
+          <span class="eyebrow">Подход мастера</span>
+          <h2 class="section-title">Понятно до начала ремонта</h2>
+          <p class="section-note" style="margin-top: 14px; max-width: 52ch;">
+            Сначала оцениваем реальное состояние изделия и честно говорим, какое решение прослужит дольше — без навязанных услуг.
+          </p>
+          <ol class="craft-list">
+            <li>
+              <span class="step-badge">1</span>
+              <div>
+                <strong>Присылаете фото или приносите изделие</strong>
+                <span>Напишите в WhatsApp или Telegram, приложите 2–3 снимка при дневном свете.</span>
+              </div>
+            </li>
+            <li>
+              <span class="step-badge">2</span>
+              <div>
+                <strong>Согласовываем объём и срок</strong>
+                <span>Обсуждаем материалы, цвет нити или фурнитуры и ориентировочную готовность.</span>
+              </div>
+            </li>
+            <li>
+              <span class="step-badge">3</span>
+              <div>
+                <strong>Выполняем ремонт и сообщаем о готовности</strong>
+                <span>Забираете готовую пару или сумку в офисе 105 по удобному графику.</span>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="estimate">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title">Заявка на оценку по фото</h2>
+          <p class="section-note">Выберите тип изделия и задачу — мы соберём готовое сообщение для WhatsApp или Telegram.</p>
+        </div>
+
+        <div class="estimator-wrap">
+          <div class="panel">
+            <div class="field-group">
+              <span class="field-label">1. Что нужно восстановить</span>
+              <div class="chip-grid" id="itemChips">
+                <button type="button" class="chip-btn is-active" data-item="Обувь">Обувь</button>
+                <button type="button" class="chip-btn" data-item="Набойки / профилактика">Набойки / профилактика</button>
+                <button type="button" class="chip-btn" data-item="Замена молнии">Замена молнии</button>
+                <button type="button" class="chip-btn" data-item="Сумка / портфель">Сумка / портфель</button>
+                <button type="button" class="chip-btn" data-item="Кожгалантерея">Кожгалантерея</button>
+              </div>
+            </div>
+
+            <div class="field-group">
+              <span class="field-label">2. Материал</span>
+              <div class="chip-grid" id="materialChips">
+                <button type="button" class="chip-btn is-active" data-material="Гладкая кожа">Гладкая кожа</button>
+                <button type="button" class="chip-btn" data-material="Замша / нубук">Замша / нубук</button>
+                <button type="button" class="chip-btn" data-material="Экокожа / текстиль">Экокожа / текстиль</button>
+                <button type="button" class="chip-btn" data-material="Не уверен(а)">Не уверен(а)</button>
+              </div>
+            </div>
+
+            <div class="field-group">
+              <span class="field-label">3. Фото для оценки</span>
+              <label class="toggle-row" for="photoToggle">
+                <input type="checkbox" id="photoToggle" checked />
+                <span><strong>Пришлю фото изделия</strong> — отправлю 2–3 снимка следом за сообщением в чате.</span>
+              </label>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="issueNote">4. Короткое описание (по желанию)</label>
+              <textarea id="issueNote" class="text-input" rows="3" placeholder="Например: стёрлись набойки на каблуках или разошлась молния на сапоге"></textarea>
+            </div>
+          </div>
+
+          <aside class="panel panel-summary" aria-live="polite">
+            <div class="summary-kicker">Готовое сообщение мастеру</div>
+            <h3 class="summary-title" id="summaryTitle">Оценка: Обувь</h3>
+            <div class="summary-preview" id="summaryPreview"></div>
+            <div class="summary-actions">
+              <a id="waOrderBtn" class="btn btn-primary" href="https://wa.me/79161049244" target="_blank" rel="noopener">
+                Отправить в WhatsApp
+              </a>
+              <a id="tgOrderBtn" class="btn btn-light-outline" href="https://t.me/alexey_master_bobrovsky" target="_blank" rel="noopener">
+                Открыть Telegram мастера
+              </a>
+            </div>
+            <p class="summary-note">В Telegram фото можно прикрепить сразу после открытия чата с @alexey_master_bobrovsky.</p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="contacts" style="border-bottom: none;">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title">Адрес и график</h2>
+          <p class="section-note">Заглянуть можно без записи в рабочие часы или заранее уточнить детали по телефону.</p>
+        </div>
+
+        <div class="contacts-grid">
+          <div class="info-card">
+            <h3>Адрес</h3>
+            <p>Чехов, Молодёжная ул., 1</p>
+            <p>1 этаж, офис 105</p>
+            <a class="info-link" href="https://yandex.ru/maps/?text=%D0%A7%D0%B5%D1%85%D0%BE%D0%B2%2C%20%D0%9C%D0%BE%D0%BB%D0%BE%D0%B4%D1%91%D0%B6%D0%BD%D0%B0%D1%8F%20%D1%83%D0%BB.%2C%201" target="_blank" rel="noopener">Открыть на карте →</a>
+          </div>
+
+          <div class="info-card">
+            <h3>Часы работы</h3>
+            <p class="tabular">Пн–Пт: 10:00–18:00 (перерыв 13:00–14:00)</p>
+            <p class="tabular">Сб: 10:00–15:00 · Вс: выходной</p>
+          </div>
+
+          <div class="info-card">
+            <h3>Связь</h3>
+            <p><a href="tel:+79161049244" class="tabular">+7 (916) 104-92-44</a></p>
+            <p>WhatsApp и Telegram для фото и вопросов</p>
+            <a class="info-link" href="https://t.me/alexey_master_bobrovsky" target="_blank" rel="noopener">t.me/alexey_master_bobrovsky →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>© Мастерская Алексея Бобровского, Чехов</span>
+      <span>Оценка стоимости выполняется мастером после осмотра изделия</span>
+    </div>
+  </footer>
+
+  <div class="mobile-bar" role="navigation" aria-label="Быстрая связь">
+    <a href="tel:+79161049244" class="btn btn-light-outline">Позвонить</a>
+    <a id="mobileWaBtn" href="https://wa.me/79161049244" class="btn btn-primary" target="_blank" rel="noopener">WhatsApp</a>
+  </div>
+
+  <script>
+    (function () {
+      const strip = document.getElementById('demoStrip');
+      const stripClose = document.getElementById('demoStripClose');
+      if (strip && stripClose) {
+        stripClose.addEventListener('click', function () {
+          strip.classList.add('is-hidden');
+        });
+      }
+
+      const state = {
+        item: 'Обувь',
+        material: 'Гладкая кожа',
+        sendPhoto: true,
+        note: ''
+      };
+
+      const itemChips = document.querySelectorAll('#itemChips .chip-btn');
+      const materialChips = document.querySelectorAll('#materialChips .chip-btn');
+      const photoToggle = document.getElementById('photoToggle');
+      const issueNote = document.getElementById('issueNote');
+      const summaryTitle = document.getElementById('summaryTitle');
+      const summaryPreview = document.getElementById('summaryPreview');
+      const waOrderBtn = document.getElementById('waOrderBtn');
+      const mobileWaBtn = document.getElementById('mobileWaBtn');
+
+      function updateSummary() {
+        const lines = [
+          'Здравствуйте! Нужна оценка ремонта в мастерской.',
+          'Изделие / задача: ' + state.item,
+          'Материал: ' + state.material
+        ];
+        if (state.sendPhoto) {
+          lines.push('Пришлю фото изделия следующим сообщением.');
+        }
+        const trimmed = state.note.trim();
+        if (trimmed) {
+          lines.push('Комментарий: ' + trimmed);
+        }
+        const message = lines.join('\n');
+        const waUrl = 'https://wa.me/79161049244?text=' + encodeURIComponent(message);
+
+        summaryTitle.textContent = 'Оценка: ' + state.item;
+        summaryPreview.textContent = message;
+        waOrderBtn.href = waUrl;
+        if (mobileWaBtn) mobileWaBtn.href = waUrl;
+      }
+
+      itemChips.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          itemChips.forEach(function (b) { b.classList.remove('is-active'); });
+          btn.classList.add('is-active');
+          state.item = btn.getAttribute('data-item') || 'Обувь';
+          updateSummary();
+        });
+      });
+
+      materialChips.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          materialChips.forEach(function (b) { b.classList.remove('is-active'); });
+          btn.classList.add('is-active');
+          state.material = btn.getAttribute('data-material') || 'Гладкая кожа';
+          updateSummary();
+        });
+      });
+
+      if (photoToggle) {
+        photoToggle.addEventListener('change', function () {
+          state.sendPhoto = photoToggle.checked;
+          updateSummary();
+        });
+      }
+
+      if (issueNote) {
+        issueNote.addEventListener('input', function () {
+          state.note = issueNote.value;
+          updateSummary();
+        });
+      }
+
+      updateSummary();
+    })();
+  </script>
+</body>
+</html>

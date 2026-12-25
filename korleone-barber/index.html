@@ -1,0 +1,944 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Корлеоне — мужской барбершоп в Домодедово</title>
+  <meta name="description" content="Барбершоп «Корлеоне» в Домодедово: ЖК «Новое Домодедово», мкр. Южный, ул. Курыжова, 14. Ежедневно 10:00–21:00. Рейтинг 5.0 (~138 оценок). Мужская стрижка 1 000 ₽, комплекс 1 800 ₽." />
+  <meta name="theme-color" content="#121110" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='32' fill='%23121110'/%3E%3Ccircle cx='32' cy='32' r='27' fill='none' stroke='%23991B1B' stroke-width='3'/%3E%3Ccircle cx='32' cy='32' r='22' fill='none' stroke='%23B45309' stroke-width='1.5'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-family='Georgia,serif' font-size='28' font-weight='700' fill='%23F7F3EC'%3E%D0%9A%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Golos+Text:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #121110;
+      --surface: #1A1715;
+      --surface-velvet: #221615;
+      --ink: #F7F3EC;
+      --ink-soft: #B9B0A4;
+      --crimson: #991B1B;
+      --crimson-hover: #B91C1C;
+      --brass: #B45309;
+      --brass-light: #D97706;
+      --line: rgba(247, 243, 236, 0.13);
+      --line-brass: rgba(180, 83, 9, 0.42);
+      --font-display: 'Cormorant Garamond', Georgia, serif;
+      --font-body: 'Golos Text', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --radius: 8px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      overflow-x: clip;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    img { display: block; max-width: 100%; height: auto; }
+    a { color: inherit; text-decoration: none; }
+    button, input { font-family: inherit; }
+
+    .container {
+      width: min(1160px, 100% - 40px);
+      margin-inline: auto;
+    }
+    .tabular { font-variant-numeric: tabular-nums; }
+    .price-token {
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Demo strip */
+    .demo-strip {
+      background: var(--crimson);
+      color: #F7F3EC;
+      font-size: 13px;
+    }
+    .demo-strip.is-hidden { display: none; }
+    .demo-strip-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 8px 0;
+    }
+    .demo-strip-btn {
+      flex-shrink: 0;
+      background: rgba(18, 17, 16, 0.35);
+      color: #F7F3EC;
+      border: 1px solid rgba(247, 243, 236, 0.35);
+      border-radius: 5px;
+      padding: 4px 10px;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+    .demo-strip-btn:hover { background: rgba(18, 17, 16, 0.55); }
+
+    /* Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(18, 17, 16, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
+    }
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      padding: 13px 0;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+      flex-shrink: 1;
+    }
+    .crest {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1.5px solid var(--crimson);
+      box-shadow: inset 0 0 0 2px var(--bg), inset 0 0 0 3px var(--brass);
+      display: grid;
+      place-items: center;
+      font-family: var(--font-display);
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--ink);
+      flex-shrink: 0;
+    }
+    .brand-copy {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+    }
+    .brand-title {
+      font-family: var(--font-display);
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      line-height: 1;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .brand-sub {
+      font-size: 11.5px;
+      color: var(--ink-soft);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin-top: 2px;
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      font-size: 14px;
+      color: var(--ink-soft);
+    }
+    .nav a:hover { color: var(--brass-light); }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: 6px;
+      font-size: 14px;
+      font-weight: 600;
+      line-height: 1;
+      border: 1px solid transparent;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+    }
+    .btn-crimson {
+      background: var(--crimson);
+      color: #F7F3EC;
+      border-color: rgba(247, 243, 236, 0.12);
+    }
+    .btn-crimson:hover { background: var(--crimson-hover); }
+    .btn-brass-outline {
+      background: transparent;
+      border-color: var(--line-brass);
+      color: var(--ink);
+    }
+    .btn-brass-outline:hover {
+      border-color: var(--brass-light);
+      color: #FDE68A;
+    }
+    .header-cta {
+      flex-shrink: 0;
+      padding: 10px 16px;
+      font-size: 13px;
+    }
+
+    /* Centered Editorial Noir Hero */
+    .hero {
+      padding: 56px 0 60px;
+      border-bottom: 1px solid var(--line);
+      background: radial-gradient(circle at 50% 0%, rgba(153, 27, 27, 0.16), transparent 55%), var(--bg);
+    }
+    .hero-top {
+      text-align: center;
+      max-width: 780px;
+      margin: 0 auto 40px;
+    }
+    .ornament {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 12.5px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--brass-light);
+      margin-bottom: 16px;
+    }
+    .ornament::before,
+    .ornament::after {
+      content: "";
+      width: 28px;
+      height: 1px;
+      background: var(--line-brass);
+    }
+    h1 {
+      font-family: var(--font-display);
+      font-size: clamp(40px, 5.4vw, 68px);
+      font-weight: 600;
+      line-height: 1.02;
+      margin: 0 0 18px;
+      letter-spacing: 0.01em;
+    }
+    h1 em {
+      font-style: italic;
+      color: #E2A87A;
+      font-weight: 500;
+    }
+    .hero-lead {
+      font-size: 16.5px;
+      color: var(--ink-soft);
+      margin: 0 auto 28px;
+      max-width: 56ch;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+    .hero-metrics {
+      display: inline-flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 14px 26px;
+      padding: 12px 24px;
+      border-top: 1px solid var(--line-brass);
+      border-bottom: 1px solid var(--line-brass);
+      font-size: 14px;
+      color: var(--ink-soft);
+    }
+    .hero-metrics strong { color: var(--ink); font-weight: 600; }
+
+    .hero-gallery {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 20px;
+      align-items: start;
+    }
+    .plate {
+      margin: 0;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      padding: 10px 10px 14px;
+      border-radius: var(--radius);
+    }
+    .plate-img {
+      aspect-ratio: 16 / 10;
+      overflow: hidden;
+      border-radius: 4px;
+      background: #0D0C0B;
+    }
+    .plate-detail .plate-img {
+      aspect-ratio: 4 / 3;
+    }
+    .plate-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .plate figcaption {
+      margin-top: 11px;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      font-size: 13px;
+      color: var(--ink-soft);
+      border-top: 1px solid var(--line);
+      padding-top: 9px;
+    }
+    .plate figcaption strong {
+      font-family: var(--font-display);
+      font-size: 16px;
+      color: #E2A87A;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    /* Sections */
+    .section {
+      padding: 66px 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .section-head {
+      text-align: center;
+      max-width: 640px;
+      margin: 0 auto 38px;
+    }
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(32px, 3.8vw, 46px);
+      font-weight: 600;
+      line-height: 1.1;
+      margin: 0 0 10px;
+    }
+    .section-sub {
+      margin: 0;
+      font-size: 15px;
+      color: var(--ink-soft);
+    }
+
+    /* Classic ledger price list */
+    .ledger {
+      background: var(--surface);
+      border: 1px solid var(--line-brass);
+      border-radius: var(--radius);
+      padding: 32px;
+      box-shadow: inset 0 0 0 1px rgba(247, 243, 236, 0.05);
+      max-width: 880px;
+      margin: 0 auto;
+    }
+    .ledger-row {
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      gap: 14px;
+      align-items: baseline;
+      padding: 15px 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .ledger-row:last-child { border-bottom: none; }
+    .ledger-name {
+      font-family: var(--font-display);
+      font-size: 24px;
+      font-weight: 600;
+      color: var(--ink);
+      line-height: 1.15;
+    }
+    .ledger-desc {
+      display: block;
+      font-family: var(--font-body);
+      font-size: 13px;
+      font-weight: 400;
+      color: var(--ink-soft);
+      margin-top: 2px;
+    }
+    .ledger-dots {
+      border-bottom: 1px dotted rgba(247, 243, 236, 0.25);
+      transform: translateY(-4px);
+    }
+    .ledger-price {
+      font-family: var(--font-display);
+      font-size: 24px;
+      font-weight: 700;
+      color: #F3D5B5;
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Interactive Selector */
+    .calc-grid {
+      display: grid;
+      grid-template-columns: 1.18fr 0.82fr;
+      gap: 24px;
+      align-items: start;
+    }
+    .calc-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 26px;
+    }
+    .calc-summary {
+      background: var(--surface-velvet);
+      border: 1px solid rgba(153, 27, 27, 0.55);
+      position: sticky;
+      top: 86px;
+    }
+    .check-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+    .svc-option {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 13px 14px;
+      border-radius: 6px;
+      background: var(--bg);
+      border: 1px solid var(--line);
+      cursor: pointer;
+      text-align: left;
+      color: var(--ink);
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+    .svc-option:hover { border-color: var(--line-brass); }
+    .svc-option.is-active {
+      background: rgba(153, 27, 27, 0.22);
+      border-color: var(--crimson);
+    }
+    .svc-option-name {
+      font-size: 14px;
+      font-weight: 500;
+      line-height: 1.25;
+    }
+    .svc-option-price {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: #F3D5B5;
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+    .calc-field-label {
+      display: block;
+      font-size: 12.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--brass-light);
+      margin-bottom: 9px;
+      font-weight: 600;
+    }
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+    .chip {
+      padding: 8px 13px;
+      border-radius: 6px;
+      background: var(--bg);
+      border: 1px solid var(--line);
+      color: var(--ink);
+      font-size: 13.5px;
+      cursor: pointer;
+    }
+    .chip.is-active {
+      background: var(--brass);
+      border-color: var(--brass);
+      color: #FFFFFF;
+      font-weight: 600;
+    }
+    .input-field {
+      width: 100%;
+      padding: 11px 13px;
+      border-radius: 6px;
+      border: 1px solid var(--line);
+      background: var(--bg);
+      color: var(--ink);
+      font-size: 14.5px;
+    }
+    .input-field:focus {
+      outline: 2px solid rgba(180, 83, 9, 0.35);
+      border-color: var(--brass-light);
+    }
+
+    .sum-kicker {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: #E2A87A;
+      margin-bottom: 8px;
+      font-weight: 600;
+    }
+    .sum-total {
+      font-family: var(--font-display);
+      font-size: 40px;
+      font-weight: 700;
+      line-height: 1.05;
+      margin: 0 0 14px;
+      color: var(--ink);
+    }
+    .sum-preview {
+      background: rgba(18, 17, 16, 0.55);
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: 13px;
+      font-size: 13.5px;
+      color: #E8E0D5;
+      white-space: pre-line;
+      margin-bottom: 18px;
+    }
+    .calc-summary .btn-crimson { width: 100%; }
+    .sum-note {
+      font-size: 12.5px;
+      color: var(--ink-soft);
+      margin: 12px 0 0;
+    }
+
+    /* Contacts */
+    .contacts-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+    .c-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 24px;
+      text-align: center;
+    }
+    .c-card h3 {
+      font-family: var(--font-display);
+      font-size: 22px;
+      font-weight: 600;
+      color: #E2A87A;
+      margin: 0 0 8px;
+    }
+    .c-card p {
+      margin: 0;
+      font-size: 15px;
+      color: var(--ink);
+    }
+    .c-card .sub {
+      margin-top: 6px;
+      font-size: 13.5px;
+      color: var(--ink-soft);
+    }
+    .c-link {
+      display: inline-flex;
+      margin-top: 12px;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: #E2A87A;
+      border-bottom: 1px solid var(--line-brass);
+      padding-bottom: 2px;
+    }
+
+    .site-footer {
+      padding: 26px 0 38px;
+      font-size: 13px;
+      color: var(--ink-soft);
+    }
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .mobile-bar { display: none; }
+
+    @media (max-width: 960px) {
+      .nav { display: none; }
+      .hero-gallery,
+      .calc-grid,
+      .contacts-grid { grid-template-columns: 1fr; }
+      .calc-summary { position: static; }
+    }
+    @media (max-width: 768px) {
+      body { padding-bottom: 78px; }
+      .check-grid { grid-template-columns: 1fr; }
+      .ledger { padding: 20px; }
+      .ledger-row {
+        grid-template-columns: 1fr auto;
+      }
+      .ledger-dots { display: none; }
+      .mobile-bar {
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 60;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+        background: rgba(18, 17, 16, 0.97);
+        backdrop-filter: blur(8px);
+        padding: 10px 14px calc(10px + env(safe-area-inset-bottom, 0px));
+        border-top: 1px solid var(--line);
+      }
+      .mobile-bar .btn { width: 100%; padding: 12px 10px; font-size: 13px; }
+    }
+    @media (max-width: 639px) {
+      .container { width: min(1160px, 100% - 28px); }
+      .header-inner { gap: 10px; padding: 11px 0; }
+      .crest { width: 32px; height: 32px; font-size: 17px; }
+      .brand-title { font-size: 20px; }
+      .brand-sub { font-size: 11px; }
+      .header-cta { padding: 9px 12px; font-size: 12.5px; }
+      .hero { padding: 34px 0 42px; }
+      .section { padding: 48px 0; }
+      .calc-card { padding: 20px; }
+      .ledger-name, .ledger-price { font-size: 20px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="demo-strip" id="demoStrip" role="region" aria-label="Уведомление о демонстрации">
+    <div class="container demo-strip-inner">
+      <span>Демо-версия сайта барбершопа «Корлеоне». Указаны подтверждённые позиции прайса.</span>
+      <button type="button" class="demo-strip-btn" id="demoStripClose">Скрыть</button>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand">
+        <span class="crest" aria-hidden="true">К</span>
+        <span class="brand-copy">
+          <span class="brand-title">Корлеоне</span>
+          <span class="brand-sub">ЖК «Новое Домодедово» · Курыжова, 14</span>
+        </span>
+      </a>
+      <nav class="nav" aria-label="Навигация">
+        <a href="#price">Прайс</a>
+        <a href="#calculator">Расчёт визита</a>
+        <a href="#contacts">Контакты</a>
+      </nav>
+      <a href="#calculator" class="btn btn-crimson header-cta">Записаться</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container">
+        <div class="hero-top">
+          <span class="ornament">Домодедово · мкр. Южный</span>
+          <h1>Мужские традиции и <em>безупречный стиль</em></h1>
+          <p class="hero-lead">
+            Барбершоп «Корлеоне» на ул. Курыжова, 14: классические и современные мужские стрижки, уход за бородой и камуфляж седины. Спокойная атмосфера, открытый прайс и запись на удобный час.
+          </p>
+          <div class="hero-actions">
+            <a href="#calculator" class="btn btn-crimson">Собрать запись</a>
+            <a href="tel:+79014060040" class="btn btn-brass-outline tabular">+7 (901) 406-00-40</a>
+          </div>
+          <div class="hero-metrics">
+            <span><strong class="tabular">5.0</strong> на картах</span>
+            <span><strong class="tabular">~138</strong> оценок</span>
+            <span><strong class="tabular">~77</strong> отзывов</span>
+            <span><strong class="tabular">10:00–21:00</strong> ежедневно</span>
+          </div>
+        </div>
+
+        <div class="hero-gallery">
+          <figure class="plate">
+            <div class="plate-img">
+              <img src="./assets/hero.jpg" alt="Зал мужского барбершопа Корлеоне" width="900" height="562" />
+            </div>
+            <figcaption>
+              <span>Классический мужской зал в ЖК «Новое Домодедово»</span>
+              <strong>Корлеоне</strong>
+            </figcaption>
+          </figure>
+
+          <figure class="plate plate-detail">
+            <div class="plate-img">
+              <img src="./assets/detail.jpg" alt="Детали стрижки и работы барбера" width="800" height="600" />
+            </div>
+            <figcaption>
+              <span>Точный контур и внимание к деталям</span>
+              <strong>Курыжова, 14</strong>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="price">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title">Прайс-лист</h2>
+          <p class="section-sub">Подтверждённые расценки на основные услуги барбершопа.</p>
+        </div>
+
+        <div class="ledger">
+          <div class="ledger-row">
+            <div>
+              <span class="ledger-name">Мужская стрижка</span>
+              <span class="ledger-desc">Классика, фейд, подбор формы</span>
+            </div>
+            <span class="ledger-dots" aria-hidden="true"></span>
+            <span class="ledger-price">1&nbsp;000&nbsp;₽</span>
+          </div>
+
+          <div class="ledger-row">
+            <div>
+              <span class="ledger-name">Стрижка под 1 насадку</span>
+              <span class="ledger-desc">Ровная длина и чистая окантовка</span>
+            </div>
+            <span class="ledger-dots" aria-hidden="true"></span>
+            <span class="ledger-price">300–400&nbsp;₽</span>
+          </div>
+
+          <div class="ledger-row">
+            <div>
+              <span class="ledger-name">Детская стрижка</span>
+              <span class="ledger-desc">Аккуратная форма без спешки</span>
+            </div>
+            <span class="ledger-dots" aria-hidden="true"></span>
+            <span class="ledger-price">800&nbsp;₽</span>
+          </div>
+
+          <div class="ledger-row">
+            <div>
+              <span class="ledger-name">Борода</span>
+              <span class="ledger-desc">Моделирование и окантовка</span>
+            </div>
+            <span class="ledger-dots" aria-hidden="true"></span>
+            <span class="ledger-price">800&nbsp;₽</span>
+          </div>
+
+          <div class="ledger-row">
+            <div>
+              <span class="ledger-name">Комплекс</span>
+              <span class="ledger-desc">Стрижка и борода за один визит</span>
+            </div>
+            <span class="ledger-dots" aria-hidden="true"></span>
+            <span class="ledger-price">1&nbsp;800&nbsp;₽</span>
+          </div>
+
+          <div class="ledger-row">
+            <div>
+              <span class="ledger-name">Камуфляж седины</span>
+              <span class="ledger-desc">Естественное тонирование без резкого контраста</span>
+            </div>
+            <span class="ledger-dots" aria-hidden="true"></span>
+            <span class="ledger-price">800–1&nbsp;000&nbsp;₽</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="calculator">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title">Калькулятор записи</h2>
+          <p class="section-sub">Отметьте нужные услуги — посчитаем сумму по прайсу и подготовим сообщение в WhatsApp.</p>
+        </div>
+
+        <div class="calc-grid">
+          <div class="calc-card">
+            <span class="calc-field-label">1. Выберите услуги</span>
+            <div class="check-grid" id="svcOptions">
+              <button type="button" class="svc-option is-active" data-id="cut" data-name="Мужская стрижка" data-min="1000" data-max="1000">
+                <span class="svc-option-name">Мужская стрижка</span>
+                <span class="svc-option-price">1&nbsp;000&nbsp;₽</span>
+              </button>
+              <button type="button" class="svc-option" data-id="buzz" data-name="Под 1 насадку" data-min="300" data-max="400">
+                <span class="svc-option-name">Под 1 насадку</span>
+                <span class="svc-option-price">300–400&nbsp;₽</span>
+              </button>
+              <button type="button" class="svc-option" data-id="kids" data-name="Детская стрижка" data-min="800" data-max="800">
+                <span class="svc-option-name">Детская стрижка</span>
+                <span class="svc-option-price">800&nbsp;₽</span>
+              </button>
+              <button type="button" class="svc-option" data-id="beard" data-name="Борода" data-min="800" data-max="800">
+                <span class="svc-option-name">Борода</span>
+                <span class="svc-option-price">800&nbsp;₽</span>
+              </button>
+              <button type="button" class="svc-option" data-id="combo" data-name="Комплекс" data-min="1800" data-max="1800">
+                <span class="svc-option-name">Комплекс</span>
+                <span class="svc-option-price">1&nbsp;800&nbsp;₽</span>
+              </button>
+              <button type="button" class="svc-option" data-id="camo" data-name="Камуфляж седины" data-min="800" data-max="1000">
+                <span class="svc-option-name">Камуфляж седины</span>
+                <span class="svc-option-price">800–1&nbsp;000&nbsp;₽</span>
+              </button>
+            </div>
+
+            <span class="calc-field-label">2. Когда удобно зайти</span>
+            <div class="chip-row" id="timeChips">
+              <button type="button" class="chip is-active" data-time="Сегодня">Сегодня</button>
+              <button type="button" class="chip" data-time="Завтра">Завтра</button>
+              <button type="button" class="chip" data-time="Днём (10:00–16:00)">Днём</button>
+              <button type="button" class="chip" data-time="Вечером (16:00–21:00)">Вечером</button>
+            </div>
+
+            <label class="calc-field-label" for="guestName">3. Имя (по желанию)</label>
+            <input type="text" id="guestName" class="input-field" placeholder="Как к вам обращаться" />
+          </div>
+
+          <aside class="calc-card calc-summary" aria-live="polite">
+            <div class="sum-kicker">Итого по прайсу</div>
+            <p class="sum-total price-token" id="sumTotal">1&nbsp;000&nbsp;₽</p>
+            <div class="sum-preview" id="sumPreview"></div>
+            <a id="waConfirmBtn" class="btn btn-crimson" href="https://wa.me/79014060040" target="_blank" rel="noopener">
+              Записаться в WhatsApp
+            </a>
+            <p class="sum-note">При выборе «Комплекс» отдельные мужская стрижка и борода снимаются автоматически, чтобы не дублировать стоимость.</p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="contacts" style="border-bottom: none;">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title">Контакты</h2>
+        </div>
+
+        <div class="contacts-grid">
+          <div class="c-card">
+            <h3>Адрес</h3>
+            <p>Домодедово, мкр. Южный</p>
+            <p class="sub">ул. Курыжова, 14, ЖК «Новое Домодедово»</p>
+            <a class="c-link" href="https://yandex.ru/maps/?text=%D0%94%D0%BE%D0%BC%D0%BE%D0%B4%D0%B5%D0%B4%D0%BE%D0%B2%D0%BE%2C%20%D1%83%D0%BB.%20%D0%9A%D1%83%D1%80%D1%8B%D0%B6%D0%BE%D0%B2%D0%B0%2C%2014" target="_blank" rel="noopener">Показать на карте</a>
+          </div>
+
+          <div class="c-card">
+            <h3>Часы работы</h3>
+            <p class="tabular">Ежедневно: 10:00–21:00</p>
+            <p class="sub">Без выходных</p>
+          </div>
+
+          <div class="c-card">
+            <h3>Телефон</h3>
+            <p><a href="tel:+79014060040" class="tabular">+7 (901) 406-00-40</a></p>
+            <p class="sub">Запись по телефону и в WhatsApp</p>
+            <a class="c-link" href="https://wa.me/79014060040" target="_blank" rel="noopener">Открыть WhatsApp</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>© Барбершоп «Корлеоне» · Домодедово, ул. Курыжова, 14</span>
+      <span>Ежедневно <span class="tabular">10:00–21:00</span></span>
+    </div>
+  </footer>
+
+  <div class="mobile-bar" role="navigation" aria-label="Быстрая связь">
+    <a href="tel:+79014060040" class="btn btn-brass-outline">Позвонить</a>
+    <a id="mobileWaBtn" href="https://wa.me/79014060040" class="btn btn-crimson" target="_blank" rel="noopener">WhatsApp</a>
+  </div>
+
+  <script>
+    (function () {
+      const strip = document.getElementById('demoStrip');
+      const stripClose = document.getElementById('demoStripClose');
+      if (strip && stripClose) {
+        stripClose.addEventListener('click', function () {
+          strip.classList.add('is-hidden');
+        });
+      }
+
+      const svcButtons = Array.from(document.querySelectorAll('#svcOptions .svc-option'));
+      const timeButtons = Array.from(document.querySelectorAll('#timeChips .chip'));
+      const guestName = document.getElementById('guestName');
+      const sumTotal = document.getElementById('sumTotal');
+      const sumPreview = document.getElementById('sumPreview');
+      const waConfirmBtn = document.getElementById('waConfirmBtn');
+      const mobileWaBtn = document.getElementById('mobileWaBtn');
+
+      let chosenTime = 'Сегодня';
+
+      function formatNum(n) {
+        return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '\u00A0');
+      }
+
+      function updateCalc() {
+        const active = svcButtons.filter(function (b) { return b.classList.contains('is-active'); });
+        let minSum = 0;
+        let maxSum = 0;
+        const names = [];
+
+        active.forEach(function (btn) {
+          names.push(btn.getAttribute('data-name') || '');
+          minSum += Number(btn.getAttribute('data-min') || 0);
+          maxSum += Number(btn.getAttribute('data-max') || 0);
+        });
+
+        let priceText = '0\u00A0₽';
+        if (active.length === 0) {
+          priceText = 'Выберите услугу';
+        } else if (minSum === maxSum) {
+          priceText = formatNum(minSum) + '\u00A0₽';
+        } else {
+          priceText = formatNum(minSum) + '–' + formatNum(maxSum) + '\u00A0₽';
+        }
+
+        const lines = [
+          'Здравствуйте! Хочу записаться в барбершоп «Корлеоне».',
+          'Услуги: ' + (names.length ? names.join(', ') : 'уточню при переписке'),
+          'Сумма по прайсу: ' + (active.length ? priceText.replace(/\u00A0/g, ' ') : 'не выбрано'),
+          'Когда удобно: ' + chosenTime
+        ];
+        if (guestName.value.trim()) {
+          lines.push('Имя: ' + guestName.value.trim());
+        }
+
+        const msg = lines.join('\n');
+        const waUrl = 'https://wa.me/79014060040?text=' + encodeURIComponent(msg);
+        sumTotal.textContent = priceText;
+        sumPreview.textContent = msg;
+        waConfirmBtn.href = waUrl;
+        if (mobileWaBtn) mobileWaBtn.href = waUrl;
+      }
+
+      svcButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const id = btn.getAttribute('data-id');
+          btn.classList.toggle('is-active');
+          if (btn.classList.contains('is-active')) {
+            if (id === 'combo') {
+              svcButtons.forEach(function (other) {
+                const oid = other.getAttribute('data-id');
+                if (oid === 'cut' || oid === 'beard') other.classList.remove('is-active');
+              });
+            } else if (id === 'cut' || id === 'beard') {
+              svcButtons.forEach(function (other) {
+                if (other.getAttribute('data-id') === 'combo') other.classList.remove('is-active');
+              });
+            }
+          }
+          updateCalc();
+        });
+      });
+
+      timeButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          timeButtons.forEach(function (b) { b.classList.remove('is-active'); });
+          btn.classList.add('is-active');
+          chosenTime = btn.getAttribute('data-time') || 'Сегодня';
+          updateCalc();
+        });
+      });
+
+      guestName.addEventListener('input', updateCalc);
+      updateCalc();
+    })();
+  </script>
+</body>
+</html>

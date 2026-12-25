@@ -1,0 +1,1269 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ремонт АКПП Домодедово — диагностика, дефектовка, DSG и переборка</title>
+  <meta name="description" content="Концепт редизайна для «Ремонт АКПП Домодедово» (akpp-domodedovo.ru), Каширское ш., 105, въезд с ул. Корнеева. Компьютерная диагностика 1 500 ₽, дефектовка 6 000 ₽, сцепление DQ200 5 000 ₽, переборка от 20 000 ₽.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%2315181E'/%3E%3Ccircle cx='32' cy='32' r='18' fill='none' stroke='%23DC2626' stroke-width='5'/%3E%3Ccircle cx='32' cy='32' r='6' fill='%23F9FAFB'/%3E%3Cpath d='M32 10v8M32 46v8M10 32h8M46 32h8' stroke='%23DC2626' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Rubik:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --dark: #15181E;
+      --dark-elev: #1E222B;
+      --light: #F9FAFB;
+      --white: #FFFFFF;
+      --ink: #15181E;
+      --ink-soft: #4B5563;
+      --ink-muted: #6B7280;
+      --line: #E2E6EC;
+      --line-dark: rgba(255, 255, 255, 0.12);
+      --accent: #DC2626;
+      --accent-dark: #B91C1C;
+      --accent-soft: #FEF2F2;
+      --wa: #16A34A;
+      --wa-dark: #15803D;
+      --font-display: 'Rubik', system-ui, -apple-system, sans-serif;
+      --font-body: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+      --container: 1180px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      overflow-x: clip;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.55;
+      color: var(--ink);
+      background: var(--light);
+      overflow-x: clip;
+      font-variant-numeric: tabular-nums;
+    }
+
+    img { display: block; max-width: 100%; height: auto; }
+    a { color: inherit; text-decoration: none; }
+    button, input, select { font-family: inherit; }
+
+    .container {
+      width: 100%;
+      max-width: var(--container);
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Demo strip */
+    .demo-strip {
+      background: #0D0F14;
+      color: #F3F4F6;
+      border-bottom: 2px solid var(--accent);
+      font-size: 13px;
+      line-height: 1.35;
+    }
+    .demo-strip.is-hidden { display: none; }
+    .demo-strip__inner {
+      max-width: var(--container);
+      margin: 0 auto;
+      padding: 9px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .demo-strip__text {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+    .demo-strip__dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+      flex: 0 0 8px;
+    }
+    .demo-strip__close {
+      flex: 0 0 auto;
+      background: transparent;
+      color: #FFFFFF;
+      border: 1px solid rgba(255, 255, 255, 0.30);
+      padding: 5px 12px;
+      border-radius: 5px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .demo-strip__close:hover {
+      border-color: var(--accent);
+      background: rgba(220, 38, 38, 0.18);
+    }
+
+    /* Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(21, 24, 30, 0.96);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      color: #FFFFFF;
+      border-bottom: 1px solid var(--line-dark);
+    }
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 70px;
+      padding: 10px 0;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      min-width: 0;
+      flex-shrink: 1;
+    }
+    .brand__mark {
+      width: 36px;
+      height: 36px;
+      flex: 0 0 36px;
+      border-radius: 8px;
+      background: rgba(220, 38, 38, 0.16);
+      border: 1px solid rgba(220, 38, 38, 0.55);
+      display: grid;
+      place-items: center;
+    }
+    .brand__text {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+    .brand__name {
+      font-family: var(--font-display);
+      font-size: 16px;
+      font-weight: 700;
+      line-height: 1.1;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .brand__name span { color: #F87171; }
+    .brand__sub {
+      font-size: 11px;
+      color: #9CA3AF;
+      margin-top: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      font-size: 14px;
+      font-weight: 500;
+      color: #D1D5DB;
+    }
+    .nav a:hover { color: #FFFFFF; }
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+    .header-phone {
+      font-family: var(--font-display);
+      font-size: 15px;
+      font-weight: 600;
+      white-space: nowrap;
+      color: #FFFFFF;
+    }
+    .header-phone:hover { color: #FCA5A5; }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 20px;
+      border-radius: 7px;
+      font-size: 14px;
+      font-weight: 600;
+      line-height: 1.2;
+      border: 1px solid transparent;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.12s ease;
+    }
+    .btn:active { transform: translateY(1px); }
+    .btn-red {
+      background: var(--accent);
+      color: #FFFFFF;
+      border-color: var(--accent);
+    }
+    .btn-red:hover {
+      background: var(--accent-dark);
+      border-color: var(--accent-dark);
+    }
+    .btn-wa {
+      background: var(--wa);
+      color: #FFFFFF;
+      border-color: var(--wa);
+    }
+    .btn-wa:hover {
+      background: var(--wa-dark);
+      border-color: var(--wa-dark);
+    }
+    .btn-ghost-dark {
+      background: rgba(255, 255, 255, 0.06);
+      color: #FFFFFF;
+      border-color: rgba(255, 255, 255, 0.22);
+    }
+    .btn-ghost-dark:hover {
+      border-color: #FFFFFF;
+      background: rgba(255, 255, 255, 0.12);
+    }
+    .btn-outline-light {
+      background: var(--white);
+      color: var(--ink);
+      border-color: #D1D5DB;
+    }
+    .btn-outline-light:hover {
+      border-color: var(--accent);
+      color: var(--accent-dark);
+    }
+    .btn-sm {
+      padding: 9px 14px;
+      font-size: 13px;
+      gap: 6px;
+    }
+
+    h1, h2, h3 {
+      font-family: var(--font-display);
+      margin: 0;
+      letter-spacing: -0.015em;
+    }
+    h1 {
+      font-size: clamp(32px, 4.6vw, 52px);
+      line-height: 1.08;
+      font-weight: 800;
+    }
+    h2 {
+      font-size: clamp(25px, 3.2vw, 36px);
+      line-height: 1.15;
+      font-weight: 700;
+    }
+    h3 {
+      font-size: 18px;
+      line-height: 1.3;
+      font-weight: 700;
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--accent);
+      margin-bottom: 12px;
+    }
+    .tag--dark { color: #FCA5A5; }
+    .tag::before {
+      content: "";
+      width: 10px;
+      height: 10px;
+      background: var(--accent);
+      border-radius: 2px;
+    }
+
+    /* Dark Command Hero */
+    .hero {
+      background:
+        radial-gradient(640px 360px at 85% 20%, rgba(220, 38, 38, 0.18), transparent 65%),
+        var(--dark);
+      color: #FFFFFF;
+      padding: 46px 0 54px;
+      border-bottom: 3px solid var(--accent);
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+      gap: 36px;
+      align-items: center;
+    }
+    .hero-lead {
+      font-size: 16.5px;
+      color: #D1D5DB;
+      margin: 18px 0 24px;
+      max-width: 54ch;
+    }
+    .hero-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+    .h-badge {
+      padding: 6px 12px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      font-size: 13px;
+      font-weight: 600;
+      color: #F3F4F6;
+    }
+    .h-badge strong { color: #FCA5A5; }
+    .hero-cta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .hero-phones {
+      margin-top: 18px;
+      font-size: 13.5px;
+      color: #9CA3AF;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .hero-phones a {
+      color: #F3F4F6;
+      font-weight: 600;
+    }
+    .hero-phones a:hover { color: #FCA5A5; }
+
+    .bay-figure {
+      margin: 0;
+      background: var(--dark-elev);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 10px;
+      padding: 9px;
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.42);
+    }
+    .bay-figure img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      border-radius: 6px;
+      background: #252A34;
+    }
+    .bay-figure figcaption {
+      margin-top: 8px;
+      padding: 5px 4px 2px;
+      font-size: 12px;
+      color: #9CA3AF;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      border-top: 1px solid var(--line-dark);
+    }
+    .bay-figure--light {
+      background: var(--white);
+      border-color: var(--line);
+      box-shadow: 0 12px 30px rgba(21, 24, 30, 0.08);
+    }
+    .bay-figure--light figcaption {
+      color: var(--ink-muted);
+      border-top-color: var(--line);
+    }
+
+    /* Symptoms strip */
+    .symptoms {
+      background: var(--white);
+      border-bottom: 1px solid var(--line);
+      padding: 28px 0;
+    }
+    .symptoms-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+    .symptoms-label {
+      font-family: var(--font-display);
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .symptom-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .sym-btn {
+      background: var(--light);
+      border: 1px solid #D1D5DB;
+      color: var(--ink);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background 0.15s ease, color 0.15s ease;
+    }
+    .sym-btn:hover,
+    .sym-btn.is-active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent-dark);
+    }
+
+    /* Sections */
+    .section {
+      padding: 60px 0;
+    }
+    .section--white {
+      background: var(--white);
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+    .section-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 20px;
+      margin-bottom: 28px;
+      flex-wrap: wrap;
+    }
+    .section-sub {
+      color: var(--ink-soft);
+      max-width: 50ch;
+      margin: 0;
+      font-size: 15px;
+    }
+
+    /* Price table */
+    .price-table {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    .price-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1.2fr) auto auto;
+      gap: 16px;
+      align-items: center;
+      padding: 18px 22px;
+      border-bottom: 1px solid var(--line);
+    }
+    .price-row:last-child { border-bottom: 0; }
+    .price-row:hover { background: #F8FAFC; }
+    .price-title {
+      font-family: var(--font-display);
+      font-size: 17px;
+      font-weight: 700;
+    }
+    .price-desc {
+      font-size: 13.5px;
+      color: var(--ink-soft);
+    }
+    .price-val {
+      font-family: var(--font-display);
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--accent-dark);
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+      text-align: right;
+    }
+
+    /* Calculator */
+    .calc-shell {
+      background: var(--dark);
+      color: #FFFFFF;
+      border-radius: 12px;
+      border-top: 4px solid var(--accent);
+      padding: 30px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+      gap: 28px;
+      align-items: start;
+      box-shadow: 0 22px 48px rgba(21, 24, 30, 0.22);
+    }
+    .calc-block-title {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #FCA5A5;
+      margin: 0 0 12px;
+    }
+    .gear-types {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-bottom: 22px;
+    }
+    .gear-btn {
+      background: var(--dark-elev);
+      color: #D1D5DB;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      padding: 10px 12px;
+      border-radius: 7px;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background 0.15s ease, color 0.15s ease;
+    }
+    .gear-btn.is-active {
+      background: rgba(220, 38, 38, 0.22);
+      border-color: var(--accent);
+      color: #FFFFFF;
+    }
+
+    .ops-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+    .op-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 12px;
+      background: var(--dark-elev);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 7px;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+    .op-item input {
+      accent-color: var(--accent);
+      width: 16px;
+      height: 16px;
+      margin-top: 2px;
+      flex: 0 0 16px;
+    }
+    .op-item.is-active {
+      border-color: var(--accent);
+      background: rgba(220, 38, 38, 0.16);
+    }
+    .op-name {
+      font-size: 13.5px;
+      font-weight: 600;
+      line-height: 1.25;
+    }
+    .op-price {
+      font-size: 12.5px;
+      color: #FCA5A5;
+      margin-top: 3px;
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .field label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: #9CA3AF;
+      margin-bottom: 6px;
+    }
+    .field input {
+      width: 100%;
+      padding: 11px 12px;
+      border-radius: 7px;
+      background: #0F1217;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: #FFFFFF;
+      font-size: 14px;
+    }
+    .field input:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    .calc-result {
+      background: #0E1116;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 10px;
+      padding: 22px;
+    }
+    .res-label {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #9CA3AF;
+      font-weight: 700;
+    }
+    .res-total {
+      font-family: var(--font-display);
+      font-size: 38px;
+      font-weight: 800;
+      color: #FFFFFF;
+      margin: 6px 0;
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+    .res-total span { color: #F87171; }
+    .res-note {
+      font-size: 12.5px;
+      color: #9CA3AF;
+      margin: 0 0 16px;
+    }
+    .res-lines {
+      border-top: 1px solid var(--line-dark);
+      border-bottom: 1px solid var(--line-dark);
+      padding: 12px 0;
+      margin-bottom: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 13px;
+    }
+    .res-line {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .res-line strong {
+      white-space: nowrap;
+      color: #FCA5A5;
+      font-variant-numeric: tabular-nums;
+    }
+    .res-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    /* Workflow split */
+    .split-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+      gap: 34px;
+      align-items: center;
+    }
+    .stages {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 22px;
+    }
+    .stage-card {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-top: 3px solid var(--dark);
+      border-radius: 8px;
+      padding: 16px;
+    }
+    .stage-card--red { border-top-color: var(--accent); }
+    .stage-num {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      margin-bottom: 5px;
+    }
+    .stage-card h3 { font-size: 15.5px; margin-bottom: 5px; }
+    .stage-card p { margin: 0; font-size: 13px; color: var(--ink-soft); }
+
+    /* Contacts */
+    .contacts-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+    .contact-card {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 24px;
+      border-left: 4px solid var(--dark);
+    }
+    .contact-card--red { border-left-color: var(--accent); }
+    .contact-label {
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--ink-muted);
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .contact-val {
+      font-family: var(--font-display);
+      font-size: 20px;
+      font-weight: 700;
+      margin-bottom: 6px;
+      line-height: 1.25;
+      font-variant-numeric: tabular-nums;
+    }
+    .contact-val a:hover { color: var(--accent); }
+    .contact-alt {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink-soft);
+      margin-bottom: 12px;
+      display: block;
+    }
+    .contact-alt:hover { color: var(--accent); }
+    .contact-card p {
+      margin: 0 0 14px;
+      font-size: 14px;
+      color: var(--ink-soft);
+    }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 8px; }
+
+    /* Footer */
+    .site-footer {
+      background: var(--dark);
+      color: #9CA3AF;
+      padding: 26px 0;
+      font-size: 13px;
+    }
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .footer-inner strong { color: #FFFFFF; }
+
+    /* Fixed Mobile Bar */
+    .mobile-bar {
+      display: none;
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 50;
+      background: var(--dark);
+      border-top: 2px solid var(--accent);
+      padding: 9px 12px calc(9px + env(safe-area-inset-bottom));
+      gap: 10px;
+    }
+    .mobile-bar .btn {
+      flex: 1;
+      padding: 12px 10px;
+      font-size: 13.5px;
+    }
+
+    @media (max-width: 980px) {
+      .nav { display: none; }
+      .hero-grid,
+      .calc-shell,
+      .split-grid { grid-template-columns: 1fr; }
+      .contacts-grid { grid-template-columns: 1fr; }
+      .price-row {
+        grid-template-columns: 1fr auto;
+        gap: 8px 14px;
+      }
+      .price-desc { grid-column: 1 / -1; }
+      .price-row .btn { grid-column: 1 / -1; justify-self: start; }
+    }
+
+    @media (max-width: 767px) {
+      body { padding-bottom: calc(74px + env(safe-area-inset-bottom)); }
+      .mobile-bar { display: flex; }
+      .gear-types,
+      .ops-grid,
+      .form-row,
+      .stages { grid-template-columns: 1fr; }
+      .section { padding: 44px 0; }
+      .hero { padding: 28px 0 36px; }
+      .calc-shell { padding: 20px; }
+    }
+
+    @media (max-width: 639px) {
+      .container { padding: 0 14px; }
+      .demo-strip__inner { padding: 8px 14px; font-size: 12px; gap: 8px; }
+      .header-inner { min-height: 60px; gap: 8px; padding: 8px 0; }
+      .brand { gap: 8px; }
+      .brand__mark { width: 32px; height: 32px; flex: 0 0 32px; }
+      .brand__name { font-size: 14px; }
+      .brand__sub { font-size: 10px; }
+      .header-phone { display: none; }
+      .header-actions .btn { padding: 8px 11px; font-size: 12px; gap: 6px; }
+      .price-row { padding: 14px 16px; }
+      .res-total { font-size: 31px; }
+      .hero-cta .btn { flex: 1 1 100%; }
+    }
+  </style>
+</head>
+<body>
+  <div class="demo-strip" id="demoStrip" role="region" aria-label="Уведомление о концепте">
+    <div class="demo-strip__inner">
+      <div class="demo-strip__text">
+        <span class="demo-strip__dot" aria-hidden="true"></span>
+        <span>Концепт редизайна для «Ремонт АКПП Домодедово» (akpp-domodedovo.ru) — перенесём на ваш домен с мобильной версией и заявками в WhatsApp</span>
+      </div>
+      <button type="button" class="demo-strip__close" id="closeDemoStrip">Скрыть</button>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="Ремонт АКПП Домодедово — на главную">
+        <div class="brand__mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#EF4444" stroke-width="2.1">
+            <circle cx="12" cy="12" r="7"/>
+            <circle cx="12" cy="12" r="2.2" fill="#FFFFFF" stroke="none"/>
+            <path d="M12 2v3M12 19v3M2 12h3M19 12h3" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="brand__text">
+          <span class="brand__name">Ремонт <span>АКПП</span></span>
+          <span class="brand__sub">Домодедово · Каширское ш., 105</span>
+        </div>
+      </a>
+
+      <nav class="nav" aria-label="Навигация">
+        <a href="#prices">Прайс-лист</a>
+        <a href="#calc">Калькулятор</a>
+        <a href="#process">Этапы работ</a>
+        <a href="#contacts">Контакты</a>
+      </nav>
+
+      <div class="header-actions">
+        <a class="header-phone" href="tel:+79165161534">+7 (916) 516-15-34</a>
+        <a class="btn btn-red btn-sm" href="https://wa.me/79165161534?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%9D%D1%83%D0%B6%D0%BD%D0%B0%20%D0%B4%D0%B8%D0%B0%D0%B3%D0%BD%D0%BE%D1%81%D1%82%D0%B8%D0%BA%D0%B0%20%D0%BA%D0%BE%D1%80%D0%BE%D0%B1%D0%BA%D0%B8%20%D0%BF%D0%B5%D1%80%D0%B5%D0%B4%D0%B0%D1%87." target="_blank" rel="noopener">WhatsApp</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="tag tag--dark">Сервис трансмиссий · Домодедово</span>
+          <h1>Диагностика и ремонт АКПП, DSG и вариаторов</h1>
+          <p class="hero-lead">Работаем ежедневно с 09:00 до 20:00 на Каширском шоссе, 105 (въезд с ул. Корнеева). Начинаем с компьютерной диагностики 1&nbsp;500&nbsp;₽ и честно называем цену до начала разборки.</p>
+          <div class="hero-badges">
+            <span class="h-badge">Ежедневно <strong>09:00–20:00</strong></span>
+            <span class="h-badge">Рейтинг <strong>4.3</strong> (~35 оценок)</span>
+            <span class="h-badge">Диагностика <strong>1&nbsp;500&nbsp;₽</strong></span>
+          </div>
+          <div class="hero-cta">
+            <a class="btn btn-red" href="#calc">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="11" x2="16" y2="11"/><line x1="8" y1="16" x2="12" y2="16"/></svg>
+              Рассчитать ремонт
+            </a>
+            <a class="btn btn-ghost-dark" href="tel:+79165161534">Позвонить мастеру</a>
+          </div>
+          <div class="hero-phones">
+            <span>Основной: <a href="tel:+79165161534">+7 (916) 516-15-34</a></span>
+            <span>Доп.: <a href="tel:+79260273183">+7 (926) 027-31-83</a></span>
+          </div>
+        </div>
+
+        <figure class="bay-figure">
+          <img src="./assets/hero.jpg" alt="Диагностика и обслуживание АКПП в сервисе Домодедово" width="800" height="600">
+          <figcaption>
+            <span>Каширское ш., 105 · въезд с ул. Корнеева</span>
+            <span>09:00–20:00 ежедневно</span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="symptoms" aria-label="Частые симптомы неисправности">
+      <div class="container symptoms-inner">
+        <div class="symptoms-label">Что беспокоит? Выберите — подставим в заявку:</div>
+        <div class="symptom-chips" id="symptomChips">
+          <button type="button" class="sym-btn" data-sym="Пинки и рывки при переключении">Пинки и рывки</button>
+          <button type="button" class="sym-btn" data-sym="Пробуксовка передач">Пробуксовка</button>
+          <button type="button" class="sym-btn" data-sym="Ошибки / аварийный режим КПП">Аварийный режим</button>
+          <button type="button" class="sym-btn" data-sym="Вибрация, шум или гул">Вибрация и гул</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="prices">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="tag">Фиксированные и базовые расценки</span>
+            <h2>Прайс-лист на работы с КПП</h2>
+          </div>
+          <p class="section-sub">Только подтверждённые цены из прайса «Ремонт АКПП Домодедово». Запчасти и расходники согласуются отдельно после дефектовки.</p>
+        </div>
+
+        <div class="price-table">
+          <div class="price-row">
+            <div class="price-title">Компьютерная диагностика</div>
+            <div class="price-desc">Чтение ошибок, проверка параметров работы трансмиссии и первичный вывод.</div>
+            <div class="price-val">1&nbsp;500&nbsp;₽</div>
+            <button type="button" class="btn btn-outline-light btn-sm" data-pick-op="diag">В расчёт</button>
+          </div>
+          <div class="price-row">
+            <div class="price-title">Адаптация</div>
+            <div class="price-desc">Сброс и настройка адаптаций после ремонта, замены масла или сцепления.</div>
+            <div class="price-val">от 2&nbsp;500&nbsp;₽</div>
+            <button type="button" class="btn btn-outline-light btn-sm" data-pick-op="adapt">В расчёт</button>
+          </div>
+          <div class="price-row">
+            <div class="price-title">Сцепление DQ200</div>
+            <div class="price-desc">Работа по замене блока сцепления на коробках DSG DQ200.</div>
+            <div class="price-val">5&nbsp;000&nbsp;₽</div>
+            <button type="button" class="btn btn-outline-light btn-sm" data-pick-op="dq200">В расчёт</button>
+          </div>
+          <div class="price-row">
+            <div class="price-title">Дефектовка</div>
+            <div class="price-desc">Разборка и полная проверка состояния узлов с перечнем неисправных деталей.</div>
+            <div class="price-val">6&nbsp;000&nbsp;₽</div>
+            <button type="button" class="btn btn-outline-light btn-sm" data-pick-op="defect">В расчёт</button>
+          </div>
+          <div class="price-row">
+            <div class="price-title">Гидротрансформатор</div>
+            <div class="price-desc">Ремонт и восстановление гидротрансформатора (бублика).</div>
+            <div class="price-val">от 10&nbsp;000&nbsp;₽</div>
+            <button type="button" class="btn btn-outline-light btn-sm" data-pick-op="torque">В расчёт</button>
+          </div>
+          <div class="price-row">
+            <div class="price-title">Снятие/установка</div>
+            <div class="price-desc">Демонтаж и обратная установка коробки передач на автомобиле.</div>
+            <div class="price-val">от 15&nbsp;000&nbsp;₽</div>
+            <button type="button" class="btn btn-outline-light btn-sm" data-pick-op="mount">В расчёт</button>
+          </div>
+          <div class="price-row">
+            <div class="price-title">Переборка</div>
+            <div class="price-desc">Капитальная переборка агрегата после дефектовки и согласования сметы.</div>
+            <div class="price-val">от 20&nbsp;000&nbsp;₽</div>
+            <button type="button" class="btn btn-outline-light btn-sm" data-pick-op="rebuild">В расчёт</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--white" id="calc">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="tag">Калькулятор КПП</span>
+            <h2>Оценка работ и отправка в WhatsApp</h2>
+          </div>
+          <p class="section-sub">Отметьте тип коробки и нужные операции — итоговая смета по работам сформируется автоматически и перенесётся в чат с мастером.</p>
+        </div>
+
+        <div class="calc-shell">
+          <div>
+            <div class="calc-block-title">1. Тип коробки передач</div>
+            <div class="gear-types" id="gearTypes">
+              <button type="button" class="gear-btn is-active" data-gear="АКПП (автомат)">АКПП (автомат)</button>
+              <button type="button" class="gear-btn" data-gear="DSG / DQ200">DSG / DQ200</button>
+              <button type="button" class="gear-btn" data-gear="Вариатор (CVT)">Вариатор (CVT)</button>
+              <button type="button" class="gear-btn" data-gear="Не знаю точно">Не знаю точно</button>
+            </div>
+
+            <div class="calc-block-title">2. Необходимые работы</div>
+            <div class="ops-grid" id="opsGrid">
+              <label class="op-item is-active">
+                <input type="checkbox" value="diag" data-name="Компьютерная диагностика" data-price="1500" data-from="0" checked>
+                <div>
+                  <div class="op-name">Компьютерная диагностика</div>
+                  <div class="op-price">1&nbsp;500&nbsp;₽</div>
+                </div>
+              </label>
+              <label class="op-item">
+                <input type="checkbox" value="adapt" data-name="Адаптация" data-price="2500" data-from="1">
+                <div>
+                  <div class="op-name">Адаптация</div>
+                  <div class="op-price">от 2&nbsp;500&nbsp;₽</div>
+                </div>
+              </label>
+              <label class="op-item">
+                <input type="checkbox" value="dq200" data-name="Сцепление DQ200" data-price="5000" data-from="0">
+                <div>
+                  <div class="op-name">Сцепление DQ200</div>
+                  <div class="op-price">5&nbsp;000&nbsp;₽</div>
+                </div>
+              </label>
+              <label class="op-item">
+                <input type="checkbox" value="defect" data-name="Дефектовка" data-price="6000" data-from="0">
+                <div>
+                  <div class="op-name">Дефектовка</div>
+                  <div class="op-price">6&nbsp;000&nbsp;₽</div>
+                </div>
+              </label>
+              <label class="op-item">
+                <input type="checkbox" value="torque" data-name="Гидротрансформатор" data-price="10000" data-from="1">
+                <div>
+                  <div class="op-name">Гидротрансформатор</div>
+                  <div class="op-price">от 10&nbsp;000&nbsp;₽</div>
+                </div>
+              </label>
+              <label class="op-item">
+                <input type="checkbox" value="mount" data-name="Снятие/установка" data-price="15000" data-from="1">
+                <div>
+                  <div class="op-name">Снятие/установка</div>
+                  <div class="op-price">от 15&nbsp;000&nbsp;₽</div>
+                </div>
+              </label>
+              <label class="op-item">
+                <input type="checkbox" value="rebuild" data-name="Переборка" data-price="20000" data-from="1">
+                <div>
+                  <div class="op-name">Переборка</div>
+                  <div class="op-price">от 20&nbsp;000&nbsp;₽</div>
+                </div>
+              </label>
+            </div>
+
+            <div class="form-row">
+              <div class="field">
+                <label for="carField">Марка, модель и год</label>
+                <input type="text" id="carField" placeholder="Например: VW Passat 2016">
+              </div>
+              <div class="field">
+                <label for="symField">Симптом / комментарий</label>
+                <input type="text" id="symField" placeholder="Например: пинки со 2 на 3">
+              </div>
+            </div>
+          </div>
+
+          <aside class="calc-result" aria-live="polite">
+            <div class="res-label">Предварительная стоимость работ</div>
+            <div class="res-total" id="resTotal">1&nbsp;500&nbsp;₽</div>
+            <p class="res-note">Запчасти и расходники не включены и согласовываются после диагностики или дефектовки.</p>
+            <div class="res-lines" id="resLines"></div>
+            <div class="res-actions">
+              <a class="btn btn-wa" id="waBtn" href="https://wa.me/79165161534" target="_blank" rel="noopener">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+                Отправить расчёт в WhatsApp
+              </a>
+              <a class="btn btn-ghost-dark" href="tel:+79165161534">Позвонить +7 (916) 516-15-34</a>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="process">
+      <div class="container split-grid">
+        <figure class="bay-figure bay-figure--light">
+          <img src="./assets/detail.jpg" alt="Внутренние узлы и шестерни автоматической коробки передач при дефектовке" width="800" height="600">
+          <figcaption>
+            <span>Дефектовка и проверка узлов КПП</span>
+            <span>Рейтинг 4.3 / ~35 оценок</span>
+          </figcaption>
+        </figure>
+
+        <div>
+          <span class="tag">Порядок ремонта</span>
+          <h2>От диагностики до согласованной сметы</h2>
+          <p class="section-sub" style="margin-top: 10px;">Не начинаем капитальные работы вслепую: каждый шаг и сумма подтверждаются с владельцем автомобиля.</p>
+
+          <div class="stages">
+            <div class="stage-card stage-card--red">
+              <div class="stage-num">Этап 01</div>
+              <h3>Диагностика · 1&nbsp;500&nbsp;₽</h3>
+              <p>Компьютерная проверка ошибок и параметров работы трансмиссии.</p>
+            </div>
+            <div class="stage-card">
+              <div class="stage-num">Этап 02</div>
+              <h3>Снятие/установка</h3>
+              <p>Если требуется доступ внутрь коробки — демонтаж от 15&nbsp;000&nbsp;₽.</p>
+            </div>
+            <div class="stage-card">
+              <div class="stage-num">Этап 03</div>
+              <h3>Дефектовка · 6&nbsp;000&nbsp;₽</h3>
+              <p>Разборка и точный список узлов, требующих ремонта или замены.</p>
+            </div>
+            <div class="stage-card stage-card--red">
+              <div class="stage-num">Этап 04</div>
+              <h3>Ремонт и адаптация</h3>
+              <p>Переборка от 20&nbsp;000&nbsp;₽, гидротрансформатор от 10&nbsp;000&nbsp;₽, настройка и проверка.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--white" id="contacts">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="tag">Контакты и заезд</span>
+            <h2>Как добраться в сервис</h2>
+          </div>
+          <p class="section-sub">Обратите внимание на ориентир: въезд на территорию с улицы Корнеева.</p>
+        </div>
+
+        <div class="contacts-grid">
+          <div class="contact-card contact-card--red">
+            <div class="contact-label">Телефоны сервиса</div>
+            <div class="contact-val"><a href="tel:+79165161534">+7 (916) 516-15-34</a></div>
+            <a class="contact-alt" href="tel:+79260273183">Доп.: +7 (926) 027-31-83</a>
+            <div class="btn-row">
+              <a class="btn btn-red btn-sm" href="tel:+79165161534">Позвонить</a>
+              <a class="btn btn-wa btn-sm" href="https://wa.me/79165161534" target="_blank" rel="noopener">WhatsApp</a>
+            </div>
+          </div>
+
+          <div class="contact-card">
+            <div class="contact-label">Адрес и заезд</div>
+            <div class="contact-val">Каширское ш., 105</div>
+            <p>Домодедово, въезд с ул. Корнеева. Уточните свободный подъёмник перед визитом.</p>
+            <a class="btn btn-outline-light btn-sm" href="https://yandex.ru/maps/?text=%D0%94%D0%BE%D0%BC%D0%BE%D0%B4%D0%B5%D0%B4%D0%BE%D0%B2%D0%BE%2C%20%D0%9A%D0%B0%D1%88%D0%B8%D1%80%D1%81%D0%BA%D0%BE%D0%B5%20%D1%88%D0%BE%D1%81%D1%81%D0%B5%2C%20105" target="_blank" rel="noopener">Яндекс Карты</a>
+          </div>
+
+          <div class="contact-card">
+            <div class="contact-label">Режим работы и рейтинг</div>
+            <div class="contact-val">09:00–20:00 ежедневно</div>
+            <p>Рейтинг 4.3 (~35 оценок). Консультации по телефону и в WhatsApp каждый день.</p>
+            <a class="btn btn-outline-light btn-sm" href="#calc">Перейти к расчёту</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div><strong>Ремонт АКПП Домодедово</strong> · Каширское ш., 105 (въезд с ул. Корнеева)</div>
+      <div>Демо-концепт редизайна для akpp-domodedovo.ru · <a href="tel:+79165161534">+7 (916) 516-15-34</a></div>
+    </div>
+  </footer>
+
+  <div class="mobile-bar" role="region" aria-label="Быстрые действия">
+    <a class="btn btn-ghost-dark" href="tel:+79165161534">Позвонить</a>
+    <a class="btn btn-red" id="mobWa" href="https://wa.me/79165161534" target="_blank" rel="noopener">WhatsApp</a>
+  </div>
+
+  <script>
+    (function () {
+      var strip = document.getElementById('demoStrip');
+      var closeBtn = document.getElementById('closeDemoStrip');
+      if (closeBtn && strip) {
+        closeBtn.addEventListener('click', function () {
+          strip.classList.add('is-hidden');
+        });
+      }
+
+      var gearBtns = Array.prototype.slice.call(document.querySelectorAll('#gearTypes .gear-btn'));
+      var opChecks = Array.prototype.slice.call(document.querySelectorAll('#opsGrid input[type="checkbox"]'));
+      var symBtns = Array.prototype.slice.call(document.querySelectorAll('#symptomChips .sym-btn'));
+      var carField = document.getElementById('carField');
+      var symField = document.getElementById('symField');
+      var resTotal = document.getElementById('resTotal');
+      var resLines = document.getElementById('resLines');
+      var waBtn = document.getElementById('waBtn');
+      var mobWa = document.getElementById('mobWa');
+      var selectedGear = 'АКПП (автомат)';
+
+      function fmt(n) {
+        return n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, '\u00A0') + '\u00A0₽';
+      }
+
+      function update() {
+        var total = 0;
+        var hasFrom = false;
+        var picked = [];
+
+        resLines.innerHTML = '';
+
+        opChecks.forEach(function (cb) {
+          cb.closest('.op-item').classList.toggle('is-active', cb.checked);
+          if (cb.checked) {
+            var p = parseInt(cb.getAttribute('data-price'), 10);
+            var isFrom = cb.getAttribute('data-from') === '1';
+            if (isFrom) hasFrom = true;
+            total += p;
+            picked.push({ name: cb.getAttribute('data-name'), price: p, isFrom: isFrom });
+          }
+        });
+
+        var gRow = document.createElement('div');
+        gRow.className = 'res-line';
+        gRow.innerHTML = '<span>Тип коробки</span><strong>' + selectedGear + '</strong>';
+        resLines.appendChild(gRow);
+
+        if (picked.length === 0) {
+          resTotal.innerHTML = 'по запросу';
+          var empty = document.createElement('div');
+          empty.className = 'res-line';
+          empty.innerHTML = '<span>Работы не выбраны</span><strong>—</strong>';
+          resLines.appendChild(empty);
+        } else {
+          resTotal.innerHTML = (hasFrom ? 'от ' : '') + fmt(total);
+          picked.forEach(function (item) {
+            var row = document.createElement('div');
+            row.className = 'res-line';
+            var l = document.createElement('span');
+            l.textContent = item.name;
+            var r = document.createElement('strong');
+            r.textContent = (item.isFrom ? 'от ' : '') + fmt(item.price);
+            row.appendChild(l);
+            row.appendChild(r);
+            resLines.appendChild(row);
+          });
+        }
+
+        var lines = [
+          'Здравствуйте! Заявка в «Ремонт АКПП Домодедово».',
+          'Коробка: ' + selectedGear
+        ];
+        if (picked.length) {
+          lines.push('Работы: ' + picked.map(function (i) { return i.name; }).join(', '));
+          lines.push('Сумма работ: ' + (hasFrom ? 'от ' : '') + fmt(total));
+        }
+        if (carField.value.trim()) lines.push('Автомобиль: ' + carField.value.trim());
+        if (symField.value.trim()) lines.push('Симптомы: ' + symField.value.trim());
+
+        var url = 'https://wa.me/79165161534?text=' + encodeURIComponent(lines.join('\n'));
+        waBtn.href = url;
+        mobWa.href = url;
+      }
+
+      gearBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          gearBtns.forEach(function (b) { b.classList.remove('is-active'); });
+          btn.classList.add('is-active');
+          selectedGear = btn.getAttribute('data-gear');
+          update();
+        });
+      });
+
+      opChecks.forEach(function (cb) { cb.addEventListener('change', update); });
+      carField.addEventListener('input', update);
+      symField.addEventListener('input', update);
+
+      symBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          symBtns.forEach(function (b) { b.classList.remove('is-active'); });
+          btn.classList.add('is-active');
+          symField.value = btn.getAttribute('data-sym');
+          update();
+          document.getElementById('calc').scrollIntoView({ behavior: 'smooth' });
+        });
+      });
+
+      document.querySelectorAll('[data-pick-op]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var key = btn.getAttribute('data-pick-op');
+          opChecks.forEach(function (cb) {
+            if (cb.value === key) cb.checked = true;
+          });
+          update();
+          document.getElementById('calc').scrollIntoView({ behavior: 'smooth' });
+        });
+      });
+
+      update();
+    })();
+  </script>
+</body>
+</html>

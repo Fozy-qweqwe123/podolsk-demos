@@ -1,0 +1,1406 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Токарка ПЛЮС — токарные работы, сварка CO₂, гидроцилиндры и РВД в Подольске</title>
+  <meta name="description" content="Концепт редизайна для «Токарка ПЛЮС» (tokarka-plus.ru), Подольск. Токарные работы от 1 500 ₽, сварка CO₂ от 1 000 ₽, ремонт гидроцилиндров от 1 500 ₽, изготовление РВД от 500 ₽. Оплата с НДС, заказ от 1 детали.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='6' fill='%23181C22'/%3E%3Cpath d='M28 8h8l2 8 7 3 7-4 5 6-5 7 3 7 8 2v8l-8 2-3 7 5 7-5 6-7-4-7 3-2 8h-8l-2-8-7-3-7 4-5-6 5-7-3-7-8-2v-8l8-2 3-7-5-7 5-6 7 4 7-3z' transform='translate(0 -0.5) scale(0.92) translate(2.7 2.7)' fill='%23EA580C'/%3E%3Ccircle cx='32' cy='32' r='10' fill='%23181C22'/%3E%3Ccircle cx='32' cy='32' r='5' fill='%23F3F5F8'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #F3F5F8;
+      --surface: #FFFFFF;
+      --surface-alt: #E9EEF4;
+      --ink: #181C22;
+      --ink-soft: #4A5362;
+      --ink-muted: #647082;
+      --line: #CFD6E0;
+      --line-strong: #9DA8B8;
+      --accent: #EA580C;
+      --accent-dark: #C2410C;
+      --accent-soft: #FFF1E8;
+      --ok: #15803D;
+      --font-display: 'Oswald', 'Arial Narrow', Arial, sans-serif;
+      --font-body: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+      --container: 1200px;
+      --shadow-sm: 0 1px 2px rgba(24, 28, 34, 0.06);
+      --shadow-md: 0 14px 34px rgba(24, 28, 34, 0.10);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      overflow-x: clip;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.55;
+      color: var(--ink);
+      background:
+        linear-gradient(to right, rgba(24, 28, 34, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(24, 28, 34, 0.03) 1px, transparent 1px),
+        var(--bg);
+      background-size: 40px 40px;
+      overflow-x: clip;
+      font-variant-numeric: tabular-nums;
+    }
+
+    img { display: block; max-width: 100%; height: auto; }
+    a { color: inherit; text-decoration: none; }
+    button, input, select, textarea { font-family: inherit; }
+
+    .container {
+      width: 100%;
+      max-width: var(--container);
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Demo concept strip */
+    .demo-strip {
+      background: #181C22;
+      color: #F3F5F8;
+      border-bottom: 2px solid var(--accent);
+      font-size: 13px;
+      line-height: 1.35;
+    }
+    .demo-strip.is-hidden { display: none; }
+    .demo-strip__inner {
+      max-width: var(--container);
+      margin: 0 auto;
+      padding: 9px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .demo-strip__text {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+    .demo-strip__dot {
+      width: 8px;
+      height: 8px;
+      background: var(--accent);
+      flex: 0 0 8px;
+    }
+    .demo-strip__close {
+      flex: 0 0 auto;
+      background: transparent;
+      color: #F3F5F8;
+      border: 1px solid rgba(243, 245, 248, 0.35);
+      padding: 5px 11px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      border-radius: 2px;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+    .demo-strip__close:hover {
+      background: rgba(255, 255, 255, 0.10);
+      border-color: var(--accent);
+    }
+
+    /* Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(243, 245, 248, 0.94);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
+    }
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 70px;
+      padding: 10px 0;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+      flex-shrink: 1;
+    }
+    .brand__mark {
+      width: 38px;
+      height: 38px;
+      flex: 0 0 38px;
+      background: var(--ink);
+      border-left: 3px solid var(--accent);
+      display: grid;
+      place-items: center;
+    }
+    .brand__text {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+    .brand__name {
+      font-family: var(--font-display);
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      line-height: 1;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .brand__name span { color: var(--accent); }
+    .brand__sub {
+      font-size: 11px;
+      color: var(--ink-muted);
+      letter-spacing: 0.02em;
+      margin-top: 3px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--ink-soft);
+    }
+    .nav a:hover { color: var(--accent); }
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+    .header-phone {
+      font-family: var(--font-display);
+      font-size: 18px;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+    .header-phone:hover { color: var(--accent); }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 20px;
+      border-radius: 2px;
+      font-size: 14px;
+      font-weight: 600;
+      line-height: 1.2;
+      border: 1px solid transparent;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.12s ease;
+    }
+    .btn:active { transform: translateY(1px); }
+    .btn-primary {
+      background: var(--accent);
+      color: #FFFFFF;
+      border-color: var(--accent);
+    }
+    .btn-primary:hover {
+      background: var(--accent-dark);
+      border-color: var(--accent-dark);
+    }
+    .btn-dark {
+      background: var(--ink);
+      color: #FFFFFF;
+      border-color: var(--ink);
+    }
+    .btn-dark:hover {
+      background: #282F39;
+      border-color: #282F39;
+    }
+    .btn-outline {
+      background: var(--surface);
+      color: var(--ink);
+      border-color: var(--line-strong);
+    }
+    .btn-outline:hover {
+      border-color: var(--ink);
+      background: var(--surface-alt);
+    }
+    .btn-sm {
+      padding: 9px 14px;
+      font-size: 13px;
+      gap: 6px;
+    }
+    .btn-wa {
+      background: #16A34A;
+      color: #FFFFFF;
+      border-color: #16A34A;
+    }
+    .btn-wa:hover {
+      background: #15803D;
+      border-color: #15803D;
+    }
+    .btn-ghost-light {
+      background: transparent;
+      color: #F3F5F8;
+      border-color: rgba(243, 245, 248, 0.35);
+    }
+    .btn-ghost-light:hover {
+      border-color: var(--accent);
+      color: #FFFFFF;
+      background: rgba(234, 88, 12, 0.12);
+    }
+
+    /* Eyebrow & Headings */
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent-dark);
+      margin-bottom: 12px;
+    }
+    .eyebrow::before {
+      content: "";
+      width: 22px;
+      height: 2px;
+      background: var(--accent);
+      display: inline-block;
+    }
+    .eyebrow--light { color: #FDBA74; }
+
+    h1, h2, h3 {
+      font-family: var(--font-display);
+      margin: 0;
+      text-transform: uppercase;
+      letter-spacing: 0.015em;
+    }
+    h1 {
+      font-size: clamp(36px, 5vw, 60px);
+      line-height: 1.03;
+      font-weight: 700;
+    }
+    h2 {
+      font-size: clamp(28px, 3.6vw, 42px);
+      line-height: 1.08;
+      font-weight: 700;
+    }
+    h3 {
+      font-size: 22px;
+      line-height: 1.18;
+      font-weight: 600;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 40px 0 44px;
+      border-bottom: 1px solid var(--line);
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+      gap: 36px;
+      align-items: center;
+    }
+    .hero-lead {
+      font-size: 17px;
+      line-height: 1.55;
+      color: var(--ink-soft);
+      margin: 18px 0 24px;
+      max-width: 56ch;
+    }
+    .hero-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink);
+      border-radius: 2px;
+    }
+    .chip strong { color: var(--accent-dark); }
+    .hero-cta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .hero-note {
+      margin-top: 14px;
+      font-size: 13px;
+      color: var(--ink-muted);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .media-frame {
+      margin: 0;
+      background: var(--surface);
+      border: 1px solid var(--line-strong);
+      padding: 8px;
+      box-shadow: var(--shadow-md);
+      position: relative;
+    }
+    .media-frame::before {
+      content: "";
+      position: absolute;
+      top: -1px;
+      left: -1px;
+      width: 28px;
+      height: 3px;
+      background: var(--accent);
+    }
+    .media-frame img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      background: #232A34;
+    }
+    .media-frame figcaption {
+      margin-top: 8px;
+      padding: 6px 4px 2px;
+      font-size: 12px;
+      color: var(--ink-muted);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      border-top: 1px solid var(--line);
+    }
+
+    /* Spec strip */
+    .spec-strip {
+      background: var(--surface);
+      border-bottom: 1px solid var(--line);
+    }
+    .spec-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+    }
+    .spec-item {
+      padding: 20px 22px;
+      border-right: 1px solid var(--line);
+    }
+    .spec-item:last-child { border-right: 0; }
+    .spec-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--ink-muted);
+      font-weight: 700;
+    }
+    .spec-value {
+      font-family: var(--font-display);
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-top: 4px;
+      line-height: 1.15;
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+    .spec-value span { color: var(--accent); }
+    .spec-desc {
+      font-size: 13px;
+      color: var(--ink-soft);
+      margin-top: 4px;
+    }
+
+    /* Sections */
+    .section {
+      padding: 64px 0;
+    }
+    .section--white {
+      background: var(--surface);
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+    .section--dark {
+      background: var(--ink);
+      color: #F3F5F8;
+      border-top: 3px solid var(--accent);
+    }
+    .section-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 20px;
+      margin-bottom: 32px;
+      flex-wrap: wrap;
+    }
+    .section-sub {
+      color: var(--ink-soft);
+      max-width: 50ch;
+      font-size: 15px;
+      margin: 0;
+    }
+    .section--dark .section-sub { color: #CBD5E1; }
+
+    /* Services ledger */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+    .service-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-left: 4px solid var(--ink);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      box-shadow: var(--shadow-sm);
+      transition: border-left-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .service-card:hover {
+      border-left-color: var(--accent);
+      box-shadow: var(--shadow-md);
+    }
+    .service-card__top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .service-num {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      margin-bottom: 4px;
+    }
+    .price-tag {
+      font-family: var(--font-display);
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--accent-dark);
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.1;
+    }
+    .service-card p {
+      margin: 0;
+      color: var(--ink-soft);
+      font-size: 14.5px;
+    }
+    .service-card__foot {
+      margin-top: auto;
+      padding-top: 12px;
+      border-top: 1px dashed var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .service-meta {
+      font-size: 12.5px;
+      color: var(--ink-muted);
+      font-weight: 500;
+    }
+
+    /* Calculator */
+    .calc-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: 24px;
+      align-items: start;
+    }
+    .calc-panel {
+      background: var(--bg);
+      border: 1px solid var(--line-strong);
+      padding: 26px;
+    }
+    .calc-step-title {
+      font-family: var(--font-display);
+      font-size: 18px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      margin: 0 0 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .calc-step-title span {
+      background: var(--ink);
+      color: #FFFFFF;
+      width: 24px;
+      height: 24px;
+      display: inline-grid;
+      place-items: center;
+      font-size: 13px;
+    }
+    .option-list {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+    .opt-item {
+      position: relative;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 13px 14px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      cursor: pointer;
+      user-select: none;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+    .opt-item:hover { border-color: var(--line-strong); }
+    .opt-item input {
+      accent-color: var(--accent);
+      margin-top: 3px;
+      width: 16px;
+      height: 16px;
+      flex: 0 0 16px;
+    }
+    .opt-item.is-active {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+    .opt-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink);
+      line-height: 1.25;
+    }
+    .opt-price {
+      font-size: 13px;
+      color: var(--accent-dark);
+      font-weight: 600;
+      margin-top: 3px;
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+    .field label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--ink-soft);
+      margin-bottom: 6px;
+    }
+    .field input,
+    .field select,
+    .field textarea {
+      width: 100%;
+      padding: 11px 12px;
+      background: var(--surface);
+      border: 1px solid var(--line-strong);
+      border-radius: 2px;
+      font-size: 14px;
+      color: var(--ink);
+    }
+    .field input:focus,
+    .field select:focus,
+    .field textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+    .field textarea { resize: vertical; min-height: 76px; }
+
+    .qty-control {
+      display: flex;
+      align-items: center;
+      border: 1px solid var(--line-strong);
+      background: var(--surface);
+      border-radius: 2px;
+      overflow: hidden;
+    }
+    .qty-btn {
+      width: 40px;
+      height: 41px;
+      border: 0;
+      background: var(--surface-alt);
+      color: var(--ink);
+      font-size: 18px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .qty-btn:hover { background: var(--line); }
+    .qty-control input {
+      border: 0;
+      text-align: center;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      padding: 10px 6px;
+    }
+
+    .calc-summary {
+      background: var(--ink);
+      color: #F3F5F8;
+      padding: 26px;
+      border-top: 4px solid var(--accent);
+      position: sticky;
+      top: 94px;
+    }
+    .calc-summary__label {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #94A3B8;
+      font-weight: 700;
+    }
+    .calc-total {
+      font-family: var(--font-display);
+      font-size: 42px;
+      font-weight: 700;
+      color: #FFFFFF;
+      line-height: 1.05;
+      margin: 8px 0 6px;
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+    .calc-total span { color: var(--accent); }
+    .calc-disclaimer {
+      font-size: 12.5px;
+      color: #CBD5E1;
+      margin: 0 0 18px;
+      line-height: 1.45;
+    }
+    .summary-lines {
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+      padding: 12px 0;
+      margin-bottom: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 13.5px;
+    }
+    .summary-line {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .summary-line strong {
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+      color: #FDBA74;
+    }
+    .summary-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .drawing-note {
+      margin-top: 14px;
+      padding: 12px;
+      background: rgba(255, 255, 255, 0.06);
+      border-left: 3px solid var(--accent);
+      font-size: 12.5px;
+      color: #E2E8F0;
+    }
+
+    /* Dark feature band */
+    .feature-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+      gap: 36px;
+      align-items: center;
+    }
+    .media-frame--dark {
+      background: #222730;
+      border-color: rgba(255, 255, 255, 0.18);
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.35);
+    }
+    .media-frame--dark figcaption {
+      color: #CBD5E1;
+      border-top-color: rgba(255, 255, 255, 0.12);
+    }
+    .steps {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-top: 24px;
+    }
+    .step-row {
+      display: grid;
+      grid-template-columns: 44px 1fr;
+      gap: 14px;
+      padding: 16px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.10);
+      align-items: start;
+    }
+    .step-num {
+      font-family: var(--font-display);
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--accent);
+      line-height: 1.1;
+      font-variant-numeric: tabular-nums;
+    }
+    .step-row h3 {
+      font-size: 18px;
+      color: #FFFFFF;
+      margin-bottom: 4px;
+    }
+    .step-row p {
+      margin: 0;
+      font-size: 14px;
+      color: #CBD5E1;
+    }
+
+    /* Contacts */
+    .contacts-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+    .contact-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      padding: 24px;
+      border-top: 3px solid var(--ink);
+    }
+    .contact-card--accent { border-top-color: var(--accent); }
+    .contact-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--ink-muted);
+      margin-bottom: 8px;
+    }
+    .contact-main {
+      font-family: var(--font-display);
+      font-size: 22px;
+      font-weight: 700;
+      line-height: 1.2;
+      margin-bottom: 8px;
+      font-variant-numeric: tabular-nums;
+    }
+    .contact-main a:hover { color: var(--accent); }
+    .contact-card p {
+      margin: 0 0 14px;
+      font-size: 14px;
+      color: var(--ink-soft);
+    }
+
+    /* Footer */
+    .site-footer {
+      background: var(--ink);
+      color: #94A3B8;
+      padding: 28px 0;
+      font-size: 13px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .footer-inner strong { color: #F3F5F8; }
+
+    /* Fixed Mobile Bar */
+    .mobile-bar {
+      display: none;
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 50;
+      background: #181C22;
+      border-top: 2px solid var(--accent);
+      padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
+      gap: 10px;
+    }
+    .mobile-bar .btn {
+      flex: 1;
+      padding: 12px 10px;
+      font-size: 13.5px;
+    }
+
+    /* Responsive */
+    @media (max-width: 980px) {
+      .nav { display: none; }
+      .hero-grid,
+      .calc-layout,
+      .feature-grid {
+        grid-template-columns: 1fr;
+      }
+      .calc-summary { position: static; }
+      .spec-grid { grid-template-columns: repeat(2, 1fr); }
+      .spec-item:nth-child(2) { border-right: 0; }
+      .spec-item:nth-child(1),
+      .spec-item:nth-child(2) { border-bottom: 1px solid var(--line); }
+      .contacts-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 767px) {
+      body { padding-bottom: calc(74px + env(safe-area-inset-bottom)); }
+      .mobile-bar { display: flex; }
+      .services-grid,
+      .option-list,
+      .form-row { grid-template-columns: 1fr; }
+      .section { padding: 44px 0; }
+      .hero { padding: 26px 0 32px; }
+    }
+
+    @media (max-width: 639px) {
+      .container { padding: 0 14px; }
+      .demo-strip__inner { padding: 8px 14px; font-size: 12px; gap: 8px; }
+      .header-inner { min-height: 60px; gap: 8px; padding: 8px 0; }
+      .brand { gap: 8px; }
+      .brand__mark { width: 32px; height: 32px; flex: 0 0 32px; }
+      .brand__name { font-size: 17px; }
+      .brand__sub { font-size: 10px; }
+      .header-phone { display: none; }
+      .header-actions .btn { padding: 8px 11px; font-size: 12px; gap: 6px; }
+      .spec-item { padding: 14px 14px; }
+      .spec-value { font-size: 20px; }
+      .service-card__top { flex-direction: column; gap: 6px; }
+      .calc-panel, .calc-summary { padding: 18px; }
+      .calc-total { font-size: 34px; }
+      .hero-cta .btn { flex: 1 1 100%; }
+    }
+  </style>
+</head>
+<body>
+  <div class="demo-strip" id="demoStrip" role="region" aria-label="Уведомление о концепте">
+    <div class="demo-strip__inner">
+      <div class="demo-strip__text">
+        <span class="demo-strip__dot" aria-hidden="true"></span>
+        <span>Концепт редизайна для «Токарка ПЛЮС» (tokarka-plus.ru) — перенесём на ваш домен с мобильной версией и заявками в WhatsApp</span>
+      </div>
+      <button type="button" class="demo-strip__close" id="closeDemoStrip">Скрыть</button>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="Токарка ПЛЮС — на главную">
+        <div class="brand__mark" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#EA580C" stroke-width="2" stroke-linecap="square">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9L17 7M7 17l-2.1 2.1"/>
+          </svg>
+        </div>
+        <div class="brand__text">
+          <span class="brand__name">Токарка <span>ПЛЮС</span></span>
+          <span class="brand__sub">Подольск · Б. Серпуховская, 55, стр. 9</span>
+        </div>
+      </a>
+
+      <nav class="nav" aria-label="Основная навигация">
+        <a href="#services">Услуги и цены</a>
+        <a href="#calc">Калькулятор</a>
+        <a href="#process">Как работаем</a>
+        <a href="#contacts">Контакты</a>
+      </nav>
+
+      <div class="header-actions">
+        <a class="header-phone" href="tel:+79916629153">+7 (991) 662-91-53</a>
+        <a class="btn btn-primary btn-sm" href="https://wa.me/79916629153?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%2C%20%D1%85%D0%BE%D1%87%D1%83%20%D1%80%D0%B0%D1%81%D1%81%D1%87%D0%B8%D1%82%D0%B0%D1%82%D1%8C%20%D0%B7%D0%B0%D0%BA%D0%B0%D0%B7%20%D0%B2%20%C2%AB%D0%A2%D0%BE%D0%BA%D0%B0%D1%80%D0%BA%D0%B0%20%D0%9F%D0%9B%D0%AE%D0%A1%C2%BB" target="_blank" rel="noopener">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+          WhatsApp
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow">Металлообработка и гидравлика · Подольск</span>
+          <h1>Токарные работы, сварка CO₂, гидроцилиндры и РВД</h1>
+          <p class="hero-lead">Производственная мастерская на территории «Автоколонны № 1127». Работаем с частными заказами и предприятиями: изготовление и ремонт от 1 детали, безналичная оплата с НДС.</p>
+          <div class="hero-chips">
+            <span class="chip">Заказ <strong>от 1 детали</strong></span>
+            <span class="chip">Оплата <strong>с НДС</strong></span>
+            <span class="chip">Рейтинг <strong>4.3</strong> (~11 оценок)</span>
+          </div>
+          <div class="hero-cta">
+            <a class="btn btn-primary" href="#calc">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="10" x2="10" y2="10"/><line x1="14" y1="10" x2="16" y2="10"/><line x1="8" y1="14" x2="10" y2="14"/><line x1="14" y1="14" x2="16" y2="14"/><line x1="8" y1="18" x2="16" y2="18"/></svg>
+              Рассчитать заказ
+            </a>
+            <a class="btn btn-outline" href="https://wa.me/79916629153?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%9E%D1%82%D0%BF%D1%80%D0%B0%D0%B2%D0%BB%D1%8F%D1%8E%20%D1%84%D0%BE%D1%82%D0%BE%20%D1%87%D0%B5%D1%80%D1%82%D0%B5%D0%B6%D0%B0%20%2F%20%D0%B4%D0%B5%D1%82%D0%B0%D0%BB%D0%B8%20%D0%B4%D0%BB%D1%8F%20%D1%80%D0%B0%D1%81%D1%87%D1%91%D1%82%D0%B0%20%D1%81%D1%82%D0%BE%D0%B8%D0%BC%D0%BE%D1%81%D1%82%D0%B8." target="_blank" rel="noopener">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+              Прислать фото чертежа
+            </a>
+          </div>
+          <div class="hero-note">
+            <span>Телефон: <a href="tel:+79916629153"><strong>+7 (991) 662-91-53</strong></a></span>
+            <span>Адрес: Б. Серпуховская, 55, стр. 9</span>
+          </div>
+        </div>
+
+        <figure class="media-frame">
+          <img src="./assets/hero.jpg" alt="Токарный станок и металлообработка в цехе Токарка ПЛЮС в Подольске" width="800" height="600">
+          <figcaption>
+            <span>Токарный участок · Подольск</span>
+            <span>Оплата с НДС · от 1 детали</span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="spec-strip" aria-label="Ключевые параметры работы">
+      <div class="container spec-grid">
+        <div class="spec-item">
+          <div class="spec-label">Токарные работы</div>
+          <div class="spec-value">от 1&nbsp;500&nbsp;₽</div>
+          <div class="spec-desc">По чертежу или образцу</div>
+        </div>
+        <div class="spec-item">
+          <div class="spec-label">Изготовление РВД</div>
+          <div class="spec-value">от 500&nbsp;₽</div>
+          <div class="spec-desc">Опрессовка рукавов высокого давления</div>
+        </div>
+        <div class="spec-item">
+          <div class="spec-label">Партия</div>
+          <div class="spec-value">от <span>1</span> детали</div>
+          <div class="spec-desc">Разовые заказы и серии</div>
+        </div>
+        <div class="spec-item">
+          <div class="spec-label">Формат оплаты</div>
+          <div class="spec-value">С <span>НДС</span></div>
+          <div class="spec-desc">Для юрлиц и физлиц</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="services">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Прайс-лист</span>
+            <h2>Основные направления и базовые цены</h2>
+          </div>
+          <p class="section-sub">Указаны минимальные подтверждённые расценки. Точную стоимость и срок называем после просмотра чертежа, размеров или фото детали.</p>
+        </div>
+
+        <div class="services-grid">
+          <article class="service-card">
+            <div class="service-card__top">
+              <div>
+                <div class="service-num">Позиция 01</div>
+                <h3>Токарные работы</h3>
+              </div>
+              <div class="price-tag">от 1&nbsp;500&nbsp;₽</div>
+            </div>
+            <p>Изготовление и восстановление валов, втулок, фланцев, осей, пальцев и штуцеров. Работаем по чертежу, эскизу или изношенному образцу.</p>
+            <div class="service-card__foot">
+              <span class="service-meta">От 1 детали · оплата с НДС</span>
+              <button type="button" class="btn btn-outline btn-sm" data-pick-service="turning">Добавить в расчёт</button>
+            </div>
+          </article>
+
+          <article class="service-card">
+            <div class="service-card__top">
+              <div>
+                <div class="service-num">Позиция 02</div>
+                <h3>Сварка CO₂</h3>
+              </div>
+              <div class="price-tag">от 1&nbsp;000&nbsp;₽</div>
+            </div>
+            <p>Полуавтоматическая сварка в защитной среде углекислого газа: ремонт узлов спецтехники, кронштейнов, рам и металлоконструкций.</p>
+            <div class="service-card__foot">
+              <span class="service-meta">Аккуратный шов · расчёт по объёму</span>
+              <button type="button" class="btn btn-outline btn-sm" data-pick-service="weld">Добавить в расчёт</button>
+            </div>
+          </article>
+
+          <article class="service-card">
+            <div class="service-card__top">
+              <div>
+                <div class="service-num">Позиция 03</div>
+                <h3>Ремонт гидроцилиндров</h3>
+              </div>
+              <div class="price-tag">от 1&nbsp;500&nbsp;₽</div>
+            </div>
+            <p>Разборка, дефектовка, замена уплотнений, восстановление штоков и гильз с проверкой работоспособности узла.</p>
+            <div class="service-card__foot">
+              <span class="service-meta">Для спецтехники и оборудования</span>
+              <button type="button" class="btn btn-outline btn-sm" data-pick-service="hydro">Добавить в расчёт</button>
+            </div>
+          </article>
+
+          <article class="service-card">
+            <div class="service-card__top">
+              <div>
+                <div class="service-num">Позиция 04</div>
+                <h3>Изготовление РВД</h3>
+              </div>
+              <div class="price-tag">от 500&nbsp;₽</div>
+            </div>
+            <p>Сборка и ремонт рукавов высокого давления под нужную длину и фитинги. Подберём замену по старому образцу.</p>
+            <div class="service-card__foot">
+              <span class="service-meta">По образцу или размерам</span>
+              <button type="button" class="btn btn-outline btn-sm" data-pick-service="rvd">Добавить в расчёт</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--white" id="calc">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Предварительный расчёт</span>
+            <h2>Калькулятор заказа и отправка чертежа</h2>
+          </div>
+          <p class="section-sub">Отметьте нужные работы и количество деталей. Заявка соберётся в готовое сообщение для WhatsApp — туда же можно прикрепить фото чертежа или узла.</p>
+        </div>
+
+        <div class="calc-layout">
+          <div class="calc-panel">
+            <div class="calc-step-title"><span>1</span> Выберите вид работ</div>
+            <div class="option-list" id="serviceOptions">
+              <label class="opt-item is-active">
+                <input type="checkbox" value="turning" data-name="Токарные работы" data-price="1500" checked>
+                <div>
+                  <div class="opt-title">Токарные работы</div>
+                  <div class="opt-price">от 1&nbsp;500&nbsp;₽</div>
+                </div>
+              </label>
+              <label class="opt-item">
+                <input type="checkbox" value="weld" data-name="Сварка CO₂" data-price="1000">
+                <div>
+                  <div class="opt-title">Сварка CO₂</div>
+                  <div class="opt-price">от 1&nbsp;000&nbsp;₽</div>
+                </div>
+              </label>
+              <label class="opt-item">
+                <input type="checkbox" value="hydro" data-name="Ремонт гидроцилиндров" data-price="1500">
+                <div>
+                  <div class="opt-title">Ремонт гидроцилиндров</div>
+                  <div class="opt-price">от 1&nbsp;500&nbsp;₽</div>
+                </div>
+              </label>
+              <label class="opt-item">
+                <input type="checkbox" value="rvd" data-name="Изготовление РВД" data-price="500">
+                <div>
+                  <div class="opt-title">Изготовление РВД</div>
+                  <div class="opt-price">от 500&nbsp;₽</div>
+                </div>
+              </label>
+            </div>
+
+            <div class="calc-step-title"><span>2</span> Уточните параметры</div>
+            <div class="form-row">
+              <div class="field">
+                <label for="qtyInput">Количество деталей / узлов</label>
+                <div class="qty-control">
+                  <button type="button" class="qty-btn" id="qtyMinus" aria-label="Уменьшить количество">−</button>
+                  <input type="number" id="qtyInput" min="1" max="500" value="1">
+                  <button type="button" class="qty-btn" id="qtyPlus" aria-label="Увеличить количество">+</button>
+                </div>
+              </div>
+              <div class="field">
+                <label for="payerType">Тип оплаты</label>
+                <select id="payerType">
+                  <option value="Юрлицо (с НДС)">Юрлицо (безнал с НДС)</option>
+                  <option value="Физлицо">Физлицо (наличные / перевод)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="orderNote">Материал, размеры или что нужно сделать</label>
+              <textarea id="orderNote" placeholder="Например: нужно выточить втулку по образцу, сталь 40Х, фото чертежа пришлю в чат"></textarea>
+            </div>
+          </div>
+
+          <aside class="calc-summary" aria-live="polite">
+            <div class="calc-summary__label">Ориентировочная база заказа</div>
+            <div class="calc-total" id="calcTotal">от 1&nbsp;500&nbsp;₽</div>
+            <p class="calc-disclaimer">Расчёт построен строго от минимальных расценок прайса. Финальная сумма зависит от сложности детали, материала и состояния узла.</p>
+
+            <div class="summary-lines" id="summaryLines"></div>
+
+            <div class="summary-actions">
+              <a class="btn btn-wa" id="waCalcBtn" href="https://wa.me/79916629153" target="_blank" rel="noopener">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+                Отправить расчёт в WhatsApp
+              </a>
+              <a class="btn btn-ghost-light" id="waPhotoBtn" href="https://wa.me/79916629153" target="_blank" rel="noopener">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+                Прислать фото чертежа / детали
+              </a>
+            </div>
+
+            <div class="drawing-note">После открытия WhatsApp нажмите скрепку и прикрепите фото чертежа, эскиза или повреждённой детали — мастер ответит с оценкой.</div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--dark" id="process">
+      <div class="container feature-grid">
+        <figure class="media-frame media-frame--dark">
+          <img src="./assets/detail.jpg" alt="Точная обработка металлической детали и гидравлических комплектующих" width="800" height="600">
+          <figcaption>
+            <span>Обработка детали в цехе</span>
+            <span>«Автоколонна № 1127»</span>
+          </figcaption>
+        </figure>
+
+        <div>
+          <span class="eyebrow eyebrow--light">Порядок работы</span>
+          <h2>Понятный процесс без лишних согласований</h2>
+          <p class="section-sub">Без навязанных услуг: принимаем как одиночные заказы от 1 детали, так и задачи для автопарков и производств с закрывающими документами.</p>
+
+          <div class="steps">
+            <div class="step-row">
+              <div class="step-num">01</div>
+              <div>
+                <h3>Фото чертежа или описание задачи</h3>
+                <p>Отправляете в WhatsApp эскиз, размеры или снимок детали. При необходимости привозите образец прямо в цех.</p>
+              </div>
+            </div>
+            <div class="step-row">
+              <div class="step-num">02</div>
+              <div>
+                <h3>Оценка стоимости и сроков</h3>
+                <p>Фиксируем цену и способ оплаты — наличными, переводом или по счёту с НДС для юридических лиц.</p>
+              </div>
+            </div>
+            <div class="step-row">
+              <div class="step-num">03</div>
+              <div>
+                <h3>Изготовление и выдача в Подольске</h3>
+                <p>Выполняем работу и сообщаем о готовности. Забираете готовое изделие на ул. Большая Серпуховская, 55, стр. 9.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="contacts">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Контакты</span>
+            <h2>Как нас найти и связаться</h2>
+          </div>
+          <p class="section-sub">Перед выездом с крупным узлом или гидроцилиндром лучше предварительно позвонить по номеру +7 (991) 662-91-53.</p>
+        </div>
+
+        <div class="contacts-grid">
+          <div class="contact-card contact-card--accent">
+            <div class="contact-label">Телефон и WhatsApp</div>
+            <div class="contact-main"><a href="tel:+79916629153">+7 (991) 662-91-53</a></div>
+            <p>Прямая линия цеха для расчёта по чертежу, сроков и безналичной оплаты с НДС.</p>
+            <a class="btn btn-primary btn-sm" href="https://wa.me/79916629153" target="_blank" rel="noopener">Написать в WhatsApp</a>
+          </div>
+
+          <div class="contact-card">
+            <div class="contact-label">Адрес цеха</div>
+            <div class="contact-main">Б. Серпуховская, 55, стр. 9</div>
+            <p>Подольск, территория «Автоколонна № 1127». Удобный подъезд для легкового и грузового транспорта.</p>
+            <a class="btn btn-outline btn-sm" href="https://yandex.ru/maps/?text=%D0%9F%D0%BE%D0%B4%D0%BE%D0%BB%D1%8C%D1%81%D0%BA%2C%20%D0%91%D0%BE%D0%BB%D1%8C%D1%88%D0%B0%D1%8F%20%D0%A1%D0%B5%D1%80%D0%BF%D1%83%D1%85%D0%BE%D0%B2%D1%81%D0%BA%D0%B0%D1%8F%2C%2055%2C%20%D1%81%D1%82%D1%80.%209" target="_blank" rel="noopener">Открыть в Яндекс Картах</a>
+          </div>
+
+          <div class="contact-card">
+            <div class="contact-label">Рейтинг и условия</div>
+            <div class="contact-main">4.3 / ~11 оценок</div>
+            <p>Принимаем заказы от 1 детали. Для организаций доступна оплата по безналу с НДС.</p>
+            <a class="btn btn-dark btn-sm" href="tel:+79916629153">Позвонить сейчас</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div><strong>Токарка ПЛЮС</strong> · Подольск, Б. Серпуховская, 55, стр. 9, терр. «Автоколонна № 1127»</div>
+      <div>Демо-концепт редизайна для tokarka-plus.ru · номер <a href="tel:+79916629153">+7 (991) 662-91-53</a></div>
+    </div>
+  </footer>
+
+  <div class="mobile-bar" role="region" aria-label="Быстрые действия">
+    <a class="btn btn-dark" href="tel:+79916629153">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+      Позвонить
+    </a>
+    <a class="btn btn-primary" id="mobileWaBtn" href="https://wa.me/79916629153" target="_blank" rel="noopener">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+      WhatsApp
+    </a>
+  </div>
+
+  <script>
+    (function () {
+      var strip = document.getElementById('demoStrip');
+      var closeBtn = document.getElementById('closeDemoStrip');
+      if (closeBtn && strip) {
+        closeBtn.addEventListener('click', function () {
+          strip.classList.add('is-hidden');
+        });
+      }
+
+      var checkboxes = Array.prototype.slice.call(document.querySelectorAll('#serviceOptions input[type="checkbox"]'));
+      var qtyInput = document.getElementById('qtyInput');
+      var qtyMinus = document.getElementById('qtyMinus');
+      var qtyPlus = document.getElementById('qtyPlus');
+      var payerType = document.getElementById('payerType');
+      var orderNote = document.getElementById('orderNote');
+      var calcTotal = document.getElementById('calcTotal');
+      var summaryLines = document.getElementById('summaryLines');
+      var waCalcBtn = document.getElementById('waCalcBtn');
+      var waPhotoBtn = document.getElementById('waPhotoBtn');
+      var mobileWaBtn = document.getElementById('mobileWaBtn');
+
+      function formatRub(num) {
+        return num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, '\u00A0') + '\u00A0₽';
+      }
+
+      function updateCalc() {
+        var qty = parseInt(qtyInput.value, 10);
+        if (isNaN(qty) || qty < 1) qty = 1;
+        if (qty > 500) qty = 500;
+        qtyInput.value = qty;
+
+        var selected = [];
+        var unitSum = 0;
+
+        checkboxes.forEach(function (cb) {
+          var label = cb.closest('.opt-item');
+          if (cb.checked) {
+            label.classList.add('is-active');
+            var price = parseInt(cb.getAttribute('data-price'), 10);
+            unitSum += price;
+            selected.push({ name: cb.getAttribute('data-name'), price: price });
+          } else {
+            label.classList.remove('is-active');
+          }
+        });
+
+        var total = unitSum * qty;
+        summaryLines.innerHTML = '';
+
+        if (selected.length === 0) {
+          calcTotal.innerHTML = 'по запросу';
+          var emptyLine = document.createElement('div');
+          emptyLine.className = 'summary-line';
+          emptyLine.innerHTML = '<span>Выберите хотя бы одну услугу</span><strong>—</strong>';
+          summaryLines.appendChild(emptyLine);
+        } else {
+          calcTotal.innerHTML = 'от ' + formatRub(total);
+          selected.forEach(function (item) {
+            var line = document.createElement('div');
+            line.className = 'summary-line';
+            var left = document.createElement('span');
+            left.textContent = item.name + (qty > 1 ? ' × ' + qty : '');
+            var right = document.createElement('strong');
+            right.textContent = 'от ' + formatRub(item.price * qty);
+            line.appendChild(left);
+            line.appendChild(right);
+            summaryLines.appendChild(line);
+          });
+        }
+
+        var payerLine = document.createElement('div');
+        payerLine.className = 'summary-line';
+        var pLeft = document.createElement('span');
+        pLeft.textContent = 'Оплата';
+        var pRight = document.createElement('strong');
+        pRight.textContent = payerType.value;
+        payerLine.appendChild(pLeft);
+        payerLine.appendChild(pRight);
+        summaryLines.appendChild(payerLine);
+
+        var itemsText = selected.length
+          ? selected.map(function (i) { return i.name; }).join(', ')
+          : 'не выбраны (нужна консультация)';
+        var noteText = orderNote.value.trim();
+
+        var msgLines = [
+          'Здравствуйте! Заявка в «Токарка ПЛЮС».',
+          'Работы: ' + itemsText,
+          'Количество: ' + qty + ' шт.',
+          'Оплата: ' + payerType.value
+        ];
+        if (selected.length) {
+          msgLines.push('Ориентир по прайсу: от ' + formatRub(total));
+        }
+        if (noteText) {
+          msgLines.push('Комментарий: ' + noteText);
+        }
+
+        var calcUrl = 'https://wa.me/79916629153?text=' + encodeURIComponent(msgLines.join('\n'));
+        var photoMsg = msgLines.concat(['Отправляю фото чертежа / детали в следующем сообщении.']).join('\n');
+        var photoUrl = 'https://wa.me/79916629153?text=' + encodeURIComponent(photoMsg);
+
+        waCalcBtn.href = calcUrl;
+        waPhotoBtn.href = photoUrl;
+        mobileWaBtn.href = calcUrl;
+      }
+
+      checkboxes.forEach(function (cb) { cb.addEventListener('change', updateCalc); });
+      qtyInput.addEventListener('input', updateCalc);
+      qtyMinus.addEventListener('click', function () {
+        qtyInput.value = Math.max(1, (parseInt(qtyInput.value, 10) || 1) - 1);
+        updateCalc();
+      });
+      qtyPlus.addEventListener('click', function () {
+        qtyInput.value = Math.min(500, (parseInt(qtyInput.value, 10) || 1) + 1);
+        updateCalc();
+      });
+      payerType.addEventListener('change', updateCalc);
+      orderNote.addEventListener('input', updateCalc);
+
+      document.querySelectorAll('[data-pick-service]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var key = btn.getAttribute('data-pick-service');
+          checkboxes.forEach(function (cb) {
+            if (cb.value === key) cb.checked = true;
+          });
+          updateCalc();
+          document.getElementById('calc').scrollIntoView({ behavior: 'smooth' });
+        });
+      });
+
+      updateCalc();
+    })();
+  </script>
+</body>
+</html>

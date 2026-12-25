@@ -1,0 +1,1598 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Гранит Чехов — Памятники из гранита и мемориальные комплексы</title>
+  <meta name="description" content="Концепт редизайна для «Гранит Чехов» (гранит-чехов.рф). Типовые и эксклюзивные памятники из гранита, мемориальные комплексы, 3D-макеты, гравировка и сусальное золото, доставка и монтаж по Москве и МО.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%231C1917'/%3E%3Cpath d='M20 48V24a12 12 0 0 1 24 0v24' fill='none' stroke='%239A7B4F' stroke-width='3'/%3E%3Cpath d='M16 48h32' stroke='%23F7F5F2' stroke-width='3' stroke-linecap='round'/%3E%3Ccircle cx='32' cy='25' r='3' fill='%239A7B4F'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #F7F5F2;
+      --surface: #FFFFFF;
+      --surface-warm: #EFECE6;
+      --basalt: #1C1917;
+      --basalt-soft: #26221F;
+      --gold: #9A7B4F;
+      --gold-dark: #7E623C;
+      --gold-soft: #F1EADD;
+      --text: #1C1917;
+      --text-secondary: #575049;
+      --text-muted: #787067;
+      --border: rgba(28, 25, 23, 0.12);
+      --border-light: rgba(247, 245, 242, 0.14);
+      --font-display: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+      --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --radius: 4px;
+      --radius-lg: 8px;
+      --container: 1180px;
+      --shadow-soft: 0 18px 44px rgba(28, 25, 23, 0.06);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      overflow-x: clip;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-body);
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: clip;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+      height: auto;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, input, textarea {
+      font-family: inherit;
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .container {
+      width: min(100% - 40px, var(--container));
+      margin: 0 auto;
+    }
+
+    /* Demo Strip */
+    .demo-strip {
+      background: var(--basalt);
+      color: #EFECE6;
+      border-bottom: 1px solid rgba(154, 123, 79, 0.35);
+      font-size: 13px;
+      line-height: 1.45;
+    }
+
+    .demo-strip.is-hidden {
+      display: none;
+    }
+
+    .demo-strip__inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 10px 0;
+    }
+
+    .demo-strip__text {
+      margin: 0;
+      min-width: 0;
+    }
+
+    .demo-strip__text strong {
+      color: #E7D5B9;
+      font-weight: 600;
+    }
+
+    .demo-strip__close {
+      flex-shrink: 0;
+      background: transparent;
+      color: #EFECE6;
+      border: 1px solid rgba(239, 236, 230, 0.28);
+      border-radius: var(--radius);
+      padding: 5px 12px;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .demo-strip__close:hover {
+      border-color: var(--gold);
+      background: rgba(154, 123, 79, 0.16);
+    }
+
+    /* Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(247, 245, 242, 0.94);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .site-header__inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      min-height: 76px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+      flex-shrink: 1;
+    }
+
+    .brand__mark {
+      width: 36px;
+      height: 36px;
+      flex-shrink: 0;
+      display: grid;
+      place-items: center;
+      border: 1px solid rgba(154, 123, 79, 0.45);
+      border-radius: var(--radius);
+      background: var(--basalt);
+    }
+
+    .brand__text {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .brand__name {
+      font-family: var(--font-display);
+      font-size: 24px;
+      font-weight: 600;
+      line-height: 1.05;
+      letter-spacing: 0.01em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand__sub {
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      font-size: 14px;
+      color: var(--text-secondary);
+    }
+
+    .nav a {
+      transition: color 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .nav a:hover {
+      color: var(--text);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 22px;
+      border-radius: var(--radius);
+      border: 1px solid transparent;
+      font-size: 14px;
+      font-weight: 500;
+      line-height: 1.2;
+      cursor: pointer;
+      transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.15s ease;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn svg {
+      width: 17px;
+      height: 17px;
+      flex-shrink: 0;
+    }
+
+    .btn--primary {
+      background: var(--basalt);
+      color: #F7F5F2;
+      border-color: var(--basalt);
+    }
+
+    .btn--primary:hover {
+      background: #2F2925;
+      border-color: #2F2925;
+    }
+
+    .btn--gold {
+      background: var(--gold);
+      color: #FFFFFF;
+      border-color: var(--gold);
+    }
+
+    .btn--gold:hover {
+      background: var(--gold-dark);
+      border-color: var(--gold-dark);
+    }
+
+    .btn--outline {
+      background: transparent;
+      color: var(--text);
+      border-color: rgba(28, 25, 23, 0.24);
+    }
+
+    .btn--outline:hover {
+      border-color: var(--gold);
+      color: var(--gold-dark);
+      background: rgba(154, 123, 79, 0.06);
+    }
+
+    .btn--light-outline {
+      background: transparent;
+      color: #F7F5F2;
+      border-color: rgba(247, 245, 242, 0.28);
+    }
+
+    .btn--light-outline:hover {
+      border-color: #E7D5B9;
+      color: #E7D5B9;
+    }
+
+    .btn--header {
+      padding: 10px 18px;
+      font-size: 13px;
+    }
+
+    /* Typography helpers */
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold-dark);
+      margin-bottom: 18px;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 26px;
+      height: 1px;
+      background: var(--gold);
+      display: inline-block;
+    }
+
+    .eyebrow--light {
+      color: #D8BE95;
+    }
+
+    .section {
+      padding: 88px 0;
+    }
+
+    .section--tight {
+      padding: 64px 0;
+    }
+
+    .section--warm {
+      background: var(--surface-warm);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section--basalt {
+      background: var(--basalt);
+      color: #F7F5F2;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 32px;
+      margin-bottom: 44px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(34px, 4.4vw, 52px);
+      font-weight: 500;
+      line-height: 1.06;
+      margin: 0;
+      letter-spacing: -0.01em;
+    }
+
+    .section-lead {
+      max-width: 460px;
+      margin: 0;
+      color: var(--text-secondary);
+      font-size: 15px;
+      line-height: 1.65;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 56px 0 80px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .hero__grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: 56px;
+      align-items: center;
+    }
+
+    .hero__title {
+      font-family: var(--font-display);
+      font-size: clamp(42px, 5.8vw, 72px);
+      font-weight: 500;
+      line-height: 1.01;
+      letter-spacing: -0.015em;
+      margin: 0 0 22px;
+      color: var(--text);
+    }
+
+    .hero__title em {
+      font-style: italic;
+      color: var(--gold-dark);
+      font-weight: 400;
+    }
+
+    .hero__lead {
+      font-size: 17px;
+      line-height: 1.68;
+      color: var(--text-secondary);
+      margin: 0 0 32px;
+      max-width: 540px;
+    }
+
+    .hero__actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 40px;
+    }
+
+    .hero__meta {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+    }
+
+    .meta-item__label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .meta-item__value {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text);
+    }
+
+    .photo-figure {
+      margin: 0;
+    }
+
+    .photo-frame {
+      overflow: hidden;
+      border-radius: var(--radius-lg);
+      background: linear-gradient(155deg, #2D2824 0%, #1C1917 100%);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-soft);
+      aspect-ratio: 4 / 5;
+    }
+
+    .photo-frame--detail {
+      aspect-ratio: 5 / 4;
+      border-color: var(--border-light);
+      background: linear-gradient(155deg, #352E28 0%, #1E1A17 100%);
+    }
+
+    .photo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .photo-caption {
+      margin-top: 12px;
+      font-size: 13px;
+      line-height: 1.5;
+      color: var(--text-muted);
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .photo-caption--light {
+      color: rgba(247, 245, 242, 0.72);
+      border-bottom-color: var(--border-light);
+    }
+
+    /* Principles Strip */
+    .principles {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      background: var(--surface);
+      overflow: hidden;
+    }
+
+    .principle {
+      padding: 32px;
+      border-right: 1px solid var(--border);
+    }
+
+    .principle:last-child {
+      border-right: 0;
+    }
+
+    .principle__num {
+      font-family: var(--font-display);
+      font-size: 28px;
+      font-weight: 500;
+      color: var(--gold);
+      line-height: 1;
+      margin-bottom: 14px;
+    }
+
+    .principle__title {
+      font-size: 16px;
+      font-weight: 600;
+      margin: 0 0 8px;
+    }
+
+    .principle__desc {
+      margin: 0;
+      font-size: 14px;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+
+    /* Services List */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .service-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 28px 30px;
+      display: flex;
+      gap: 20px;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .service-card:hover {
+      border-color: rgba(154, 123, 79, 0.55);
+      box-shadow: 0 12px 30px rgba(28, 25, 23, 0.05);
+    }
+
+    .service-card__index {
+      font-family: var(--font-display);
+      font-size: 32px;
+      line-height: 1;
+      color: var(--gold);
+      font-weight: 500;
+      flex-shrink: 0;
+      min-width: 34px;
+    }
+
+    .service-card__title {
+      font-family: var(--font-display);
+      font-size: 26px;
+      font-weight: 500;
+      line-height: 1.15;
+      margin: 0 0 8px;
+      color: var(--text);
+    }
+
+    .service-card__desc {
+      margin: 0 0 14px;
+      font-size: 14px;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+
+    .service-card__note {
+      font-size: 12px;
+      color: var(--gold-dark);
+      font-weight: 500;
+      letter-spacing: 0.03em;
+    }
+
+    /* Craft Split */
+    .craft-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 56px;
+      align-items: center;
+    }
+
+    .craft-title {
+      font-family: var(--font-display);
+      font-size: clamp(32px, 4vw, 48px);
+      font-weight: 500;
+      line-height: 1.08;
+      margin: 0 0 18px;
+      color: #F7F5F2;
+    }
+
+    .craft-text {
+      color: rgba(247, 245, 242, 0.78);
+      font-size: 15px;
+      line-height: 1.72;
+      margin: 0 0 26px;
+    }
+
+    .craft-list {
+      list-style: none;
+      margin: 0 0 32px;
+      padding: 0;
+      border-top: 1px solid var(--border-light);
+    }
+
+    .craft-list li {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 16px;
+      padding: 14px 0;
+      border-bottom: 1px solid var(--border-light);
+      font-size: 14px;
+      color: #EFECE6;
+    }
+
+    .craft-list span {
+      color: #D8BE95;
+      font-size: 12px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      flex-shrink: 0;
+    }
+
+    /* Consultation Selector */
+    .selector-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
+      gap: 28px;
+      align-items: start;
+    }
+
+    .selector-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 32px;
+    }
+
+    .field-group {
+      margin-bottom: 26px;
+    }
+
+    .field-group:last-child {
+      margin-bottom: 0;
+    }
+
+    .field-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+    }
+
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .options-grid--3 {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .opt-btn {
+      text-align: left;
+      padding: 12px 14px;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 13.5px;
+      font-weight: 500;
+      line-height: 1.35;
+      cursor: pointer;
+      transition: border-color 0.18s ease, background-color 0.18s ease, color 0.18s ease;
+    }
+
+    .opt-btn:hover {
+      border-color: rgba(154, 123, 79, 0.6);
+    }
+
+    .opt-btn.is-active {
+      background: var(--gold-soft);
+      border-color: var(--gold);
+      color: var(--basalt);
+    }
+
+    .note-input {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 14px;
+      line-height: 1.5;
+      resize: vertical;
+      min-height: 76px;
+    }
+
+    .note-input:focus {
+      outline: 2px solid rgba(154, 123, 79, 0.35);
+      border-color: var(--gold);
+    }
+
+    .summary-card {
+      position: sticky;
+      top: 96px;
+      background: var(--basalt);
+      color: #F7F5F2;
+      border-radius: var(--radius-lg);
+      padding: 30px;
+      border: 1px solid rgba(154, 123, 79, 0.35);
+    }
+
+    .summary-card__eyebrow {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: #D8BE95;
+      margin-bottom: 10px;
+    }
+
+    .summary-card__title {
+      font-family: var(--font-display);
+      font-size: 30px;
+      font-weight: 500;
+      line-height: 1.1;
+      margin: 0 0 18px;
+    }
+
+    .summary-rows {
+      margin: 0 0 20px;
+      padding: 0;
+      list-style: none;
+      border-top: 1px solid var(--border-light);
+    }
+
+    .summary-rows li {
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border-light);
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 13px;
+    }
+
+    .summary-rows span {
+      color: rgba(247, 245, 242, 0.62);
+      flex-shrink: 0;
+    }
+
+    .summary-rows strong {
+      text-align: right;
+      font-weight: 500;
+      color: #F7F5F2;
+    }
+
+    .summary-honest {
+      background: rgba(154, 123, 79, 0.12);
+      border: 1px solid rgba(154, 123, 79, 0.3);
+      border-radius: var(--radius);
+      padding: 12px 14px;
+      font-size: 12.5px;
+      line-height: 1.5;
+      color: #EFECE6;
+      margin-bottom: 20px;
+    }
+
+    .summary-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .summary-actions .btn {
+      width: 100%;
+    }
+
+    .summary-secondary-phone {
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border-light);
+      font-size: 12.5px;
+      color: rgba(247, 245, 242, 0.72);
+      text-align: center;
+    }
+
+    .summary-secondary-phone a {
+      color: #E7D5B9;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    /* Steps */
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 24px;
+    }
+
+    .step {
+      padding-top: 18px;
+      border-top: 2px solid var(--gold);
+    }
+
+    .step__num {
+      font-size: 12px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gold-dark);
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    .step__title {
+      font-family: var(--font-display);
+      font-size: 24px;
+      font-weight: 500;
+      margin: 0 0 8px;
+      line-height: 1.15;
+    }
+
+    .step__desc {
+      margin: 0;
+      font-size: 14px;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+
+    /* Ratings & Contacts */
+    .contacts-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+      gap: 28px;
+    }
+
+    .contact-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 32px;
+    }
+
+    .ratings-row {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .rating-box {
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--bg);
+      padding: 18px 20px;
+    }
+
+    .rating-box__score {
+      font-family: var(--font-display);
+      font-size: 40px;
+      font-weight: 600;
+      line-height: 1;
+      color: var(--basalt);
+      margin-bottom: 4px;
+    }
+
+    .rating-box__source {
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+
+    .rating-note {
+      font-size: 13.5px;
+      color: var(--text-secondary);
+      margin: 0;
+      line-height: 1.6;
+    }
+
+    .contact-list {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .contact-item__label {
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .contact-item__value {
+      font-size: 17px;
+      font-weight: 500;
+      color: var(--text);
+    }
+
+    .contact-item__value a:hover {
+      color: var(--gold-dark);
+    }
+
+    .contact-item__sub {
+      font-size: 13.5px;
+      color: var(--text-secondary);
+      margin-top: 2px;
+    }
+
+    /* Footer */
+    .site-footer {
+      padding: 36px 0;
+      border-top: 1px solid var(--border);
+      background: var(--surface-warm);
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+
+    .site-footer__inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    /* Mobile Fixed Bar */
+    .mobile-bar {
+      display: none;
+    }
+
+    @media (max-width: 980px) {
+      .hero__grid,
+      .craft-grid,
+      .selector-layout,
+      .contacts-grid {
+        grid-template-columns: 1fr;
+        gap: 36px;
+      }
+
+      .principles {
+        grid-template-columns: 1fr;
+      }
+
+      .principle {
+        border-right: 0;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .principle:last-child {
+        border-bottom: 0;
+      }
+
+      .steps-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .summary-card {
+        position: static;
+      }
+    }
+
+    @media (max-width: 820px) {
+      .nav {
+        display: none;
+      }
+
+      .services-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .section-head {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 14px;
+      }
+    }
+
+    @media (max-width: 639px) {
+      body {
+        padding-bottom: 84px;
+      }
+
+      .container {
+        width: min(100% - 28px, var(--container));
+      }
+
+      .demo-strip__inner {
+        flex-direction: row;
+        align-items: flex-start;
+        gap: 10px;
+        padding: 8px 0;
+      }
+
+      .demo-strip {
+        font-size: 12px;
+      }
+
+      .site-header__inner {
+        min-height: 64px;
+        gap: 10px;
+      }
+
+      .brand {
+        min-width: 0;
+        flex-shrink: 1;
+        gap: 9px;
+      }
+
+      .brand__mark {
+        width: 32px;
+        height: 32px;
+      }
+
+      .brand__name {
+        font-size: 20px;
+      }
+
+      .brand__sub {
+        font-size: 10px;
+        letter-spacing: 0.06em;
+      }
+
+      .btn--header {
+        padding: 9px 12px;
+        font-size: 12px;
+        gap: 6px;
+      }
+
+      .btn--header svg {
+        width: 15px;
+        height: 15px;
+      }
+
+      .hero {
+        padding: 32px 0 56px;
+      }
+
+      .hero__meta {
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
+
+      .section {
+        padding: 60px 0;
+      }
+
+      .selector-panel,
+      .summary-card,
+      .contact-card,
+      .service-card {
+        padding: 22px;
+      }
+
+      .options-grid,
+      .options-grid--3,
+      .steps-grid,
+      .ratings-row {
+        grid-template-columns: 1fr;
+      }
+
+      .mobile-bar {
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 50;
+        display: flex;
+        gap: 10px;
+        padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
+        background: rgba(28, 25, 23, 0.96);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border-top: 1px solid rgba(154, 123, 79, 0.35);
+      }
+
+      .mobile-bar .btn {
+        flex: 1;
+        min-width: 0;
+        padding: 12px 10px;
+        font-size: 13px;
+        gap: 6px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="demo-strip" id="demoStrip" role="region" aria-label="Уведомление о концепте редизайна">
+    <div class="container demo-strip__inner">
+      <p class="demo-strip__text">
+        Концепт редизайна для <strong>«Гранит Чехов»</strong> (гранит-чехов.рф) — перенесём на ваш домен с мобильной версией и заявками в WhatsApp
+      </p>
+      <button type="button" class="demo-strip__close" id="hideDemoStrip">Скрыть</button>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a href="#top" class="brand" aria-label="Гранит Чехов — на главную">
+        <span class="brand__mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <path d="M6 20V10a6 6 0 0 1 12 0v10" stroke="#D8BE95" stroke-width="1.6"/>
+            <path d="M3.5 20h17" stroke="#F7F5F2" stroke-width="1.6" stroke-linecap="round"/>
+            <circle cx="12" cy="10.5" r="1.4" fill="#D8BE95"/>
+          </svg>
+        </span>
+        <span class="brand__text">
+          <span class="brand__name">Гранит Чехов</span>
+          <span class="brand__sub">Мастерская памятников</span>
+        </span>
+      </a>
+
+      <nav class="nav" aria-label="Разделы сайта">
+        <a href="#services">Услуги</a>
+        <a href="#craft">О работе</a>
+        <a href="#selector">Подбор</a>
+        <a href="#contacts">Контакты</a>
+      </nav>
+
+      <a href="#selector" class="btn btn--primary btn--header">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+        </svg>
+        <span>Консультация</span>
+      </a>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero__grid">
+        <div>
+          <div class="eyebrow">Чехов · ул. Октябрьская, 16</div>
+          <h1 class="hero__title">Достойная память <em>из натурального</em> гранита</h1>
+          <p class="hero__lead">
+            Изготавливаем типовые и эксклюзивные памятники, мемориальные комплексы и элементы благоустройства. Подготавливаем 3D-макет до начала работ, выполняем гравировку и отделку сусальным золотом, доставляем и устанавливаем по Москве и Московской области.
+          </p>
+          <div class="hero__actions">
+            <a href="#selector" class="btn btn--gold">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+              </svg>
+              <span>Подобрать в WhatsApp</span>
+            </a>
+            <a href="tel:+79263727209" class="btn btn--outline tabular">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+              </svg>
+              <span>+7 (926) 372-72-09</span>
+            </a>
+          </div>
+          <div class="hero__meta">
+            <div>
+              <div class="meta-item__label">Оценки</div>
+              <div class="meta-item__value tabular">4.2 Яндекс · 5.0 jsprav</div>
+            </div>
+            <div>
+              <div class="meta-item__label">Режим работы</div>
+              <div class="meta-item__value tabular">Пн–Пт 09:00–18:00</div>
+            </div>
+            <div>
+              <div class="meta-item__label">Суббота</div>
+              <div class="meta-item__value tabular">09:00–16:00 · Вс вых.</div>
+            </div>
+          </div>
+        </div>
+
+        <figure class="photo-figure">
+          <div class="photo-frame">
+            <img src="./assets/hero.jpg" alt="Гранитный памятник и спокойная архитектурная обработка натурального камня" width="800" height="1000">
+          </div>
+          <figcaption class="photo-caption">
+            <span>Архитектурная работа с натуральным гранитом</span>
+            <span>Москва и МО</span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Quiet Principles -->
+    <section class="section--tight">
+      <div class="container">
+        <div class="principles">
+          <div class="principle">
+            <div class="principle__num tabular">01</div>
+            <h2 class="principle__title">Спокойное сопровождение</h2>
+            <p class="principle__desc">Помогаем без спешки определиться с формой, размером и оформлением — лично в Чехове, по телефону или в WhatsApp.</p>
+          </div>
+          <div class="principle">
+            <div class="principle__num tabular">02</div>
+            <h2 class="principle__title">3D-макет до изготовления</h2>
+            <p class="principle__desc">Перед началом резки и гравировки вы видите пропорции стелы, композицию текста и деталей на наглядном макете.</p>
+          </div>
+          <div class="principle">
+            <div class="principle__num tabular">03</div>
+            <h2 class="principle__title">Собственный монтаж</h2>
+            <p class="principle__desc">Организуем доставку и установку памятников и мемориальных комплексов по Чехову, Москве и Московской области.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services -->
+    <section class="section" id="services">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">Направления мастерской</div>
+            <h2 class="section-title">Изделия и работы<br>под ключ</h2>
+          </div>
+          <p class="section-lead">
+            Стоимость каждого изделия рассчитывается индивидуально — после выбора формы, породы камня, размеров, оформления и условий установки.
+          </p>
+        </div>
+
+        <div class="services-grid">
+          <article class="service-card">
+            <div class="service-card__index tabular">01</div>
+            <div>
+              <h3 class="service-card__title">Типовые и эксклюзивные памятники</h3>
+              <p class="service-card__desc">Классические вертикальные и горизонтальные стелы из гранита, а также резные и авторские формы по индивидуальному эскизу.</p>
+              <span class="service-card__note">Одиночные и семейные решения</span>
+            </div>
+          </article>
+
+          <article class="service-card">
+            <div class="service-card__index tabular">02</div>
+            <div>
+              <h3 class="service-card__title">Мемориальные комплексы</h3>
+              <p class="service-card__desc">Единое архитектурное оформление участка: памятник, цоколь, облицовка, плитка, ступени и сопутствующие элементы в одном стиле.</p>
+              <span class="service-card__note">Целостная композиция участка</span>
+            </div>
+          </article>
+
+          <article class="service-card">
+            <div class="service-card__index tabular">03</div>
+            <div>
+              <h3 class="service-card__title">3D-макеты</h3>
+              <p class="service-card__desc">Трёхмерная визуализация будущего памятника или комплекса до начала производства — можно спокойно согласовать детали с близкими.</p>
+              <span class="service-card__note">Согласование до резки камня</span>
+            </div>
+          </article>
+
+          <article class="service-card">
+            <div class="service-card__index tabular">04</div>
+            <div>
+              <h3 class="service-card__title">Гравировка и сусальное золото</h3>
+              <p class="service-card__desc">Художественная гравировка портретов, эпитафий и символов, а также покрытие надписей и орнаментов сусальным золотом.</p>
+              <span class="service-card__note">Выразительная читаемость на камне</span>
+            </div>
+          </article>
+
+          <article class="service-card">
+            <div class="service-card__index tabular">05</div>
+            <div>
+              <h3 class="service-card__title">Ограды, вазы, столы и скамейки</h3>
+              <p class="service-card__desc">Подбор и изготовление элементов благоустройства, которые гармонично дополняют основной памятник и делают место ухоженным.</p>
+              <span class="service-card__note">В едином стиле с комплексом</span>
+            </div>
+          </article>
+
+          <article class="service-card">
+            <div class="service-card__index tabular">06</div>
+            <div>
+              <h3 class="service-card__title">Доставка и монтаж</h3>
+              <p class="service-card__desc">Бережная доставка готовых изделий и профессиональная установка на участках в Чехове, Москве и Московской области.</p>
+              <span class="service-card__note">Выезд по Москве и МО</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Craft / Detail -->
+    <section class="section section--basalt" id="craft">
+      <div class="container craft-grid">
+        <figure class="photo-figure">
+          <div class="photo-frame photo-frame--detail">
+            <img src="./assets/detail.jpg" alt="Деталь полировки и гравировки на натуральном граните" width="1000" height="800">
+          </div>
+          <figcaption class="photo-caption photo-caption--light">
+            <span>Точность гравировки и полировка граней</span>
+            <span>Натуральный гранит</span>
+          </figcaption>
+        </figure>
+
+        <div>
+          <div class="eyebrow eyebrow--light">Подход к камню</div>
+          <h2 class="craft-title">Внимание к пропорциям, надписи и тишине линии</h2>
+          <p class="craft-text">
+            Памятник создают на десятилетия, поэтому в работе важна сдержанность и аккуратность на каждом этапе: от выбора оттенка гранита и композиции надписи до выверенного основания при монтаже.
+          </p>
+          <ul class="craft-list">
+            <li>Подбор типовой или индивидуальной формы <span>Эскиз</span></li>
+            <li>Предварительный 3D-макет с текстом и декором <span>Визуализация</span></li>
+            <li>Гравировка и отделка сусальным золотом <span>Оформление</span></li>
+            <li>Доставка и установка на месте <span>Москва и МО</span></li>
+          </ul>
+          <a href="#selector" class="btn btn--gold">
+            <span>Обсудить задачу с Павлом</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Consultation Selector -->
+    <section class="section section--warm" id="selector">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">Без лишних звонков</div>
+            <h2 class="section-title">Составить запрос<br>на консультацию</h2>
+          </div>
+          <p class="section-lead">
+            Отметьте параметры ниже — мы сформируем аккуратное сообщение для Павла в WhatsApp. Если вы пока не определились с выбором, так и укажите.
+          </p>
+        </div>
+
+        <div class="selector-layout">
+          <div class="selector-panel" role="form" aria-label="Подбор параметров консультации">
+            <div class="field-group">
+              <span class="field-label">1. Что вас интересует</span>
+              <div class="options-grid" data-group="product">
+                <button type="button" class="opt-btn is-active" data-value="Типовой памятник из гранита">Типовой памятник из гранита</button>
+                <button type="button" class="opt-btn" data-value="Эксклюзивный памятник">Эксклюзивный памятник</button>
+                <button type="button" class="opt-btn" data-value="Мемориальный комплекс">Мемориальный комплекс</button>
+                <button type="button" class="opt-btn" data-value="Гравировка и сусальное золото">Гравировка и сусальное золото</button>
+                <button type="button" class="opt-btn" data-value="Ограда, ваза, стол или скамейка">Ограда, ваза, стол или скамейка</button>
+                <button type="button" class="opt-btn" data-value="Нужна консультация и 3D-макет">Нужна консультация и 3D-макет</button>
+              </div>
+            </div>
+
+            <div class="field-group">
+              <span class="field-label">2. Формат памятника</span>
+              <div class="options-grid options-grid--3" data-group="format">
+                <button type="button" class="opt-btn is-active" data-value="Одиночный">Одиночный</button>
+                <button type="button" class="opt-btn" data-value="Семейный / двойной">Семейный / двойной</button>
+                <button type="button" class="opt-btn" data-value="Пока не определились">Пока не определились</button>
+              </div>
+            </div>
+
+            <div class="field-group">
+              <span class="field-label">3. Оформление</span>
+              <div class="options-grid" data-group="decor">
+                <button type="button" class="opt-btn is-active" data-value="Гравировка портрета и надписи">Гравировка портрета и надписи</button>
+                <button type="button" class="opt-btn" data-value="Отделка сусальным золотом">Отделка сусальным золотом</button>
+                <button type="button" class="opt-btn" data-value="Сначала подготовить 3D-макет">Сначала подготовить 3D-макет</button>
+                <button type="button" class="opt-btn" data-value="Обсудим при консультации">Обсудим при консультации</button>
+              </div>
+            </div>
+
+            <div class="field-group">
+              <span class="field-label">4. Где планируется доставка и монтаж</span>
+              <div class="options-grid options-grid--3" data-group="region">
+                <button type="button" class="opt-btn is-active" data-value="Чехов и округ">Чехов и округ</button>
+                <button type="button" class="opt-btn" data-value="Юг МО">Юг МО</button>
+                <button type="button" class="opt-btn" data-value="Москва и область">Москва и область</button>
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="consultNote">5. Пожелания или вопрос (необязательно)</label>
+              <textarea class="note-input" id="consultNote" placeholder="Например: желаемый срок, размеры участка или удобное время для звонка"></textarea>
+            </div>
+          </div>
+
+          <aside class="summary-card" aria-live="polite">
+            <div class="summary-card__eyebrow">Ваше обращение</div>
+            <h3 class="summary-card__title">Запрос Павлу</h3>
+            <ul class="summary-rows">
+              <li><span>Задача</span><strong id="sumProduct">Типовой памятник из гранита</strong></li>
+              <li><span>Формат</span><strong id="sumFormat">Одиночный</strong></li>
+              <li><span>Оформление</span><strong id="sumDecor">Гравировка портрета и надписи</strong></li>
+              <li><span>Регион</span><strong id="sumRegion">Чехов и округ</strong></li>
+            </ul>
+            <div class="summary-honest">
+              Итоговый расчёт выполняется индивидуально после согласования формы, размера камня, оформления и 3D-макета — без шаблонных цифр на сайте.
+            </div>
+            <div class="summary-actions">
+              <a id="waLink" href="https://wa.me/79263727209" target="_blank" rel="noopener noreferrer" class="btn btn--gold">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                  <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+                </svg>
+                <span>Отправить в WhatsApp Павлу</span>
+              </a>
+              <a href="tel:+79263727209" class="btn btn--light-outline tabular">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                  <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+                </svg>
+                <span>Позвонить: +7 (926) 372-72-09</span>
+              </a>
+            </div>
+            <div class="summary-secondary-phone tabular">
+              Также на связи Людмила: <a href="tel:+79268163910">+7 (926) 816-39-10</a>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Process -->
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">Порядок работы</div>
+            <h2 class="section-title">Четыре спокойных этапа</h2>
+          </div>
+          <p class="section-lead">
+            Понятная последовательность без суеты: каждый шаг предварительно согласовывается с вами.
+          </p>
+        </div>
+
+        <div class="steps-grid">
+          <div class="step">
+            <div class="step__num tabular">Этап 01</div>
+            <h3 class="step__title">Консультация</h3>
+            <p class="step__desc">Обсуждаем задачу в мастерской в Чехове, по телефону или в WhatsApp, подсказываем подходящие варианты.</p>
+          </div>
+          <div class="step">
+            <div class="step__num tabular">Этап 02</div>
+            <h3 class="step__title">3D-макет</h3>
+            <p class="step__desc">Готовим макет памятника или комплекса, уточняем надписи, гравировку, сусальное золото и дополнительные элементы.</p>
+          </div>
+          <div class="step">
+            <div class="step__num tabular">Этап 03</div>
+            <h3 class="step__title">Изготовление</h3>
+            <p class="step__desc">Выполняем работу с камнем, полировку, гравировку и подготовку оград, ваз, столов или скамеек.</p>
+          </div>
+          <div class="step">
+            <div class="step__num tabular">Этап 04</div>
+            <h3 class="step__title">Доставка и монтаж</h3>
+            <p class="step__desc">Аккуратно доставляем и устанавливаем изделие на месте в Чехове, Москве и Московской области.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Ratings & Contacts -->
+    <section class="section section--warm" id="contacts">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">Адрес и связь</div>
+            <h2 class="section-title">Контакты мастерской</h2>
+          </div>
+          <p class="section-lead">
+            Приезжайте на ул. Октябрьскую, 16 в Чехове или свяжитесь напрямую с Павлом и Людмилой.
+          </p>
+        </div>
+
+        <div class="contacts-grid">
+          <div class="contact-card">
+            <div class="eyebrow">Контакты</div>
+            <div class="contact-list">
+              <div>
+                <div class="contact-item__label">Адрес мастерской</div>
+                <div class="contact-item__value">г. Чехов, ул. Октябрьская, 16</div>
+                <div class="contact-item__sub">Доставка и монтаж по Москве и Московской области</div>
+              </div>
+              <div>
+                <div class="contact-item__label">Режим работы</div>
+                <div class="contact-item__value tabular">Пн–Пт 09:00–18:00 · Сб 09:00–16:00</div>
+                <div class="contact-item__sub">Воскресенье — выходной</div>
+              </div>
+              <div>
+                <div class="contact-item__label">Павел (телефон и WhatsApp)</div>
+                <div class="contact-item__value tabular">
+                  <a href="tel:+79263727209">+7 (926) 372-72-09</a>
+                </div>
+                <div class="contact-item__sub">
+                  <a href="https://wa.me/79263727209" target="_blank" rel="noopener noreferrer" style="color: var(--gold-dark); font-weight: 500;">Написать в WhatsApp</a>
+                </div>
+              </div>
+              <div>
+                <div class="contact-item__label">Людмила</div>
+                <div class="contact-item__value tabular">
+                  <a href="tel:+79268163910">+7 (926) 816-39-10</a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="contact-card">
+            <div class="eyebrow">Независимые оценки</div>
+            <div class="ratings-row">
+              <div class="rating-box">
+                <div class="rating-box__score tabular">4.2</div>
+                <div class="rating-box__source">Рейтинг на Яндекс Картах</div>
+              </div>
+              <div class="rating-box">
+                <div class="rating-box__score tabular">5.0</div>
+                <div class="rating-box__source">Рейтинг на jsprav</div>
+              </div>
+            </div>
+            <p class="rating-note">
+              Мы не публикуем выдуманные отзывы или шаблонные прайсы. Актуальные оценки и впечатления клиентов доступны напрямую на независимых площадках, а точный расчёт под вашу задачу делает мастер после консультации.
+            </p>
+            <div style="margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--border); font-size: 13px; color: var(--text-muted);">
+              Концепт обновлённой версии сайта для <strong>гранит-чехов.рф</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>«Гранит Чехов» · г. Чехов, ул. Октябрьская, 16</span>
+      <span class="tabular">Пн–Пт 09:00–18:00 · Сб 09:00–16:00</span>
+      <span>Концепт редизайна для гранит-чехов.рф</span>
+    </div>
+  </footer>
+
+  <div class="mobile-bar" role="region" aria-label="Быстрые действия">
+    <a href="tel:+79263727209" class="btn btn--light-outline">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+        <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+      </svg>
+      <span>Позвонить</span>
+    </a>
+    <a id="waMobileLink" href="https://wa.me/79263727209" target="_blank" rel="noopener noreferrer" class="btn btn--gold">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+        <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+      </svg>
+      <span>WhatsApp Павлу</span>
+    </a>
+  </div>
+
+  <script>
+    (function () {
+      var strip = document.getElementById('demoStrip');
+      var hideBtn = document.getElementById('hideDemoStrip');
+      if (strip && hideBtn) {
+        hideBtn.addEventListener('click', function () {
+          strip.classList.add('is-hidden');
+        });
+      }
+
+      var state = {
+        product: 'Типовой памятник из гранита',
+        format: 'Одиночный',
+        decor: 'Гравировка портрета и надписи',
+        region: 'Чехов и округ'
+      };
+
+      var noteEl = document.getElementById('consultNote');
+      var sumProduct = document.getElementById('sumProduct');
+      var sumFormat = document.getElementById('sumFormat');
+      var sumDecor = document.getElementById('sumDecor');
+      var sumRegion = document.getElementById('sumRegion');
+      var waLink = document.getElementById('waLink');
+      var waMobileLink = document.getElementById('waMobileLink');
+
+      function updateLinks() {
+        sumProduct.textContent = state.product;
+        sumFormat.textContent = state.format;
+        sumDecor.textContent = state.decor;
+        sumRegion.textContent = state.region;
+
+        var lines = [
+          'Здравствуйте, Павел! Хочу проконсультироваться по заказу («Гранит Чехов»).',
+          '• Задача: ' + state.product,
+          '• Формат: ' + state.format,
+          '• Оформление: ' + state.decor,
+          '• Доставка и монтаж: ' + state.region
+        ];
+        var note = noteEl ? noteEl.value.trim() : '';
+        if (note) {
+          lines.push('• Комментарий: ' + note);
+        }
+
+        var url = 'https://wa.me/79263727209?text=' + encodeURIComponent(lines.join('\n'));
+        waLink.setAttribute('href', url);
+        if (waMobileLink) {
+          waMobileLink.setAttribute('href', url);
+        }
+      }
+
+      document.querySelectorAll('[data-group]').forEach(function (group) {
+        var key = group.getAttribute('data-group');
+        group.querySelectorAll('.opt-btn').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            group.querySelectorAll('.opt-btn').forEach(function (b) {
+              b.classList.remove('is-active');
+            });
+            btn.classList.add('is-active');
+            state[key] = btn.getAttribute('data-value');
+            updateLinks();
+          });
+        });
+      });
+
+      if (noteEl) {
+        noteEl.addEventListener('input', updateLinks);
+      }
+
+      updateLinks();
+    })();
+  </script>
+</body>
+</html>

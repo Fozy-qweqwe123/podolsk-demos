@@ -1,0 +1,1630 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Медуза — тату-студия мастера Игоря в Чехове</title>
+  <meta name="description" content="Тату-студия Медуза в Чехове (мкр. Губернский, ул. Земская, 23). Татуировка, перекрытие старых тату и шрамов, разработка эскизов, лазерное удаление тату и ПМ. Мастер Игорь, рейтинг 5.0.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230B1319'/%3E%3Cpath d='M16 30c0-10 7.2-17 16-17s16 7 16 17c0 3-2.4 5-5.4 5H21.4C18.4 35 16 33 16 30Z' fill='%2314B8A6'/%3E%3Cpath d='M22 35c-1.5 6 1.5 11-1 17M29 35c-0.5 7 2 12 0 18M36 35c1 6-1.5 11 1 17M43 35c1.5 5-1 10 1 15' stroke='%2314B8A6' stroke-width='3' stroke-linecap='round' fill='none'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0B1319;
+      --bg-elev: #101C24;
+      --surface: #14222C;
+      --surface-soft: #192A36;
+      --text: #F3F6F8;
+      --muted: #9DB0BC;
+      --accent: #14B8A6;
+      --accent-bright: #2DD4BF;
+      --accent-deep: #0F766E;
+      --accent-wash: rgba(20, 184, 166, 0.14);
+      --line: rgba(243, 246, 248, 0.12);
+      --line-accent: rgba(20, 184, 166, 0.36);
+      --radius-sm: 10px;
+      --radius-md: 16px;
+      --radius-lg: 22px;
+      --font-display: 'Unbounded', sans-serif;
+      --font-body: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+      --container: 1200px;
+      --shadow: 0 24px 60px rgba(0, 0, 0, 0.42);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      overflow-x: clip;
+    }
+
+    body {
+      margin: 0;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(circle at 86% 12%, rgba(20, 184, 166, 0.16), transparent 36%),
+        radial-gradient(circle at 12% 48%, rgba(15, 118, 110, 0.12), transparent 40%),
+        linear-gradient(180deg, #0B1319 0%, #0D171F 55%, #091015 100%);
+      color: var(--text);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.6;
+      overflow-x: clip;
+      font-variant-numeric: tabular-nums;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, input, textarea, select {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .vk-text {
+      text-decoration: underline;
+      text-decoration-color: rgba(45, 212, 191, 0.8);
+      text-underline-offset: 4px;
+      text-decoration-thickness: 1.5px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--container);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Demo strip */
+    .demo-strip {
+      background: #080E12;
+      border-bottom: 1px solid var(--line-accent);
+      font-size: 13px;
+      color: #C7D6DF;
+    }
+
+    .demo-strip.is-hidden {
+      display: none;
+    }
+
+    .demo-strip-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 8px 0;
+    }
+
+    .demo-strip-text {
+      min-width: 0;
+    }
+
+    .demo-strip-text strong {
+      color: var(--accent-bright);
+      font-weight: 700;
+    }
+
+    .demo-strip-btn {
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      background: transparent;
+      border: 1px solid var(--line);
+      color: var(--text);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .demo-strip-btn:hover {
+      border-color: var(--accent);
+      background: var(--accent-wash);
+    }
+
+    /* Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(11, 19, 25, 0.86);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 14px 0;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+      flex-shrink: 1;
+    }
+
+    .brand-mark {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: var(--surface);
+      border: 1px solid var(--line-accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .brand-copy {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      line-height: 1.15;
+    }
+
+    .brand-name {
+      font-family: var(--font-display);
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-sub {
+      font-size: 12px;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .nav-links {
+      display: none;
+      align-items: center;
+      gap: 24px;
+      font-size: 14px;
+      font-weight: 500;
+      color: #C7D6DF;
+    }
+
+    .nav-links a {
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--accent-bright);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .header-phone {
+      display: none;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 22px;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 700;
+      line-height: 1.2;
+      border: 1px solid transparent;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: transform 0.16s ease, background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #06211F;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-bright);
+    }
+
+    .btn-outline {
+      background: rgba(20, 34, 44, 0.72);
+      border-color: var(--line-accent);
+      color: var(--text);
+    }
+
+    .btn-outline:hover {
+      background: var(--accent-wash);
+      border-color: var(--accent-bright);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      border-color: var(--line);
+      color: var(--text);
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--accent);
+      color: var(--accent-bright);
+    }
+
+    .btn-sm {
+      padding: 10px 16px;
+      font-size: 13px;
+    }
+
+    .header-cta-short {
+      display: none;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 52px 0 64px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+      gap: 48px;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--accent-bright);
+      margin-bottom: 18px;
+    }
+
+    .eyebrow-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: var(--accent);
+      flex-shrink: 0;
+    }
+
+    h1 {
+      margin: 0 0 20px;
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 4vw, 3.35rem);
+      font-weight: 700;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+    }
+
+    .hero-accent {
+      color: var(--accent-bright);
+    }
+
+    .hero-lead {
+      margin: 0 0 28px;
+      font-size: 17px;
+      line-height: 1.65;
+      color: #C3D2DC;
+      max-width: 560px;
+    }
+
+    .hero-cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .hero-secondary-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 18px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .vk-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .vk-link:hover .vk-text {
+      color: var(--accent-bright);
+    }
+
+    .media-figure {
+      margin: 0;
+      background: var(--bg-elev);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 12px;
+      box-shadow: var(--shadow);
+    }
+
+    .media-frame {
+      border-radius: calc(var(--radius-lg) - 8px);
+      overflow: hidden;
+      background: #081016;
+    }
+
+    .media-frame img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      object-position: center;
+    }
+
+    .media-caption {
+      padding: 12px 6px 4px;
+      font-size: 13px;
+      line-height: 1.45;
+      color: var(--muted);
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .media-caption strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    /* Proof Strip */
+    .proof-band {
+      padding: 0 0 68px;
+    }
+
+    .proof-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      background: rgba(16, 28, 36, 0.78);
+      overflow: hidden;
+    }
+
+    .proof-cell {
+      padding: 22px 24px;
+      border-right: 1px solid var(--line);
+    }
+
+    .proof-cell:last-child {
+      border-right: none;
+    }
+
+    .proof-val {
+      font-family: var(--font-display);
+      font-size: clamp(1.25rem, 2.2vw, 1.7rem);
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 6px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .proof-val span {
+      color: var(--accent-bright);
+    }
+
+    .proof-label {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+
+    /* Section */
+    .section {
+      padding: 68px 0;
+      border-top: 1px solid var(--line);
+    }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 36px;
+    }
+
+    .section-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: clamp(1.55rem, 3vw, 2.25rem);
+      font-weight: 700;
+      line-height: 1.18;
+    }
+
+    .section-note {
+      margin: 0;
+      max-width: 440px;
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    /* Services */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .service-card {
+      background: var(--bg-elev);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .service-card:hover {
+      border-color: var(--line-accent);
+      transform: translateY(-2px);
+    }
+
+    .service-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 12px;
+    }
+
+    .service-num {
+      font-family: var(--font-display);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--accent-bright);
+      padding: 5px 10px;
+      border-radius: 8px;
+      background: var(--accent-wash);
+      border: 1px solid var(--line-accent);
+      flex-shrink: 0;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .service-card h3 {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 18px;
+      font-weight: 600;
+      line-height: 1.3;
+    }
+
+    .service-desc {
+      margin: 0;
+      color: #BDD0DB;
+      font-size: 15px;
+    }
+
+    .service-meta {
+      padding-top: 16px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 13px;
+    }
+
+    .service-price-note {
+      color: var(--accent-bright);
+      font-weight: 600;
+    }
+
+    .service-action {
+      color: var(--text);
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .service-action:hover {
+      color: var(--accent-bright);
+    }
+
+    /* Craft Split */
+    .craft-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 0.96fr) minmax(0, 1.04fr);
+      gap: 44px;
+      align-items: center;
+    }
+
+    .steps-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin: 24px 0 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .step-item {
+      display: grid;
+      grid-template-columns: 44px 1fr;
+      gap: 16px;
+      padding: 18px 20px;
+      border-radius: var(--radius-md);
+      background: rgba(16, 28, 36, 0.72);
+      border: 1px solid var(--line);
+    }
+
+    .step-index {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: var(--accent-wash);
+      border: 1px solid var(--line-accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-display);
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--accent-bright);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .step-item h3 {
+      margin: 0 0 4px;
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    .step-item p {
+      margin: 0;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    /* Interactive Estimator */
+    .calc-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: 24px;
+      align-items: start;
+    }
+
+    .calc-panel, .calc-summary {
+      background: var(--bg-elev);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+    }
+
+    .calc-group {
+      margin-bottom: 24px;
+    }
+
+    .calc-group:last-child {
+      margin-bottom: 0;
+    }
+
+    .calc-label {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #C7D6DF;
+      margin-bottom: 12px;
+    }
+
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .chip {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      color: #D7E3EA;
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.16s, border-color 0.16s, color 0.16s;
+    }
+
+    .chip:hover {
+      border-color: var(--line-accent);
+      color: var(--text);
+    }
+
+    .chip.is-active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #06211F;
+    }
+
+    .calc-input {
+      width: 100%;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 14px;
+      color: var(--text);
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .calc-input::placeholder {
+      color: #7E95A4;
+    }
+
+    .calc-input:focus {
+      border-color: var(--accent);
+    }
+
+    .calc-summary {
+      position: sticky;
+      top: 90px;
+      border-color: var(--line-accent);
+      background: linear-gradient(180deg, #12212A 0%, #0E1820 100%);
+    }
+
+    .summary-kicker {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent-bright);
+      margin-bottom: 8px;
+    }
+
+    .summary-title {
+      margin: 0 0 12px;
+      font-family: var(--font-display);
+      font-size: 19px;
+      line-height: 1.3;
+    }
+
+    .summary-box {
+      background: rgba(8, 15, 20, 0.72);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 6px 0;
+      font-size: 14px;
+      border-bottom: 1px solid rgba(243, 246, 248, 0.08);
+    }
+
+    .summary-row:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .summary-row:first-child {
+      padding-top: 0;
+    }
+
+    .summary-key {
+      color: var(--muted);
+    }
+
+    .summary-val {
+      text-align: right;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .summary-preview {
+      font-size: 13px;
+      line-height: 1.5;
+      color: #C7D6DF;
+      background: rgba(20, 184, 166, 0.08);
+      border: 1px solid var(--line-accent);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 18px;
+    }
+
+    .summary-preview-label {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent-bright);
+      margin-bottom: 6px;
+    }
+
+    .summary-note {
+      margin: 12px 0 0;
+      font-size: 12.5px;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    .btn-full {
+      width: 100%;
+    }
+
+    /* FAQ */
+    .faq-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    details.faq-item {
+      background: var(--bg-elev);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 20px 22px;
+      transition: border-color 0.2s;
+    }
+
+    details.faq-item[open] {
+      border-color: var(--line-accent);
+    }
+
+    details.faq-item summary {
+      list-style: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      font-weight: 700;
+      font-size: 15px;
+    }
+
+    details.faq-item summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .faq-plus {
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--accent-bright);
+      font-size: 18px;
+      line-height: 1;
+      flex-shrink: 0;
+    }
+
+    details.faq-item[open] .faq-plus {
+      transform: rotate(45deg);
+    }
+
+    .faq-answer {
+      margin: 12px 0 0;
+      font-size: 14.5px;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    /* Location & Footer */
+    .contact-card {
+      background: linear-gradient(135deg, #112029 0%, #0C161D 100%);
+      border: 1px solid var(--line-accent);
+      border-radius: var(--radius-lg);
+      padding: 36px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: 32px;
+      align-items: center;
+    }
+
+    .contact-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin: 22px 0 0;
+    }
+
+    .contact-line {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .contact-key {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent-bright);
+      font-weight: 700;
+    }
+
+    .contact-val {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .contact-sub {
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .contact-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .site-footer {
+      padding: 32px 0 40px;
+      border-top: 1px solid var(--line);
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    /* Mobile bar */
+    .mobile-bar {
+      display: none;
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 50;
+      background: rgba(11, 19, 25, 0.96);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-top: 1px solid var(--line-accent);
+      padding: 10px 14px calc(10px + env(safe-area-inset-bottom, 0px));
+      gap: 10px;
+    }
+
+    .mobile-bar .btn {
+      flex: 1 1 0;
+      min-width: 0;
+      padding: 12px 12px;
+      font-size: 13.5px;
+    }
+
+    @media (min-width: 960px) {
+      .nav-links {
+        display: flex;
+      }
+      .header-phone {
+        display: inline-block;
+      }
+    }
+
+    @media (max-width: 959px) {
+      .hero-grid,
+      .craft-grid,
+      .calc-layout,
+      .contact-card {
+        grid-template-columns: 1fr;
+      }
+      .calc-summary {
+        position: static;
+      }
+      .proof-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .proof-cell:nth-child(2) {
+        border-right: none;
+      }
+      .proof-cell:nth-child(1),
+      .proof-cell:nth-child(2) {
+        border-bottom: 1px solid var(--line);
+      }
+      .services-grid,
+      .faq-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 768px) {
+      body {
+        padding-bottom: 84px;
+      }
+      .mobile-bar {
+        display: flex;
+      }
+      .section {
+        padding: 52px 0;
+      }
+      .hero {
+        padding: 36px 0 44px;
+      }
+      .contact-card,
+      .calc-panel,
+      .calc-summary {
+        padding: 22px;
+      }
+    }
+
+    @media (max-width: 639px) {
+      .container {
+        padding: 0 16px;
+      }
+      .header-inner {
+        padding: 10px 0;
+        gap: 10px;
+      }
+      .brand {
+        gap: 8px;
+      }
+      .brand-mark {
+        width: 34px;
+        height: 34px;
+        border-radius: 10px;
+      }
+      .brand-name {
+        font-size: 13.5px;
+      }
+      .brand-sub {
+        font-size: 11px;
+      }
+      .header-cta {
+        padding: 9px 12px;
+        font-size: 12.5px;
+        border-radius: 10px;
+      }
+      .header-cta-full {
+        display: none;
+      }
+      .header-cta-short {
+        display: inline;
+      }
+      .demo-strip-inner {
+        font-size: 12px;
+        padding: 7px 0;
+      }
+      .hero-cta-row .btn {
+        width: 100%;
+      }
+      .proof-cell {
+        padding: 16px 16px;
+      }
+      .service-card {
+        padding: 22px;
+      }
+      .media-caption {
+        flex-direction: column;
+        gap: 4px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="demo-strip" id="demoStrip" role="region" aria-label="Уведомление о демо-версии">
+    <div class="container demo-strip-inner">
+      <div class="demo-strip-text">
+        <strong>Демо-концепт</strong> сайта для тату-студии «Медуза» (Чехов). Цены не публикуются — оценка задачи лично в WhatsApp.
+      </div>
+      <button type="button" class="demo-strip-btn" id="hideDemoStrip">Скрыть</button>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="Медуза — наверх">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 32 32" fill="none">
+            <path d="M7 15c0-5.5 4-9.5 9-9.5s9 4 9 9.5c0 1.8-1.4 3-3.2 3H10.2C8.4 18 7 16.8 7 15Z" fill="#14B8A6"/>
+            <path d="M10.5 18c-.8 3.6 1 6.4-.5 9.8M14.5 18c-.2 4 1.2 6.8 0 10M18.5 18c.6 3.5-1 6.2.5 9.5M22 18c.9 3-.6 5.8.6 8.6" stroke="#2DD4BF" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span class="brand-copy">
+          <span class="brand-name">МЕДУЗА</span>
+          <span class="brand-sub">мастер Игорь · Чехов</span>
+        </span>
+      </a>
+
+      <nav class="nav-links" aria-label="Навигация">
+        <a href="#services">Услуги</a>
+        <a href="#process">Как работаем</a>
+        <a href="#calculator">Оценка задачи</a>
+        <a href="#faq">Вопросы</a>
+        <a href="#contacts">Контакты</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="tel:+79771877090" class="header-phone">+7 (977) 187-70-90</a>
+        <a href="https://wa.me/79771877090?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%2C%20%D0%98%D0%B3%D0%BE%D1%80%D1%8C!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BE%D0%B1%D1%81%D1%83%D0%B4%D0%B8%D1%82%D1%8C%20%D1%82%D0%B0%D1%82%D1%83." target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm header-cta">
+          <span class="header-cta-full">Написать в WhatsApp</span>
+          <span class="header-cta-short">WhatsApp</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow">
+            <span class="eyebrow-dot" aria-hidden="true"></span>
+            Чехов · мкр. Губернский · по предварительной записи
+          </div>
+          <h1>Тату, перекрытие и лазерное удаление <span class="hero-accent">у мастера Игоря</span></h1>
+          <p class="hero-lead">
+            Индивидуальная работа без потока и случайных решений: от первой идеи и авторского эскиза до аккуратного перекрытия старой татуировки, шрамов или бережного лазерного осветления.
+          </p>
+          <div class="hero-cta-row">
+            <a href="https://wa.me/79771877090?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%2C%20%D0%98%D0%B3%D0%BE%D1%80%D1%8C!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D0%B0%D1%82%D1%8C%D1%81%D1%8F%20%D0%BD%D0%B0%20%D0%BA%D0%BE%D0%BD%D1%81%D1%83%D0%BB%D1%8C%D1%82%D0%B0%D1%86%D0%B8%D1%8E." target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+              Обсудить с Игорем в WhatsApp
+            </a>
+            <a href="#calculator" class="btn btn-outline">
+              Подобрать формат задачи
+            </a>
+          </div>
+          <div class="hero-secondary-links">
+            <span>Серое крыльцо справа от 3-го подъезда</span>
+            <a href="https://vk.com/meduzachekhov" target="_blank" rel="noopener noreferrer" class="vk-link">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.785 16.241s.288-.032.436-.194c.136-.148.132-.427.132-.427s-.02-1.304.587-1.496c.598-.19 1.366 1.26 2.18 1.818.616.422 1.084.33 1.084.33l2.178-.03s1.14-.07.6-.964c-.044-.073-.314-.662-1.618-1.872-1.364-1.267-1.182-1.062.462-3.252.999-1.333 1.399-2.148 1.274-2.496-.119-.332-.855-.244-.855-.244l-2.452.015s-.182-.025-.317.056c-.131.079-.216.262-.216.262s-.387 1.032-.903 1.91c-1.088 1.852-1.524 1.95-1.701 1.835-.414-.267-.31-1.075-.31-1.648 0-1.792.271-2.54-.529-2.733-.266-.064-.461-.107-1.14-.114-.872-.009-1.61.003-2.027.207-.278.136-.492.44-.361.458.161.021.526.098.72.362.25.341.241 1.107.241 1.107s.144 2.11-.336 2.371c-.329.18-.781-.187-1.751-1.867-.497-.86-.872-1.812-.872-1.812s-.072-.177-.202-.272c-.157-.115-.377-.151-.377-.151l-2.33.015s-.35.01-.478.162c-.114.135-.009.414-.009.414s1.825 4.27 3.892 6.422c1.895 1.973 4.047 1.844 4.047 1.844h.974z"/></svg>
+              <span class="vk-text">ВКонтакте — meduzachekhov</span>
+            </a>
+          </div>
+        </div>
+
+        <figure class="media-figure">
+          <div class="media-frame">
+            <img src="./assets/hero.jpg" alt="Тату-студия Медуза в Чехове — рабочее пространство мастера Игоря" width="800" height="600" loading="eager">
+          </div>
+          <figcaption class="media-caption">
+            <span><strong>Студия «Медуза»</strong> — Чехов, ул. Земская, 23</span>
+            <span>Индивидуальная запись</span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="proof-band" aria-label="Ключевые показатели студии">
+      <div class="container">
+        <div class="proof-grid">
+          <div class="proof-cell">
+            <div class="proof-val tabular">5.0<span> ★</span></div>
+            <div class="proof-label">Рейтинг студии и отметка «Хорошее место»</div>
+          </div>
+          <div class="proof-cell">
+            <div class="proof-val tabular">170–230<span>+</span></div>
+            <div class="proof-label">Оценок от гостей в карточках и картах</div>
+          </div>
+          <div class="proof-cell">
+            <div class="proof-val">1 мастер</div>
+            <div class="proof-label">Личное ведение проекта от эскиза до заживления</div>
+          </div>
+          <div class="proof-cell">
+            <div class="proof-val">По записи</div>
+            <div class="proof-label">Спокойный сеанс без очередей и суеты</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="services">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>Направления работы</div>
+            <h2 class="section-title">Услуги студии</h2>
+          </div>
+          <p class="section-note">
+            Каждая работа уникальна по площади, коже и сложности. Окончательная оценка — по задаче и фото в WhatsApp.
+          </p>
+        </div>
+
+        <div class="services-grid">
+          <article class="service-card">
+            <div>
+              <div class="service-top">
+                <h3>Художественная татуировка</h3>
+                <span class="service-num tabular">01</span>
+              </div>
+              <p class="service-desc">
+                Аккуратные мини-тату, графика, тонкие линии и крупные проекты с учётом анатомии тела и будущей посадки рисунка.
+              </p>
+            </div>
+            <div class="service-meta">
+              <span class="service-price-note">Оценка по задаче / в WhatsApp</span>
+              <a href="#calculator" class="service-action" data-preset-service="Новая татуировка">Рассчитать →</a>
+            </div>
+          </article>
+
+          <article class="service-card">
+            <div>
+              <div class="service-top">
+                <h3>Перекрытие старых тату и шрамов</h3>
+                <span class="service-num tabular">02</span>
+              </div>
+              <p class="service-desc">
+                Продуманный cover-up: подбираем композицию и контраст под исходный пигмент или рельеф кожи, при необходимости сочетаем с осветлением.
+              </p>
+            </div>
+            <div class="service-meta">
+              <span class="service-price-note">Оценка по задаче / в WhatsApp</span>
+              <a href="#calculator" class="service-action" data-preset-service="Перекрытие старого тату или шрама">Рассчитать →</a>
+            </div>
+          </article>
+
+          <article class="service-card">
+            <div>
+              <div class="service-top">
+                <h3>Разработка эскизов</h3>
+                <span class="service-num tabular">03</span>
+              </div>
+              <p class="service-desc">
+                Индивидуальный эскиз под вашу идею, стиль и зону нанесения. Не работаем вслепую — согласовываем масштаб и детали до сеанса.
+              </p>
+            </div>
+            <div class="service-meta">
+              <span class="service-price-note">Оценка по задаче / в WhatsApp</span>
+              <a href="#calculator" class="service-action" data-preset-service="Разработка индивидуального эскиза">Рассчитать →</a>
+            </div>
+          </article>
+
+          <article class="service-card">
+            <div>
+              <div class="service-top">
+                <h3>Лазерное удаление тату и ПМ</h3>
+                <span class="service-num tabular">04</span>
+              </div>
+              <p class="service-desc">
+                Поэтапное осветление нежелательных татуировок и перманентного макияжа. Подойдёт как для полного сведения, так и для подготовки к перекрытию.
+              </p>
+            </div>
+            <div class="service-meta">
+              <span class="service-price-note">Оценка по задаче / в WhatsApp</span>
+              <a href="#calculator" class="service-action" data-preset-service="Лазерное удаление тату / ПМ">Рассчитать →</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="process">
+      <div class="container craft-grid">
+        <figure class="media-figure">
+          <div class="media-frame">
+            <img src="./assets/detail.jpg" alt="Детали процесса татуировки и подготовка инструмента в студии Медуза" width="800" height="600" loading="lazy">
+          </div>
+          <figcaption class="media-caption">
+            <span><strong>Детальная работа</strong> — точность линий и стерильная подготовка зоны</span>
+            <span>Чехов, мкр. Губернский</span>
+          </figcaption>
+        </figure>
+
+        <div>
+          <div class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>Подход студии</div>
+          <h2 class="section-title">От идеи в сообщении до спокойного сеанса</h2>
+          <ol class="steps-list">
+            <li class="step-item">
+              <span class="step-index tabular">01</span>
+              <div>
+                <h3>Разбор задачи в WhatsApp</h3>
+                <p>Присылаете идею, референс или фото зоны (для перекрытия и лазера). Игорь подскажет реалистичный вариант и ориентир по объёму.</p>
+              </div>
+            </li>
+            <li class="step-item">
+              <span class="step-index tabular">02</span>
+              <div>
+                <h3>Эскиз и примерка масштаба</h3>
+                <p>Дорабатываем композицию, чтобы рисунок естественно ложился на мышцы и не терял читаемость со временем.</p>
+              </div>
+            </li>
+            <li class="step-item">
+              <span class="step-index tabular">03</span>
+              <div>
+                <h3>Чистый сеанс по записи</h3>
+                <p>Одноразовые расходники, закрытая спокойная обстановка, внимание к вашему комфорту и темпу работы.</p>
+              </div>
+            </li>
+            <li class="step-item">
+              <span class="step-index tabular">04</span>
+              <div>
+                <h3>Рекомендации по уходу</h3>
+                <p>После процедуры Игорь подробно объясняет, как ухаживать за кожей, и остаётся на связи по вопросам заживления.</p>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="calculator">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>Интерактивный бриф</div>
+            <h2 class="section-title">Подготовка запроса для Игоря</h2>
+          </div>
+          <p class="section-note">
+            Выберите параметры — сообщение соберётся автоматически и откроется в WhatsApp с готовым описанием задачи.
+          </p>
+        </div>
+
+        <div class="calc-layout">
+          <div class="calc-panel">
+            <div class="calc-group">
+              <span class="calc-label">1. Тип задачи</span>
+              <div class="chip-row" data-group="service">
+                <button type="button" class="chip is-active" data-value="Новая татуировка">Новая татуировка</button>
+                <button type="button" class="chip" data-value="Перекрытие старого тату или шрама">Перекрытие / шрамы</button>
+                <button type="button" class="chip" data-value="Разработка индивидуального эскиза">Эскиз</button>
+                <button type="button" class="chip" data-value="Лазерное удаление тату / ПМ">Лазерное удаление</button>
+              </div>
+            </div>
+
+            <div class="calc-group">
+              <span class="calc-label">2. Примерный масштаб</span>
+              <div class="chip-row" data-group="size">
+                <button type="button" class="chip is-active" data-value="Мини (до 6 см)">Мини (до 6 см)</button>
+                <button type="button" class="chip" data-value="Средняя (7–15 см)">Средняя (7–15 см)</button>
+                <button type="button" class="chip" data-value="Крупная (16–25 см)">Крупная (16–25 см)</button>
+                <button type="button" class="chip" data-value="Большой проект / рукав / спина">Большой проект</button>
+              </div>
+            </div>
+
+            <div class="calc-group">
+              <span class="calc-label">3. Стиль или сложность</span>
+              <div class="chip-row" data-group="style">
+                <button type="button" class="chip is-active" data-value="Тонкие линии / минимализм">Тонкие линии</button>
+                <button type="button" class="chip" data-value="Графика / ч/б">Графика / ч/б</button>
+                <button type="button" class="chip" data-value="Плотный покрас / реализм / цвет">Цвет / реализм</button>
+                <button type="button" class="chip" data-value="Нужен совет мастера">Нужен совет</button>
+              </div>
+            </div>
+
+            <div class="calc-group">
+              <span class="calc-label">4. Материалы для старта</span>
+              <div class="chip-row" data-group="refs">
+                <button type="button" class="chip is-active" data-value="Пришлю фото или референс">Есть фото / референс</button>
+                <button type="button" class="chip" data-value="Есть только идея, нужен подбор">Только идея</button>
+                <button type="button" class="chip" data-value="Нужна очная консультация">Очная консультация</button>
+              </div>
+            </div>
+
+            <div class="calc-group">
+              <label class="calc-label" for="tattooZone">5. Зона на теле или комментарий (необязательно)</label>
+              <input id="tattooZone" class="calc-input" type="text" placeholder="Например: предплечье, перекрыть надпись на плече, брови (ПМ)">
+            </div>
+          </div>
+
+          <aside class="calc-summary" aria-live="polite">
+            <div class="summary-kicker">Итог по вашей заявке</div>
+            <h3 class="summary-title" id="summaryFormat">Компактная работа · 1 визит</h3>
+
+            <div class="summary-box">
+              <div class="summary-row">
+                <span class="summary-key">Задача</span>
+                <span class="summary-val" id="sumService">Новая татуировка</span>
+              </div>
+              <div class="summary-row">
+                <span class="summary-key">Масштаб</span>
+                <span class="summary-val" id="sumSize">Мини (до 6 см)</span>
+              </div>
+              <div class="summary-row">
+                <span class="summary-key">Стиль / сложность</span>
+                <span class="summary-val" id="sumStyle">Тонкие линии / минимализм</span>
+              </div>
+              <div class="summary-row">
+                <span class="summary-key">Стоимость</span>
+                <span class="summary-val" style="color: var(--accent-bright);">Оценка по задаче / в WhatsApp</span>
+              </div>
+            </div>
+
+            <div class="summary-preview">
+              <span class="summary-preview-label">Текст сообщения в WhatsApp</span>
+              <span id="sumMessage">Здравствуйте, Игорь! Интересует новая татуировка. Масштаб: мини (до 6 см). Стиль: тонкие линии / минимализм. Пришлю фото или референс. Подскажите, пожалуйста, оценку по задаче и ближайшие окна для записи.</span>
+            </div>
+
+            <a id="calcWaLink" href="https://wa.me/79771877090" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-full">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+              Отправить Игорю в WhatsApp
+            </a>
+            <p class="summary-note">Напрямую мастеру: <span class="tabular">+7 (977) 187-70-90</span> · без предоплат на сайте</p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="faq">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>Частые вопросы</div>
+            <h2 class="section-title">Перед первым визитом</h2>
+          </div>
+        </div>
+
+        <div class="faq-grid">
+          <details class="faq-item">
+            <summary>
+              <span>Почему нет фиксированного прайса на сайте?</span>
+              <span class="faq-plus" aria-hidden="true">+</span>
+            </summary>
+            <p class="faq-answer">
+              На объём работы влияют детализация, анатомическая зона, тип кожи и наличие старого пигмента или шрамов. Игорь называет честную оценку после того, как увидит задачу и фото в WhatsApp.
+            </p>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              <span>Можно ли перекрыть старую татуировку без лазера?</span>
+              <span class="faq-plus" aria-hidden="true">+</span>
+            </summary>
+            <p class="faq-answer">
+              Зависит от плотности и цвета старого рисунка. Иногда достаточно грамотного эскиза, а в сложных случаях 1–2 сеанса лазера заметно расширяют выбор нового сюжета.
+            </p>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              <span>Как найти вход в студию в Губернском?</span>
+              <span class="faq-plus" aria-hidden="true">+</span>
+            </summary>
+            <p class="faq-answer">
+              Адрес: Чехов, мкр. Губернский, ул. Земская, 23. Ориентир — серое крыльцо справа от 3-го подъезда. Встреча проходит по предварительной записи.
+            </p>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              <span>Где посмотреть новости и работы студии?</span>
+              <span class="faq-plus" aria-hidden="true">+</span>
+            </summary>
+            <p class="faq-answer">
+              Основная витрина студии ведётся во ВКонтакте: <a href="https://vk.com/meduzachekhov" target="_blank" rel="noopener noreferrer"><span class="vk-text">vk.com/meduzachekhov</span></a>. Там удобно ознакомиться с подачей мастера и написать напрямую.
+            </p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="contacts">
+      <div class="container">
+        <div class="contact-card">
+          <div>
+            <div class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>Контакты и локация</div>
+            <h2 class="section-title">Студия «Медуза» в Чехове</h2>
+            <div class="contact-list">
+              <div class="contact-line">
+                <span class="contact-key">Адрес и ориентир</span>
+                <span class="contact-val">г. Чехов, мкр. Губернский, ул. Земская, 23</span>
+                <span class="contact-sub">Серое крыльцо справа от 3-го подъезда</span>
+              </div>
+              <div class="contact-line">
+                <span class="contact-key">Формат приёма</span>
+                <span class="contact-val">По предварительной записи</span>
+                <span class="contact-sub">Оценка задачи и выбор времени — в WhatsApp</span>
+              </div>
+              <div class="contact-line">
+                <span class="contact-key">Телефон / WhatsApp</span>
+                <a href="tel:+79771877090" class="contact-val tabular">+7 (977) 187-70-90</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="contact-actions">
+            <a href="https://wa.me/79771877090?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%2C%20%D0%98%D0%B3%D0%BE%D1%80%D1%8C!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D0%B0%D1%82%D1%8C%D1%81%D1%8F%20%D0%B2%20%D1%81%D1%82%D1%83%D0%B4%D0%B8%D1%8E%20%C2%AB%D0%9C%D0%B5%D0%B4%D1%83%D0%B7%D0%B0%C2%BB." target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-full">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+              Написать в WhatsApp
+            </a>
+            <a href="tel:+79771877090" class="btn btn-outline btn-full">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              Позвонить: +7 (977) 187-70-90
+            </a>
+            <a href="https://vk.com/meduzachekhov" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-full">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.785 16.241s.288-.032.436-.194c.136-.148.132-.427.132-.427s-.02-1.304.587-1.496c.598-.19 1.366 1.26 2.18 1.818.616.422 1.084.33 1.084.33l2.178-.03s1.14-.07.6-.964c-.044-.073-.314-.662-1.618-1.872-1.364-1.267-1.182-1.062.462-3.252.999-1.333 1.399-2.148 1.274-2.496-.119-.332-.855-.244-.855-.244l-2.452.015s-.182-.025-.317.056c-.131.079-.216.262-.216.262s-.387 1.032-.903 1.91c-1.088 1.852-1.524 1.95-1.701 1.835-.414-.267-.31-1.075-.31-1.648 0-1.792.271-2.54-.529-2.733-.266-.064-.461-.107-1.14-.114-.872-.009-1.61.003-2.027.207-.278.136-.492.44-.361.458.161.021.526.098.72.362.25.341.241 1.107.241 1.107s.144 2.11-.336 2.371c-.329.18-.781-.187-1.751-1.867-.497-.86-.872-1.812-.872-1.812s-.072-.177-.202-.272c-.157-.115-.377-.151-.377-.151l-2.33.015s-.35.01-.478.162c-.114.135-.009.414-.009.414s1.825 4.27 3.892 6.422c1.895 1.973 4.047 1.844 4.047 1.844h.974z"/></svg>
+              <span class="vk-text">Перейти во ВКонтакте</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>© Медуза (мастер Игорь) · Чехов, ул. Земская, 23</span>
+      <span>Рейтинг 5.0 · 170–230+ оценок · «Хорошее место»</span>
+    </div>
+  </footer>
+
+  <div class="mobile-bar" role="navigation" aria-label="Быстрая связь">
+    <a href="tel:+79771877090" class="btn btn-outline">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+      Позвонить
+    </a>
+    <a id="mobileWaLink" href="https://wa.me/79771877090?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%2C%20%D0%98%D0%B3%D0%BE%D1%80%D1%8C!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BE%D0%B1%D1%81%D1%83%D0%B4%D0%B8%D1%82%D1%8C%20%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D1%8C." target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+      WhatsApp · Игорь
+    </a>
+  </div>
+
+  <script>
+    (function () {
+      const strip = document.getElementById('demoStrip');
+      const hideBtn = document.getElementById('hideDemoStrip');
+      if (strip && hideBtn) {
+        hideBtn.addEventListener('click', function () {
+          strip.classList.add('is-hidden');
+        });
+      }
+
+      const state = {
+        service: 'Новая татуировка',
+        size: 'Мини (до 6 см)',
+        style: 'Тонкие линии / минимализм',
+        refs: 'Пришлю фото или референс',
+        zone: ''
+      };
+
+      const elFormat = document.getElementById('summaryFormat');
+      const elService = document.getElementById('sumService');
+      const elSize = document.getElementById('sumSize');
+      const elStyle = document.getElementById('sumStyle');
+      const elMessage = document.getElementById('sumMessage');
+      const elWaLink = document.getElementById('calcWaLink');
+      const elMobileWa = document.getElementById('mobileWaLink');
+      const zoneInput = document.getElementById('tattooZone');
+
+      function computeFormatLabel() {
+        if (state.service === 'Лазерное удаление тату / ПМ') {
+          return 'Курс поэтапного осветления';
+        }
+        if (state.service === 'Разработка индивидуального эскиза') {
+          return 'Индивидуальный эскиз + согласование';
+        }
+        if (state.service === 'Перекрытие старого тату или шрама') {
+          return 'Cover-up · нужен просмотр фото';
+        }
+        if (state.size === 'Большой проект / рукав / спина') {
+          return 'Серия сеансов · план проекта';
+        }
+        if (state.size === 'Крупная (16–25 см)') {
+          return 'Полноценный сеанс / 1–2 визита';
+        }
+        if (state.size === 'Средняя (7–15 см)') {
+          return 'Средняя работа · 1 сеанс';
+        }
+        return 'Компактная работа · 1 визит';
+      }
+
+      function updateEstimator() {
+        elFormat.textContent = computeFormatLabel();
+        elService.textContent = state.service;
+        elSize.textContent = state.size;
+        elStyle.textContent = state.style;
+
+        const parts = [
+          'Здравствуйте, Игорь!',
+          'Интересует: ' + state.service + '.',
+          'Масштаб: ' + state.size + '.',
+          'Стиль/сложность: ' + state.style + '.',
+          'По материалам: ' + state.refs + '.'
+        ];
+
+        const cleanZone = state.zone.trim();
+        if (cleanZone) {
+          parts.push('Зона / детали: ' + cleanZone + '.');
+        }
+        parts.push('Подскажите, пожалуйста, оценку по задаче и ближайшие окна для записи.');
+
+        const text = parts.join(' ');
+        const url = 'https://wa.me/79771877090?text=' + encodeURIComponent(text);
+
+        elMessage.textContent = text;
+        elWaLink.href = url;
+        if (elMobileWa) {
+          elMobileWa.href = url;
+        }
+      }
+
+      document.querySelectorAll('.chip-row').forEach(function (group) {
+        const key = group.getAttribute('data-group');
+        group.querySelectorAll('.chip').forEach(function (chip) {
+          chip.addEventListener('click', function () {
+            group.querySelectorAll('.chip').forEach(function (c) {
+              c.classList.remove('is-active');
+            });
+            chip.classList.add('is-active');
+            state[key] = chip.getAttribute('data-value');
+            updateEstimator();
+          });
+        });
+      });
+
+      document.querySelectorAll('[data-preset-service]').forEach(function (link) {
+        link.addEventListener('click', function () {
+          const preset = link.getAttribute('data-preset-service');
+          const group = document.querySelector('.chip-row[data-group="service"]');
+          if (!group) return;
+          group.querySelectorAll('.chip').forEach(function (chip) {
+            const match = chip.getAttribute('data-value') === preset;
+            chip.classList.toggle('is-active', match);
+          });
+          state.service = preset;
+          updateEstimator();
+        });
+      });
+
+      if (zoneInput) {
+        zoneInput.addEventListener('input', function () {
+          state.zone = zoneInput.value;
+          updateEstimator();
+        });
+      }
+
+      updateEstimator();
+    })();
+  </script>
+</body>
+</html>

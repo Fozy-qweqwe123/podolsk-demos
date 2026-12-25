@@ -1,0 +1,976 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Электрик в Подольске — ИП Мельников | Электромонтаж</title>
+  <meta name="description" content="Концепт редизайна для «Электрик в Подольске — ИП Мельников» (elektrikpodolsk.ru). Электромонтаж квартир, домов, щитов, ввод 15 кВт и промэлектромонтаж. Опыт более 15 лет." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230F172A'/%3E%3Cpath d='M36 10 16 36h14l-4 18 22-28H34l2-16z' fill='%23D97706'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Onest:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #FFFFFF;
+      --slate-bg: #F1F5F9;
+      --ink: #0F172A;
+      --ink-soft: #334155;
+      --muted: #64748B;
+      --border: #E2E8F0;
+      --border-strong: #CBD5E1;
+      --volt: #D97706;
+      --volt-dark: #B45309;
+      --volt-soft: #FEF3C7;
+      --wa: #15803D;
+      --radius: 12px;
+      --container: 1180px;
+      --shadow: 0 14px 36px rgba(15, 23, 42, 0.08);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; overflow-x: clip; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      font-size: 16px;
+      line-height: 1.55;
+      overflow-x: clip;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: 'Onest', 'Inter', sans-serif;
+      letter-spacing: -0.025em;
+      line-height: 1.12;
+      margin: 0;
+    }
+
+    p { margin: 0; }
+    a { color: inherit; text-decoration: none; }
+    img { display: block; max-width: 100%; height: auto; }
+    button, input, select { font-family: inherit; }
+
+    .tnum { font-variant-numeric: tabular-nums; }
+    .price { white-space: nowrap; font-variant-numeric: tabular-nums; }
+
+    .container {
+      width: 100%;
+      max-width: var(--container);
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Demo strip */
+    .demo-strip {
+      background: var(--ink);
+      color: #F8FAFC;
+      border-bottom: 2px solid var(--volt);
+      font-size: 13px;
+      position: relative;
+      z-index: 60;
+    }
+    .demo-strip.is-hidden { display: none; }
+    .demo-strip__inner {
+      max-width: var(--container);
+      margin: 0 auto;
+      padding: 9px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .demo-strip__text strong { color: #FCD34D; font-weight: 600; }
+    .demo-strip__btn {
+      flex-shrink: 0;
+      background: rgba(255, 255, 255, 0.12);
+      color: #FFFFFF;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      border-radius: 6px;
+      padding: 4px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* Header */
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .header__inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      min-height: 70px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      min-width: 0;
+      flex-shrink: 1;
+    }
+    .brand__icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: var(--ink);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    .brand__copy { min-width: 0; }
+    .brand__name {
+      font-family: 'Onest', sans-serif;
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .brand__sub {
+      font-size: 12px;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--ink-soft);
+    }
+    .nav a:hover { color: var(--volt-dark); }
+    .header__actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+    .header__phone {
+      font-family: 'Onest', sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 20px;
+      border-radius: 9px;
+      font-family: 'Onest', 'Inter', sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      line-height: 1;
+      border: 1px solid transparent;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.14s ease, transform 0.12s ease, border-color 0.14s ease;
+    }
+    .btn:active { transform: translateY(1px); }
+    .btn--volt { background: var(--volt); color: #FFFFFF; }
+    .btn--volt:hover { background: var(--volt-dark); }
+    .btn--dark { background: var(--ink); color: #FFFFFF; }
+    .btn--dark:hover { background: #1E293B; }
+    .btn--wa { background: var(--wa); color: #FFFFFF; }
+    .btn--wa:hover { background: #166534; }
+    .btn--outline {
+      background: #FFFFFF;
+      color: var(--ink);
+      border-color: var(--border-strong);
+    }
+    .btn--outline:hover { border-color: var(--ink); }
+    .btn--sm { padding: 9px 14px; font-size: 13px; }
+    .btn--lg { padding: 15px 24px; font-size: 15px; }
+
+    /* Hero with blueprint grid */
+    .hero {
+      padding: 40px 0 58px;
+      background-color: var(--slate-bg);
+      background-image:
+        linear-gradient(to right, rgba(15, 23, 42, 0.045) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(15, 23, 42, 0.045) 1px, transparent 1px);
+      background-size: 32px 32px;
+      border-bottom: 1px solid var(--border);
+    }
+    .hero__grid {
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
+      gap: 40px;
+      align-items: center;
+    }
+    .spec-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+    .spec-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      background: #FFFFFF;
+      border: 1px solid var(--border-strong);
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-soft);
+      font-variant-numeric: tabular-nums;
+    }
+    .spec-badge--volt {
+      background: var(--volt-soft);
+      border-color: #FCD34D;
+      color: #92400E;
+    }
+    .hero__title {
+      font-size: clamp(32px, 4.5vw, 50px);
+      font-weight: 800;
+      margin-bottom: 16px;
+    }
+    .hero__title span { color: var(--volt-dark); }
+    .hero__lead {
+      font-size: 17px;
+      color: var(--ink-soft);
+      max-width: 560px;
+      margin-bottom: 24px;
+    }
+    .hero__cta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+    .hero__strip {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .mini-stat {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+    }
+    .mini-stat strong {
+      display: block;
+      font-family: 'Onest', sans-serif;
+      font-size: 18px;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+    }
+    .mini-stat span {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .tech-figure {
+      margin: 0;
+      background: #FFFFFF;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+    .tech-figure__img {
+      aspect-ratio: 4 / 3;
+      overflow: hidden;
+      background: var(--ink);
+    }
+    .tech-figure img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .tech-figure figcaption {
+      padding: 12px 16px;
+      font-size: 13px;
+      color: var(--ink-soft);
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* Sections */
+    .section { padding: 66px 0; }
+    .section--slate {
+      background: var(--slate-bg);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .section__head {
+      max-width: 680px;
+      margin-bottom: 34px;
+    }
+    .eyebrow {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--volt-dark);
+      margin-bottom: 8px;
+    }
+    .section__title {
+      font-size: clamp(26px, 3.3vw, 38px);
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+    .section__sub {
+      color: var(--ink-soft);
+      font-size: 16px;
+    }
+
+    /* 3-tier apartment grid */
+    .tier-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+      margin-bottom: 24px;
+    }
+    .tier-card {
+      background: #FFFFFF;
+      border: 1px solid var(--border-strong);
+      border-top: 4px solid var(--ink);
+      border-radius: var(--radius);
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .tier-card--featured {
+      border-top-color: var(--volt);
+      box-shadow: var(--shadow);
+    }
+    .tier-card__label {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+    .tier-card h3 {
+      font-size: 22px;
+      margin-bottom: 10px;
+    }
+    .tier-card__price {
+      font-family: 'Onest', sans-serif;
+      font-size: 32px;
+      font-weight: 800;
+      color: var(--volt-dark);
+      margin: 14px 0 18px;
+    }
+    .tier-card p {
+      font-size: 14px;
+      color: var(--ink-soft);
+      margin-bottom: 18px;
+    }
+
+    /* Capabilities */
+    .cap-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .cap-item {
+      background: var(--slate-bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 18px;
+    }
+    .cap-item strong {
+      display: block;
+      font-family: 'Onest', sans-serif;
+      font-size: 16px;
+      margin-bottom: 4px;
+    }
+    .cap-item span {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    /* Estimator */
+    .est-grid {
+      display: grid;
+      grid-template-columns: 1.12fr 0.88fr;
+      gap: 26px;
+      align-items: start;
+    }
+    .est-card {
+      background: #FFFFFF;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius);
+      padding: 28px;
+    }
+    .field { margin-bottom: 20px; }
+    .field:last-child { margin-bottom: 0; }
+    .field label {
+      display: block;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 10px;
+    }
+    .obj-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .obj-btn {
+      background: var(--slate-bg);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 12px 14px;
+      text-align: left;
+      cursor: pointer;
+      transition: background 0.14s ease, border-color 0.14s ease;
+    }
+    .obj-btn strong {
+      display: block;
+      font-size: 14px;
+      color: var(--ink);
+    }
+    .obj-btn span {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--volt-dark);
+      margin-top: 2px;
+    }
+    .obj-btn.is-active {
+      background: var(--ink);
+      border-color: var(--ink);
+    }
+    .obj-btn.is-active strong { color: #FFFFFF; }
+    .obj-btn.is-active span { color: #FCD34D; }
+
+    .text-input, .select-input {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 9px;
+      border: 1px solid var(--border-strong);
+      background: #FFFFFF;
+      font-size: 14px;
+      color: var(--ink);
+    }
+
+    .wa-summary {
+      background: var(--ink);
+      color: #F8FAFC;
+      border-radius: var(--radius);
+      padding: 28px;
+      border-top: 4px solid var(--volt);
+      box-shadow: var(--shadow);
+    }
+    .wa-summary h3 {
+      font-size: 22px;
+      margin-bottom: 16px;
+    }
+    .sum-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 9px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      font-size: 14px;
+      color: #CBD5E1;
+    }
+    .sum-row strong { color: #FFFFFF; text-align: right; }
+    .sum-total {
+      padding: 18px 0;
+    }
+    .sum-total span {
+      display: block;
+      font-size: 13px;
+      color: #94A3B8;
+      margin-bottom: 4px;
+    }
+    .sum-total strong {
+      font-family: 'Onest', sans-serif;
+      font-size: 32px;
+      color: #FCD34D;
+    }
+    .wa-summary__note {
+      font-size: 12px;
+      color: #94A3B8;
+      margin-top: 12px;
+    }
+
+    /* Split section */
+    .split-wrap {
+      display: grid;
+      grid-template-columns: 0.92fr 1.08fr;
+      gap: 40px;
+      align-items: center;
+    }
+    .legal-box {
+      margin-top: 22px;
+      background: var(--slate-bg);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--volt);
+      border-radius: 10px;
+      padding: 18px 20px;
+      font-size: 14px;
+      color: var(--ink-soft);
+    }
+    .legal-box strong { color: var(--ink); }
+
+    /* Footer */
+    .footer {
+      background: var(--ink);
+      color: #CBD5E1;
+      padding: 44px 0 36px;
+    }
+    .footer__top {
+      display: flex;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+      padding-bottom: 22px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+    .footer__brand {
+      font-family: 'Onest', sans-serif;
+      font-size: 20px;
+      font-weight: 800;
+      color: #FFFFFF;
+      margin-bottom: 6px;
+    }
+    .footer__phone {
+      font-family: 'Onest', sans-serif;
+      font-size: 24px;
+      font-weight: 800;
+      color: #FFFFFF;
+      display: inline-block;
+      margin-bottom: 10px;
+      font-variant-numeric: tabular-nums;
+    }
+    .footer__bottom {
+      padding-top: 16px;
+      font-size: 13px;
+      color: #94A3B8;
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    /* Mobile bar */
+    .mobile-bar {
+      display: none;
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 70;
+      background: rgba(15, 23, 42, 0.97);
+      border-top: 2px solid var(--volt);
+      padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
+      gap: 8px;
+    }
+    .mobile-bar .btn { flex: 1; padding: 12px 10px; font-size: 14px; }
+
+    @media (max-width: 1024px) {
+      .cap-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 960px) {
+      .nav, .header__phone { display: none; }
+      .hero__grid, .tier-grid, .est-grid, .split-wrap { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 767px) {
+      .mobile-bar { display: flex; }
+      body { padding-bottom: 78px; }
+      .section { padding: 48px 0; }
+      .hero__strip { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+      .mini-stat { padding: 10px; }
+      .mini-stat strong { font-size: 15px; }
+    }
+    @media (max-width: 639px) {
+      .container { padding: 0 14px; }
+      .demo-strip__inner { padding: 8px 14px; font-size: 12px; }
+      .header__inner { min-height: 60px; gap: 8px; }
+      .brand__icon { width: 34px; height: 34px; }
+      .brand__name { font-size: 14px; }
+      .brand__sub { font-size: 11px; }
+      .header .btn { padding: 9px 11px; font-size: 12px; }
+      .obj-grid, .cap-grid { grid-template-columns: 1fr; }
+      .est-card, .wa-summary { padding: 20px 16px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="demo-strip" id="demoStrip">
+    <div class="demo-strip__inner">
+      <div class="demo-strip__text">
+        <strong>Концепт редизайна</strong> для «Электрик в Подольске — ИП Мельников» (elektrikpodolsk.ru) — перенесём на ваш домен с мобильной версией и заявками в WhatsApp
+      </div>
+      <button type="button" class="demo-strip__btn" id="hideDemoStrip">Скрыть</button>
+    </div>
+  </div>
+
+  <header class="header">
+    <div class="container header__inner">
+      <a href="#top" class="brand">
+        <span class="brand__icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <path d="M13.5 2.5 6 13.5h5.5L9.5 21.5 18 10.5h-5.5l1-8Z" fill="#D97706"/>
+          </svg>
+        </span>
+        <span class="brand__copy">
+          <span class="brand__name">Электрик · ИП Мельников</span>
+          <span class="brand__sub">Подольск, ул. Свердлова, 50А</span>
+        </span>
+      </a>
+
+      <nav class="nav" aria-label="Разделы">
+        <a href="#prices">Тарифы</a>
+        <a href="#estimator">Калькулятор</a>
+        <a href="#about">О мастере</a>
+      </nav>
+
+      <div class="header__actions">
+        <a href="tel:+79853331914" class="header__phone">+7 (985) 333-19-14</a>
+        <a href="https://wa.me/79853331914" target="_blank" rel="noopener" class="btn btn--wa btn--sm"><span>WhatsApp</span></a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero__grid">
+        <div>
+          <div class="spec-badges">
+            <span class="spec-badge spec-badge--volt">Опыт более 15 лет</span>
+            <span class="spec-badge">ИНН 503607879568</span>
+          </div>
+          <h1 class="hero__title">Электромонтаж в Подольске <span>с заявкой в 1 клик</span></h1>
+          <p class="hero__lead">
+            Замена и монтаж проводки в квартирах, частных домах и на пром­объектах. Сборка щитов и подключение 15 кВт. Современная мобильная версия и быстрый расчёт в WhatsApp вместо старой формы uCoz.
+          </p>
+          <div class="hero__cta">
+            <a href="#estimator" class="btn btn--volt btn--lg"><span>Подобрать расчёт</span></a>
+            <a href="https://wa.me/79853331914?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%9D%D1%83%D0%B6%D0%BD%D0%B0%20%D0%BA%D0%BE%D0%BD%D1%81%D1%83%D0%BB%D1%8C%D1%82%D0%B0%D1%86%D0%B8%D1%8F%20%D0%BF%D0%BE%20%D1%8D%D0%BB%D0%B5%D0%BA%D1%82%D1%80%D0%BE%D0%BC%D0%BE%D0%BD%D1%82%D0%B0%D0%B6%D1%83." target="_blank" rel="noopener" class="btn btn--wa btn--lg">
+              <span>Написать в WhatsApp</span>
+            </a>
+          </div>
+          <div class="hero__strip">
+            <div class="mini-stat">
+              <strong>&gt;15 лет</strong>
+              <span>практический опыт</span>
+            </div>
+            <div class="mini-stat">
+              <strong class="price">от&nbsp;30&nbsp;000&nbsp;₽</strong>
+              <span>1-комн. квартира</span>
+            </div>
+            <div class="mini-stat">
+              <strong>Подольск</strong>
+              <span>ул. Свердлова, 50А</span>
+            </div>
+          </div>
+        </div>
+
+        <figure class="tech-figure">
+          <div class="tech-figure__img">
+            <img src="./assets/hero.jpg" alt="Сборка электрощита и разводка кабеля в Подольске" />
+          </div>
+          <figcaption>
+            <span><strong>ИП Мельников</strong> · ИНН 503607879568</span>
+            <span>Окончательная смета после осмотра</span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section" id="prices">
+      <div class="container">
+        <div class="section__head">
+          <span class="eyebrow">Ориентир по квартирам</span>
+          <h2 class="section__title">Базовые ориентиры на электромонтаж</h2>
+          <p class="section__sub">Указаны подтверждённые стартовые цены. Точная смета формируется после осмотра объекта и схемы размещения точек.</p>
+        </div>
+
+        <div class="tier-grid">
+          <article class="tier-card">
+            <div>
+              <div class="tier-card__label">Квартира</div>
+              <h3>1-комнатная</h3>
+              <div class="tier-card__price price">от&nbsp;30&nbsp;000&nbsp;₽</div>
+              <p>Базовый ориентир на электромонтаж. Итоговая стоимость согласовывается после осмотра.</p>
+            </div>
+            <a href="#estimator" class="btn btn--outline" data-pick="1k"><span>Выбрать в расчёте</span></a>
+          </article>
+
+          <article class="tier-card tier-card--featured">
+            <div>
+              <div class="tier-card__label">Квартира</div>
+              <h3>2-комнатная</h3>
+              <div class="tier-card__price price">от&nbsp;37&nbsp;000&nbsp;₽</div>
+              <p>Базовый ориентир на электромонтаж. Итоговая стоимость согласовывается после осмотра.</p>
+            </div>
+            <a href="#estimator" class="btn btn--volt" data-pick="2k"><span>Выбрать в расчёте</span></a>
+          </article>
+
+          <article class="tier-card">
+            <div>
+              <div class="tier-card__label">Квартира</div>
+              <h3>3-комнатная</h3>
+              <div class="tier-card__price price">от&nbsp;45&nbsp;000&nbsp;₽</div>
+              <p>Базовый ориентир на электромонтаж. Итоговая стоимость согласовывается после осмотра.</p>
+            </div>
+            <a href="#estimator" class="btn btn--outline" data-pick="3k"><span>Выбрать в расчёте</span></a>
+          </article>
+        </div>
+
+        <div class="cap-grid">
+          <div class="cap-item">
+            <strong>Частные дома</strong>
+            <span>Разводка и монтаж · смета после осмотра</span>
+          </div>
+          <div class="cap-item">
+            <strong>Сборка щитов</strong>
+            <span>Распределительные щиты · расчёт по проекту</span>
+          </div>
+          <div class="cap-item">
+            <strong>Ввод 15 кВт</strong>
+            <span>Подключение и автоматика · после осмотра</span>
+          </div>
+          <div class="cap-item">
+            <strong>Промэлектромонтаж</strong>
+            <span>Коммерческие и производственные объекты</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--slate" id="estimator">
+      <div class="container">
+        <div class="section__head">
+          <span class="eyebrow">1-tap заявка в WhatsApp</span>
+          <h2 class="section__title">Калькулятор-заявка для быстрого расчёта</h2>
+          <p class="section__sub">Выберите тип объекта и отправьте готовую заявку напрямую в WhatsApp — без громоздких форм и ожидания перезвона.</p>
+        </div>
+
+        <div class="est-grid">
+          <div class="est-card">
+            <div class="field">
+              <label>Тип объекта</label>
+              <div class="obj-grid" id="objectGrid">
+                <button type="button" class="obj-btn" data-id="1k" data-name="1-комн. квартира" data-price="от 30 000 ₽">
+                  <strong>1-комн. квартира</strong>
+                  <span class="price">от&nbsp;30&nbsp;000&nbsp;₽</span>
+                </button>
+                <button type="button" class="obj-btn is-active" data-id="2k" data-name="2-комн. квартира" data-price="от 37 000 ₽">
+                  <strong>2-комн. квартира</strong>
+                  <span class="price">от&nbsp;37&nbsp;000&nbsp;₽</span>
+                </button>
+                <button type="button" class="obj-btn" data-id="3k" data-name="3-комн. квартира" data-price="от 45 000 ₽">
+                  <strong>3-комн. квартира</strong>
+                  <span class="price">от&nbsp;45&nbsp;000&nbsp;₽</span>
+                </button>
+                <button type="button" class="obj-btn" data-id="house" data-name="Частный дом" data-price="смета после осмотра">
+                  <strong>Частный дом</strong>
+                  <span>после осмотра</span>
+                </button>
+                <button type="button" class="obj-btn" data-id="panel" data-name="Сборка электрощита" data-price="смета после осмотра">
+                  <strong>Электрощит</strong>
+                  <span>после осмотра</span>
+                </button>
+                <button type="button" class="obj-btn" data-id="15kw" data-name="Ввод 15 кВт / Проммонтаж" data-price="смета после осмотра">
+                  <strong>15 кВт / пром­объект</strong>
+                  <span>после осмотра</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="wallType">Задача</label>
+              <select id="wallType" class="select-input">
+                <option value="Монтаж с нуля (новостройка / объект)">Монтаж с нуля (новостройка / объект)</option>
+                <option value="Замена старой проводки">Замена старой проводки</option>
+                <option value="Сборка и переборка щита">Сборка и переборка щита</option>
+                <option value="Подключение 15 кВт / осмотр">Подключение 15 кВт / осмотр</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="addrNote">Адрес или ориентир в Подольске (необязательно)</label>
+              <input type="text" id="addrNote" class="text-input" placeholder="Например: мкр. Кузнечики, 2-комн." />
+            </div>
+          </div>
+
+          <aside class="wa-summary" aria-live="polite">
+            <h3>Готово к отправке</h3>
+            <div class="sum-row">
+              <span>Объект</span>
+              <strong id="sumObj">2-комн. квартира</strong>
+            </div>
+            <div class="sum-row">
+              <span>Задача</span>
+              <strong id="sumTask">Монтаж с нуля</strong>
+            </div>
+            <div class="sum-row">
+              <span>Исполнитель</span>
+              <strong>ИП Мельников</strong>
+            </div>
+            <div class="sum-total">
+              <span>Ориентир по прайсу</span>
+              <strong class="price" id="sumPrice">от&nbsp;37&nbsp;000&nbsp;₽</strong>
+            </div>
+            <a id="waSubmitBtn" href="https://wa.me/79853331914" target="_blank" rel="noopener" class="btn btn--wa btn--lg" style="width: 100%;">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.6 14.1c-.2.7-1.4 1.3-1.9 1.4-.5.1-1.1.1-1.8-.1a14 14 0 0 1-5.6-3.7 7.6 7.6 0 0 1-1.7-3.9c0-.9.5-1.5.9-1.8.2-.2.5-.3.8-.3h.6c.2 0 .4 0 .6.5l.8 1.9c.1.2.1.4 0 .6l-.4.5c-.2.2-.3.4-.1.7.2.4.9 1.4 1.9 2.3 1.3 1.1 2.3 1.4 2.7 1.6.3.1.5.1.7-.1l.7-.8c.2-.2.4-.2.6-.1l1.8.9c.3.1.5.2.5.4.1.2.1.6-.1 1Z"/></svg>
+              <span>Отправить в WhatsApp</span>
+            </a>
+            <p class="wa-summary__note">Откроется чат с +7 (985) 333-19-14 с уже заполненным текстом заявки. Окончательная смета всегда согласовывается после осмотра.</p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="about">
+      <div class="container split-wrap">
+        <figure class="tech-figure">
+          <div class="tech-figure__img">
+            <img src="./assets/detail.jpg" alt="Аккуратная раскладка кабеля и монтаж электроточек" />
+          </div>
+          <figcaption>
+            <span><strong>Аккуратный электромонтаж</strong> · опыт &gt;15 лет</span>
+            <span>Подольск</span>
+          </figcaption>
+        </figure>
+
+        <div>
+          <span class="eyebrow">Официальная работа</span>
+          <h2 class="section__title" style="margin-bottom: 14px;">Понятные условия без перегруженных шаблонов</h2>
+          <p class="section__sub">
+            В этом концепте старый uCoz-интерфейс заменён на лёгкую мобильную страницу: клиент сразу видит ориентиры цен по квартирам, список сложных работ и в одно касание переходит в WhatsApp к мастеру.
+          </p>
+          <div class="legal-box">
+            <div><strong>ИП Мельников</strong></div>
+            <div class="tnum">ИНН: 503607879568</div>
+            <div>Адрес: г. Подольск, ул. Свердлова, 50А</div>
+            <div>Телефон / WhatsApp: <strong>+7 (985) 333-19-14</strong></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__top">
+        <div>
+          <div class="footer__brand">Электрик в Подольске — ИП Мельников</div>
+          <p>г. Подольск, ул. Свердлова, 50А · ИНН 503607879568</p>
+          <p style="margin-top: 4px;">Опыт более 15 лет · окончательная смета после осмотра</p>
+        </div>
+        <div>
+          <a href="tel:+79853331914" class="footer__phone">+7 (985) 333-19-14</a>
+          <div>
+            <a href="https://wa.me/79853331914" target="_blank" rel="noopener" class="btn btn--wa btn--sm"><span>Написать в WhatsApp</span></a>
+          </div>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <span>Концепт редизайна для elektrikpodolsk.ru</span>
+        <span>Мобильная версия с заявкой в WhatsApp в 1 клик</span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="mobile-bar" role="region" aria-label="Быстрые действия">
+    <a href="tel:+79853331914" class="btn btn--volt"><span>Позвонить</span></a>
+    <a id="mobileWaBtn" href="https://wa.me/79853331914" target="_blank" rel="noopener" class="btn btn--wa"><span>WhatsApp</span></a>
+  </div>
+
+  <script>
+    (function () {
+      const strip = document.getElementById('demoStrip');
+      document.getElementById('hideDemoStrip').addEventListener('click', function () {
+        strip.classList.add('is-hidden');
+      });
+
+      const objBtns = Array.from(document.querySelectorAll('#objectGrid .obj-btn'));
+      const pickBtns = Array.from(document.querySelectorAll('[data-pick]'));
+      const wallType = document.getElementById('wallType');
+      const addrNote = document.getElementById('addrNote');
+      const sumObj = document.getElementById('sumObj');
+      const sumTask = document.getElementById('sumTask');
+      const sumPrice = document.getElementById('sumPrice');
+      const waSubmitBtn = document.getElementById('waSubmitBtn');
+      const mobileWaBtn = document.getElementById('mobileWaBtn');
+
+      let selectedName = '2-комн. квартира';
+      let selectedPrice = 'от 37 000 ₽';
+
+      function sync() {
+        const task = wallType.value;
+        const addr = addrNote.value.trim();
+
+        sumObj.textContent = selectedName;
+        sumTask.textContent = task;
+        sumPrice.textContent = selectedPrice.replace(/ /g, '\u00A0');
+
+        const lines = [
+          'Здравствуйте! Заявка с сайта elektrikpodolsk.ru:',
+          '• Объект: ' + selectedName,
+          '• Ориентир: ' + selectedPrice,
+          '• Задача: ' + task
+        ];
+        if (addr) lines.push('• Адрес/комментарий: ' + addr);
+
+        const url = 'https://wa.me/79853331914?text=' + encodeURIComponent(lines.join('\n'));
+        waSubmitBtn.href = url;
+        if (mobileWaBtn) mobileWaBtn.href = url;
+      }
+
+      function selectById(id) {
+        objBtns.forEach(function (btn) {
+          const active = btn.getAttribute('data-id') === id;
+          btn.classList.toggle('is-active', active);
+          if (active) {
+            selectedName = btn.getAttribute('data-name');
+            selectedPrice = btn.getAttribute('data-price');
+          }
+        });
+        sync();
+      }
+
+      objBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          selectById(btn.getAttribute('data-id'));
+        });
+      });
+
+      pickBtns.forEach(function (link) {
+        link.addEventListener('click', function () {
+          selectById(link.getAttribute('data-pick'));
+        });
+      });
+
+      wallType.addEventListener('change', sync);
+      addrNote.addEventListener('input', sync);
+      sync();
+    })();
+  </script>
+</body>
+</html>

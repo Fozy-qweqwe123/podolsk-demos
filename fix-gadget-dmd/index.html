@@ -1,0 +1,1029 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Fix gadget — ремонт смартфонов, ноутбуков и планшетов в Домодедово</title>
+  <meta name="description" content="Сервисный центр Fix gadget в Домодедово: ЖК «Новое Домодедово», ул. Курыжова, 7, вход через «Пятёрочку». Ремонт смартфонов, ПК, ноутбуков, планшетов и аксессуары. Ежедневно 11:00–21:00." />
+  <meta name="theme-color" content="#F6F8FB" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230F172A'/%3E%3Crect x='14' y='14' width='36' height='36' rx='8' fill='none' stroke='%230D9488' stroke-width='4'/%3E%3Cpath d='M25 32h14M32 25v14' stroke='%230D9488' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Rubik:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #F6F8FB;
+      --surface: #FFFFFF;
+      --surface-alt: #ECF2F7;
+      --ink: #0F172A;
+      --ink-soft: #475569;
+      --accent: #0D9488;
+      --accent-hover: #0F766E;
+      --accent-soft: rgba(13, 148, 136, 0.1);
+      --line: #E2E8F0;
+      --line-strong: #CBD5E1;
+      --font-display: 'Rubik', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --radius: 14px;
+      --shadow: 0 12px 32px rgba(15, 23, 42, 0.06);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      overflow-x: clip;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    img { display: block; max-width: 100%; height: auto; }
+    a { color: inherit; text-decoration: none; }
+    button, input, textarea, select { font-family: inherit; }
+
+    .container {
+      width: min(1200px, 100% - 40px);
+      margin-inline: auto;
+    }
+    .tabular { font-variant-numeric: tabular-nums; }
+    .price-token {
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Demo strip */
+    .demo-strip {
+      background: var(--ink);
+      color: #F8FAFC;
+      font-size: 13px;
+    }
+    .demo-strip.is-hidden { display: none; }
+    .demo-strip-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 8px 0;
+    }
+    .demo-strip-btn {
+      flex-shrink: 0;
+      background: rgba(255, 255, 255, 0.1);
+      color: #FFFFFF;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 6px;
+      padding: 4px 10px;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+    .demo-strip-btn:hover { background: rgba(255, 255, 255, 0.2); }
+
+    /* Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(246, 248, 251, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      padding: 13px 0;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+      flex-shrink: 1;
+    }
+    .brand-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: var(--ink);
+      display: grid;
+      place-items: center;
+      color: #14B8A6;
+      flex-shrink: 0;
+    }
+    .brand-copy {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+    }
+    .brand-title {
+      font-family: var(--font-display);
+      font-size: 19px;
+      font-weight: 700;
+      line-height: 1.1;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .brand-sub {
+      font-size: 12px;
+      color: var(--ink-soft);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--ink-soft);
+    }
+    .nav a:hover { color: var(--accent); }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 20px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 600;
+      line-height: 1;
+      border: 1px solid transparent;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.16s ease, border-color 0.16s ease, color 0.16s ease, transform 0.12s ease;
+    }
+    .btn:active { transform: translateY(1px); }
+    .btn-primary { background: var(--accent); color: #FFFFFF; }
+    .btn-primary:hover { background: var(--accent-hover); }
+    .btn-dark { background: var(--ink); color: #FFFFFF; }
+    .btn-dark:hover { background: #1E293B; }
+    .btn-outline {
+      background: var(--surface);
+      border-color: var(--line-strong);
+      color: var(--ink);
+    }
+    .btn-outline:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .header-cta {
+      flex-shrink: 0;
+      padding: 10px 16px;
+      font-size: 13px;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 44px 0 56px;
+      background:
+        linear-gradient(to right, rgba(15, 23, 42, 0.035) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(15, 23, 42, 0.035) 1px, transparent 1px),
+        var(--bg);
+      background-size: 36px 36px;
+      border-bottom: 1px solid var(--line);
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.04fr 0.96fr;
+      gap: 40px;
+      align-items: center;
+    }
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--line-strong);
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ink);
+      margin-bottom: 18px;
+    }
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+    h1 {
+      font-family: var(--font-display);
+      font-size: clamp(32px, 4.4vw, 52px);
+      font-weight: 700;
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+      margin: 0 0 18px;
+    }
+    h1 .accent { color: var(--accent); }
+    .hero-lead {
+      font-size: 16.5px;
+      color: var(--ink-soft);
+      margin: 0 0 26px;
+      max-width: 52ch;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+    .kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .kpi-box {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+    .kpi-box strong {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.2;
+    }
+    .kpi-box span {
+      display: block;
+      font-size: 12.5px;
+      color: var(--ink-soft);
+      margin-top: 3px;
+    }
+
+    /* Figures */
+    .media-card {
+      margin: 0;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+    .media-img-wrap {
+      aspect-ratio: 4 / 3;
+      overflow: hidden;
+      background: var(--surface-alt);
+    }
+    .media-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .media-card figcaption {
+      padding: 12px 16px;
+      font-size: 13px;
+      color: var(--ink-soft);
+      border-top: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--surface);
+    }
+    .media-card figcaption strong {
+      color: var(--accent);
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    /* Sections */
+    .section {
+      padding: 64px 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .section-head {
+      margin-bottom: 32px;
+      max-width: 64ch;
+    }
+    .section-label {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 8px;
+      display: block;
+    }
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(26px, 3vw, 36px);
+      font-weight: 700;
+      line-height: 1.15;
+      margin: 0 0 10px;
+      letter-spacing: -0.015em;
+    }
+    .section-desc {
+      margin: 0;
+      font-size: 15.5px;
+      color: var(--ink-soft);
+    }
+
+    /* Services 4-card */
+    .bento-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .service-tile {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+      transition: border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+    .service-tile:hover {
+      border-color: var(--accent);
+      box-shadow: var(--shadow);
+    }
+    .tile-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      display: grid;
+      place-items: center;
+      margin-bottom: 14px;
+    }
+    .service-tile h3 {
+      font-family: var(--font-display);
+      font-size: 19px;
+      font-weight: 600;
+      margin: 0 0 8px;
+    }
+    .service-tile p {
+      margin: 0;
+      font-size: 14px;
+      color: var(--ink-soft);
+    }
+    .tile-foot {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--accent);
+      padding-top: 12px;
+      border-top: 1px solid var(--line);
+    }
+
+    /* Interactive Selector */
+    .selector-layout {
+      display: grid;
+      grid-template-columns: 1.18fr 0.82fr;
+      gap: 24px;
+      align-items: start;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 26px;
+    }
+    .card-dark {
+      background: var(--ink);
+      color: #F8FAFC;
+      border-color: var(--ink);
+      position: sticky;
+      top: 86px;
+    }
+    .block-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink-soft);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin: 0 0 10px;
+    }
+    .step-block { margin-bottom: 22px; }
+    .step-block:last-child { margin-bottom: 0; }
+
+    .device-tabs {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+    }
+    .tab-btn {
+      padding: 11px 10px;
+      border-radius: 10px;
+      background: var(--bg);
+      border: 1px solid var(--line-strong);
+      color: var(--ink);
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+    .tab-btn:hover { border-color: var(--accent); }
+    .tab-btn.is-active {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: #FFFFFF;
+    }
+
+    .issue-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .chip-btn {
+      padding: 9px 13px;
+      border-radius: 8px;
+      background: var(--bg);
+      border: 1px solid var(--line-strong);
+      color: var(--ink);
+      font-size: 13.5px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+    .chip-btn:hover { border-color: var(--accent); }
+    .chip-btn.is-active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #FFFFFF;
+    }
+
+    .input-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .field {
+      width: 100%;
+      padding: 11px 13px;
+      border-radius: 9px;
+      border: 1px solid var(--line-strong);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 14.5px;
+    }
+    .field:focus {
+      outline: 2px solid rgba(13, 148, 136, 0.25);
+      border-color: var(--accent);
+    }
+
+    .summary-badge {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 600;
+      color: #5EEAD4;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+    .card-dark h3 {
+      font-family: var(--font-display);
+      font-size: 24px;
+      margin: 0 0 12px;
+      line-height: 1.2;
+    }
+    .summary-box {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 10px;
+      padding: 14px;
+      font-size: 14px;
+      line-height: 1.55;
+      color: #E2E8F0;
+      white-space: pre-line;
+      margin-bottom: 18px;
+    }
+    .card-dark .btn-primary { width: 100%; }
+    .summary-foot {
+      font-size: 12.5px;
+      color: #94A3B8;
+      margin: 12px 0 0;
+    }
+
+    /* Lab showcase */
+    .lab-split {
+      display: grid;
+      grid-template-columns: 0.96fr 1.04fr;
+      gap: 40px;
+      align-items: center;
+    }
+    .steps-grid {
+      display: grid;
+      gap: 14px;
+      margin-top: 22px;
+    }
+    .step-row {
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 16px;
+    }
+    .step-idx {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 15px;
+      color: var(--accent);
+      background: var(--accent-soft);
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    .step-row strong {
+      display: block;
+      font-size: 15px;
+      margin-bottom: 3px;
+    }
+    .step-row span {
+      font-size: 14px;
+      color: var(--ink-soft);
+    }
+
+    /* Location */
+    .loc-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .loc-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 22px;
+    }
+    .loc-card h3 {
+      font-size: 12.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      margin: 0 0 10px;
+      font-weight: 700;
+    }
+    .loc-card p {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 500;
+    }
+    .loc-card .muted {
+      margin-top: 6px;
+      font-size: 14px;
+      font-weight: 400;
+      color: var(--ink-soft);
+    }
+    .text-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 12px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--accent);
+    }
+    .text-link:hover { text-decoration: underline; }
+
+    .site-footer {
+      padding: 26px 0 38px;
+      font-size: 13px;
+      color: var(--ink-soft);
+    }
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .mobile-bar { display: none; }
+
+    @media (max-width: 1024px) {
+      .bento-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 900px) {
+      .nav { display: none; }
+      .hero-grid,
+      .selector-layout,
+      .lab-split,
+      .loc-grid { grid-template-columns: 1fr; }
+      .card-dark { position: static; }
+    }
+    @media (max-width: 768px) {
+      body { padding-bottom: 78px; }
+      .mobile-bar {
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 60;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+        background: rgba(15, 23, 42, 0.96);
+        backdrop-filter: blur(8px);
+        padding: 10px 14px calc(10px + env(safe-area-inset-bottom, 0px));
+        border-top: 1px solid rgba(255, 255, 255, 0.14);
+      }
+      .mobile-bar .btn { width: 100%; padding: 12px 10px; font-size: 13.5px; }
+      .mobile-bar .btn-outline {
+        background: transparent;
+        border-color: rgba(255, 255, 255, 0.3);
+        color: #FFFFFF;
+      }
+    }
+    @media (max-width: 639px) {
+      .container { width: min(1200px, 100% - 28px); }
+      .header-inner { gap: 10px; padding: 11px 0; }
+      .brand-icon { width: 32px; height: 32px; }
+      .brand-title { font-size: 16px; }
+      .brand-sub { font-size: 11px; }
+      .header-cta { padding: 9px 12px; font-size: 12.5px; }
+      .hero { padding: 28px 0 40px; }
+      .kpi-strip { grid-template-columns: 1fr; }
+      .kpi-box {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 10px;
+      }
+      .kpi-box span { margin-top: 0; }
+      .bento-grid,
+      .device-tabs,
+      .input-row { grid-template-columns: 1fr; }
+      .section { padding: 46px 0; }
+      .card { padding: 20px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="demo-strip" id="demoStrip" role="region" aria-label="Уведомление о демонстрации">
+    <div class="container demo-strip-inner">
+      <span>Демо-страница сервиса Fix gadget. Точная стоимость ремонта определяется после диагностики устройства.</span>
+      <button type="button" class="demo-strip-btn" id="demoStripClose">Скрыть</button>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand">
+        <span class="brand-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M9 12h6M12 9v6" stroke-linecap="round"/></svg>
+        </span>
+        <span class="brand-copy">
+          <span class="brand-title">Fix gadget</span>
+          <span class="brand-sub">ЖК «Новое Домодедово» · Курыжова, 7</span>
+        </span>
+      </a>
+      <nav class="nav" aria-label="Навигация">
+        <a href="#services">Услуги</a>
+        <a href="#selector">Подбор ремонта</a>
+        <a href="#process">Как проходит</a>
+        <a href="#contacts">Как найти</a>
+      </nav>
+      <a href="#selector" class="btn btn-primary header-cta">Записаться</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="status-pill">
+            <span class="status-dot" aria-hidden="true"></span>
+            Ежедневно с <span class="tabular">11:00</span> до <span class="tabular">21:00</span>
+          </span>
+          <h1>Ремонт смартфонов, ноутбуков и <span class="accent">планшетов</span> в Домодедово</h1>
+          <p class="hero-lead">
+            Сервисный центр Fix gadget в мкр. Южный: ЖК «Новое Домодедово», ул. Курыжова, 7, вход через «Пятёрочку». Помогаем с техникой и подбираем аксессуары — сначала диагностируем и согласуем стоимость.
+          </p>
+          <div class="hero-actions">
+            <a href="#selector" class="btn btn-primary">Выбрать устройство</a>
+            <a href="tel:+79262646991" class="btn btn-outline tabular">+7 (926) 264-69-91</a>
+          </div>
+          <div class="kpi-strip">
+            <div class="kpi-box">
+              <strong class="tabular">5.0 / 68</strong>
+              <span>оценок на картах</span>
+            </div>
+            <div class="kpi-box">
+              <strong>Хорошее место</strong>
+              <span>награда сервиса</span>
+            </div>
+            <div class="kpi-box">
+              <strong class="tabular">11:00–21:00</strong>
+              <span>без выходных</span>
+            </div>
+          </div>
+        </div>
+
+        <figure class="media-card">
+          <div class="media-img-wrap">
+            <img src="./assets/hero.jpg" alt="Диагностика и ремонт электроники в Fix gadget" width="800" height="600" />
+          </div>
+          <figcaption>
+            <span>Приём смартфонов, ноутбуков и планшетов в мкр. Южный</span>
+            <strong>Fix gadget</strong>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section" id="services">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-label">Направления сервиса</span>
+          <h2 class="section-title">С какой техникой работаем</h2>
+          <p class="section-desc">Подбираем запчасти и способ ремонта под конкретную модель. Окончательную цену называем после проверки устройства.</p>
+        </div>
+
+        <div class="bento-grid">
+          <article class="service-tile">
+            <div>
+              <div class="tile-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M12 18h.01" stroke-linecap="round"/></svg>
+              </div>
+              <h3>Ремонт смартфонов</h3>
+              <p>Экраны, аккумуляторы, разъёмы зарядки, динамики, микрофоны и восстановление после падений или влаги.</p>
+            </div>
+            <div class="tile-foot">Уточнить по модели</div>
+          </article>
+
+          <article class="service-tile">
+            <div>
+              <div class="tile-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M2 20h20" stroke-linecap="round"/></svg>
+              </div>
+              <h3>ПК и ноутбуки</h3>
+              <p>Диагностика неисправностей, чистка и замена термопасты, клавиатуры, матрицы, батареи, апгрейд SSD и памяти.</p>
+            </div>
+            <div class="tile-foot">После диагностики</div>
+          </article>
+
+          <article class="service-tile">
+            <div>
+              <div class="tile-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M12 17h.01" stroke-linecap="round"/></svg>
+              </div>
+              <h3>Планшеты</h3>
+              <p>Замена дисплеев и тачскринов, аккумуляторов, ремонт гнезда зарядки и программное обслуживание.</p>
+            </div>
+            <div class="tile-foot">Уточнить по модели</div>
+          </article>
+
+          <article class="service-tile">
+            <div>
+              <div class="tile-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L3 14h7l-1 8 10-12h-7l1-8z" stroke-linejoin="round"/></svg>
+              </div>
+              <h3>Аксессуары</h3>
+              <p>Защитные стёкла, чехлы, кабели, блоки питания и другие расходники на каждый день с подбором под модель.</p>
+            </div>
+            <div class="tile-foot">В наличии в сервисе</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="selector">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-label">Быстрый запрос</span>
+          <h2 class="section-title">Уточнить ремонт в WhatsApp</h2>
+          <p class="section-desc">Отметьте тип техники и симптом — сформируем понятное сообщение для мастера на ул. Курыжова, 7.</p>
+        </div>
+
+        <div class="selector-layout">
+          <div class="card">
+            <div class="step-block">
+              <p class="block-title">1. Выберите устройство</p>
+              <div class="device-tabs" id="deviceTabs">
+                <button type="button" class="tab-btn is-active" data-device="Смартфон">Смартфон</button>
+                <button type="button" class="tab-btn" data-device="Ноутбук / ПК">Ноутбук / ПК</button>
+                <button type="button" class="tab-btn" data-device="Планшет">Планшет</button>
+                <button type="button" class="tab-btn" data-device="Аксессуары">Аксессуары</button>
+              </div>
+            </div>
+
+            <div class="step-block">
+              <p class="block-title">2. Что случилось</p>
+              <div class="issue-chips" id="issueChips"></div>
+            </div>
+
+            <div class="step-block">
+              <p class="block-title">3. Модель и детали</p>
+              <div class="input-row">
+                <input type="text" class="field" id="modelInput" placeholder="Модель (например: iPhone 13 или Lenovo)" />
+                <input type="text" class="field" id="extraInput" placeholder="Удобное время визита (по желанию)" />
+              </div>
+            </div>
+          </div>
+
+          <aside class="card card-dark" aria-live="polite">
+            <span class="summary-badge">Черновик обращения</span>
+            <h3 id="summaryHeading">Смартфон · Разбит экран</h3>
+            <div class="summary-box" id="summaryText"></div>
+            <a id="waSendBtn" class="btn btn-primary" href="https://wa.me/79262646991" target="_blank" rel="noopener">
+              Отправить в WhatsApp
+            </a>
+            <p class="summary-foot">Ответим по наличию деталей, срокам и ориентировочному порядку работ.</p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="process">
+      <div class="container lab-split">
+        <figure class="media-card">
+          <div class="media-img-wrap">
+            <img src="./assets/detail.jpg" alt="Инструменты для точного ремонта электроники" width="800" height="600" />
+          </div>
+          <figcaption>
+            <span>Точная разборка и проверка после сборки</span>
+            <strong>Контроль работы</strong>
+          </figcaption>
+        </figure>
+
+        <div>
+          <span class="section-label">Порядок работы</span>
+          <h2 class="section-title">Без сюрпризов по цене</h2>
+          <div class="steps-grid">
+            <div class="step-row">
+              <span class="step-idx tabular">01</span>
+              <div>
+                <strong>Приём и первичная диагностика</strong>
+                <span>Осматриваем устройство, проверяем ключевые узлы и фиксируем симптомы.</span>
+              </div>
+            </div>
+            <div class="step-row">
+              <span class="step-idx tabular">02</span>
+              <div>
+                <strong>Согласование до начала ремонта</strong>
+                <span>Называем причину поломки, варианты запчастей и сроки. Работаем только после вашего согласия.</span>
+              </div>
+            </div>
+            <div class="step-row">
+              <span class="step-idx tabular">03</span>
+              <div>
+                <strong>Выдача и проверка на месте</strong>
+                <span>Проверяем основные функции при вас и при необходимости подбираем защитное стекло или чехол.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="contacts" style="border-bottom: none;">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-label">Контакты</span>
+          <h2 class="section-title">Где мы находимся</h2>
+        </div>
+
+        <div class="loc-grid">
+          <div class="loc-card">
+            <h3>Адрес</h3>
+            <p>Домодедово, мкр. Южный, ул. Курыжова, 7</p>
+            <p class="muted">ЖК «Новое Домодедово», вход через «Пятёрочку»</p>
+            <a class="text-link" href="https://yandex.ru/maps/?text=%D0%94%D0%BE%D0%BC%D0%BE%D0%B4%D0%B5%D0%B4%D0%BE%D0%B2%D0%BE%2C%20%D1%83%D0%BB.%20%D0%9A%D1%83%D1%80%D1%8B%D0%B6%D0%BE%D0%B2%D0%B0%2C%207" target="_blank" rel="noopener">Открыть на карте →</a>
+          </div>
+
+          <div class="loc-card">
+            <h3>График работы</h3>
+            <p class="tabular">Ежедневно: 11:00–21:00</p>
+            <p class="muted">Удобно зайти после работы или в выходные</p>
+          </div>
+
+          <div class="loc-card">
+            <h3>Телефон и WhatsApp</h3>
+            <p><a href="tel:+79262646991" class="tabular">+7 (926) 264-69-91</a></p>
+            <p class="muted">Быстрый ответ по ремонту и аксессуарам</p>
+            <a class="text-link" href="https://wa.me/79262646991" target="_blank" rel="noopener">Написать в WhatsApp →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>© Fix gadget · Домодедово, ул. Курыжова, 7</span>
+      <span>Стоимость ремонта уточняется после диагностики</span>
+    </div>
+  </footer>
+
+  <div class="mobile-bar" role="navigation" aria-label="Быстрая связь">
+    <a href="tel:+79262646991" class="btn btn-outline">Позвонить</a>
+    <a id="mobileWaBtn" href="https://wa.me/79262646991" class="btn btn-primary" target="_blank" rel="noopener">WhatsApp</a>
+  </div>
+
+  <script>
+    (function () {
+      const strip = document.getElementById('demoStrip');
+      const stripClose = document.getElementById('demoStripClose');
+      if (strip && stripClose) {
+        stripClose.addEventListener('click', function () {
+          strip.classList.add('is-hidden');
+        });
+      }
+
+      const issuesByDevice = {
+        'Смартфон': ['Разбит экран', 'Быстро садится батарея', 'Не заряжается', 'Нет звука / микрофон', 'Попала влага', 'Другое'],
+        'Ноутбук / ПК': ['Не включается', 'Шумит и греется', 'Замена экрана / клавиатуры', 'Медленно работает (SSD/RAM)', 'Не заряжается', 'Другое'],
+        'Планшет': ['Разбит экран / стекло', 'Не держит заряд', 'Сломан разъём зарядки', 'Программный сбой', 'Другое'],
+        'Аксессуары': ['Защитное стекло', 'Чехол на модель', 'Кабель / зарядный блок', 'Консультация по подбору']
+      };
+
+      const state = {
+        device: 'Смартфон',
+        issue: 'Разбит экран',
+        model: '',
+        extra: ''
+      };
+
+      const deviceTabs = document.querySelectorAll('#deviceTabs .tab-btn');
+      const issueChipsWrap = document.getElementById('issueChips');
+      const modelInput = document.getElementById('modelInput');
+      const extraInput = document.getElementById('extraInput');
+      const summaryHeading = document.getElementById('summaryHeading');
+      const summaryText = document.getElementById('summaryText');
+      const waSendBtn = document.getElementById('waSendBtn');
+      const mobileWaBtn = document.getElementById('mobileWaBtn');
+
+      function renderIssues() {
+        const list = issuesByDevice[state.device] || [];
+        if (list.indexOf(state.issue) === -1) {
+          state.issue = list[0] || '';
+        }
+        issueChipsWrap.innerHTML = '';
+        list.forEach(function (label) {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'chip-btn' + (label === state.issue ? ' is-active' : '');
+          btn.textContent = label;
+          btn.addEventListener('click', function () {
+            state.issue = label;
+            renderIssues();
+            updateSummary();
+          });
+          issueChipsWrap.appendChild(btn);
+        });
+      }
+
+      function updateSummary() {
+        const lines = [
+          'Здравствуйте! Пишу с сайта Fix gadget.',
+          'Устройство: ' + state.device,
+          'Запрос: ' + state.issue
+        ];
+        if (state.model.trim()) lines.push('Модель: ' + state.model.trim());
+        if (state.extra.trim()) lines.push('Удобное время: ' + state.extra.trim());
+
+        const text = lines.join('\n');
+        const waUrl = 'https://wa.me/79262646991?text=' + encodeURIComponent(text);
+        summaryHeading.textContent = state.device + ' · ' + state.issue;
+        summaryText.textContent = text;
+        waSendBtn.href = waUrl;
+        if (mobileWaBtn) mobileWaBtn.href = waUrl;
+      }
+
+      deviceTabs.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          deviceTabs.forEach(function (b) { b.classList.remove('is-active'); });
+          btn.classList.add('is-active');
+          state.device = btn.getAttribute('data-device') || 'Смартфон';
+          renderIssues();
+          updateSummary();
+        });
+      });
+
+      modelInput.addEventListener('input', function () {
+        state.model = modelInput.value;
+        updateSummary();
+      });
+
+      extraInput.addEventListener('input', function () {
+        state.extra = extraInput.value;
+        updateSummary();
+      });
+
+      renderIssues();
+      updateSummary();
+    })();
+  </script>
+</body>
+</html>

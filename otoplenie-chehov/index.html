@@ -1,0 +1,1026 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Отопление-Чехов — Монтаж котлов, радиаторов и тёплого пола</title>
+  <meta name="description" content="Концепт редизайна для «Отопление-Чехов» (otoplenie-chehov.ru). Монтаж настенных и напольных котлов, бойлеров, радиаторов и водяного тёплого пола в Чехове и Серпухове." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23162B24'/%3E%3Cpath d='M18 44V20M28 44V20M38 44V20M48 44V20' stroke='%23F7F5F0' stroke-width='5' stroke-linecap='round'/%3E%3Cpath d='M14 26h36M14 38h36' stroke='%23B45309' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #F7F5F0;
+      --surface: #EFECE4;
+      --card: #FFFFFF;
+      --pine: #162B24;
+      --pine-soft: #214036;
+      --ink: #162B24;
+      --ink-soft: #3F524B;
+      --muted: #66756F;
+      --amber: #B45309;
+      --amber-hover: #92400E;
+      --amber-soft: #FEF3E2;
+      --border: #DDD7CB;
+      --wa: #1F6E43;
+      --radius: 18px;
+      --radius-sm: 12px;
+      --container: 1160px;
+      --shadow: 0 18px 40px rgba(22, 43, 36, 0.08);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; overflow-x: clip; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: 'Golos Text', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      font-size: 16px;
+      line-height: 1.6;
+      overflow-x: clip;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: 'Montserrat', 'Golos Text', sans-serif;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      margin: 0;
+    }
+
+    p { margin: 0; }
+    a { color: inherit; text-decoration: none; }
+    img { display: block; max-width: 100%; height: auto; }
+    button, input, select { font-family: inherit; }
+
+    .tnum { font-variant-numeric: tabular-nums; }
+    .price { white-space: nowrap; font-variant-numeric: tabular-nums; }
+
+    .container {
+      width: 100%;
+      max-width: var(--container);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Demo strip */
+    .demo-strip {
+      background: var(--pine);
+      color: #F7F5F0;
+      font-size: 13px;
+      border-bottom: 2px solid var(--amber);
+      position: relative;
+      z-index: 60;
+    }
+    .demo-strip.is-hidden { display: none; }
+    .demo-strip__inner {
+      max-width: var(--container);
+      margin: 0 auto;
+      padding: 9px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .demo-strip__text strong { color: #FCD34D; font-weight: 600; }
+    .demo-strip__btn {
+      flex-shrink: 0;
+      background: rgba(255, 255, 255, 0.12);
+      color: #FFFFFF;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      border-radius: 6px;
+      padding: 4px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* Header */
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(247, 245, 240, 0.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .header__inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 74px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+      flex-shrink: 1;
+    }
+    .brand__badge {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: var(--pine);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    .brand__text { min-width: 0; }
+    .brand__name {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 800;
+      font-size: 16px;
+      color: var(--pine);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .brand__sub {
+      font-size: 12px;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--ink-soft);
+    }
+    .nav a:hover { color: var(--amber); }
+    .header__cta-wrap {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-shrink: 0;
+    }
+    .header__phone {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: 999px;
+      font-family: 'Montserrat', 'Golos Text', sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      line-height: 1;
+      border: 1px solid transparent;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.16s ease, transform 0.14s ease, border-color 0.16s ease;
+    }
+    .btn:active { transform: translateY(1px); }
+    .btn--amber { background: var(--amber); color: #FFFFFF; }
+    .btn--amber:hover { background: var(--amber-hover); }
+    .btn--pine { background: var(--pine); color: #FFFFFF; }
+    .btn--pine:hover { background: var(--pine-soft); }
+    .btn--wa { background: var(--wa); color: #FFFFFF; }
+    .btn--wa:hover { background: #185735; }
+    .btn--ghost {
+      background: transparent;
+      color: var(--pine);
+      border-color: var(--pine);
+    }
+    .btn--ghost:hover {
+      background: var(--pine);
+      color: #FFFFFF;
+    }
+    .btn--sm { padding: 10px 16px; font-size: 13px; }
+    .btn--lg { padding: 15px 28px; font-size: 15px; }
+
+    /* Hero */
+    .hero {
+      padding: 48px 0 64px;
+    }
+    .hero__layout {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 48px;
+      align-items: center;
+    }
+    .eyebrow {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--amber);
+      margin-bottom: 14px;
+      display: inline-block;
+    }
+    .hero__title {
+      font-size: clamp(32px, 4.4vw, 50px);
+      font-weight: 800;
+      color: var(--pine);
+      margin-bottom: 18px;
+    }
+    .hero__desc {
+      font-size: 17px;
+      color: var(--ink-soft);
+      max-width: 540px;
+      margin-bottom: 28px;
+    }
+    .hero__actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 32px;
+    }
+    .rating-strip {
+      display: inline-flex;
+      align-items: center;
+      gap: 16px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 18px;
+      flex-wrap: wrap;
+    }
+    .rating-score {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 800;
+      font-size: 20px;
+      color: var(--pine);
+      font-variant-numeric: tabular-nums;
+    }
+    .rating-meta {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.3;
+    }
+    .rating-divider {
+      width: 1px;
+      height: 28px;
+      background: var(--border);
+    }
+
+    .nordic-frame {
+      margin: 0;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px;
+      box-shadow: var(--shadow);
+    }
+    .nordic-frame__img {
+      border-radius: 12px;
+      overflow: hidden;
+      aspect-ratio: 4 / 3;
+      background: var(--surface);
+    }
+    .nordic-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .nordic-frame figcaption {
+      padding: 12px 6px 4px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 13px;
+      color: var(--ink-soft);
+    }
+
+    /* Section defaults */
+    .section { padding: 72px 0; }
+    .section--surface {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .section__head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 24px;
+      flex-wrap: wrap;
+      margin-bottom: 36px;
+    }
+    .section__title {
+      font-size: clamp(26px, 3.2vw, 36px);
+      font-weight: 800;
+      color: var(--pine);
+      max-width: 580px;
+    }
+    .section__lead {
+      max-width: 400px;
+      font-size: 15px;
+      color: var(--ink-soft);
+    }
+
+    /* Catalog grid */
+    .catalog-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+    .service-tile {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 176px;
+      transition: transform 0.16s ease, border-color 0.16s ease;
+    }
+    .service-tile:hover {
+      transform: translateY(-2px);
+      border-color: var(--amber);
+    }
+    .service-tile__tag {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+    .service-tile h3 {
+      font-size: 19px;
+      font-weight: 700;
+      color: var(--pine);
+      margin-bottom: 8px;
+    }
+    .service-tile p {
+      font-size: 14px;
+      color: var(--ink-soft);
+      margin-bottom: 18px;
+    }
+    .service-tile__price {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 21px;
+      font-weight: 800;
+      color: var(--amber);
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+
+    /* Estimator */
+    .estimator-wrap {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 28px;
+      align-items: start;
+    }
+    .estimator-controls {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 30px;
+    }
+    .control-block {
+      padding-bottom: 22px;
+      margin-bottom: 22px;
+      border-bottom: 1px solid var(--border);
+    }
+    .control-block:last-child {
+      padding-bottom: 0;
+      margin-bottom: 0;
+      border-bottom: 0;
+    }
+    .control-label {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      font-weight: 700;
+      font-size: 15px;
+      color: var(--pine);
+      margin-bottom: 12px;
+    }
+    .control-label span.tnum {
+      color: var(--amber);
+      font-family: 'Montserrat', sans-serif;
+      font-size: 16px;
+    }
+    .seg-row {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .seg-btn {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 10px;
+      text-align: center;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--pine);
+      cursor: pointer;
+      transition: background 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+    }
+    .seg-btn strong {
+      display: block;
+      margin-top: 4px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 13px;
+      color: var(--amber);
+    }
+    .seg-btn.is-active {
+      background: var(--pine);
+      border-color: var(--pine);
+      color: #FFFFFF;
+    }
+    .seg-btn.is-active strong {
+      color: #FCD34D;
+    }
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--amber);
+      cursor: pointer;
+    }
+    .range-hints {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 6px;
+      font-variant-numeric: tabular-nums;
+    }
+    .check-row {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .toggle-card {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 14px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 500;
+    }
+    .toggle-card input {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--amber);
+      flex-shrink: 0;
+    }
+    .toggle-card small {
+      display: block;
+      color: var(--amber);
+      font-weight: 700;
+    }
+
+    .estimate-panel {
+      background: var(--pine);
+      color: #F7F5F0;
+      border-radius: var(--radius);
+      padding: 30px;
+      position: sticky;
+      top: 94px;
+      box-shadow: var(--shadow);
+    }
+    .estimate-panel h3 {
+      font-size: 21px;
+      margin-bottom: 18px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+    }
+    .est-list {
+      display: grid;
+      gap: 10px;
+      margin-bottom: 20px;
+      font-size: 14px;
+      color: #D1DBD6;
+    }
+    .est-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .est-row strong {
+      color: #FFFFFF;
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+    .est-total {
+      border-top: 1px solid rgba(255, 255, 255, 0.2);
+      padding-top: 16px;
+      margin-bottom: 20px;
+    }
+    .est-total__label {
+      font-size: 13px;
+      color: #CBD5E1;
+      margin-bottom: 4px;
+    }
+    .est-total__val {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 32px;
+      font-weight: 800;
+      color: #FCD34D;
+    }
+    .est-note {
+      font-size: 12px;
+      color: #B4C4BE;
+      margin-top: 12px;
+      line-height: 1.45;
+    }
+
+    /* Feature split */
+    .detail-split {
+      display: grid;
+      grid-template-columns: 0.95fr 1.05fr;
+      gap: 44px;
+      align-items: center;
+    }
+    .area-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 20px 0 26px;
+    }
+    .area-pill {
+      background: var(--card);
+      border: 1px solid var(--border);
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--pine);
+    }
+
+    /* Footer */
+    .footer {
+      background: var(--pine);
+      color: #D7E0DC;
+      padding: 46px 0 38px;
+    }
+    .footer__inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 28px;
+      flex-wrap: wrap;
+      padding-bottom: 24px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+    }
+    .footer__title {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 20px;
+      font-weight: 800;
+      color: #FFFFFF;
+      margin-bottom: 6px;
+    }
+    .footer__phone {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 24px;
+      font-weight: 800;
+      color: #FFFFFF;
+      display: inline-block;
+      margin-bottom: 10px;
+      font-variant-numeric: tabular-nums;
+    }
+    .footer__bottom {
+      padding-top: 18px;
+      font-size: 13px;
+      color: #9FB1AA;
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    /* Mobile Bar */
+    .mobile-bar {
+      display: none;
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 70;
+      background: rgba(22, 43, 36, 0.97);
+      backdrop-filter: blur(10px);
+      border-top: 2px solid var(--amber);
+      padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
+      gap: 8px;
+    }
+    .mobile-bar .btn { flex: 1; padding: 12px 10px; font-size: 14px; }
+
+    @media (max-width: 980px) {
+      .nav, .header__phone { display: none; }
+      .hero__layout, .estimator-wrap, .detail-split { grid-template-columns: 1fr; }
+      .catalog-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .estimate-panel { position: static; }
+    }
+    @media (max-width: 767px) {
+      .mobile-bar { display: flex; }
+      body { padding-bottom: 78px; }
+      .section { padding: 52px 0; }
+      .catalog-grid { grid-template-columns: 1fr; }
+      .seg-row, .check-row { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 639px) {
+      .container { padding: 0 14px; }
+      .demo-strip__inner { padding: 8px 14px; font-size: 12px; }
+      .header__inner { min-height: 60px; gap: 8px; }
+      .brand__badge { width: 34px; height: 34px; border-radius: 9px; }
+      .brand__name { font-size: 14px; }
+      .brand__sub { font-size: 11px; }
+      .header .btn { padding: 9px 12px; font-size: 12px; }
+      .hero { padding: 28px 0 42px; }
+      .estimator-controls, .estimate-panel { padding: 20px 16px; }
+      .rating-divider { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="demo-strip" id="demoStrip">
+    <div class="demo-strip__inner">
+      <div class="demo-strip__text">
+        <strong>Концепт редизайна</strong> для «Отопление-Чехов» (otoplenie-chehov.ru) — перенесём на ваш домен с мобильной версией и заявками в WhatsApp
+      </div>
+      <button type="button" class="demo-strip__btn" id="hideDemoStrip">Скрыть</button>
+    </div>
+  </div>
+
+  <header class="header">
+    <div class="container header__inner">
+      <a href="#top" class="brand">
+        <span class="brand__badge" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <path d="M5 18V6M9.5 18V6M14.5 18V6M19 18V6" stroke="#F7F5F0" stroke-width="2.2" stroke-linecap="round"/>
+            <path d="M3 9h18M3 15h18" stroke="#D97706" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span class="brand__text">
+          <span class="brand__name">Отопление-Чехов</span>
+          <span class="brand__sub">Чехов и Серпухов · 09:00–21:00</span>
+        </span>
+      </a>
+
+      <nav class="nav" aria-label="Разделы">
+        <a href="#services">Расценки</a>
+        <a href="#calculator">Калькулятор</a>
+        <a href="#geography">География</a>
+      </nav>
+
+      <div class="header__cta-wrap">
+        <a href="tel:+79260738775" class="header__phone">+7 (926) 073-87-75</a>
+        <a href="#calculator" class="btn btn--pine btn--sm"><span>Расчёт сметы</span></a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero__layout">
+        <div>
+          <span class="eyebrow">Монтаж систем отопления под задачи дома</span>
+          <h1 class="hero__title">Надёжное отопление для частного дома в Чехове и Серпухове</h1>
+          <p class="hero__desc">
+            Установка настенных и напольных котлов, обвязка бойлеров косвенного нагрева, монтаж радиаторов, водяного тёплого пола и аккуратная пуско-наладка.
+          </p>
+          <div class="hero__actions">
+            <a href="#calculator" class="btn btn--amber btn--lg"><span>Рассчитать монтаж</span></a>
+            <a href="https://wa.me/79260738775?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%98%D0%BD%D1%82%D0%B5%D1%80%D0%B5%D1%81%D1%83%D0%B5%D1%82%20%D0%BC%D0%BE%D0%BD%D1%82%D0%B0%D0%B6%20%D0%BE%D1%82%D0%BE%D0%BF%D0%BB%D0%B5%D0%BD%D0%B8%D1%8F." target="_blank" rel="noopener" class="btn btn--wa btn--lg">
+              <span>Написать в WhatsApp</span>
+            </a>
+          </div>
+          <div class="rating-strip">
+            <div class="rating-score">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="#B45309" aria-hidden="true"><path d="m12 2.5 2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.3l-5.8 3.1 1.1-6.5-4.7-4.6 6.5-.9L12 2.5Z"/></svg>
+              <span>4.3</span>
+            </div>
+            <div class="rating-meta">Оценка клиентов<br />~21 отзыв</div>
+            <span class="rating-divider" aria-hidden="true"></span>
+            <div class="rating-meta"><strong style="color: var(--pine);">09:00–21:00</strong><br />ежедневно</div>
+          </div>
+        </div>
+
+        <figure class="nordic-frame">
+          <div class="nordic-frame__img">
+            <img src="./assets/hero.jpg" alt="Смонтированная котельная частного дома в Чехове" />
+          </div>
+          <figcaption>
+            <span><strong>Адрес:</strong> г. Чехов, ул. Береговая, 16</span>
+            <span>Чехов и Серпухов</span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section section--surface" id="services">
+      <div class="container">
+        <div class="section__head">
+          <div>
+            <span class="eyebrow">Базовые расценки</span>
+            <h2 class="section__title">Открытая стоимость основных видов монтажа</h2>
+          </div>
+          <p class="section__lead">Опубликованные ориентиры с сайта otoplenie-chehov.ru. Итоговая смета уточняется после осмотра объекта и схемы обвязки.</p>
+        </div>
+
+        <div class="catalog-grid">
+          <article class="service-tile">
+            <div>
+              <div class="service-tile__tag">Котельное оборудование</div>
+              <h3>Монтаж настенного котла</h3>
+              <p>Навеска, подключение к системе отопления и проверка герметичности соединений.</p>
+            </div>
+            <div class="service-tile__price price">от&nbsp;8&nbsp;000&nbsp;₽</div>
+          </article>
+
+          <article class="service-tile">
+            <div>
+              <div class="service-tile__tag">Котельное оборудование</div>
+              <h3>Монтаж напольного котла</h3>
+              <p>Установка, позиционирование на основании и базовое подключение контуров.</p>
+            </div>
+            <div class="service-tile__price price">от&nbsp;14&nbsp;000&nbsp;₽</div>
+          </article>
+
+          <article class="service-tile">
+            <div>
+              <div class="service-tile__tag">Горячее водоснабжение</div>
+              <h3>Бойлер косвенного нагрева</h3>
+              <p>Установка и обвязка накопительного бойлера для стабильной подачи горячей воды.</p>
+            </div>
+            <div class="service-tile__price price">от&nbsp;4&nbsp;000&nbsp;₽</div>
+          </article>
+
+          <article class="service-tile">
+            <div>
+              <div class="service-tile__tag">Приборы отопления</div>
+              <h3>Установка радиатора</h3>
+              <p>Разметка, крепление на кронштейны, навеска прибора и подключение арматуры.</p>
+            </div>
+            <div class="service-tile__price price">от&nbsp;1&nbsp;300&nbsp;₽</div>
+          </article>
+
+          <article class="service-tile">
+            <div>
+              <div class="service-tile__tag">Контуры комфорта</div>
+              <h3>Тёплый водяной пол</h3>
+              <p>Раскладка и укладка контуров водяного отопления пола с учётом площади помещений.</p>
+            </div>
+            <div class="service-tile__price price">от&nbsp;350&nbsp;₽/м²</div>
+          </article>
+
+          <article class="service-tile">
+            <div>
+              <div class="service-tile__tag">Ввод в работу</div>
+              <h3>Пуско-наладка</h3>
+              <p>Опрессовка, заполнение системы, удаление воздуха и вывод отопления в рабочий режим.</p>
+            </div>
+            <div class="service-tile__price price">от&nbsp;2&nbsp;500&nbsp;₽</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="calculator">
+      <div class="container">
+        <div class="section__head">
+          <div>
+            <span class="eyebrow">Предварительный расчёт</span>
+            <h2 class="section__title">Калькулятор монтажа отопления</h2>
+          </div>
+          <p class="section__lead">Соберите параметры своего дома — калькулятор посчитает минимальный ориентир и подготовит сообщение в WhatsApp.</p>
+        </div>
+
+        <div class="estimator-wrap">
+          <div class="estimator-controls">
+            <div class="control-block">
+              <div class="control-label"><span>Тип котла</span></div>
+              <div class="seg-row" id="boilerTypeGroup">
+                <button type="button" class="seg-btn is-active" data-name="Настенный котёл" data-cost="8000">
+                  Настенный котёл
+                  <strong class="price">от&nbsp;8&nbsp;000&nbsp;₽</strong>
+                </button>
+                <button type="button" class="seg-btn" data-name="Напольный котёл" data-cost="14000">
+                  Напольный котёл
+                  <strong class="price">от&nbsp;14&nbsp;000&nbsp;₽</strong>
+                </button>
+                <button type="button" class="seg-btn" data-name="Без замены котла" data-cost="0">
+                  Без котла
+                  <strong class="price">0&nbsp;₽</strong>
+                </button>
+              </div>
+            </div>
+
+            <div class="control-block">
+              <div class="control-label">
+                <span>Количество радиаторов</span>
+                <span class="tnum" id="radCountLabel">6 шт.</span>
+              </div>
+              <input type="range" id="radRange" min="0" max="20" step="1" value="6" />
+              <div class="range-hints">
+                <span>0 шт.</span>
+                <span>10 шт.</span>
+                <span>20 шт. (от 1&nbsp;300&nbsp;₽/шт.)</span>
+              </div>
+            </div>
+
+            <div class="control-block">
+              <div class="control-label">
+                <span>Площадь водяного тёплого пола</span>
+                <span class="tnum" id="floorAreaLabel">40 м²</span>
+              </div>
+              <input type="range" id="floorRange" min="0" max="180" step="5" value="40" />
+              <div class="range-hints">
+                <span>0 м²</span>
+                <span>90 м²</span>
+                <span>180 м² (от 350&nbsp;₽/м²)</span>
+              </div>
+            </div>
+
+            <div class="control-block">
+              <div class="control-label"><span>Дополнительные работы</span></div>
+              <div class="check-row">
+                <label class="toggle-card">
+                  <input type="checkbox" id="chkBoiler" checked />
+                  <span>Бойлер косвенного нагрева<small class="price">от&nbsp;4&nbsp;000&nbsp;₽</small></span>
+                </label>
+                <label class="toggle-card">
+                  <input type="checkbox" id="chkCommission" checked />
+                  <span>Пуско-наладка системы<small class="price">от&nbsp;2&nbsp;500&nbsp;₽</small></span>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <aside class="estimate-panel" aria-live="polite">
+            <h3>Смета-ориентир</h3>
+            <div class="est-list" id="estBreakdown"></div>
+            <div class="est-total">
+              <div class="est-total__label">Минимальный бюджет работ</div>
+              <div class="est-total__val price" id="estTotal">от&nbsp;36&nbsp;300&nbsp;₽</div>
+            </div>
+            <a id="waCalcBtn" href="https://wa.me/79260738775" target="_blank" rel="noopener" class="btn btn--wa btn--lg" style="width: 100%;">
+              <span>Отправить расчёт в WhatsApp</span>
+            </a>
+            <p class="est-note">Расчёт выполнен строго по базовым ставкам «от» без учёта материалов, коллекторных групп и сложности трасс.</p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--surface" id="geography">
+      <div class="container detail-split">
+        <figure class="nordic-frame">
+          <div class="nordic-frame__img">
+            <img src="./assets/detail.jpg" alt="Укладка контуров водяного тёплого пола и монтаж коллектора" />
+          </div>
+          <figcaption>
+            <span><strong>Тёплый пол и обвязка</strong></span>
+            <span class="price">от&nbsp;350&nbsp;₽/м²</span>
+          </figcaption>
+        </figure>
+
+        <div>
+          <span class="eyebrow">Где работаем</span>
+          <h2 class="section__title" style="margin-bottom: 14px;">Чехов, Серпухов и ближайшие поселения</h2>
+          <p class="section__lead" style="max-width: 520px;">
+            Приезжаем на замер и осмотр котельной, согласовываем состав работ по прайсу и держим связь напрямую по телефону и в WhatsApp.
+          </p>
+          <div class="area-pills">
+            <span class="area-pill">Чехов · ул. Береговая, 16</span>
+            <span class="area-pill">Серпухов</span>
+            <span class="area-pill">Ежедневно 09:00–21:00</span>
+          </div>
+          <a href="tel:+79260738775" class="btn btn--pine btn--lg">
+            <span>Позвонить: +7 (926) 073-87-75</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__inner">
+        <div>
+          <div class="footer__title">Отопление-Чехов</div>
+          <p>г. Чехов, ул. Береговая, 16 · Чехов и Серпухов</p>
+          <p style="margin-top: 4px;">График: 09:00–21:00 · Рейтинг 4.3 (~21 оценка)</p>
+        </div>
+        <div>
+          <a href="tel:+79260738775" class="footer__phone">+7 (926) 073-87-75</a>
+          <div>
+            <a href="https://wa.me/79260738775" target="_blank" rel="noopener" class="btn btn--wa btn--sm"><span>Написать в WhatsApp</span></a>
+          </div>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <span>Концепт редизайна для otoplenie-chehov.ru</span>
+        <span>Заявки напрямую в WhatsApp и по телефону</span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="mobile-bar" role="region" aria-label="Быстрые действия">
+    <a href="tel:+79260738775" class="btn btn--amber"><span>Позвонить</span></a>
+    <a id="mobileWaBtn" href="https://wa.me/79260738775" target="_blank" rel="noopener" class="btn btn--wa"><span>WhatsApp</span></a>
+  </div>
+
+  <script>
+    (function () {
+      const strip = document.getElementById('demoStrip');
+      document.getElementById('hideDemoStrip').addEventListener('click', function () {
+        strip.classList.add('is-hidden');
+      });
+
+      const boilerBtns = Array.from(document.querySelectorAll('#boilerTypeGroup .seg-btn'));
+      const radRange = document.getElementById('radRange');
+      const floorRange = document.getElementById('floorRange');
+      const chkBoiler = document.getElementById('chkBoiler');
+      const chkCommission = document.getElementById('chkCommission');
+      const radCountLabel = document.getElementById('radCountLabel');
+      const floorAreaLabel = document.getElementById('floorAreaLabel');
+      const estBreakdown = document.getElementById('estBreakdown');
+      const estTotal = document.getElementById('estTotal');
+      const waCalcBtn = document.getElementById('waCalcBtn');
+      const mobileWaBtn = document.getElementById('mobileWaBtn');
+
+      let boilerName = 'Настенный котёл';
+      let boilerCost = 8000;
+
+      function fmt(n) {
+        return n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, '\u00A0') + '\u00A0₽';
+      }
+
+      function update() {
+        const rads = Number(radRange.value);
+        const floor = Number(floorRange.value);
+        const radSum = rads * 1300;
+        const floorSum = floor * 350;
+        const indirectSum = chkBoiler.checked ? 4000 : 0;
+        const commSum = chkCommission.checked ? 2500 : 0;
+        const total = boilerCost + radSum + floorSum + indirectSum + commSum;
+
+        radCountLabel.textContent = rads + ' шт.';
+        floorAreaLabel.textContent = floor + ' м²';
+
+        const rows = [];
+        if (boilerCost > 0) rows.push([boilerName, 'от\u00A0' + fmt(boilerCost)]);
+        if (rads > 0) rows.push(['Радиаторы (' + rads + ' шт.)', 'от\u00A0' + fmt(radSum)]);
+        if (floor > 0) rows.push(['Тёплый пол (' + floor + ' м²)', 'от\u00A0' + fmt(floorSum)]);
+        if (indirectSum > 0) rows.push(['Бойлер косв. нагрева', 'от\u00A0' + fmt(indirectSum)]);
+        if (commSum > 0) rows.push(['Пуско-наладка', 'от\u00A0' + fmt(commSum)]);
+
+        estBreakdown.innerHTML = rows.length
+          ? rows.map(function (r) {
+              return '<div class="est-row"><span>' + r[0] + '</span><strong>' + r[1] + '</strong></div>';
+            }).join('')
+          : '<div class="est-row"><span>Выберите нужные позиции</span><strong>0\u00A0₽</strong></div>';
+
+        estTotal.textContent = total > 0 ? 'от\u00A0' + fmt(total) : '0\u00A0₽';
+
+        const msgLines = ['Здравствуйте! Расчёт с сайта otoplenie-chehov.ru:'];
+        rows.forEach(function (r) { msgLines.push('• ' + r[0] + ': ' + r[1]); });
+        msgLines.push('Итого ориентир: ' + (total > 0 ? 'от ' + fmt(total) : 'уточнить'));
+
+        const url = 'https://wa.me/79260738775?text=' + encodeURIComponent(msgLines.join('\n'));
+        waCalcBtn.href = url;
+        if (mobileWaBtn) mobileWaBtn.href = url;
+      }
+
+      boilerBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          boilerBtns.forEach(function (b) { b.classList.remove('is-active'); });
+          btn.classList.add('is-active');
+          boilerName = btn.getAttribute('data-name');
+          boilerCost = Number(btn.getAttribute('data-cost'));
+          update();
+        });
+      });
+
+      radRange.addEventListener('input', update);
+      floorRange.addEventListener('input', update);
+      chkBoiler.addEventListener('change', update);
+      chkCommission.addEventListener('change', update);
+      update();
+    })();
+  </script>
+</body>
+</html>
