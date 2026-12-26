@@ -55,6 +55,84 @@
     .stat-num { font-size: 24px; font-weight: 700; font-variant-numeric: tabular-nums; line-height: 1.1; }
     .stat-lbl { font-size: 12px; color: var(--ink-muted); font-weight: 500; margin-top: 3px; }
 
+    /* View switcher */
+    .view-tabs { display: flex; gap: 8px; margin-bottom: 18px; padding: 6px; background: var(--surface); border: 1px solid var(--line-strong); border-radius: 16px; box-shadow: var(--shadow); }
+    .view-tab { flex: 1 1 50%; padding: 12px 16px; border-radius: 11px; font-size: 14px; font-weight: 700; color: var(--ink-secondary); transition: 0.15s ease; display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
+    .view-tab:hover { color: var(--ink); background: var(--ivory); }
+    .view-tab.active { background: var(--ink); color: #fff; }
+    .hidden { display: none !important; }
+
+    /* Plan View */
+    .plan-rules { background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 18px 20px; box-shadow: var(--shadow); margin-bottom: 18px; }
+    .plan-rules-title { font-size: 14px; font-weight: 700; margin-bottom: 12px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .rules-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+    .rule-tile { background: #faf9f6; border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; font-size: 12.5px; line-height: 1.45; }
+    .rule-tile strong { display: block; font-size: 13px; color: var(--ink); margin-bottom: 3px; }
+    .rule-tile span { color: var(--ink-secondary); }
+    .plan-tip { margin-top: 12px; padding: 10px 14px; border-radius: 12px; background: #fffbeb; border: 1px solid rgba(180, 83, 9, 0.2); font-size: 12.5px; color: #78350f; line-height: 1.5; }
+
+    .plan-day-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+    .day-pill { padding: 9px 14px; border-radius: 999px; font-size: 12.5px; font-weight: 600; background: var(--surface); border: 1px solid var(--line-strong); color: var(--ink-secondary); transition: 0.15s ease; display: inline-flex; align-items: center; gap: 6px; font-variant-numeric: tabular-nums; }
+    .day-pill:hover { border-color: var(--ink); color: var(--ink); }
+    .day-pill.active { background: var(--ink); border-color: var(--ink); color: #fff; }
+    .day-pill-pct { font-size: 11px; opacity: 0.78; font-weight: 700; }
+
+    .day-section { display: flex; flex-direction: column; gap: 14px; margin-bottom: 24px; }
+    .day-header { background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 18px 20px; box-shadow: var(--shadow); }
+    .day-header-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; margin-bottom: 6px; }
+    .day-header h2 { font-size: 20px; font-weight: 700; letter-spacing: -0.02em; }
+    .day-summary-badge { font-size: 12px; font-weight: 700; padding: 5px 12px; border-radius: 999px; background: var(--ivory); color: var(--ink); font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .day-summary-badge.all-done { background: var(--ok-bg); color: var(--ok); }
+    .day-rationale { font-size: 13.5px; color: var(--ink-secondary); line-height: 1.55; }
+
+    .slot-card { background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 20px; box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 12px; }
+    .slot-card.is-done { border-left: 4px solid #16a34a; }
+    .slot-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; flex-wrap: wrap; }
+    .slot-badges { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .slot-time { font-size: 13px; font-weight: 700; color: var(--ink); background: var(--ivory); padding: 4px 11px; border-radius: 999px; font-variant-numeric: tabular-nums; }
+    .slot-ch { font-size: 12px; font-weight: 700; padding: 4px 11px; border-radius: 999px; color: #fff; background: var(--ink); }
+    .slot-ch.ch-blue { background: var(--tg); }
+    .slot-ch.ch-green { background: var(--wa); }
+    .slot-ch.ch-indigo { background: #4f46e5; }
+    .slot-ch.ch-amber { background: #b45309; }
+    .slot-pause { font-size: 12px; font-weight: 600; color: var(--ink-muted); padding: 4px 8px; }
+    .slot-count { font-size: 12.5px; font-weight: 700; color: var(--ink-secondary); font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .slot-count.done { color: var(--ok); }
+    .slot-title { font-size: 16.5px; font-weight: 700; letter-spacing: -0.015em; }
+    .slot-note { font-size: 13.5px; color: var(--ink-secondary); line-height: 1.5; }
+
+    .slot-progress { height: 7px; border-radius: 999px; background: var(--ivory); overflow: hidden; }
+    .slot-progress-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, #16a34a, #22c55e); transition: width 0.25s ease; }
+
+    .slot-script { background: #faf9f6; border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; }
+    .slot-script-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 6px; font-size: 12px; font-weight: 700; color: var(--ink-muted); }
+    .slot-script-text { font-size: 13px; color: var(--ink); line-height: 1.5; white-space: pre-line; }
+
+    .lead-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+    .lead-chip { display: inline-flex; align-items: center; gap: 5px; padding: 6px 11px; border-radius: 999px; font-size: 12px; font-weight: 600; background: #faf9f6; border: 1px solid var(--line-strong); color: var(--ink); transition: 0.15s ease; font-variant-numeric: tabular-nums; }
+    .lead-chip:hover { border-color: var(--ink); background: var(--ivory); }
+    .lead-chip.st-done { background: var(--ok-bg); border-color: rgba(22, 101, 52, 0.25); color: var(--ok); }
+    .lead-chip.st-replied { background: var(--warn-bg); border-color: rgba(133, 77, 14, 0.25); color: var(--warn); }
+
+    .slot-actions { display: flex; flex-wrap: wrap; gap: 8px; padding-top: 2px; }
+
+    .pause-box { background: var(--surface); border: 1px dashed var(--line-strong); border-radius: 20px; padding: 28px 22px; text-align: center; }
+    .pause-box h3 { font-size: 19px; margin-bottom: 8px; }
+    .pause-box p { font-size: 14px; color: var(--ink-secondary); max-width: 560px; margin: 0 auto 16px; line-height: 1.55; }
+
+    /* Active plan banner in cards view */
+    .active-plan-banner { background: #141619; color: #fff; border-radius: 18px; padding: 14px 18px; margin-bottom: 16px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px 14px; box-shadow: var(--shadow); }
+    .apb-info { display: flex; flex-direction: column; gap: 2px; min-width: 0; flex: 1 1 240px; }
+    .apb-title { font-size: 14px; font-weight: 700; font-variant-numeric: tabular-nums; }
+    .apb-sub { font-size: 12.5px; color: rgba(255,255,255,0.75); }
+    .apb-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+    .apb-btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 8px 14px; border-radius: 999px; font-size: 12.5px; font-weight: 600; background: rgba(255,255,255,0.14); color: #fff; transition: 0.15s ease; white-space: nowrap; }
+    .apb-btn:hover { background: rgba(255,255,255,0.24); }
+    .apb-btn.primary { background: #fff; color: var(--ink); }
+    .apb-btn.primary:hover { background: #efece5; }
+
+    .slot-bottom-nav { margin-top: 18px; background: var(--surface); border: 1px solid var(--line-strong); border-radius: 18px; padding: 14px 18px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; box-shadow: var(--shadow); }
+
     /* Mode bar */
     .mode-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; padding: 8px; background: var(--surface); border: 1px solid var(--line-strong); border-radius: 16px; box-shadow: var(--shadow); }
     .mode-btn { flex: 1 1 260px; padding: 10px 14px; border-radius: 11px; font-size: 13px; font-weight: 600; color: var(--ink-secondary); background: transparent; border: 1px solid transparent; transition: 0.15s ease; text-align: center; }
@@ -147,7 +225,10 @@
 
     @media (max-width: 640px) {
       .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .rules-grid { grid-template-columns: 1fr; }
+      .view-tab { font-size: 13px; padding: 10px 10px; }
       .card { padding: 18px; border-radius: 18px; }
+      .slot-card { padding: 16px; }
       .actions .btn-wa, .actions .btn-tg { flex: 1 1 calc(50% - 4px); }
       .actions .btn-soft, .actions .btn-link { flex: 1 1 auto; }
       .reset-btn { margin-left: 0; }
@@ -173,10 +254,35 @@
         <div class="stat-box"><div class="stat-num" id="statWon">0</div><div class="stat-lbl">Сделки</div></div>
       </div>
 
+      <div class="view-tabs" id="viewTabs" role="tablist" aria-label="Разделы CRM">
+        <button type="button" class="view-tab active" data-view="plan" role="tab" aria-selected="true">📅 План по дням (26 дек – 15 янв)</button>
+        <button type="button" class="view-tab" data-view="cards" role="tab" aria-selected="false">📨 Карточки лидов (120)</button>
+      </div>
+    </div>
+
+    <section id="planView" aria-label="План рассылок по дням">
+      <div class="plan-rules">
+        <div class="plan-rules-title">⚙️ Правила безопасной отправки и отклика (всегда под рукой)</div>
+        <div class="rules-grid">
+          <div class="rule-tile"><strong>Telegram · канал №1</strong><span>8–10 новых чатов в день, пауза <strong>5–7 мин</strong>. По открытым @username безопаснее всего.</span></div>
+          <div class="rule-tile"><strong>WhatsApp · только с +7</strong><span>10–12 в день, пауза <strong>3–5 мин</strong>. Живое фото/имя, строго без ссылки в 1-м сообщении.</span></div>
+          <div class="rule-tile"><strong>ВКонтакте · сообщения</strong><span>10–15 в день, пауза <strong>2–3 мин</strong>. Почти нет конкуренции, пуш приходит владельцу на телефон.</span></div>
+          <div class="rule-tile"><strong>Время и формат</strong><span>Окна: <strong>10:30–13:30</strong> и <strong>15:00–18:00</strong>. После 19:00 не слать. Текст: 2–3 честные строчки без ссылки.</span></div>
+        </div>
+        <div class="plan-tip"><strong>💡 Чит-код (25–30% конверсии):</strong> по самым жёстким багам (чужой номер, пустой tel:, взломанное меню) можно сделать 20-секундный звонок — спросить, куда удобнее скинуть место ошибки и макет в TG/WA. После звонка открывают почти 100%!</div>
+      </div>
+
+      <div class="plan-day-bar" id="planDayBar"></div>
+      <div id="planContent"></div>
+    </section>
+
+    <section id="cardsView" class="hidden" aria-label="Карточки лидов">
       <div class="mode-bar" id="modeBar" role="group" aria-label="Режим текста сообщений">
         <button type="button" class="mode-btn active" data-mode="nolink">✂️ Без ссылки (2 строчки — выше открываемость)</button>
         <button type="button" class="mode-btn" data-mode="full">🔗 Полный текст со ссылкой (для партий с готовым демо)</button>
       </div>
+
+      <div id="activePlanBanner" class="active-plan-banner hidden"></div>
 
       <div class="filters" id="filterBar">
         <button type="button" class="filter-btn active" data-filter="batch11">Новые 20 · Без ссылок (Партия 11)</button>
@@ -213,9 +319,10 @@
         <button type="button" class="filter-btn" data-filter="furniture">Мебель (3)</button>
         <button type="button" class="reset-btn" id="resetBtn">Сбросить прогресс</button>
       </div>
-    </div>
 
-    <div class="cards" id="leadsContainer"></div>
+      <div class="cards" id="leadsContainer"></div>
+      <div id="slotBottomNav" class="slot-bottom-nav hidden"></div>
+    </section>
 
     <details class="cheat" open>
       <summary>Шпаргалка ответов (копировать в 1 клик)</summary>
@@ -1332,6 +1439,7 @@
           phoneDisplay: '+7 (977) 445-38-63',
           vk: 'https://vk.com/studiodevochki',
           demo: BASE_URL + 'studiya-devochki/',
+          shortMessage: `Добрый день! Делаю сайты по югу МО — у студии «Девочки» в Чехове 715+ оценок 5.0, но в поиске пока только базовый clients.site. Я уже набросал мобильный вариант под вас — скинуть ссылку посмотреть?`,
           message: `Добрый вечер! Увидел вашу студию «Девочки» в Чехове — больше 715 оценок 5.0, это впечатляет! Но в поиске пока только базовый clients.site.\n\nСобрал нежный журнальный концепт сайта под маникюр, педикюр, брови и ресницы с быстрой записью:\n${BASE_URL}studiya-devochki/\n\nОткройте с телефона, когда освободитесь. Если понравится — наполню вашими реальными фото.`
         },
         {
@@ -1347,6 +1455,7 @@
           phoneDisplay: '+7 (965) 186-63-45',
           vk: 'https://vk.com/seminsnails_studio',
           demo: BASE_URL + 'seminsnails/',
+          shortMessage: `Здравствуйте! Я веб-мастер из Подольска — видел Seminsnails в Щербинке (5.0 и 372 оценки), но вместо своего сайта пока clients.site. Собрал чистый мобильный вариант под ваши услуги — показать?`,
           message: `Здравствуйте! Я рядом, в Подольске — нашёл вашу студию Seminsnails в Щербинке (5.0 и 372 оценки), но вместо своего сайта пока clients.site.\n\nНабросал чистый минималистичный макет с подбором услуг (вкл. SMART-педикюр и мужской маникюр):\n${BASE_URL}seminsnails/\n\nГляньте с мобильного при случае — если формат ваш, подставим ваши работы.`
         },
         {
@@ -1362,6 +1471,7 @@
           phoneDisplay: '+7 (968) 809-11-18',
           vk: '',
           demo: BASE_URL + 'galtseva-beauty/',
+          shortMessage: `Доброго дня! Занимаюсь сайтами для студий — у салона Маргариты Гальцевой 300+ оценок 5.0, но нет своего сайта, только DIKIDI. Уже накидал вариант под все ваши залы — скинуть глянуть?`,
           message: `Доброго дня! Увидел студию Маргариты Гальцевой в Домодедово на Курыжова — 300+ оценок 5.0, но отдельного сайта пока нет, только запись DIKIDI.\n\nСобрал стильный концепт, объединяющий все ваши залы (волосы, ногти, косметология, массаж, ресницы):\n${BASE_URL}galtseva-beauty/\n\nПолистайте с телефона — если идея близка, доработаем с вашими фото и DIKIDI.`
         },
         {
@@ -1378,6 +1488,7 @@
           tg: 'https://t.me/alexey_master_bobrovsky',
           vk: '',
           demo: BASE_URL + 'bobrovsky-obuv/',
+          shortMessage: `Алексей, добрый день! Делаю сайты мастерским по югу МО — видел ваши 4.9–5.0 (100+ оценок) и Telegram, но отдельного сайта нет. Собрал тёплый макет с оценкой по фото — прислать ссылку?`,
           message: `Алексей, добрый день! Нашёл вашу мастерскую ремонта обуви в Чехове — отличная репутация 4.9–5.0 (100+ оценок) и классный Telegram, но своего сайта пока нет.\n\nСверстал тёплый ремесленный макет с оценкой ремонта обуви и сумок по фото в WhatsApp и ваш TG:\n${BASE_URL}bobrovsky-obuv/\n\nПосмотрите с телефона. Зайдёт — подставлю реальные фото «до/после».`
         },
         {
@@ -1393,6 +1504,7 @@
           phoneDisplay: '+7 (926) 264-69-91',
           vk: '',
           demo: BASE_URL + 'fix-gadget-dmd/',
+          shortMessage: `Приветствую! Делаю сайты сервисным центрам — у Fix gadget в Домодедово 5.0 (68 оценок), но пока только шаблон clients.site. Набросал быстрый мобильный вариант — скинуть посмотреть?`,
           message: `Приветствую! Увидел сервис Fix gadget в «Новом Домодедово» — 5.0 на 68 оценках, но пока только шаблон clients.site.\n\nСделал шустрый мобильный вариант сайта с выбором устройства, поломки и быстрой отправкой модели в WhatsApp:\n${BASE_URL}fix-gadget-dmd/\n\nГляньте с телефона в свободную минутку — если понравится, заменим фото и прайс.`
         },
         {
@@ -1408,6 +1520,7 @@
           phoneDisplay: '+7 (977) 350-34-34',
           vk: '',
           demo: BASE_URL + 'jonny-barber/',
+          shortMessage: `Добрый день! Я делаю сайты в Подмосковье — у Jonny Barber в Чехове 220+ оценок 5.0, но нет своего сайта, только DIKIDI. Собрал тёмный стильный макет с вашим прайсом — отправить глянуть?`,
           message: `Добрый день! Попался ваш Jonny Barber в Чехове — 5.0 и больше 220 оценок, крутой уровень, а отдельного сайта нет (только DIKIDI).\n\nСобрал стильный тёмный концепт с вашим прайсом и записью до 22:00:\n${BASE_URL}jonny-barber/\n\nОткройте с телефона — зайдёт, поставим ваши фото зала и подключим DIKIDI.`
         },
         {
@@ -1423,6 +1536,7 @@
           phoneDisplay: '+7 (901) 406-00-40',
           vk: '',
           demo: BASE_URL + 'korleone-barber/',
+          shortMessage: `Здравствуйте! Делаю сайты барбершопам — у «Корлеоне» в Новом Домодедово 5.0 на 138 оценках, но пока без своего сайта. Уже подготовил классический вариант с вашим прайсом — скинуть ссылку?`,
           message: `Здравствуйте! Увидел барбершоп «Корлеоне» в ЖК «Новое Домодедово» — 5.0 на 138 оценках, но пока нет своего сайта.\n\nСобрал атмосферный классический концепт уже с вашими реальными ценами (стрижка 1 000 ₽, комплекс 1 800 ₽):\n${BASE_URL}korleone-barber/\n\nПосмотрите с телефона. Если формат откликнется — наполним реальными фото.`
         },
         {
@@ -1438,6 +1552,7 @@
           phoneDisplay: '+7 (977) 187-70-90',
           vk: 'https://vk.com/meduzachekhov',
           demo: BASE_URL + 'meduza-tattoo/',
+          shortMessage: `Игорь, приветствую! Занимаюсь сайтами — у студии «Медуза» в Чехове почти 200+ оценок 5.0, но всё только в ВК. Набросал тёмный сайт под тату и лазер с оценкой эскиза — показать ссылку?`,
           message: `Игорь, приветствую! Нашёл вашу студию «Медуза» в Чехове — 5.0 и почти 200+ оценок, но весь трафик сейчас только в ВК и Картах.\n\nСверстал выразительный тёмный сайт под тату, перекрытие и лазерное удаление с оценкой эскиза в WhatsApp:\n${BASE_URL}meduza-tattoo/\n\nГляньте с мобильного — если стиль ваш, поставим реальные работы.`
         },
         {
@@ -1453,6 +1568,7 @@
           phoneDisplay: '+7 (985) 144-46-90',
           vk: '',
           demo: BASE_URL + 'stilnaya-zhuchka/',
+          shortMessage: `Добрый день! Я веб-мастер из Подольска — увидел «Стильную жучку» в Щербинке (5.0 и запись до 23:00!), но сайта пока нет. Собрал удобный макет с подбором ухода — скинуть посмотреть?`,
           message: `Добрый день! Я рядом, в Подольске — увидел «Стильную жучку» в Щербинке (5.0 и ~200 оценок, плюс работаете до 23:00!). Своего сайта пока нет.\n\nСобрал тёплый удобный макет с подбором стрижки/экспресс-линьки по размеру питомца и вечерней записью:\n${BASE_URL}stilnaya-zhuchka/\n\nОткройте с телефона — понравится, загрузим фото ваших хвостиков.`
         },
         {
@@ -1468,6 +1584,7 @@
           phoneDisplay: '+7 (926) 233-53-67',
           vk: '',
           demo: BASE_URL + 'lapushi-groom/',
+          shortMessage: `Здравствуйте! Делаю сайты по югу МО — у груминг-салона «ЛапУши» в Видном 5.0, но вместо своего домена пока clients.site. Накидал дружелюбный макет с квизом ухода — скинуть глянуть?`,
           message: `Здравствуйте! Нашёл груминг-салон «ЛапУши» в Видном — 5.0 и 71 отзыв, но вместо собственного сайта пока clients.site.\n\nСделал свежий дружелюбный вариант с квизом ухода по питомцу и быстрой записью в WhatsApp:\n${BASE_URL}lapushi-groom/\n\nПосмотрите с телефона при случае — если зайдёт, подставим ваши реальные фото.`
         },
         {
@@ -2231,18 +2348,248 @@
         }
       ];
 
+      const PLAN_DAYS = [
+        {
+          id: 'sat26',
+          pill: '🔥 Сб 26 дек (Сегодня)',
+          title: 'Суббота, 26 декабря · Главный старт (22 касания · ~2,5 ч)',
+          rationale: 'Автосервисы, ремонт, эвакуаторы, клининг и ветклиники работают прямо в субботу — сломанная кнопка звонка и SSL бьют по их кассе сегодня. Бьюти, барберов и груминг до 3 января не трогаем — у них новогодний пик.',
+          slots: [
+            {
+              id: 'sat26-tg',
+              time: '10:30 – 11:15',
+              channel: 'Telegram',
+              chClass: 'ch-blue',
+              pause: 'пауза 5–7 мин',
+              mode: 'nolink',
+              title: 'Прямые @username в Telegram (самая высокая открываемость)',
+              note: 'Жми «Скопировать текст» → «Telegram». У всех 7 открыты прямые аккаунты: взломанное меню (mrsstroy), американский +1 123 (vidnoe-ads), битый tel:/ (annavet) и 4 горячих редизайна из Партий 9–10.',
+              ids: ['mrsstroy', 'vidnoe-ads', 'annavet', 'klining-centr', 'tehnar-podolsk', '24remont-kotlov', 'portnoy13-mebel']
+            },
+            {
+              id: 'sat26-wa',
+              time: '11:30 – 12:30',
+              channel: 'WhatsApp +7',
+              chClass: 'ch-green',
+              pause: 'пауза 3–5 мин',
+              mode: 'nolink',
+              title: 'Топ-10 жёстких багов Партии 11 (строго с российского +7)',
+              note: 'Короткий честный текст в 2–3 строчки БЕЗ ссылки: пустые tel:, чужие номера при клике, +1 123..., скрытая спам-ссылка smmscore.com.',
+              ids: ['ooostoavto', 'unoservice', 'tonservis-serp', 'elektric-pro', 'serpmebel', 'color4u', 'pgazservice', 'absolutcervice', 'ugevakuator', 'prestigeshinka']
+            },
+            {
+              id: 'sat26-vk',
+              time: '12:30 – 12:50',
+              channel: 'ВКонтакте',
+              chClass: 'ch-indigo',
+              pause: 'пауза 2–3 мин',
+              mode: 'nolink',
+              title: 'Сообщения сообществ ВК (минимум конкуренции)',
+              note: 'Открывай кнопку «VK ↗» в карточке и пиши в личку группы — туда почти никто не делает рассылки про сайты.',
+              ids: ['kolodecpodolsk', 'ugevakuator', 'vettime', 'cmplus', 'annavet']
+            }
+          ]
+        },
+        {
+          id: 'sun27',
+          pill: 'Вс 27 дек',
+          title: 'Воскресенье, 27 декабря · Лёгкий день (10 касаний)',
+          rationale: 'В воскресенье пишем мягко с 12:00 до 14:15 — добиваем через Telegram тех из Партий 9–10, кто не открыл WhatsApp, и 4 спокойных частников.',
+          slots: [
+            {
+              id: 'sun27-tg',
+              time: '12:00 – 13:30',
+              channel: 'Telegram',
+              chClass: 'ch-blue',
+              pause: 'пауза 5–7 мин',
+              mode: 'nolink',
+              title: 'Вторая волна в Telegram по Партиям 9–10 + Бобровский',
+              note: 'У кого в WhatsApp остались 2 серые галки — спокойно заходим через Telegram с коротким честным текстом без ссылки.',
+              ids: ['tokarka-plus', 'gswan-pokraska', 'maxi-auto-podolsk', 'podolck-master', 'akpp-domodedovo', 'bobrovsky-obuv']
+            },
+            {
+              id: 'sun27-wa',
+              time: '13:30 – 14:15',
+              channel: 'WhatsApp +7',
+              chClass: 'ch-green',
+              pause: 'пауза 4 мин',
+              mode: 'nolink',
+              title: 'Остаток Партии 11 + Fix gadget (ремонт техники)',
+              note: 'Спокойные частные мастера и подрядчики — в воскресенье свободно читают телефон.',
+              ids: ['jaluzi-domodedovo', 'dor-stroy-chehov', 'ecoservice-podolsk', 'fix-gadget-dmd']
+            }
+          ]
+        },
+        {
+          id: 'mon28',
+          pill: 'Пн 28 дек',
+          title: 'Понедельник, 28 декабря · Главный рабочий день до НГ (~13 касаний)',
+          rationale: 'С 10:30 до 11:30 сначала отвечаем и дожимаем тех, кто откликнулся в выходные (кидай скрины — за 2 минуты соберём демо). Затем добиваем остаток базы.',
+          slots: [
+            {
+              id: 'mon28-wa',
+              time: '11:30 – 12:30',
+              channel: 'WhatsApp +7',
+              chClass: 'ch-green',
+              pause: 'пауза 4 мин',
+              mode: 'nolink',
+              title: 'Финальные 4 лида Партии 11 + Иван Пудовкин (опционально)',
+              note: 'Добиваем хвост Партии 11 в WA. Пудовкин (massium.ru) — по желанию, если готов взять его сайт на аудит.',
+              ids: ['kolodecpodolsk', 'vettime', 'cmplus', 'avtoshkola-karvet', 'pudovkin-mebel']
+            },
+            {
+              id: 'mon28-tg',
+              time: '15:00 – 16:15',
+              channel: 'Telegram',
+              chClass: 'ch-blue',
+              pause: 'пауза 5–7 мин',
+              mode: 'nolink',
+              title: 'Остаток Партий 9–10 в Telegram (короткий заход)',
+              note: 'Плитка, отопление, электрика, гранит, окна, клининг и детейлинг — переносим диалог в Telegram без ссылки.',
+              ids: ['avtodreamstyle', 'otoplenie-chehov', 'plitka-klimovsk', 'elektrik-podolsk', 'granit-chehov', 'podolskplitka', 'papa-rama', 'profkliningservis']
+            }
+          ]
+        },
+        {
+          id: 'tue29',
+          pill: 'Вт 29 дек',
+          title: 'Вторник, 29 декабря · Закрываем год мягко (5 касаний)',
+          rationale: 'За 2 дня до НГ не давим в лоб — делаем тёплое новогоднее напоминание двум горячим лидам (фиксируем 10 000 ₽ на январь) и закрываем 3 хвоста Партии 10.',
+          slots: [
+            {
+              id: 'tue29-warm',
+              time: '11:00 – 11:40',
+              channel: 'Тёплый дожим WA',
+              chClass: 'ch-amber',
+              pause: 'без спешки',
+              mode: 'full',
+              title: 'Предновогодний пинг «АвтоРемЗона» и Александр (диски)',
+              note: 'Скопируй готовый тёплый текст ниже — поздравляем с наступающим и фиксируем спеццену 10 000 ₽ на январь без давления.',
+              copyScript: 'Добрый день! Поздравляю с наступающим Новым годом 🎄 Просто напомню, что ваш макет и спеццена 10 000 ₽ под ключ (0 ₽/мес за хостинг) сохранены за вами — если после праздников решите запускаться, спокойно пишите сюда, всё сделаем за 2 дня!',
+              ids: ['autoremzona', 'diski-roshinskaya']
+            },
+            {
+              id: 'tue29-tg',
+              time: '14:00 – 14:40',
+              channel: 'Telegram',
+              chClass: 'ch-blue',
+              pause: 'пауза 5 мин',
+              mode: 'nolink',
+              title: 'Последние 3 редизайна Партии 10 в Telegram',
+              note: 'Оба салона штор и «Сфера Памятников» — короткий честный заход без ссылки.',
+              ids: ['salon-portieras', 'sp-chekhov', 'vidnye-shtory']
+            }
+          ]
+        },
+        {
+          id: 'pause',
+          pill: '🛑 30 дек – 2 янв',
+          title: '30 декабря – 2 января · Новогодняя пауза',
+          rationale: 'Холодные рассылки ПОЛНОСТЬЮ на паузе — у всех праздники, сообщения сгорят впустую. Отвечаем только на входящие.',
+          slots: [],
+          isPause: true
+        },
+        {
+          id: 'jan3',
+          pill: '⭐ 3–6 янв',
+          title: '3–6 января · Золотое окно праздников (бьюти, барберы, тату, груминг)',
+          rationale: 'После новогодней гонки у салонов красоты, барбершопов, тату и груминга пустые кресла и тишина — владельцы сидят в телефонах и отлично читают предложения!',
+          slots: [
+            {
+              id: 'jan3-vk',
+              time: '3–4 янв · 12:30 – 13:00',
+              channel: 'ВКонтакте',
+              chClass: 'ch-indigo',
+              pause: 'пауза 3 мин',
+              mode: 'nolink',
+              title: 'Топ-3 студии с живым ВК (5.0★)',
+              note: 'Короткий честный заход без ссылки прямо в сообщения группы ВК.',
+              ids: ['studiya-devochki', 'seminsnails', 'meduza-tattoo']
+            },
+            {
+              id: 'jan3-wa',
+              time: '3–4 янв · 13:30 – 14:30',
+              channel: 'WhatsApp +7 / TG',
+              chClass: 'ch-green',
+              pause: 'пауза 4 мин',
+              mode: 'nolink',
+              title: 'Остальные 5 студий 5.0★ из Партии 8',
+              note: 'Теперь у всех лидов Партии 8 тоже есть короткий честный текст в 2 строчки — режим переключится автоматически.',
+              ids: ['galtseva-beauty', 'jonny-barber', 'korleone-barber', 'stilnaya-zhuchka', 'lapushi-groom']
+            },
+            {
+              id: 'jan5-b67',
+              time: '5–6 янв · 12:00 – 16:00',
+              channel: 'Повторный заход +7',
+              chClass: 'ch-amber',
+              pause: '10–12/день, пауза 4 мин',
+              mode: 'full',
+              title: 'Партии 6–7 — мягкий повтор с российского +7 (20 лидов)',
+              note: 'Раньше эти 20 отправлялись с армянского +374 — на праздниках спокойно проходим повторно с основного +7.',
+              filterPreset: 'batch6_7'
+            }
+          ]
+        },
+        {
+          id: 'jan12',
+          pill: '💼 12–15 янв',
+          title: '12–15 января · Старт рабочего года и первая сделка!',
+          rationale: 'Первый рабочий понедельник: свежие бюджеты, все вернулись в строй. Выходим на ритм 10 TG + 10 WA в день = 2–4 заказа в неделю (20–50к ₽/нед).',
+          slots: [
+            {
+              id: 'jan12-argon',
+              time: 'Пн 12 янв · 11:00',
+              channel: 'ОБЯЗАТЕЛЬНО · WA +7',
+              chClass: 'ch-amber',
+              pause: 'точно в 11:00',
+              mode: 'full',
+              title: '«Сварщик аргон» — сам просил написать после праздников!',
+              note: 'Фиксируем цену 10 000 ₽ под ключ, берём 4–6 фото швов/работ и запускаем первую сделку.',
+              copyScript: 'Добрый день! С прошедшими праздниками 🤝 Как и договаривались, пишу после Нового года по сайту «Сварщик аргон». Цена 10 000 ₽ под ключ (без предоплаты, 0 ₽/мес за хостинг) за вами сохранена — если готовы стартовать, скиньте сюда 4–6 фото ваших швов/работ, за 2 дня всё соберём!',
+              ids: ['svarshchik-argon']
+            },
+            {
+              id: 'jan12-warm',
+              time: 'Вт 13 янв · 11:00',
+              channel: 'Финальный пинг',
+              chClass: 'ch-amber',
+              pause: 'спокойно',
+              mode: 'full',
+              title: 'Тёплый резерв: АвтоРемЗона, Александр (диски), Пудовкин',
+              note: 'Финальное мягкое касание на старте рабочей недели, если молчали на праздниках.',
+              ids: ['autoremzona', 'diski-roshinskaya', 'pudovkin-mebel']
+            }
+          ]
+        }
+      ];
+
+      const FLAT_SLOTS = [];
+      PLAN_DAYS.forEach(d => d.slots.forEach(s => { if (s.ids && s.ids.length) FLAT_SLOTS.push({ ...s, dayId: d.id, dayTitle: d.pill }); }));
+      const LEAD_MAP = Object.fromEntries(LEADS.map(l => [l.id, l]));
+
       let store = {};
       try { store = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}'); } catch { store = {}; }
       const saveStore = () => localStorage.setItem(STORAGE_KEY, JSON.stringify(store));
       const getStatus = id => (store[id] && store[id].status) || 'new';
+      const isDoneStatus = st => ['sent', 'replied', 'followup', 'won'].includes(st);
       const getMsg = lead => {
         if (store[lead.id] && typeof store[lead.id].message === 'string') return store[lead.id].message;
         if (msgMode === 'nolink' && lead.shortMessage) return lead.shortMessage;
         return lead.message;
       };
 
+      let activeView = 'plan';
+      let activePlanDay = 'sat26';
+      let activePlanSlot = null;
       let msgMode = 'nolink';
       let activeFilter = 'batch11';
+
+      const planView = document.getElementById('planView');
+      const cardsView = document.getElementById('cardsView');
+      const planDayBar = document.getElementById('planDayBar');
+      const planContent = document.getElementById('planContent');
+      const activePlanBanner = document.getElementById('activePlanBanner');
+      const slotBottomNav = document.getElementById('slotBottomNav');
       const container = document.getElementById('leadsContainer');
       const toast = document.getElementById('toast');
       let toastTimer;
@@ -2253,6 +2600,187 @@
         toastTimer = setTimeout(() => toast.classList.remove('show'), 2200);
       }
 
+      function syncModeButtons() {
+        document.querySelectorAll('.mode-btn').forEach(b => b.classList.toggle('active', b.dataset.mode === msgMode));
+      }
+
+      function switchView(view) {
+        activeView = view;
+        document.querySelectorAll('.view-tab').forEach(t => {
+          const isAct = t.dataset.view === view;
+          t.classList.toggle('active', isAct);
+          t.setAttribute('aria-selected', isAct ? 'true' : 'false');
+        });
+        planView.classList.toggle('hidden', view !== 'plan');
+        cardsView.classList.toggle('hidden', view !== 'cards');
+        if (view === 'plan') renderPlan();
+        else render();
+      }
+
+      function openPlanSlot(slotObj, scrollLeadId) {
+        if (slotObj.filterPreset) {
+          activePlanSlot = null;
+          activeFilter = slotObj.filterPreset;
+          document.querySelectorAll('.filter-btn').forEach(b => b.classList.toggle('active', b.dataset.filter === activeFilter));
+        } else {
+          activePlanSlot = slotObj;
+        }
+        if (slotObj.mode) {
+          msgMode = slotObj.mode;
+          syncModeButtons();
+        }
+        switchView('cards');
+        if (scrollLeadId) {
+          setTimeout(() => {
+            const el = document.querySelector(`[data-card-id="${scrollLeadId}"]`);
+            if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          }, 80);
+        } else {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+      }
+
+      function getNextSlot(curr) {
+        if (!curr) return null;
+        const i = FLAT_SLOTS.findIndex(s => s.id === curr.id);
+        return (i >= 0 && i < FLAT_SLOTS.length - 1) ? FLAT_SLOTS[i + 1] : null;
+      }
+
+      function slotProgress(slot) {
+        if (!slot.ids) return { done: 0, total: 0 };
+        const done = slot.ids.filter(id => isDoneStatus(getStatus(id))).length;
+        return { done, total: slot.ids.length };
+      }
+
+      function dayProgress(day) {
+        const uniq = new Set();
+        day.slots.forEach(s => (s.ids || []).forEach(id => uniq.add(id)));
+        const ids = [...uniq];
+        return { done: ids.filter(id => isDoneStatus(getStatus(id))).length, total: ids.length };
+      }
+
+      function renderPlan() {
+        planDayBar.innerHTML = '';
+        PLAN_DAYS.forEach(d => {
+          const dp = dayProgress(d);
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'day-pill' + (activePlanDay === d.id ? ' active' : '');
+          btn.innerHTML = `${d.pill}${dp.total ? ` <span class="day-pill-pct">${dp.done}/${dp.total}</span>` : ''}`;
+          btn.addEventListener('click', () => { activePlanDay = d.id; renderPlan(); });
+          planDayBar.appendChild(btn);
+        });
+        const allBtn = document.createElement('button');
+        allBtn.type = 'button';
+        allBtn.className = 'day-pill' + (activePlanDay === 'all_days' ? ' active' : '');
+        allBtn.textContent = 'Весь план';
+        allBtn.addEventListener('click', () => { activePlanDay = 'all_days'; renderPlan(); });
+        planDayBar.appendChild(allBtn);
+
+        planContent.innerHTML = '';
+        const daysToShow = activePlanDay === 'all_days' ? PLAN_DAYS : PLAN_DAYS.filter(d => d.id === activePlanDay);
+
+        daysToShow.forEach(d => {
+          const sec = document.createElement('div');
+          sec.className = 'day-section';
+          const dp = dayProgress(d);
+
+          const hdr = document.createElement('div');
+          hdr.className = 'day-header';
+          hdr.innerHTML = `
+            <div class="day-header-top">
+              <h2>${d.title}</h2>
+              ${dp.total ? `<span class="day-summary-badge ${dp.done === dp.total ? 'all-done' : ''}">Выполнено: ${dp.done} из ${dp.total}</span>` : `<span class="day-summary-badge">Пауза</span>`}
+            </div>
+            <div class="day-rationale">${d.rationale}</div>
+          `;
+          sec.appendChild(hdr);
+
+          if (d.isPause) {
+            const pbox = document.createElement('div');
+            pbox.className = 'pause-box';
+            pbox.innerHTML = `
+              <h3>🎄 Не жжём базу в праздники</h3>
+              <p>В эти дни открываемость минимальная — отдыхаем и отвечаем только тем, кто сам написал. Если в тихий вечер 1–2 января захочется подготовить новую Партию 12 (ещё 30 горячих багов), просто напиши в чат.</p>
+              <button type="button" class="btn btn-link" id="openRepliedBtn">Посмотреть, кто ответил →</button>
+            `;
+            pbox.querySelector('#openRepliedBtn').addEventListener('click', () => {
+              activePlanSlot = null;
+              activeFilter = 'replied';
+              document.querySelectorAll('.filter-btn').forEach(b => b.classList.toggle('active', b.dataset.filter === 'replied'));
+              switchView('cards');
+            });
+            sec.appendChild(pbox);
+          }
+
+          d.slots.forEach(slot => {
+            const sp = slotProgress(slot);
+            const pct = sp.total ? Math.round((sp.done / sp.total) * 100) : 0;
+            const sc = document.createElement('div');
+            sc.className = 'slot-card' + (sp.total && sp.done === sp.total ? ' is-done' : '');
+
+            const flatRef = FLAT_SLOTS.find(x => x.id === slot.id) || { ...slot, dayId: d.id, dayTitle: d.pill };
+
+            sc.innerHTML = `
+              <div class="slot-top">
+                <div class="slot-badges">
+                  <span class="slot-time">⏰ ${slot.time}</span>
+                  <span class="slot-ch ${slot.chClass || ''}">${slot.channel}</span>
+                  <span class="slot-pause">· ${slot.pause}</span>
+                </div>
+                ${sp.total ? `<span class="slot-count ${sp.done === sp.total ? 'done' : ''}">${sp.done}/${sp.total} (${pct}%)</span>` : ''}
+              </div>
+              <div class="slot-title">${slot.title}</div>
+              <div class="slot-note">${slot.note}</div>
+              ${sp.total ? `<div class="slot-progress"><div class="slot-progress-fill" style="width:${pct}%"></div></div>` : ''}
+            `;
+
+            if (slot.copyScript) {
+              const sbox = document.createElement('div');
+              sbox.className = 'slot-script';
+              sbox.innerHTML = `<div class="slot-script-head"><span>Готовый текст для этого шага</span><button type="button" class="copy-mini">Скопировать</button></div><div class="slot-script-text"></div>`;
+              sbox.querySelector('.slot-script-text').textContent = slot.copyScript;
+              sbox.querySelector('.copy-mini').addEventListener('click', async () => {
+                try { await navigator.clipboard.writeText(slot.copyScript); showToast('Текст скопирован!'); } catch { showToast('Не удалось скопировать'); }
+              });
+              sc.appendChild(sbox);
+            }
+
+            if (slot.ids && slot.ids.length) {
+              const chips = document.createElement('div');
+              chips.className = 'lead-chips';
+              slot.ids.forEach(id => {
+                const lead = LEAD_MAP[id];
+                if (!lead) return;
+                const st = getStatus(id);
+                const ch = document.createElement('button');
+                ch.type = 'button';
+                ch.className = 'lead-chip' + (st === 'replied' || st === 'won' ? ' st-replied' : isDoneStatus(st) ? ' st-done' : '');
+                const mark = (st === 'replied' || st === 'won') ? '💬 ' : isDoneStatus(st) ? '✓ ' : '';
+                ch.textContent = `${mark}#${lead.idx} ${lead.name.replace(' (редизайн)', '')}`;
+                ch.addEventListener('click', () => openPlanSlot(flatRef, id));
+                chips.appendChild(ch);
+              });
+              sc.appendChild(chips);
+            }
+
+            const acts = document.createElement('div');
+            acts.className = 'slot-actions';
+            const goBtn = document.createElement('button');
+            goBtn.type = 'button';
+            goBtn.className = 'btn btn-wa';
+            goBtn.textContent = slot.filterPreset ? 'Открыть Партии 6–7 (20) →' : `Перейти к отправке (${slot.ids.length}) →`;
+            goBtn.addEventListener('click', () => openPlanSlot(flatRef, null));
+            acts.appendChild(goBtn);
+            sc.appendChild(acts);
+
+            sec.appendChild(sc);
+          });
+
+          planContent.appendChild(sec);
+        });
+      }
+
       function updateStats() {
         const statuses = LEADS.map(l => getStatus(l.id));
         document.getElementById('statTotal').textContent = LEADS.length;
@@ -2261,34 +2789,85 @@
         document.getElementById('statWon').textContent = statuses.filter(s => s === 'won').length;
       }
 
+      function renderActiveBanner() {
+        if (!activePlanSlot) {
+          activePlanBanner.classList.add('hidden');
+          slotBottomNav.classList.add('hidden');
+          return;
+        }
+        const sp = slotProgress(activePlanSlot);
+        const nextSlot = getNextSlot(activePlanSlot);
+        activePlanBanner.classList.remove('hidden');
+        activePlanBanner.innerHTML = `
+          <div class="apb-info">
+            <div class="apb-title">📍 ${activePlanSlot.dayTitle} · ${activePlanSlot.time} · ${activePlanSlot.channel} · Готово ${sp.done}/${sp.total}</div>
+            <div class="apb-sub">${activePlanSlot.title} (${activePlanSlot.pause})</div>
+          </div>
+          <div class="apb-actions">
+            <button type="button" class="apb-btn" id="apbBack">← К плану</button>
+            ${nextSlot ? `<button type="button" class="apb-btn primary" id="apbNext">Следующий блок →</button>` : ''}
+          </div>
+        `;
+        activePlanBanner.querySelector('#apbBack').addEventListener('click', () => {
+          activePlanDay = activePlanSlot.dayId;
+          switchView('plan');
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+        if (nextSlot) {
+          activePlanBanner.querySelector('#apbNext').addEventListener('click', () => openPlanSlot(nextSlot, null));
+        }
+
+        slotBottomNav.classList.remove('hidden');
+        slotBottomNav.innerHTML = `
+          <button type="button" class="btn btn-soft" id="sbBack">← Назад к плану (${activePlanSlot.dayTitle})</button>
+          ${nextSlot ? `<button type="button" class="btn btn-wa" id="sbNext">Следующий блок: ${nextSlot.channel} (${nextSlot.ids.length}) →</button>` : `<span style="font-size:13px;font-weight:600;color:var(--ok);">Финальный блок плана 🎉</span>`}
+        `;
+        slotBottomNav.querySelector('#sbBack').addEventListener('click', () => {
+          activePlanDay = activePlanSlot.dayId;
+          switchView('plan');
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+        if (nextSlot) {
+          slotBottomNav.querySelector('#sbNext').addEventListener('click', () => openPlanSlot(nextSlot, null));
+        }
+      }
+
       function render() {
         container.innerHTML = '';
-        const filtered = LEADS.filter(lead => {
-          const st = getStatus(lead.id);
-          if (activeFilter === 'all') return true;
-          if (activeFilter === 'batch11') return lead.batch === 11;
-          if (activeFilter === 'batch10') return lead.batch === 10;
-          if (activeFilter === 'batch8_9') return lead.batch === 8 || lead.batch === 9;
-          if (activeFilter === 'batch9') return lead.batch === 9;
-          if (activeFilter === 'batch8') return lead.batch === 8;
-          if (activeFilter === 'batch6_7') return lead.batch === 6 || lead.batch === 7;
-          if (activeFilter === 'batch6') return lead.batch === 6;
-          if (activeFilter === 'batch7') return lead.batch === 7;
-          if (activeFilter === 'batch5') return lead.batch === 5;
-          if (activeFilter === 'batch4') return lead.batch === 4;
-          if (activeFilter === 'batch3') return lead.batch === 3;
-          if (activeFilter === 'batch2') return lead.batch === 2;
-          if (activeFilter === 'batch1') return lead.batch === 1;
-          if (activeFilter === 'new') return st === 'new';
-          if (activeFilter === 'sent') return st === 'sent' || st === 'followup';
-          if (activeFilter === 'replied') return st === 'replied' || st === 'won';
-          return lead.cat === activeFilter;
-        });
+        renderActiveBanner();
+
+        let filtered;
+        if (activePlanSlot && activePlanSlot.ids) {
+          filtered = activePlanSlot.ids.map(id => LEAD_MAP[id]).filter(Boolean);
+        } else {
+          filtered = LEADS.filter(lead => {
+            const st = getStatus(lead.id);
+            if (activeFilter === 'all') return true;
+            if (activeFilter === 'batch11') return lead.batch === 11;
+            if (activeFilter === 'batch10') return lead.batch === 10;
+            if (activeFilter === 'batch8_9') return lead.batch === 8 || lead.batch === 9;
+            if (activeFilter === 'batch9') return lead.batch === 9;
+            if (activeFilter === 'batch8') return lead.batch === 8;
+            if (activeFilter === 'batch6_7') return lead.batch === 6 || lead.batch === 7;
+            if (activeFilter === 'batch6') return lead.batch === 6;
+            if (activeFilter === 'batch7') return lead.batch === 7;
+            if (activeFilter === 'batch5') return lead.batch === 5;
+            if (activeFilter === 'batch4') return lead.batch === 4;
+            if (activeFilter === 'batch3') return lead.batch === 3;
+            if (activeFilter === 'batch2') return lead.batch === 2;
+            if (activeFilter === 'batch1') return lead.batch === 1;
+            if (activeFilter === 'new') return st === 'new';
+            if (activeFilter === 'sent') return st === 'sent' || st === 'followup';
+            if (activeFilter === 'replied') return st === 'replied' || st === 'won';
+            return lead.cat === activeFilter;
+          });
+        }
 
         filtered.forEach(lead => {
           const st = getStatus(lead.id);
           const msg = getMsg(lead);
           const card = document.createElement('article');
+          card.dataset.cardId = lead.id;
           card.className = 'card' + (st === 'sent' || st === 'followup' ? ' is-sent' : st === 'replied' ? ' is-replied' : st === 'won' ? ' is-won' : st === 'lost' ? ' is-lost' : '');
 
           const waHref = `https://wa.me/${lead.phone}?text=${encodeURIComponent(msg)}`;
@@ -2314,7 +2893,7 @@
             </div>
 
             <div class="msg-label">
-              <span>${lead.shortMessage ? (msgMode === 'nolink' ? 'Короткий заход БЕЗ ссылки (2 строчки)' : 'Полный текст со ссылкой на демо') : 'Короткий текст (БЕЗ ссылки — выше открываемость)'}</span>
+              <span>${lead.shortMessage ? (msgMode === 'nolink' ? 'Короткий заход БЕЗ ссылки (2 строчки)' : 'Полный текст со ссылкой на демо') : (lead.batch === 11 ? 'Короткий текст (БЕЗ ссылки — выше открываемость)' : 'Текст сообщения')}</span>
               ${(store[lead.id] && typeof store[lead.id].message === 'string') ? `<button type="button" class="msg-reset" data-reset-msg="${lead.id}">Сбросить правку</button>` : ''}
             </div>
             <textarea class="msg-box" data-id="${lead.id}"></textarea>
@@ -2361,7 +2940,7 @@
             if (getStatus(lead.id) === 'new') {
               store[lead.id] = { ...(store[lead.id] || {}), status: 'sent' };
               saveStore();
-              setTimeout(() => { updateStats(); render(); }, 400);
+              setTimeout(() => { updateStats(); render(); renderPlan(); }, 400);
             }
           };
 
@@ -2384,6 +2963,7 @@
               saveStore();
               updateStats();
               render();
+              renderPlan();
               showToast(`${lead.name}: ${STATUS_LABELS[pill.dataset.st]}`);
             });
           });
@@ -2394,11 +2974,14 @@
         updateStats();
       }
 
+      document.querySelectorAll('.view-tab').forEach(tab => {
+        tab.addEventListener('click', () => switchView(tab.dataset.view));
+      });
+
       document.querySelectorAll('.mode-btn').forEach(btn => {
         btn.addEventListener('click', () => {
-          document.querySelectorAll('.mode-btn').forEach(b => b.classList.remove('active'));
-          btn.classList.add('active');
           msgMode = btn.dataset.mode;
+          syncModeButtons();
           render();
           showToast(msgMode === 'nolink' ? 'Режим: 2 строчки БЕЗ ссылки' : 'Режим: полный текст со ссылкой');
         });
@@ -2406,6 +2989,7 @@
 
       document.querySelectorAll('.filter-btn').forEach(btn => {
         btn.addEventListener('click', () => {
+          activePlanSlot = null;
           document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
           btn.classList.add('active');
           activeFilter = btn.dataset.filter;
@@ -2417,6 +3001,8 @@
         if (confirm('Сбросить все статусы и правки сообщений?')) {
           store = {};
           saveStore();
+          updateStats();
+          renderPlan();
           render();
           showToast('Прогресс сброшен');
         }
@@ -2434,7 +3020,8 @@
         cheatBody.appendChild(div);
       });
 
-      render();
+      updateStats();
+      renderPlan();
     })();
   </script>
 </body>
