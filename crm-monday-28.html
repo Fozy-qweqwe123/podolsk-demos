@@ -1,0 +1,1020 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>CRM · Понедельник 28 декабря (30 новых)</title>
+  <style>
+    :root {
+      --bg: #f1f4f8;
+      --surface: #ffffff;
+      --ink: #111827;
+      --muted: #5b6472;
+      --line: #dbe2ea;
+      --wa: #16a34a;
+      --wa-dark: #15803d;
+      --accent: #0f172a;
+      --crit-bg: #fef2f2;
+      --crit-tx: #b91c1c;
+      --crit-bd: #fecaca;
+      --warn-bg: #fff7ed;
+      --warn-tx: #c2410c;
+      --warn-bd: #fed7aa;
+      --std-bg: #eff6ff;
+      --std-tx: #1d4ed8;
+      --std-bd: #bfdbfe;
+      --ok-bg: #ecfdf5;
+      --ok-tx: #047857;
+      --radius: 16px;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 12px 12px 84px;
+    }
+    .top {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      margin-bottom: 12px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+    }
+    .top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    h1 {
+      margin: 0;
+      font-size: 20px;
+      letter-spacing: -0.02em;
+    }
+    .date-pill {
+      font-size: 12px;
+      font-weight: 700;
+      background: #e2e8f0;
+      color: #1e293b;
+      padding: 4px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .stat {
+      background: #f8fafc;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 8px 10px;
+      text-align: center;
+    }
+    .stat-num {
+      font-size: 20px;
+      font-weight: 800;
+      line-height: 1.1;
+    }
+    .stat-lbl {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 2px;
+      font-weight: 600;
+    }
+    .progress {
+      margin-top: 10px;
+      height: 7px;
+      border-radius: 999px;
+      background: #e2e8f0;
+      overflow: hidden;
+    }
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #16a34a, #22c55e);
+      transition: width 0.25s ease;
+    }
+    .controls {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(241, 244, 248, 0.94);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      padding: 8px 0 10px;
+    }
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+    @media (min-width: 520px) {
+      .tabs { grid-template-columns: repeat(4, 1fr); }
+    }
+    .tab {
+      appearance: none;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: #334155;
+      border-radius: 11px;
+      padding: 9px 8px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      min-height: 40px;
+      text-align: center;
+      font-family: inherit;
+    }
+    .tab.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+    .search-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+    .search {
+      flex: 1;
+      min-width: 0;
+      height: 42px;
+      border-radius: 11px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      padding: 0 12px;
+      font-size: 14px;
+      color: var(--ink);
+      font-family: inherit;
+      outline: none;
+    }
+    .search:focus { border-color: #64748b; }
+    .toggle-btn {
+      flex-shrink: 0;
+      height: 42px;
+      padding: 0 12px;
+      border-radius: 11px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: #334155;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      font-family: inherit;
+    }
+    .toggle-btn.on {
+      background: #0f766e;
+      color: #fff;
+      border-color: #0f766e;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 14px;
+      margin-bottom: 12px;
+      box-shadow: 0 3px 12px rgba(15, 23, 42, 0.04);
+      transition: opacity 0.15s ease;
+    }
+    .card.is-sent { border-left: 4px solid #16a34a; }
+    .card.is-replied { border-left: 4px solid #2563eb; background: #f8fbff; }
+    .card.is-skip { opacity: 0.62; border-left: 4px solid #94a3b8; }
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+    .badges {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .num {
+      font-size: 12px;
+      font-weight: 800;
+      color: #0f172a;
+      background: #e2e8f0;
+      padding: 3px 8px;
+      border-radius: 8px;
+    }
+    .wave-tag {
+      font-size: 12px;
+      font-weight: 700;
+      color: #475569;
+      background: #f1f5f9;
+      padding: 3px 8px;
+      border-radius: 8px;
+    }
+    .site-link {
+      font-size: 13px;
+      font-weight: 700;
+      color: #1d4ed8;
+      text-decoration: none;
+      white-space: nowrap;
+      padding: 4px 8px;
+      border-radius: 8px;
+      background: #eff6ff;
+    }
+    .company {
+      margin: 2px 0 3px;
+      font-size: 18px;
+      line-height: 1.25;
+      letter-spacing: -0.015em;
+    }
+    .meta {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+    .bug {
+      display: inline-block;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 6px 10px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      margin-bottom: 10px;
+      line-height: 1.3;
+    }
+    .bug-crit { background: var(--crit-bg); color: var(--crit-tx); border-color: var(--crit-bd); }
+    .bug-warn { background: var(--warn-bg); color: var(--warn-tx); border-color: var(--warn-bd); }
+    .bug-std { background: var(--std-bg); color: var(--std-tx); border-color: var(--std-bd); }
+    .phone-line {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 14px;
+      font-weight: 700;
+      color: #1e293b;
+      margin-bottom: 8px;
+    }
+    .phone-tel {
+      color: #0f172a;
+      text-decoration: none;
+    }
+    .msg {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 11px 12px;
+      font-size: 14px;
+      color: #1e293b;
+      margin-bottom: 10px;
+      white-space: pre-wrap;
+    }
+    .cta-row {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .btn-wa {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      border-radius: 12px;
+      background: var(--wa);
+      color: #fff;
+      font-size: 15px;
+      font-weight: 700;
+      text-decoration: none;
+      padding: 0 14px;
+    }
+    .btn-wa:active { background: var(--wa-dark); }
+    .btn-copy {
+      min-height: 48px;
+      padding: 0 14px;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      background: #f1f5f9;
+      color: #0f172a;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+      white-space: nowrap;
+    }
+    .btn-copy.done { background: var(--ok-bg); color: var(--ok-tx); border-color: #a7f3d0; }
+    .status-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+    }
+    .st-btn {
+      min-height: 36px;
+      border-radius: 9px;
+      border: 1px solid var(--line);
+      background: #fff;
+      color: #475569;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+      padding: 0 4px;
+    }
+    .st-btn.active[data-st="new"] { background: #e2e8f0; color: #0f172a; border-color: #cbd5e1; }
+    .st-btn.active[data-st="sent"] { background: #16a34a; color: #fff; border-color: #16a34a; }
+    .st-btn.active[data-st="replied"] { background: #2563eb; color: #fff; border-color: #2563eb; }
+    .st-btn.active[data-st="skip"] { background: #64748b; color: #fff; border-color: #64748b; }
+    .empty {
+      background: var(--surface);
+      border: 1px dashed #cbd5e1;
+      border-radius: var(--radius);
+      padding: 28px 16px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 14px;
+    }
+    details.cheat {
+      margin-top: 18px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 6px 14px 14px;
+    }
+    details.cheat summary {
+      cursor: pointer;
+      list-style: none;
+      padding: 10px 0;
+      font-size: 15px;
+      font-weight: 800;
+      color: #0f172a;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    details.cheat summary::-webkit-details-marker { display: none; }
+    details.cheat summary::after { content: "▾"; color: var(--muted); }
+    details.cheat[open] summary::after { content: "▴"; }
+    .cheat-block {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-top: 8px;
+      font-size: 13px;
+    }
+    .cheat-title {
+      font-weight: 800;
+      margin-bottom: 4px;
+      color: #0f172a;
+    }
+    .cheat-copy {
+      margin-top: 8px;
+      padding: 7px 11px;
+      border-radius: 9px;
+      border: 1px solid var(--line);
+      background: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .foot {
+      margin-top: 14px;
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header class="top">
+      <div class="top-row">
+        <h1>CRM v2 · Свежие лиды</h1>
+        <span class="date-pill">Пн, 28 декабря · 0 ссылок</span>
+      </div>
+      <div class="stats">
+        <div class="stat"><div class="stat-num" id="stTotal">30</div><div class="stat-lbl">Всего</div></div>
+        <div class="stat"><div class="stat-num" id="stSent">0</div><div class="stat-lbl">Отправлено</div></div>
+        <div class="stat"><div class="stat-num" id="stReplied">0</div><div class="stat-lbl">Ответили</div></div>
+      </div>
+      <div class="progress"><div class="progress-bar" id="progBar"></div></div>
+    </header>
+
+    <div class="controls">
+      <div class="tabs" role="tablist">
+        <button type="button" class="tab active" data-wave="1">Волна 1 · 10:00 (10)</button>
+        <button type="button" class="tab" data-wave="2">Волна 2 · 13:30 (10)</button>
+        <button type="button" class="tab" data-wave="3">Волна 3 · 17:00 (10)</button>
+        <button type="button" class="tab" data-wave="all">Все 30</button>
+      </div>
+      <div class="search-row">
+        <input type="search" id="searchInput" class="search" placeholder="Поиск: город, ниша, баг, название..." />
+        <button type="button" id="onlyNewBtn" class="toggle-btn">Только новые</button>
+      </div>
+    </div>
+
+    <section id="cards" aria-live="polite"></section>
+
+    <details class="cheat">
+      <summary>Если спросили: «Сколько стоит?» — быстрые ответы</summary>
+      <div class="cheat-block">
+        <div class="cheat-title">1. Спокойная вилка (универсально)</div>
+        <div id="ch1">Зависит от объёма: быстрое исправление багов, SSL, мобильной вёрстки и кнопок мессенджеров — от 4 000 до 7 000 ₽. Полное обновление сайта под ключ на вашем же домене — от 12 000 ₽. Могу набросать пару экранов для показа, чтобы было видно, за что сумма.</div>
+        <button type="button" class="cheat-copy" data-target="ch1">Копировать</button>
+      </div>
+      <div class="cheat-block">
+        <div class="cheat-title">2. Как работаем и оплата (домен остаётся у клиента)</div>
+        <div id="ch2">Домен и хостинг полностью остаются у вас — ничего переносить и покупать не нужно. Сначала показываю вариант на тестовой ссылке и вносим правки. После согласования 50% предоплата (работаю официально как самозанятый, пришлю чек), заливаю с резервной копией старого сайта, проверяете — и вторые 50%.</div>
+        <button type="button" class="cheat-copy" data-target="ch2">Копировать</button>
+      </div>
+    </details>
+
+    <p class="foot">Отдельная чистая база · 0 пересечений со старыми 140 лидами · статусы сохраняются в телефоне</p>
+  </main>
+
+  <script>
+    const LEADS = [
+  {
+    "id": "evakuator-chehov",
+    "wave": 1,
+    "name": "Эвакуатор Чехов",
+    "city": "Чехов, ул. Чехова, д. 20",
+    "niche": "Эвакуатор",
+    "severity": "crit",
+    "bugShort": "Взломан <title>: «hacked by magelang6etar»",
+    "phone": "79067773878",
+    "phoneDisplay": "+7 (906) 777-38-78",
+    "extraUrl": "https://evakuator-chehov.ru/",
+    "message": "Здравствуйте! Срочно хочу предупредить: у evakuator-chehov.ru взломан заголовок и описание — в поиске и во вкладке браузера сейчас светит «hacked by magelang6etar», плюс нет кнопок WhatsApp и Telegram. Могу быстро вычистить заразу и пересобрать чистый защищённый сайт под вызовы с телефона."
+  },
+  {
+    "id": "norstroi-chekhov",
+    "wave": 1,
+    "name": "ООО «Нор Строй»",
+    "city": "Чехов, ул. Гагарина, вл. 48",
+    "niche": "Тротуарная плитка",
+    "severity": "crit",
+    "bugShort": "13 Lorem ipsum, тел +1 392 и 404 фото",
+    "phone": "79853022828",
+    "phoneDisplay": "+7 (985) 302-28-28",
+    "extraUrl": "https://www.norstroi.ru/",
+    "message": "Добрый день! Открыл norstroi.ru — на главной осталось 13 блоков шаблона Lorem ipsum, чужой американский телефон +1 392, английские поля формы и битые картинки 404, нет мессенджеров. Делаю аккуратные сайты для стройсферы: готов довести всё до рабочего продающего вида на этом же домене."
+  },
+  {
+    "id": "termokontur-podolsk",
+    "wave": 1,
+    "name": "ТермоКонтур",
+    "city": "Подольск, ул. Машиностроителей, 44",
+    "niche": "Окна ПВХ / ремонт",
+    "severity": "crit",
+    "bugShort": "Битый <title> «--><!-- | --><!--» + опечатка",
+    "phone": "79251817155",
+    "phoneDisplay": "+7 (925) 181-71-55",
+    "extraUrl": "https://termokontur.site/",
+    "message": "Приветствую! Земляк из Подольска — глянул termokontur.site: прямо в названии вкладки и выдаче торчит мусорный код «--><!-- | --><!--», в адресе опечатка «Универспльный», и некуда написать в WhatsApp или Telegram. Соберу чистый современный вариант с нормальным SEO и быстрой связью."
+  },
+  {
+    "id": "master-sv-odintsovo",
+    "wave": 1,
+    "name": "Мастер-СВ",
+    "city": "Одинцово",
+    "niche": "Натяжные потолки",
+    "severity": "crit",
+    "bugShort": "SSL истёк 2 года назад (декабрь 2024)",
+    "phone": "79637621111",
+    "phoneDisplay": "+7 (963) 762-11-11",
+    "extraUrl": "http://potolokpvh.ru/",
+    "message": "Доброго дня! На potolokpvh.ru SSL-сертификат протух ещё в декабре 2024 года — браузеры режут вход красным предупреждением, а кликабельного телефона и мессенджеров нет. Помогаю перевести такие сайты в свежую мобильную версию с рабочим HTTPS и кнопками заявок."
+  },
+  {
+    "id": "asfaltim-podolsk",
+    "wave": 1,
+    "name": "Асфальтим",
+    "city": "Подольск, ул. Ленина, д. 1, оф. 353",
+    "niche": "Асфальтирование",
+    "severity": "crit",
+    "bugShort": "Истёк SSL — браузер блокирует сайт",
+    "phone": "79178807313",
+    "phoneDisplay": "+7 (917) 880-73-13",
+    "extraUrl": "https://xn--80aaylg0ajn8e.xn--p1ai/",
+    "message": "Здравия! Нахожусь в Подольске, зашёл на асфальтим.рф — истёк сертификат безопасности (ещё 30 августа), из-за чего клиентов не пускает на страницу, плюс нет кнопки Telegram. Могу оперативно восстановить HTTPS, вычистить ошибки и освежить посадку под звонки."
+  },
+  {
+    "id": "gruzmaster-mo",
+    "wave": 1,
+    "name": "ГрузМастер",
+    "city": "МО (Раменское, Люберцы, Балашиха)",
+    "niche": "Манипулятор / спецтехника",
+    "severity": "crit",
+    "bugShort": "Истёк SSL, /contacts/ отдаёт 404, нет WA/TG",
+    "phone": "79637828783",
+    "phoneDisplay": "+7 (963) 782-87-83",
+    "extraUrl": "https://gruzmaster.ru/",
+    "message": "Доброе утро! Проверял gruzmaster.ru: у домена просрочен SSL (посетители видят ошибку безопасности), страница контактов выдаёт 404 и отвалились старые счётчики, нет кнопок мессенджеров. Обновляю сайты спецтехники — перенесу всё в быстрый адаптивный формат под заказы."
+  },
+  {
+    "id": "dmd-granit-domodedovo",
+    "wave": 1,
+    "name": "Дмд-Гранит (ИП Жигулин)",
+    "city": "Домодедово, мкр. Барыбино, ул. 1-я Вокзальная, 52",
+    "niche": "Памятники / гранит",
+    "severity": "crit",
+    "bugShort": "Чужой SSL reg.ru, нет мобилки, 404 фото, © 2018",
+    "phone": "79032020207",
+    "phoneDisplay": "+7 (903) 202-02-07",
+    "extraUrl": "http://dmd-granit.ru/",
+    "message": "Уважаемые коллеги, на dmd-granit.ru отдаётся чужой SSL от хостинга, нет мобильной вёрстки, часть фото с других сайтов отдаёт 404, номер не кликается и висит 2018 год. Готов аккуратно перезапустить каталог в строгом современном дизайне с HTTPS и WhatsApp."
+  },
+  {
+    "id": "avtomoyka-h2o-lyubertsy",
+    "wave": 1,
+    "name": "Автомойка H2O",
+    "city": "Люберцы, ул. Красногорская, 23Б",
+    "niche": "Автомойка",
+    "severity": "crit",
+    "bugShort": "Самоподписанный SSL + 106 http-ресурсов",
+    "phone": "79688368837",
+    "phoneDisplay": "+7 (968) 836-88-37",
+    "extraUrl": "http://xn--2-7sbah9agmlebf3b.xn--p1ai/",
+    "message": "Привет! Заметил проблему на автомойкан2о.рф: стоит самоподписанный сертификат (HTTPS не открывается), 106 файлов тянутся по незащищённому протоколу, старый WordPress 5.1 и нет записи в мессенджерах. Могу обновить страницу в лёгкий мобильный лендинг с удобной записью."
+  },
+  {
+    "id": "doctorbronton-serpukhov",
+    "wave": 1,
+    "name": "Doctor BronTon",
+    "city": "Серпухов, Борисовское ш., 17Г, стр. 1",
+    "niche": "Кузовной / детейлинг",
+    "severity": "crit",
+    "bugShort": "В <title> заглушка «Blank page» (Tilda)",
+    "phone": "79858392133",
+    "phoneDisplay": "+7 (985) 839-21-33",
+    "extraUrl": "https://doctorbronton.ru/",
+    "message": "Здравствуйте! Увидел у doctorbronton.ru досадный промах: в заголовке страницы осталась тильдовская заглушка «Blank page», из-за этого страдает выдача в Яндексе, плюс нет кнопки WhatsApp. Предлагаю поправить SEO-теги, добавить быстрый расчёт и освежить мобильную подачу."
+  },
+  {
+    "id": "domodedovo-potolki",
+    "wave": 1,
+    "name": "Домодедово Потолки",
+    "city": "Домодедово, ул. Корнеева, 1, ТЦ «Сфера»",
+    "niche": "Натяжные потолки",
+    "severity": "crit",
+    "bugShort": "Склейка «домодедово» x3 прямо в шапке",
+    "phone": "79259999550",
+    "phoneDisplay": "+7 (925) 999-95-50",
+    "extraUrl": "https://xn-----6kckjaadeeyxmsfctafbdbh1eg3uyd.xn--p1ai/",
+    "message": "Добрый день! На сайте натяжные-потолки-домодедово.рф прямо в крупной шапке слиплось слово «ДОМОДЕДОВОДОМОДЕДОВОДОМОДЕДОВО», а кнопок WhatsApp и Telegram для замера нет. Могу вычистить вёрстку, навести аккуратную типографику и подключить удобную заявку в мессенджер."
+  },
+  {
+    "id": "samen-kovka-podolsk",
+    "wave": 2,
+    "name": "Samen Kovka",
+    "city": "Подольск, пос. Сельхозтехника, Промзона, 1а",
+    "niche": "Ковка / металлоизделия",
+    "severity": "warn",
+    "bugShort": "Битый tel:http://... + 162 http-ссылки",
+    "phone": "79252801545",
+    "phoneDisplay": "+7 (925) 280-15-45",
+    "extraUrl": "https://samen-kovka.ru/",
+    "message": "Добрый день! Работаю рядом в Подольске — у samen-kovka.ru сломана иконка звонка в шапке (ведёт на адрес страницы вместо номера), 162 внутренние ссылки остались на старом HTTP, и нет Telegram. Помогу привести код в порядок и доработать мобильный каталог под заявки."
+  },
+  {
+    "id": "gudzon-akpp-odintsovo",
+    "wave": 2,
+    "name": "GUD ZON (ремонт АКПП)",
+    "city": "Одинцовский г.о., с. Акулово, ул. Новая, 138",
+    "niche": "Ремонт АКПП",
+    "severity": "warn",
+    "bugShort": "Битый tel:87422228888 + фото 404",
+    "phone": "79250555521",
+    "phoneDisplay": "+7 (925) 055-55-21",
+    "extraUrl": "https://remont-akpp77.ru/",
+    "message": "Приветствую! Посмотрел remont-akpp77.ru: одна из ссылок звонка ведёт на несуществующий код 8(7422) 22-88-88, картинка wheel.png отдаёт 404, и нет кнопок WhatsApp/Telegram для быстрой консультации по коробке. Могу исправить ошибки и освежить посадку под смартфоны."
+  },
+  {
+    "id": "donets-chekhov",
+    "wave": 2,
+    "name": "ООО «ДОНЕЦ»",
+    "city": "Чеховский р-н, д. Чепелево, ул. Центральная",
+    "niche": "Бурение скважин",
+    "severity": "warn",
+    "bugShort": "Разные номера в tel: и кнопках WA/TG",
+    "phone": "79104046756",
+    "phoneDisplay": "+7 (910) 404-67-56",
+    "extraUrl": "https://xn--d1acxd6b.xn--p1ai/",
+    "message": "Здравствуйте! На донец.рф заметил путаницу с контактами: на экране указаны одни номера (910 / 915), а кнопки WhatsApp и Telegram по всему сайту уводят на совсем другой (909 676-92-97). Готов навести порядок, проверить все формы и обновить мобильный блок заявок."
+  },
+  {
+    "id": "evrika-stomatologia-serpukhov",
+    "wave": 2,
+    "name": "Стоматология «Эврика»",
+    "city": "Серпухов, ул. Фрунзе, 22",
+    "niche": "Стоматология",
+    "severity": "warn",
+    "bugShort": "14 http-фото с тестового домена + «Сепрухов»",
+    "phone": "79060387342",
+    "phoneDisplay": "+7 (906) 038-73-42",
+    "extraUrl": "https://stomatologia-serpukhov.ru/",
+    "message": "Доброго дня! Нашёл пару косяков на stomatologia-serpukhov.ru: в приветствии опечатка «г. Сепрухов», а 14 иконок грузятся по HTTP с чужого тестового поддомена tw1.ru (плюс нет мессенджеров). Могу аккуратно перенести файлы, вычитать текст и подключить запись в WA/TG."
+  },
+  {
+    "id": "mosmanipul-nbservis",
+    "wave": 2,
+    "name": "Мосманипул («НБ-Сервис»)",
+    "city": "Москва / МО (Королёв, Балашиха, Видное)",
+    "niche": "Манипулятор / перевозки",
+    "severity": "warn",
+    "bugShort": "Нет мобилки, 6 битых символов, +8 (903)",
+    "phone": "79039762621",
+    "phoneDisplay": "+7 (903) 976-26-21",
+    "extraUrl": "https://mosmanipul.ru/",
+    "message": "Добрый день! Проверил mosmanipul.ru: отсутствует мобильный viewport, в меню 6 битых символов кодировки, кривой адрес /services//, в контактах опечатка «+8 (903)» и номер не нажимается. Сделаю чистый быстрый сайт для вызова манипулятора с WhatsApp и Telegram."
+  },
+  {
+    "id": "kolodec-solnechnogorsk",
+    "wave": 2,
+    "name": "Чистка-Колодца",
+    "city": "Солнечногорск, Вертлинское ш., 78",
+    "niche": "Копка и чистка колодцев",
+    "severity": "warn",
+    "bugShort": "Самоподписанный SSL + 15 http-фото + опечатки",
+    "phone": "79057144467",
+    "phoneDisplay": "+7 (905) 714-44-67",
+    "extraUrl": "http://xn---2-hlccfb5afddwbfbdeb0bkj7g2a.xn--p1ai/",
+    "message": "Приветствую! Открыл ваш сайт по колодцам в Солнечногорске — стоит самоподписанный SSL, 15 фото идут по HTTP, а в тексте заметные опечатки вроде «опустащаются в летний периуд, из-за изменения климонта». Перепишу и оформлю чистый современный лендинг с HTTPS и кнопками связи."
+  },
+  {
+    "id": "kolodec-istra-istra",
+    "wave": 2,
+    "name": "Колодец Истра",
+    "city": "Истра, ул. Московская, д. 48",
+    "niche": "Копка и чистка колодцев",
+    "severity": "warn",
+    "bugShort": "Самоподписанный SSL + 11 http-фото + 4 шт 404",
+    "phone": "79266697920",
+    "phoneDisplay": "+7 (926) 669-79-20",
+    "extraUrl": "http://kolodec-istra.ru/",
+    "message": "Здравствуйте! Посмотрел kolodec-istra.ru: недействительный сертификат SSL, 4 картинки с чужого сайта отдают ошибку 404, ещё 11 фото грузятся по HTTP, номер нельзя набрать кликом и нет мессенджеров. Могу переделать страницу в удобный рабочий вариант под дачников со смартфонами."
+  },
+  {
+    "id": "kobra-vet-krasnogorsk",
+    "wave": 2,
+    "name": "Ветклиника «Кобра»",
+    "city": "Красногорск, ул. Ленина, 18Б",
+    "niche": "Ветклиника",
+    "severity": "warn",
+    "bugShort": "Файл .docx вместо картинки (404) + кривой tel:",
+    "phone": "79265450167",
+    "phoneDisplay": "+7 (926) 545-01-67",
+    "extraUrl": "https://cobravet.ru/",
+    "message": "Доброго времени! На cobravet.ru нашёл мелкий, но неприятный сбой: вместо одной из картинок по HTTP вставлен документ .docx (отдаёт 404), в ссылке звонка лишний пробел (%20), и нет быстрой записи в WhatsApp/Telegram. Готов аккуратно вычистить сайт и улучшить мобильную версию."
+  },
+  {
+    "id": "ukk-autoschool-podolsk",
+    "wave": 2,
+    "name": "ЗАО «Подольский УКК»",
+    "city": "Подольск, ул. Литейная, 34/2",
+    "niche": "Автошкола",
+    "severity": "warn",
+    "bugShort": "Опечатка «Подольсктй УКК» + нет tel:/WA/TG",
+    "phone": "79160688860",
+    "phoneDisplay": "+7 (916) 068-88-60",
+    "extraUrl": "https://www.ukk-autoschool.ru/",
+    "message": "Добрый день, коллеги из Подольска! На ukk-autoschool.ru в подвале опечатка в названии самой школы — «Подольсктй УКК», телефон не кликается со смартфона и нет кнопок мессенджеров для записи на обучение. Помогу обновить сайт и сделать удобную подачу под будущих учеников."
+  },
+  {
+    "id": "garmonichny-dom-ramenskoe",
+    "wave": 2,
+    "name": "«Гармоничный дом»",
+    "city": "Раменское, ул. Советская, 2, оф. 305",
+    "niche": "Кондиционеры / вентиляция",
+    "severity": "warn",
+    "bugShort": "Битая цепочка SSL, нет мобилки, пустой ©",
+    "phone": "79165444608",
+    "phoneDisplay": "+7 (916) 544-46-08",
+    "extraUrl": "https://www.c-climat.com/",
+    "message": "Приветствую! Проверял c-climat.com — у сертификата неполная цепочка SSL (часть браузеров и телефонов ругается), нет мобильной адаптации, пустой копирайт «© , Все права защищены» и нет кнопок мессенджеров. Могу пересобрать сайт в современный адаптивный вид под монтаж."
+  },
+  {
+    "id": "bytovoy-remont-serpukhov",
+    "wave": 3,
+    "name": "Бытовой Ремонт",
+    "city": "Серпухов (Чехов, Подольск, Протвино)",
+    "niche": "Ремонт бытовой техники",
+    "severity": "std",
+    "bugShort": "83 http-ресурса + старый WP 5.7 + нет WA/TG",
+    "phone": "79851718817",
+    "phoneDisplay": "+7 (985) 171-88-17",
+    "extraUrl": "https://xn----9sbdnsuhcbetsk8i.xn--p1ai/",
+    "message": "Здравствуйте! На бытовой-ремонт.рф целых 83 элемента (фото, стили, скрипты) грузятся по незащищённому HTTP, стоит старый WordPress 5.7 и нет прямых кнопок WhatsApp/Telegram. Для срочного ремонта техники это режет заявки — готов обновить в лёгкий быстрый сайт."
+  },
+  {
+    "id": "ice-air-domodedovo",
+    "wave": 3,
+    "name": "Айс-Эар",
+    "city": "Домодедово, ул. Лесная, 23",
+    "niche": "Кондиционеры",
+    "severity": "std",
+    "bugShort": "Нет HTTPS, нет мобилки, windows-1251, нет tel:",
+    "phone": "79268769237",
+    "phoneDisplay": "+7 (926) 876-92-37",
+    "extraUrl": "http://www.ice-a.ru/",
+    "message": "Добрый вечер! Заглянул на ice-a.ru — HTTPS вообще не отвечает, кодировка ещё windows-1251, нет мобильной вёрстки и телефон не набирается по клику (мессенджеров тоже нет). Предлагаю сделать аккуратный современный сайт с каталогом услуг и быстрым выходом в WhatsApp."
+  },
+  {
+    "id": "po-stroy-chekhov",
+    "wave": 3,
+    "name": "ПО-Строй",
+    "city": "Чехов, ул. Алексеевская, 71а",
+    "niche": "Строительство и ремонт",
+    "severity": "std",
+    "bugShort": "Нет мобилки, HTTP, © 2010–2015, нет tel:",
+    "phone": "79265324888",
+    "phoneDisplay": "+7 (926) 532-48-88",
+    "extraUrl": "http://po-stroy.com/",
+    "message": "Приветствую! Открыл po-stroy.com со смартфона: сайт без мобильного viewport, без надёжного HTTPS, в футере 2015 год, телефон не кликается и нет WhatsApp/Telegram. Обновляю региональные строительные сайты — соберу свежую посадочную страницу на вашем же домене."
+  },
+  {
+    "id": "septic-los-stupino",
+    "wave": 3,
+    "name": "Септик-ЛОС",
+    "city": "Ступино, ул. Горького, 25",
+    "niche": "Септики и канализация",
+    "severity": "std",
+    "bugShort": "5 из 6 превью видео отдают 404 + © 2018",
+    "phone": "79295665748",
+    "phoneDisplay": "+7 (929) 566-57-48",
+    "extraUrl": "https://septic-los.ru/",
+    "message": "Доброго дня! На septic-los.ru 5 из 6 обложек видео отдают ошибку 404 (пустые заглушки), внизу застыл 2018 год, и нет кнопок WhatsApp или Telegram для расчёта септика. Могу освежить дизайн, убрать битые блоки и добавить удобный мини-калькулятор под монтаж."
+  },
+  {
+    "id": "mf-podolsk",
+    "wave": 3,
+    "name": "Мебельная фабрика «Подольск»",
+    "city": "Подольск, ул. Машиностроителей, 11-А",
+    "niche": "Мебель и кухни на заказ",
+    "severity": "std",
+    "bugShort": "2 мёртвых скрипта 404 + © 2016 + нет tel:/WA/TG",
+    "phone": "79850845622",
+    "phoneDisplay": "+7 (985) 084-56-22",
+    "extraUrl": "https://mf-podolsk.ru/",
+    "message": "Здравствуйте! Сам из Подольска — на mf-podolsk.ru висят 2 мёртвых скрипта с закрытого Google Code (ошибка 404), копирайт ещё 2016 года, телефон не кликается и нет мессенджеров. Могу переупаковать витрину фабрики в стильный современный каталог под мобильные заявки."
+  },
+  {
+    "id": "ceramicprohimki",
+    "wave": 3,
+    "name": "Ceramic Pro Химки",
+    "city": "Химки, ул. Союзная, д. 4",
+    "niche": "Детейлинг",
+    "severity": "std",
+    "bugShort": "16 http-фото (mixed content) + © 2018",
+    "phone": "79267042100",
+    "phoneDisplay": "+7 (926) 704-21-00",
+    "extraUrl": "https://ceramicprohimki.ru/",
+    "message": "Привет! Внимательно глянул ceramicprohimki.ru — 16 фотографий подгружаются по старому HTTP на защищённой странице, в футере 2018 год, и клиентам некуда скинуть фото авто прямо в WhatsApp или Telegram. Подчищу ошибки и обновлю сайт под уровень детейлинга."
+  },
+  {
+    "id": "avtoblesk77-odintsovo",
+    "wave": 3,
+    "name": "Детейлинг «АвтоБлеск»",
+    "city": "Одинцово, ул. Маршала Неделина, 8",
+    "niche": "Детейлинг / автомойка",
+    "severity": "std",
+    "bugShort": "Копирайт © 2008г. + фото 404 + нет tel:",
+    "phone": "79260424240",
+    "phoneDisplay": "+7 (926) 042-42-40",
+    "extraUrl": "https://avtoblesk77.ru/",
+    "message": "Добрый вечер! На avtoblesk77.ru копирайт датирован ещё 2008 годом, одна из фотографий дважды отдаёт 404, а номер нельзя нажать с телефона (плюс нет мессенджеров). Сделаю эффектную современную версию с акцентом на до/после и быстрой записью в WhatsApp."
+  },
+  {
+    "id": "vkovke-ramenskoe",
+    "wave": 3,
+    "name": "Ковка и сварка (vkovke.ru)",
+    "city": "Раменское, ул. Красноармейская, 125/5а",
+    "niche": "Ковка / сварка",
+    "severity": "std",
+    "bugShort": "Фиксированная ширина 990px + © 2015",
+    "phone": "79261679665",
+    "phoneDisplay": "+7 (926) 167-96-65",
+    "extraUrl": "https://vkovke.ru/",
+    "message": "Здравия! Открыл vkovke.ru со смартфона — стоит жёсткая ширина 990px (приходится приближать пальцами), копирайт 2015 года и нет кнопок WhatsApp или Telegram для расчёта по эскизу. Пересоберу каталог в удобный адаптивный формат, чтобы заявки шли прямо в мессенджер."
+  },
+  {
+    "id": "avtoservis-korolev",
+    "wave": 3,
+    "name": "Автосервис (ИП Скоробогатько)",
+    "city": "Королёв, МО",
+    "niche": "Автосервис",
+    "severity": "std",
+    "bugShort": "<title>Главная</title> + 6 пустых ссылок #",
+    "phone": "79773861589",
+    "phoneDisplay": "+7 (977) 386-15-89",
+    "extraUrl": "https://avtoservis-korolev.ru/",
+    "message": "Здравствуйте! У avtoservis-korolev.ru в заголовке простое «Главная» без названия сервиса и города, 6 кнопок-ссылок ведут в никуда (#) и нет мессенджеров. Могу довести сайт до ума: прописать нормальное SEO, починить навигацию и добавить быструю запись."
+  },
+  {
+    "id": "armplitka-dmitrov",
+    "wave": 3,
+    "name": "Армплитка",
+    "city": "Дмитров, д. Лучинское",
+    "niche": "Тротуарная плитка и ковка",
+    "severity": "std",
+    "bugShort": "Мёртвый скрипт 404 + шаблон +X(XXX)-XX-XX",
+    "phone": "79652121314",
+    "phoneDisplay": "+7 (965) 212-13-14",
+    "extraUrl": "https://armplitka.ru/",
+    "message": "Приветствую! На armplitka.ru подгружается мёртвый скрипт с Google Code (404), в форме висит кривой шаблон «+X(XXX)-XX-XX», заблокирован зум на мобильных и нет WhatsApp/Telegram. Готов навести технический порядок и обновить сайт под удобный заказ плитки."
+  }
+];
+
+    const STORE_KEY = 'crm_monday_28_v1';
+    const WAVE_LABELS = { 1: '10:00–11:30', 2: '13:30–15:00', 3: '17:00–18:30' };
+    let activeWave = '1';
+    let onlyNew = false;
+
+    function loadState() {
+      try {
+        return JSON.parse(localStorage.getItem(STORE_KEY) || '{}') || {};
+      } catch (e) {
+        return {};
+      }
+    }
+
+    function saveState(st) {
+      try {
+        localStorage.setItem(STORE_KEY, JSON.stringify(st));
+      } catch (e) {}
+    }
+
+    let state = loadState();
+
+    function getStatus(id) {
+      return state[id] || 'new';
+    }
+
+    function setStatus(id, val) {
+      state[id] = val;
+      saveState(state);
+      render();
+    }
+
+    function escHtml(s) {
+      return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    function copyText(txt, btn) {
+      const done = () => {
+        const orig = btn.textContent;
+        btn.textContent = 'Скопировано';
+        btn.classList.add('done');
+        setTimeout(() => { btn.textContent = orig; btn.classList.remove('done'); }, 1400);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(txt).then(done).catch(() => fallbackCopy(txt, done));
+      } else {
+        fallbackCopy(txt, done);
+      }
+    }
+
+    function fallbackCopy(txt, cb) {
+      const ta = document.createElement('textarea');
+      ta.value = txt;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(ta);
+      cb();
+    }
+
+    function renderStats() {
+      let sent = 0, replied = 0;
+      for (const l of LEADS) {
+        const s = getStatus(l.id);
+        if (s === 'sent') sent++;
+        if (s === 'replied') { sent++; replied++; }
+      }
+      document.getElementById('stTotal').textContent = LEADS.length;
+      document.getElementById('stSent').textContent = sent;
+      document.getElementById('stReplied').textContent = replied;
+      document.getElementById('progBar').style.width = Math.round((sent / LEADS.length) * 100) + '%';
+    }
+
+    function render() {
+      renderStats();
+      const q = (document.getElementById('searchInput').value || '').trim().toLowerCase();
+      const box = document.getElementById('cards');
+      const filtered = LEADS.filter(l => {
+        if (activeWave !== 'all' && String(l.wave) !== activeWave) return false;
+        if (onlyNew && getStatus(l.id) !== 'new') return false;
+        if (q) {
+          const hay = (l.name + ' ' + l.city + ' ' + l.niche + ' ' + l.bugShort + ' ' + l.phoneDisplay + ' ' + l.message).toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      if (!filtered.length) {
+        box.innerHTML = '<div class="empty">По текущему фильтру пусто. Сними «Только новые» или переключи волну.</div>';
+        return;
+      }
+
+      box.innerHTML = filtered.map(l => {
+        const num = LEADS.indexOf(l) + 1;
+        const st = getStatus(l.id);
+        const cls = st === 'sent' ? 'is-sent' : st === 'replied' ? 'is-replied' : st === 'skip' ? 'is-skip' : '';
+        const bugCls = l.severity === 'crit' ? 'bug-crit' : l.severity === 'warn' ? 'bug-warn' : 'bug-std';
+        const waHref = 'https://wa.me/' + l.phone + '?text=' + encodeURIComponent(l.message);
+        return `
+          <article class="card ${cls}" data-id="${escHtml(l.id)}">
+            <div class="card-top">
+              <div class="badges">
+                <span class="num">#${num}</span>
+                <span class="wave-tag">Волна ${l.wave} · ${WAVE_LABELS[l.wave]}</span>
+              </div>
+              <a class="site-link" href="${escHtml(l.extraUrl)}" target="_blank" rel="noopener noreferrer">Сайт ↗</a>
+            </div>
+            <h2 class="company">${escHtml(l.name)}</h2>
+            <div class="meta">${escHtml(l.niche)} · ${escHtml(l.city)}</div>
+            <div class="bug ${bugCls}">${escHtml(l.bugShort)}</div>
+            <div class="phone-line">
+              <a class="phone-tel" href="tel:+${escHtml(l.phone)}">${escHtml(l.phoneDisplay)}</a>
+            </div>
+            <div class="msg">${escHtml(l.message)}</div>
+            <div class="cta-row">
+              <a class="btn-wa" href="${waHref}" target="_blank" rel="noopener noreferrer" data-wa="${escHtml(l.id)}">Написать в WhatsApp</a>
+              <button type="button" class="btn-copy" data-copy="${escHtml(l.id)}">Копировать</button>
+            </div>
+            <div class="status-row">
+              <button type="button" class="st-btn ${st === 'new' ? 'active' : ''}" data-set="${escHtml(l.id)}" data-st="new">Новый</button>
+              <button type="button" class="st-btn ${st === 'sent' ? 'active' : ''}" data-set="${escHtml(l.id)}" data-st="sent">Отправлен</button>
+              <button type="button" class="st-btn ${st === 'replied' ? 'active' : ''}" data-set="${escHtml(l.id)}" data-st="replied">Ответил</button>
+              <button type="button" class="st-btn ${st === 'skip' ? 'active' : ''}" data-set="${escHtml(l.id)}" data-st="skip">Отказ</button>
+            </div>
+          </article>`;
+      }).join('');
+    }
+
+    document.querySelectorAll('.tab').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        activeWave = btn.dataset.wave;
+        render();
+      });
+    });
+
+    document.getElementById('onlyNewBtn').addEventListener('click', function () {
+      onlyNew = !onlyNew;
+      this.classList.toggle('on', onlyNew);
+      render();
+    });
+
+    document.getElementById('searchInput').addEventListener('input', render);
+
+    document.getElementById('cards').addEventListener('click', e => {
+      const stBtn = e.target.closest('[data-set]');
+      if (stBtn) {
+        setStatus(stBtn.dataset.set, stBtn.dataset.st);
+        return;
+      }
+      const copyBtn = e.target.closest('[data-copy]');
+      if (copyBtn) {
+        const lead = LEADS.find(x => x.id === copyBtn.dataset.copy);
+        if (lead) copyText(lead.message, copyBtn);
+        return;
+      }
+      const waBtn = e.target.closest('[data-wa]');
+      if (waBtn) {
+        const id = waBtn.dataset.wa;
+        if (getStatus(id) === 'new') {
+          setStatus(id, 'sent');
+        }
+      }
+    });
+
+    document.querySelectorAll('.cheat-copy').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const el = document.getElementById(btn.dataset.target);
+        if (el) copyText(el.textContent.trim(), btn);
+      });
+    });
+
+    render();
+  </script>
+</body>
+</html>
