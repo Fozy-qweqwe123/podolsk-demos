@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <meta name="robots" content="noindex, nofollow" />
-  <title>CRM v3 · 20 живых круглогодичных бизнесов</title>
+  <title>CRM v3 · 40 живых бизнесов (Волны 1–4)</title>
   <style>
     :root {
       --bg: #eef2f6;
@@ -275,7 +275,7 @@
         <span class="pill">Яндекс 4.3–5.0 · 0 сезонщины</span>
       </div>
       <div class="stats">
-        <div class="stat"><div class="stat-num" id="stTotal">20</div><div class="stat-lbl">Всего</div></div>
+        <div class="stat"><div class="stat-num" id="stTotal">40</div><div class="stat-lbl">Всего</div></div>
         <div class="stat"><div class="stat-num" id="stSent">0</div><div class="stat-lbl">Отправлено</div></div>
         <div class="stat"><div class="stat-num" id="stReplied">0</div><div class="stat-lbl">Ответили</div></div>
       </div>
@@ -283,10 +283,12 @@
     </header>
 
     <div class="controls">
-      <div class="tabs">
-        <button type="button" class="tab active" data-wave="1">Волна 1 (10)</button>
+      <div class="tabs" style="grid-template-columns: repeat(3, 1fr);">
+        <button type="button" class="tab active" data-wave="3">Волна 3 · Новые (10)</button>
+        <button type="button" class="tab" data-wave="4">Волна 4 · Новые (10)</button>
+        <button type="button" class="tab" data-wave="all">Все 40</button>
+        <button type="button" class="tab" data-wave="1">Волна 1 (10)</button>
         <button type="button" class="tab" data-wave="2">Волна 2 (10)</button>
-        <button type="button" class="tab" data-wave="all">Все 20</button>
       </div>
       <div class="search-row">
         <input type="search" id="searchInput" class="search" placeholder="Поиск: город, ниша, баг..." />
@@ -310,7 +312,7 @@
       </div>
     </details>
 
-    <p class="foot">0 пересечений со старыми 170 лидами · статусы сохраняются в телефоне</p>
+    <p class="foot">40 живых круглогодичных бизнесов · 0 пересечений со старыми базами · статусы сохраняются</p>
   </main>
 
   <script>
@@ -594,10 +596,290 @@
     "phoneDisplay": "+7 (916) 655-38-99",
     "extraUrl": "http://vidnoe-master.ru",
     "message": "Добрый день! Зашёл на vidnoe-master.ru: HTTPS вообще не отвечает (ошибка SSL), номер телефона нельзя нажать для звонка со смартфона и нет кнопок WhatsApp/Telegram. Для срочного ремонта техники это сильно режет звонки, готов всё пересобрать по уму"
+  },
+  {
+    "id": "as-pro-zhukovskiy",
+    "wave": 3,
+    "name": "Ас-про (AS PRO)",
+    "city": "Жуковский, ул. Гагарина, 85Б",
+    "niche": "Ремонт техники и кофемашин",
+    "activityProof": "Яндекс 5.0 (210+ оценок, Хорошее место)",
+    "severity": "crit",
+    "bugShort": "Битая ссылка телефона (без tel:) + 12 table",
+    "phone": "79253379035",
+    "phoneDisplay": "+7 (925) 337-90-35",
+    "extraUrl": "https://as-pro.su",
+    "message": "Добрый день! Зашёл на as-pro.su: в ссылке на телефон пропущено tel:, поэтому при клике открывается пустая страница ошибки вместо звонка, ещё и старая табличная вёрстка. Починю кнопку и могу аккуратно обновить страницу под смартфоны"
+  },
+  {
+    "id": "santehnik-tinao-troitsk",
+    "wave": 3,
+    "name": "Сантехник-ТиНАО",
+    "city": "Троицк, ул. Академика Черенкова, 6, оф. 11",
+    "niche": "Сантехника / монтаж котлов",
+    "activityProof": "Яндекс 5.0 (65+ оценок) · © 2018–2026",
+    "severity": "crit",
+    "bugShort": "Тег <br> ломает все 3 кнопки звонка",
+    "phone": "79013383398",
+    "phoneDisplay": "+7 (901) 338-33-98",
+    "extraUrl": "https://santehnik-tinao.ru",
+    "message": "Приветствую! Проверял santehnik-tinao.ru и увидел хитрый косяк: внутри всех трёх кнопок звонка случайно попал перенос строки (<br>), часть телефонов на этом спотыкается. Могу быстро вычистить вёрстку и проверить все формы с мобильного"
+  },
+  {
+    "id": "raiservis-mytishchi",
+    "wave": 3,
+    "name": "Рай-Сервис",
+    "city": "Мытищи, ул. Карла Маркса, 12, стр. 2",
+    "niche": "Автосервис и автомойка",
+    "activityProof": "Яндекс 4.7 (~74 оц.) · 2ГИС 5.0",
+    "severity": "crit",
+    "bugShort": "41 http-ссылка, <font>/<table>, нет кнопки WA",
+    "phone": "79255062315",
+    "phoneDisplay": "+7 (925) 506-23-15",
+    "extraUrl": "https://raiservis.ru",
+    "message": "Здравствуйте! На raiservis.ru в шапке написано «только Whatsapp», а самой кнопки для перехода в чат нет, телефон не кликается, плюс 41 ссылка на старом HTTP и древние теги таблиц. Готов навести порядок и сделать удобную мобильную запись"
+  },
+  {
+    "id": "avtoremkuzov-krasnogorsk",
+    "wave": 3,
+    "name": "АвтоРемКузов",
+    "city": "Красногорск, ул. Железнодорожная, 33А",
+    "niche": "Кузовной ремонт и покраска",
+    "activityProof": "Яндекс 4.9 (~83 оц., Хорошее место) · 2ГИС 5.0",
+    "severity": "crit",
+    "bugShort": "Self-signed SSL, 13 http-фото, нет tel:/WA",
+    "phone": "79035007573",
+    "phoneDisplay": "+7 (903) 500-75-73",
+    "extraUrl": "http://avtoremkuzov.ru/",
+    "message": "Доброго дня! Открывал avtoremkuzov.ru: сайт сидит на HTTP с самоподписанным SSL, 13 фото идут без шифрования, номер не нажимается и некуда сразу скинуть фото кузова в WhatsApp или Telegram. Могу пересобрать его в чистый современный вариант"
+  },
+  {
+    "id": "gagarin-garage-korolev",
+    "wave": 3,
+    "name": "Gagarin Garage",
+    "city": "Королёв, мкр. Болшево, Дурылина, 39",
+    "niche": "Кузовной ремонт и покраска",
+    "activityProof": "Яндекс 4.9 (150+ оценок)",
+    "severity": "crit",
+    "bugShort": "Self-signed SSL, счётчик 404, нет tel:/WA/TG",
+    "phone": "79295758292",
+    "phoneDisplay": "+7 (929) 575-82-92",
+    "extraUrl": "https://kuzcex.ru",
+    "message": "Добрый вечер! На kuzcex.ru ругается сертификат безопасности (самоподписанный), телефон просто текстом без клика, счётчик отдаёт 404 и нет мессенджеров для оценки покраски по фото. Сделаю бодрую мобильную версию с HTTPS и кнопками связи"
+  },
+  {
+    "id": "kondrat-master-pushkino",
+    "wave": 3,
+    "name": "Кондрат-Мастер",
+    "city": "Пушкино, ул. Западная, 33",
+    "niche": "Автосервис (легковой и комтранс)",
+    "activityProof": "Яндекс 4.7 (~56 оценок)",
+    "severity": "crit",
+    "bugShort": "Self-signed SSL, пустой <title>, нет tel:/WA",
+    "phone": "79671961524",
+    "phoneDisplay": "+7 (967) 196-15-24",
+    "extraUrl": "https://kondratmaster.ru",
+    "message": "Здравствуйте! Глянул kondratmaster.ru: у вас самоподписанный SSL (браузеры пугают клиентов), полностью пустой заголовок title, некликабельный номер и нет кнопок WhatsApp/Telegram. Помогу поправить техничку и освежить страницу под запись с телефона"
+  },
+  {
+    "id": "sauna-termo-podolsk",
+    "wave": 3,
+    "name": "Сауна «ТЕРМО»",
+    "city": "Подольск, ул. Свердлова, 5Б",
+    "niche": "Сауна / баня",
+    "activityProof": "Яндекс 4.7 (220+ оценок)",
+    "severity": "crit",
+    "bugShort": "Нет HTTPS и мобилки, баннер 404, 5 table",
+    "phone": "79269692072",
+    "phoneDisplay": "+7 (926) 969-20-72",
+    "extraUrl": "http://sauna-podolsk.ru/",
+    "message": "Приветствую, сам из Подольска! У sauna-podolsk.ru вообще не включается HTTPS, нет адаптации под смартфоны, в вёрстке старые таблицы и битый баннер 404, а кнопок брони в мессенджерах нет. Переупакую в аккуратный мобильный сайт под звонки и заявки"
+  },
+  {
+    "id": "nirvana-spa-narofominsk",
+    "wave": 3,
+    "name": "Банный комплекс «Нирвана»",
+    "city": "Наро-Фоминск, ул. Огородная, 28",
+    "niche": "Банный комплекс / сауна",
+    "activityProof": "Яндекс 4.9 (500+ оценок, Хорошее место)",
+    "severity": "crit",
+    "bugShort": "HTTP-only, HTTPS падает + нет Telegram",
+    "phone": "79263007557",
+    "phoneDisplay": "+7 (926) 300-75-57",
+    "extraUrl": "http://spanara.ru/",
+    "message": "Добрый день! Заметил, что spanara.ru работает только по старому HTTP (на HTTPS падает ошибка соединения) и на странице висит древний счётчик без Telegram. Для такого рейтингового комплекса обидно терять часть гостей, помогу красиво обновить"
+  },
+  {
+    "id": "oliva-vet-khimki",
+    "wave": 3,
+    "name": "Ветклиника «Олива»",
+    "city": "Химки, Юбилейный пр-т, 82А",
+    "niche": "Ветклиника",
+    "activityProof": "Яндекс 5.0 (~580 оценок, Хорошее место)",
+    "severity": "crit",
+    "bugShort": "40 http-ресурсов на HTTPS-странице",
+    "phone": "79265125340",
+    "phoneDisplay": "+7 (926) 512-53-40",
+    "extraUrl": "https://vet-himki.ru/",
+    "message": "Доброго времени! На vet-himki.ru целых 40 картинок и иконок (в том числе мессенджеров и баннеры) подгружаются по незащищённому HTTP, часть мобильных браузеров их режет и ругается на смешанный контент. Могу быстро всё перевести на HTTPS и вычистить код"
+  },
+  {
+    "id": "troitsk-avto-professional",
+    "wave": 3,
+    "name": "Автошкола «Профессионал»",
+    "city": "Троицк, Лесная ул., 4А",
+    "niche": "Автошкола",
+    "activityProof": "Яндекс 5.0 (230+ оц.) · анонс 27.12.26",
+    "severity": "crit",
+    "bugShort": "Нет мобилки, 0 tel:, мёртвый JS, © 2020",
+    "phone": "79654339217",
+    "phoneDisplay": "+7 (965) 433-92-17",
+    "extraUrl": "https://troitsk-avto.ru/",
+    "message": "Здравствуйте! Открывал troitsk-avto.ru со смартфона: нет мобильной вёрстки (приходится приближать), номер нельзя нажать для звонка, висит мёртвый скрипт от Google Code и нет Telegram. С такими классными отзывами сайт просится на свежий адаптивный редизайн"
+  },
+  {
+    "id": "poseidon-service-lyubertsy",
+    "wave": 4,
+    "name": "Poseidon-service",
+    "city": "Люберцы, ул. Электрификации, 1В",
+    "niche": "Ремонт бытовой техники",
+    "activityProof": "Яндекс 5.0 (150+ оценок, Хорошее место)",
+    "severity": "warn",
+    "bugShort": "Нет мобилки (viewport) + старая Joomla 2.5",
+    "phone": "79168169926",
+    "phoneDisplay": "+7 (916) 816-99-26",
+    "extraUrl": "https://poseidon-service.ru",
+    "message": "Добрый день! Проверил poseidon-service.ru с телефона: сайт вообще без мобильного viewport, крутится на древней Joomla 2.5, тянет шрифт по HTTP и нет кнопки Telegram. Могу перенести в лёгкий современный вид, чтобы заявки с мобилок шли проще"
+  },
+  {
+    "id": "okna-alex-zhukovskiy",
+    "wave": 4,
+    "name": "Окна Алекс",
+    "city": "Жуковский, Молодёжная ул., 21",
+    "niche": "Окна ПВХ / остекление",
+    "activityProof": "Яндекс 4.9 (50+ оценок)",
+    "severity": "warn",
+    "bugShort": "6 http-фото, нет кликабельного tel: и WA/TG",
+    "phone": "79152969326",
+    "phoneDisplay": "+7 (915) 296-93-26",
+    "extraUrl": "https://oknazhalyuzi.ru",
+    "message": "Приветствую! На oknazhalyuzi.ru логотип и ещё 5 картинок грузятся по HTTP, телефон просто текстом (не нажать с экрана) и нет кнопок WhatsApp или Telegram для замера. Помогу поправить ошибки и докрутить удобный мобильный блок"
+  },
+  {
+    "id": "pro100potolki-balashikha",
+    "wave": 4,
+    "name": "Про100потолки",
+    "city": "Балашиха, Советская ул., 56",
+    "niche": "Натяжные потолки",
+    "activityProof": "Яндекс 5.0 (~97 оц. + 107 Мытищи)",
+    "severity": "warn",
+    "bugShort": "Опечатка «мнотаж» прямо в <title> + нет WA",
+    "phone": "79167773845",
+    "phoneDisplay": "+7 (916) 777-38-45",
+    "extraUrl": "https://pro100potolki.ru",
+    "message": "Доброго дня! Увидел смешную мелочь на pro100potolki.ru: прямо в главном заголовке вкладки и в поиске написано «мнотаж» вместо «монтаж», плюс рядом с Telegram нет кнопки WhatsApp. Поправлю SEO-теги и при желании освежу шапку"
+  },
+  {
+    "id": "servishimki-khimki",
+    "wave": 4,
+    "name": "СервисХимки",
+    "city": "Химки, Куркинское ш., 13, корп. 2",
+    "niche": "Автосервис / выхлоп / шиномонтаж",
+    "activityProof": "Яндекс 5.0 (450+ оценок) · © 2026",
+    "severity": "warn",
+    "bugShort": "Битый URL с табом, 4 http, нет tel:/WA/TG",
+    "phone": "79266101457",
+    "phoneDisplay": "+7 (926) 610-14-57",
+    "extraUrl": "https://servishimki.ru",
+    "message": "Здравствуйте! На servishimki.ru поймал битую ссылку на установку сигнализации (внутрь адреса влез невидимый таб), 4 ссылки на старом HTTP, номер не нажимается и нет мессенджеров. Могу аккуратно всё вычистить и добавить запись в WhatsApp/Telegram"
+  },
+  {
+    "id": "ramvet-ramenskoe",
+    "wave": 4,
+    "name": "Ветцентр (Раменское)",
+    "city": "Раменское, ул. Воровского, 7А",
+    "niche": "Ветклиника",
+    "activityProof": "Яндекс 4.9 (760+ оценок, 340+ отзывов)",
+    "severity": "warn",
+    "bugShort": "Битая иконка 404 + нет WA/TG",
+    "phone": "79169876850",
+    "phoneDisplay": "+7 (916) 987-68-50",
+    "extraUrl": "https://ramvet.ru/",
+    "message": "Добрый день! Заходил на ramvet.ru: на главной одна из иконок услуг отдаёт ошибку 404, старенький jQuery и нет быстрых кнопок WhatsApp или Telegram для записи на приём. Готов быстро подчистить сайт и сделать удобную мобильную шапку"
+  },
+  {
+    "id": "stomatologiya-lenina-noginsk",
+    "wave": 4,
+    "name": "Стоматология «Панкон»",
+    "city": "Ногинск, пл. Ленина, 11, 3 эт.",
+    "niche": "Стоматология",
+    "activityProof": "Яндекс 4.2 (~30 оценок)",
+    "severity": "warn",
+    "bugShort": "windows-1251, 9 таблиц, 2 иконки 404",
+    "phone": "79104581383",
+    "phoneDisplay": "+7 (910) 458-13-83",
+    "extraUrl": "https://stomatologiya-noginsk.ru/",
+    "message": "Приветствую! У stomatologiya-noginsk.ru совсем старая начинка: кодировка windows-1251, табличная вёрстка, 2 битые иконки соцсетей (отдают 404) и нет рабочих кнопок WhatsApp/Telegram. Предлагаю перенести клинику на чистый современный сайт под телефоны"
+  },
+  {
+    "id": "nemo-stomatologia-noginsk",
+    "wave": 4,
+    "name": "Стоматология «НЕМО»",
+    "city": "Ногинск, ул. 3-го Интернационала, 39",
+    "niche": "Стоматология",
+    "activityProof": "Яндекс 4.5 (~155 оценок)",
+    "severity": "warn",
+    "bugShort": "Нет мобилки (viewport) + нет WA/TG",
+    "phone": "79035525262",
+    "phoneDisplay": "+7 (903) 552-52-62",
+    "extraUrl": "https://nemo-clinic.ru/",
+    "message": "Доброе утро! Посмотрел сайт nemo-clinic.ru с мобильного: страница рассчитана только на компьютер, мелкие буквы и неудобное меню, плюс пациентам некуда написать прямо в мессенджер. Занимаюсь переделкой сайтов под клиники, соберу свежую и понятную версию"
+  },
+  {
+    "id": "zarechny-auto-shchelkovo",
+    "wave": 4,
+    "name": "Автосервис «Заречный»",
+    "city": "Щёлково, Заречная ул., 84, стр. 1",
+    "niche": "Автосервис и кузовной",
+    "activityProof": "Яндекс 4.5 (800+ оценок, ~340 отзывов)",
+    "severity": "warn",
+    "bugShort": "7 http-ссылок, © 2022, нет WA/TG",
+    "phone": "79267633090",
+    "phoneDisplay": "+7 (926) 763-30-90",
+    "extraUrl": "https://zarechny-auto.ru",
+    "message": "Доброго дня! Листал zarechny-auto.ru: в коде 7 внутренних ссылок остались на старом HTTP, копирайт замер на 2022 году, и нет кнопок WhatsApp или Telegram для оценки ремонта. Могу вычистить ошибки и докрутить мобильную запись"
+  },
+  {
+    "id": "starter-pushkino",
+    "wave": 4,
+    "name": "Стартеры и Генераторы",
+    "city": "Пушкино, ул. Грибоедова, 23",
+    "niche": "Ремонт стартеров и генераторов",
+    "activityProof": "Яндекс 4.8 (~155 оценок) · © 2026",
+    "severity": "warn",
+    "bugShort": "12 таблиц, <font>, пробелы в tel:, нет TG",
+    "phone": "79263912211",
+    "phoneDisplay": "+7 (926) 391-22-11",
+    "extraUrl": "https://starter-pushkino.ru",
+    "message": "Добрый вечер! На starter-pushkino.ru ещё древняя табличная вёрстка (12 таблиц и старые теги font), лишние пробелы в ссылке звонка и нет Telegram рядом с WhatsApp. Сделаю быструю современную посадку под срочные обращения со смартфонов"
+  },
+  {
+    "id": "moyka-shinomontazh-pirogovo",
+    "wave": 4,
+    "name": "Мойка и шиномонтаж (Пирогово)",
+    "city": "Мытищи, д. Пирогово, Совхозная, 4А",
+    "niche": "Автомойка и шиномонтаж",
+    "activityProof": "Яндекс 4.3–4.6 (Хорошее место)",
+    "severity": "warn",
+    "bugShort": "Ошибки в <title> («по мойки»), нет WA/TG",
+    "phone": "79261706898",
+    "phoneDisplay": "+7 (926) 170-68-98",
+    "extraUrl": "https://xn----7sbbyidhofjbegb5dze.xn--p1ai/",
+    "message": "Привет! На мойка-шиномонтаж.рф прямо в заголовке выдачи Яндекса ошибки «услуги по мойки и заправки», пробелы в ссылке звонка и нет кнопок WhatsApp или Telegram для быстрой брони бокса. Могу всё поправить и освежить мобильную страницу"
   }
 ];
     const STORE_KEY = 'crm_active_20_v1';
-    let activeWave = '1';
+    let activeWave = '3';
     let onlyNew = false;
 
     function loadState() {
