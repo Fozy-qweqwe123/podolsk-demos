@@ -2,315 +2,505 @@
 <html lang="ru">
 <head>
   <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <meta name="robots" content="noindex, nofollow" />
-  <title>Обложки Kwork — загрузка с телефона</title>
+  <title>Обложки и портфолио Kwork (#1 и #2)</title>
   <style>
-    *, *::before, *::after {
-      box-sizing: border-box;
-    }
-
+    *, *::before, *::after { box-sizing: border-box; }
     body {
       margin: 0;
-      padding: 16px 14px 40px;
+      padding: 14px 12px 48px;
       background: #f3f5f8;
       color: #141a21;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
       line-height: 1.45;
       -webkit-font-smoothing: antialiased;
     }
-
-    .wrap {
-      max-width: 560px;
-      margin: 0 auto;
-    }
-
-    header {
-      margin-bottom: 14px;
-    }
-
-    h1 {
-      margin: 0 0 6px;
-      font-size: 22px;
-      line-height: 1.25;
-      letter-spacing: -0.02em;
-    }
-
-    .subtitle {
-      margin: 0;
-      font-size: 14px;
-      color: #526071;
-    }
-
+    .wrap { max-width: 560px; margin: 0 auto; }
+    header { margin-bottom: 12px; }
+    h1 { margin: 0 0 4px; font-size: 21px; line-height: 1.25; letter-spacing: -0.02em; }
+    .subtitle { margin: 0; font-size: 13px; color: #526071; }
     .steps-box {
       background: #ffffff;
       border: 1px solid #d9e2ec;
       border-radius: 16px;
-      padding: 14px 16px;
-      margin-bottom: 18px;
+      padding: 13px 15px;
+      margin-bottom: 16px;
       box-shadow: 0 2px 8px rgba(20, 26, 33, 0.04);
     }
-
-    .steps-box ol {
-      margin: 0;
-      padding-left: 20px;
-      font-size: 14px;
-    }
-
-    .steps-box li + li {
-      margin-top: 8px;
-    }
-
+    .steps-box ol { margin: 0; padding-left: 20px; font-size: 14px; }
+    .steps-box li + li { margin-top: 7px; }
     .section-label {
-      margin: 0 0 10px;
+      margin: 16px 0 9px;
       font-size: 12px;
-      font-weight: 700;
+      font-weight: 800;
       text-transform: uppercase;
       letter-spacing: 0.05em;
-      color: #526071;
+      color: #334e68;
     }
-
     .card {
       background: #ffffff;
       border: 1px solid #d9e2ec;
       border-radius: 18px;
-      padding: 14px;
-      margin-bottom: 14px;
+      padding: 13px;
+      margin-bottom: 13px;
       box-shadow: 0 4px 14px rgba(20, 26, 33, 0.05);
     }
-
+    .card-cover { border: 2px solid #16a34a; }
     .card-head {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 10px;
+      gap: 8px;
+      margin-bottom: 9px;
     }
-
-    .card-title {
-      margin: 0;
-      font-size: 17px;
-      line-height: 1.3;
-    }
-
+    .card-title { margin: 0; font-size: 16px; line-height: 1.3; }
     .badge {
       flex-shrink: 0;
-      font-size: 12px;
-      font-weight: 600;
+      font-size: 11px;
+      font-weight: 700;
       color: #0b6e4f;
       background: #e6f6ef;
       padding: 4px 9px;
       border-radius: 999px;
       white-space: nowrap;
     }
-
-    .badge-muted {
-      color: #4a5568;
-      background: #edf2f7;
-    }
-
+    .badge-muted { color: #475569; background: #edf2f7; }
     .preview {
       display: block;
       width: 100%;
       height: auto;
-      border-radius: 12px;
+      border-radius: 11px;
       border: 1px solid #e2e8f0;
       background: #e9eef3;
     }
-
     .tip {
-      margin: 10px 0 0;
-      padding: 9px 12px;
+      margin: 9px 0 0;
+      padding: 8px 11px;
       border-radius: 10px;
       background: #fff8e6;
       border: 1px solid #f4d58d;
       color: #6b4c00;
       font-size: 13px;
     }
-
+    .field-box {
+      margin-top: 9px;
+      padding: 9px 11px;
+      border-radius: 10px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      font-size: 13px;
+      color: #1e293b;
+    }
+    .field-lbl {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: #64748b;
+      margin-bottom: 2px;
+    }
     .actions {
       display: flex;
       flex-direction: column;
       gap: 8px;
-      margin-top: 12px;
+      margin-top: 10px;
     }
-
+    .btn-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 7px;
+      margin-top: 8px;
+    }
     .btn {
       display: flex;
       align-items: center;
       justify-content: center;
-      min-height: 46px;
-      padding: 10px 14px;
+      min-height: 44px;
+      padding: 9px 12px;
       border-radius: 12px;
       text-decoration: none;
-      font-size: 15px;
-      font-weight: 600;
+      font-size: 14px;
+      font-weight: 700;
       text-align: center;
-      transition: transform 0.08s ease, opacity 0.15s ease;
+      border: none;
+      cursor: pointer;
+      font-family: inherit;
     }
-
-    .btn:active {
-      transform: scale(0.99);
-      opacity: 0.92;
+    .btn-primary { background: #16a34a; color: #ffffff; }
+    .btn-secondary { background: #eef2f6; color: #1d2733; border: 1px solid #d2dbe4; }
+    .btn-copy {
+      min-height: 40px;
+      font-size: 13px;
+      background: #f1f5f9;
+      color: #0f172a;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 6px 8px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
     }
-
-    .btn-primary {
-      background: #10a34a;
-      color: #ffffff;
-    }
-
-    .btn-secondary {
-      background: #eef2f6;
-      color: #1d2733;
-      border: 1px solid #d2dbe4;
-    }
-
+    .btn-copy.done { background: #ecfdf5; color: #047857; border-color: #a7f3d0; }
     details {
       margin-top: 18px;
       background: #e9eef4;
       border: 1px solid #d2dbe4;
       border-radius: 16px;
-      padding: 4px 12px 12px;
+      padding: 4px 11px 12px;
     }
-
     summary {
       cursor: pointer;
       list-style: none;
       padding: 12px 2px;
       font-size: 15px;
-      font-weight: 600;
-      color: #2c3a4b;
+      font-weight: 700;
+      color: #1e293b;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
     }
-
-    summary::-webkit-details-marker {
-      display: none;
-    }
-
-    summary::after {
-      content: "▾";
-      font-size: 14px;
-      color: #526071;
-      flex-shrink: 0;
-    }
-
-    details[open] summary::after {
-      content: "▴";
-    }
-
-    details .card:last-child {
-      margin-bottom: 0;
-    }
-
-    footer {
-      margin-top: 20px;
-      text-align: center;
-      font-size: 12px;
-      color: #6b7785;
-    }
+    summary::-webkit-details-marker { display: none; }
+    summary::after { content: "▾"; font-size: 14px; color: #526071; }
+    details[open] summary::after { content: "▴"; }
+    details .card:last-child { margin-bottom: 0; }
+    footer { margin-top: 20px; text-align: center; font-size: 12px; color: #6b7785; }
   </style>
 </head>
 <body>
   <main class="wrap">
     <header>
-      <h1>Обложки для Kwork</h1>
-      <p class="subtitle">Временная скрытая страница в исходном качестве 1320×880</p>
+      <h1>#1 Лендинги · обложка + портфолио</h1>
+      <p class="subtitle">Временная скрытая страница · все файлы 1320×880, без ссылок и контактов</p>
     </header>
 
-    <section class="steps-box" aria-label="Инструкция">
+    <section class="steps-box">
       <ol>
-        <li>Зажми картинку → <strong>«Сохранить в Фото»</strong> (или нажми <strong>«Скачать PNG»</strong>).</li>
-        <li>Нажми зелёную кнопку <strong>«Открыть черновик на Kwork»</strong>.</li>
-        <li>Загрузи обложку на Шаге 1 → нажми <strong>«Продолжить»</strong> — и напиши мне «загрузил», шаги 2–5 я заполню сам.</li>
+        <li>Сохрани <strong>Обложку #1</strong> (зажми картинку → «Сохранить в Фото») и <strong>5 фото портфолио</strong> ниже.</li>
+        <li>Открой черновик #1, закинь обложку, переключи <strong>Python → JavaScript</strong> и нажми «Продолжить».</li>
+        <li>Напиши мне <strong>«загрузил»</strong> — шаги 2–3 заполню сам, а на Шаге 4 быстро добавишь 5 работ портфолио.</li>
       </ol>
     </section>
 
-    <p class="section-label">Сначала эти 4 — без порога 5/5 портфолио</p>
-
-    <article class="card">
+    <p class="section-label">Обложка для кворка #1 (Шаг 1)</p>
+    <article class="card card-cover">
       <div class="card-head">
-        <h2 class="card-title">#6 Excel и Google Таблицы</h2>
-        <span class="badge">Шаг 1</span>
+        <h2 class="card-title">#1 Лендинги и редизайн</h2>
+        <span class="badge">Обложка</span>
       </div>
-      <img class="preview" src="cover_6_excel_automation.png" alt="Обложка 6 Excel" loading="eager" />
-      <div class="actions">
-        <a class="btn btn-secondary" href="cover_6_excel_automation.png" download="cover_6_excel_automation.png">Скачать PNG</a>
-        <a class="btn btn-primary" href="https://kwork.ru/new?draft_id=55945334" target="_blank" rel="noopener noreferrer">Открыть черновик на Kwork</a>
-      </div>
-    </article>
-
-    <article class="card">
-      <div class="card-head">
-        <h2 class="card-title">#3 Парсинг сайтов и баз</h2>
-        <span class="badge">Шаг 2</span>
-      </div>
-      <img class="preview" src="cover_3_parsing.png" alt="Обложка 3 Парсинг" loading="eager" />
-      <div class="actions">
-        <a class="btn btn-secondary" href="cover_3_parsing.png" download="cover_3_parsing.png">Скачать PNG</a>
-        <a class="btn btn-primary" href="https://kwork.ru/new?draft_id=55945319" target="_blank" rel="noopener noreferrer">Открыть черновик на Kwork</a>
-      </div>
-    </article>
-
-    <article class="card">
-      <div class="card-head">
-        <h2 class="card-title">#4 Telegram-бот под ключ</h2>
-        <span class="badge">Шаг 3</span>
-      </div>
-      <img class="preview" src="cover_4_telegram_bot.png" alt="Обложка 4 Telegram-бот" loading="eager" />
-      <div class="actions">
-        <a class="btn btn-secondary" href="cover_4_telegram_bot.png" download="cover_4_telegram_bot.png">Скачать PNG</a>
-        <a class="btn btn-primary" href="https://kwork.ru/new?draft_id=55945323" target="_blank" rel="noopener noreferrer">Открыть черновик на Kwork</a>
-      </div>
-    </article>
-
-    <article class="card">
-      <div class="card-head">
-        <h2 class="card-title">#5 Правка вёрстки и адаптив</h2>
-        <span class="badge">Шаг 4</span>
-      </div>
-      <img class="preview" src="cover_5_site_fixes.png" alt="Обложка 5 Правка вёрстки" loading="lazy" />
+      <img class="preview" src="cover_1_landing.png" alt="Обложка 1 Лендинги и редизайн" />
       <p class="tip">На Шаге 1 переключи язык с <strong>Python</strong> на <strong>JavaScript</strong>.</p>
       <div class="actions">
-        <a class="btn btn-secondary" href="cover_5_site_fixes.png" download="cover_5_site_fixes.png">Скачать PNG</a>
-        <a class="btn btn-primary" href="https://kwork.ru/new?draft_id=55945329" target="_blank" rel="noopener noreferrer">Открыть черновик на Kwork</a>
+        <a class="btn btn-secondary" href="cover_1_landing.png" download="cover_1_landing.png">Скачать PNG</a>
+        <a class="btn btn-primary" href="https://kwork.ru/new?draft_id=55945258" target="_blank" rel="noopener noreferrer">Открыть черновик #1 на Kwork</a>
+      </div>
+    </article>
+
+    <p class="section-label">Портфолио для кворка #1 (нужно 5 из 6)</p>
+
+    <article class="card">
+      <div class="card-head">
+        <h2 class="card-title">Работа 1 · Порошковая покраска</h2>
+        <span class="badge">1/5</span>
+      </div>
+      <img class="preview" src="portfolio_web_1.png" alt="Порошковая покраска металла и пескоструй" />
+      <div class="field-box">
+        <div class="field-lbl">Заголовок</div>
+        <div id="wt1">Порошковая покраска металла и пескоструй</div>
+      </div>
+      <div class="field-box">
+        <div class="field-lbl">Описание</div>
+        <div id="wd1">Редизайн промышленного сайта в современный адаптивный лендинг: каталог цветов RAL, понятные характеристики камеры 3,6 м, блок расчёта стоимости и удобная мобильная версия.</div>
+      </div>
+      <div class="btn-row">
+        <button type="button" class="btn-copy" data-copy="wt1">Коп. заголовок</button>
+        <button type="button" class="btn-copy" data-copy="wd1">Коп. описание</button>
+      </div>
+      <div class="actions">
+        <a class="btn btn-secondary" href="portfolio_web_1.png" download="portfolio_web_1.png">Скачать PNG</a>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="card-head">
+        <h2 class="card-title">Работа 2 · Студия штор и текстиля</h2>
+        <span class="badge">2/5</span>
+      </div>
+      <img class="preview" src="portfolio_web_2.png" alt="Студия интерьерного текстиля и штор" />
+      <div class="field-box">
+        <div class="field-lbl">Заголовок</div>
+        <div id="wt2">Студия интерьерного текстиля и штор</div>
+      </div>
+      <div class="field-box">
+        <div class="field-lbl">Описание</div>
+        <div id="wd2">Светлый редакционный лендинг для салона пошива штор на заказ. Аккуратная типографика, галерея тканей, расчёт стоимости по ширине окна и чистая мобильная сетка.</div>
+      </div>
+      <div class="btn-row">
+        <button type="button" class="btn-copy" data-copy="wt2">Коп. заголовок</button>
+        <button type="button" class="btn-copy" data-copy="wd2">Коп. описание</button>
+      </div>
+      <div class="actions">
+        <a class="btn btn-secondary" href="portfolio_web_2.png" download="portfolio_web_2.png">Скачать PNG</a>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="card-head">
+        <h2 class="card-title">Работа 3 · Клининговая компания</h2>
+        <span class="badge">3/5</span>
+      </div>
+      <img class="preview" src="portfolio_web_3.png" alt="Клининговая компания с расчётом цены" />
+      <div class="field-box">
+        <div class="field-lbl">Заголовок</div>
+        <div id="wt3">Клининговая компания с расчётом цены</div>
+      </div>
+      <div class="field-box">
+        <div class="field-lbl">Описание</div>
+        <div id="wd3">Современный сайт для сервиса уборки квартир, домов и офисов. Прозрачный прайс, удобный онлайн-калькулятор по площади и типу уборки, быстрая загрузка на смартфонах.</div>
+      </div>
+      <div class="btn-row">
+        <button type="button" class="btn-copy" data-copy="wt3">Коп. заголовок</button>
+        <button type="button" class="btn-copy" data-copy="wd3">Коп. описание</button>
+      </div>
+      <div class="actions">
+        <a class="btn btn-secondary" href="portfolio_web_3.png" download="portfolio_web_3.png">Скачать PNG</a>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="card-head">
+        <h2 class="card-title">Работа 4 · Ремонт бытовой техники</h2>
+        <span class="badge">4/5</span>
+      </div>
+      <img class="preview" src="portfolio_web_4.png" alt="Сервис ремонта бытовой техники на дому" />
+      <div class="field-box">
+        <div class="field-lbl">Заголовок</div>
+        <div id="wt4">Сервис ремонта бытовой техники на дому</div>
+      </div>
+      <div class="field-box">
+        <div class="field-lbl">Описание</div>
+        <div id="wd4">Полный редизайн старого сайта под мобильные устройства: удобный выбор типа поломки, понятный прайс без скрытых пунктов, форма вызова мастера и высокая скорость работы.</div>
+      </div>
+      <div class="btn-row">
+        <button type="button" class="btn-copy" data-copy="wt4">Коп. заголовок</button>
+        <button type="button" class="btn-copy" data-copy="wd4">Коп. описание</button>
+      </div>
+      <div class="actions">
+        <a class="btn btn-secondary" href="portfolio_web_4.png" download="portfolio_web_4.png">Скачать PNG</a>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="card-head">
+        <h2 class="card-title">Работа 5 · Мужской барбершоп</h2>
+        <span class="badge">5/5</span>
+      </div>
+      <img class="preview" src="portfolio_web_5.png" alt="Мужской барбершоп: прайс и запись" />
+      <div class="field-box">
+        <div class="field-lbl">Заголовок</div>
+        <div id="wt5">Мужской барбершоп: прайс и запись</div>
+      </div>
+      <div class="field-box">
+        <div class="field-lbl">Описание</div>
+        <div id="wd5">Стильный контрастный лендинг для барбершопа с акцентом на атмосферу, карточки мастеров, чистый прайс-лист и удобную запись со смартфона за два касания.</div>
+      </div>
+      <div class="btn-row">
+        <button type="button" class="btn-copy" data-copy="wt5">Коп. заголовок</button>
+        <button type="button" class="btn-copy" data-copy="wd5">Коп. описание</button>
+      </div>
+      <div class="actions">
+        <a class="btn btn-secondary" href="portfolio_web_5.png" download="portfolio_web_5.png">Скачать PNG</a>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="card-head">
+        <h2 class="card-title">Работа 6 · Ремонт окон (запасная)</h2>
+        <span class="badge badge-muted">Запас</span>
+      </div>
+      <img class="preview" src="portfolio_web_6.png" alt="Ремонт и регулировка окон и дверей" loading="lazy" />
+      <div class="field-box">
+        <div class="field-lbl">Заголовок</div>
+        <div id="wt6">Ремонт и регулировка окон и дверей</div>
+      </div>
+      <div class="field-box">
+        <div class="field-lbl">Описание</div>
+        <div id="wd6">Адаптивный лендинг сервиса оконного ремонта с прозрачным прайсом, онлайн-калькулятором работ, понятной навигацией и удобной формой заявки со смартфона.</div>
+      </div>
+      <div class="btn-row">
+        <button type="button" class="btn-copy" data-copy="wt6">Коп. заголовок</button>
+        <button type="button" class="btn-copy" data-copy="wd6">Коп. описание</button>
+      </div>
+      <div class="actions">
+        <a class="btn btn-secondary" href="portfolio_web_6.png" download="portfolio_web_6.png">Скачать PNG</a>
       </div>
     </article>
 
     <details>
-      <summary>Остальные 2 обложки — для дома, там нужны 5 фото портфолио</summary>
+      <summary>#2 Презентации и КП · обложка + 5 работ портфолио</summary>
 
-      <article class="card">
+      <article class="card card-cover">
         <div class="card-head">
           <h2 class="card-title">#2 Презентации и КП</h2>
-          <span class="badge badge-muted">5/5 портфолио</span>
+          <span class="badge">Обложка</span>
         </div>
         <img class="preview" src="cover_2_presentations.png" alt="Обложка 2 Презентации и КП" loading="lazy" />
         <div class="actions">
           <a class="btn btn-secondary" href="cover_2_presentations.png" download="cover_2_presentations.png">Скачать PNG</a>
-          <a class="btn btn-primary" href="https://kwork.ru/new?draft_id=55945316" target="_blank" rel="noopener noreferrer">Открыть черновик на Kwork</a>
+          <a class="btn btn-primary" href="https://kwork.ru/new?draft_id=55945316" target="_blank" rel="noopener noreferrer">Открыть черновик #2 на Kwork</a>
         </div>
       </article>
 
       <article class="card">
         <div class="card-head">
-          <h2 class="card-title">#1 Лендинги и редизайн</h2>
-          <span class="badge badge-muted">5/5 портфолио</span>
+          <h2 class="card-title">КП 1 · Автодетейлинг</h2>
+          <span class="badge">1/5</span>
         </div>
-        <img class="preview" src="cover_1_landing.png" alt="Обложка 1 Лендинги и редизайн" loading="lazy" />
-        <p class="tip">На Шаге 1 переключи язык с <strong>Python</strong> на <strong>JavaScript</strong>.</p>
+        <img class="preview" src="portfolio_pres_1.png" alt="Коммерческое предложение для автодетейлинга" loading="lazy" />
+        <div class="field-box">
+          <div class="field-lbl">Заголовок</div>
+          <div id="pt1">Коммерческое предложение для автодетейлинга</div>
+        </div>
+        <div class="field-box">
+          <div class="field-lbl">Описание</div>
+          <div id="pd1">Премиальное КП в тёмной графитово-золотой палитре для отправки клиентам в мессенджерах и на почту: пакеты полировки и керамики, сроки, этапы и чёткая сетка цен.</div>
+        </div>
+        <div class="btn-row">
+          <button type="button" class="btn-copy" data-copy="pt1">Коп. заголовок</button>
+          <button type="button" class="btn-copy" data-copy="pd1">Коп. описание</button>
+        </div>
         <div class="actions">
-          <a class="btn btn-secondary" href="cover_1_landing.png" download="cover_1_landing.png">Скачать PNG</a>
-          <a class="btn btn-primary" href="https://kwork.ru/new?draft_id=55945258" target="_blank" rel="noopener noreferrer">Открыть черновик на Kwork</a>
+          <a class="btn btn-secondary" href="portfolio_pres_1.png" download="portfolio_pres_1.png">Скачать PNG</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-head">
+          <h2 class="card-title">КП 2 · Pitch Deck IT-платформы</h2>
+          <span class="badge">2/5</span>
+        </div>
+        <img class="preview" src="portfolio_pres_2.png" alt="Инвестиционная презентация IT-платформы" loading="lazy" />
+        <div class="field-box">
+          <div class="field-lbl">Заголовок</div>
+          <div id="pt2">Инвестиционная презентация IT-платформы</div>
+        </div>
+        <div class="field-box">
+          <div class="field-lbl">Описание</div>
+          <div id="pd2">Лаконичный Pitch Deck для инвесторов и партнёров: проблема рынка, архитектура продукта, юнит-экономика, динамика выручки и дорожная карта на 12 месяцев.</div>
+        </div>
+        <div class="btn-row">
+          <button type="button" class="btn-copy" data-copy="pt2">Коп. заголовок</button>
+          <button type="button" class="btn-copy" data-copy="pd2">Коп. описание</button>
+        </div>
+        <div class="actions">
+          <a class="btn btn-secondary" href="portfolio_pres_2.png" download="portfolio_pres_2.png">Скачать PNG</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-head">
+          <h2 class="card-title">КП 3 · Строительно-ремонтная компания</h2>
+          <span class="badge">3/5</span>
+        </div>
+        <img class="preview" src="portfolio_pres_3.png" alt="КП строительно-ремонтной компании под ключ" loading="lazy" />
+        <div class="field-box">
+          <div class="field-lbl">Заголовок</div>
+          <div id="pt3">КП строительно-ремонтной компании под ключ</div>
+        </div>
+        <div class="field-box">
+          <div class="field-lbl">Описание</div>
+          <div id="pd3">Структурное коммерческое предложение для B2B и частных заказчиков: этапы ремонта, прозрачная смета по работам, сроки сдачи и понятные гарантийные условия.</div>
+        </div>
+        <div class="btn-row">
+          <button type="button" class="btn-copy" data-copy="pt3">Коп. заголовок</button>
+          <button type="button" class="btn-copy" data-copy="pd3">Коп. описание</button>
+        </div>
+        <div class="actions">
+          <a class="btn btn-secondary" href="portfolio_pres_3.png" download="portfolio_pres_3.png">Скачать PNG</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-head">
+          <h2 class="card-title">КП 4 · Отчёт по маркетплейсам</h2>
+          <span class="badge">4/5</span>
+        </div>
+        <img class="preview" src="portfolio_pres_4.png" alt="Отчёт и стратегия продаж на маркетплейсах" loading="lazy" />
+        <div class="field-box">
+          <div class="field-lbl">Заголовок</div>
+          <div id="pt4">Отчёт и стратегия продаж на маркетплейсах</div>
+        </div>
+        <div class="field-box">
+          <div class="field-lbl">Описание</div>
+          <div id="pd4">Аналитическая презентация с воронкой продаж, динамикой выручки, сравнением категорий и чётким планом действий на следующий квартал. Готова к показу и печати.</div>
+        </div>
+        <div class="btn-row">
+          <button type="button" class="btn-copy" data-copy="pt4">Коп. заголовок</button>
+          <button type="button" class="btn-copy" data-copy="pd4">Коп. описание</button>
+        </div>
+        <div class="actions">
+          <a class="btn btn-secondary" href="portfolio_pres_4.png" download="portfolio_pres_4.png">Скачать PNG</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-head">
+          <h2 class="card-title">КП 5 · B2B-клининг для бизнес-центров</h2>
+          <span class="badge">5/5</span>
+        </div>
+        <img class="preview" src="portfolio_pres_5.png" alt="Презентация B2B-клининга для бизнес-центров" loading="lazy" />
+        <div class="field-box">
+          <div class="field-lbl">Заголовок</div>
+          <div id="pt5">Презентация B2B-клининга для бизнес-центров</div>
+        </div>
+        <div class="field-box">
+          <div class="field-lbl">Описание</div>
+          <div id="pd5">Деловая презентация для участия в тендерах и рассылки управляющим компаниям: регламент уборки, расчёт стоимости за м², стандарты качества и условия договора.</div>
+        </div>
+        <div class="btn-row">
+          <button type="button" class="btn-copy" data-copy="pt5">Коп. заголовок</button>
+          <button type="button" class="btn-copy" data-copy="pd5">Коп. описание</button>
+        </div>
+        <div class="actions">
+          <a class="btn btn-secondary" href="portfolio_pres_5.png" download="portfolio_pres_5.png">Скачать PNG</a>
         </div>
       </article>
     </details>
 
-    <footer>
-      Скрытая временная папка · удалим сразу после загрузки обложек
-    </footer>
+    <footer>Скрытая временная папка · удалим сразу после публикации #1 и #2</footer>
   </main>
+
+  <script>
+    function copyById(id, btn) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      const txt = el.textContent.trim();
+      const done = () => {
+        const orig = btn.textContent;
+        btn.textContent = 'Скопировано';
+        btn.classList.add('done');
+        setTimeout(() => { btn.textContent = orig; btn.classList.remove('done'); }, 1300);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(txt).then(done).catch(() => fallback(txt, done));
+      } else {
+        fallback(txt, done);
+      }
+    }
+    function fallback(txt, cb) {
+      const ta = document.createElement('textarea');
+      ta.value = txt;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(ta);
+      cb();
+    }
+    document.querySelectorAll('[data-copy]').forEach(btn => {
+      btn.addEventListener('click', () => copyById(btn.dataset.copy, btn));
+    });
+  </script>
 </body>
 </html>
