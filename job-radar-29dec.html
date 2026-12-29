@@ -1,0 +1,1417 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Радар заказов и лидов · 29 декабря</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --ink: #0f172a;
+      --muted: #526071;
+      --line: #d6dfe9;
+      --brand: #0f172a;
+      --fire: #ea580c;
+      --fire-bg: #fff7ed;
+      --fire-bd: #fed7aa;
+      --vk: #0077ff;
+      --vk-bg: #eff6ff;
+      --vk-bd: #bfdbfe;
+      --tg: #0284c7;
+      --tg-bg: #f0f9ff;
+      --tg-bd: #bae6fd;
+      --bug: #dc2626;
+      --bug-bg: #fef2f2;
+      --bug-bd: #fecaca;
+      --ok: #16a34a;
+      --ok-bg: #ecfdf5;
+      --ok-bd: #a7f3d0;
+      --radius: 16px;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap { max-width: 760px; margin: 0 auto; padding: 12px 12px 92px; }
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      margin-bottom: 10px;
+      box-shadow: 0 2px 12px rgba(15, 23, 42, 0.04);
+    }
+    .hero-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+    h1 { margin: 0; font-size: 20px; letter-spacing: -0.02em; }
+    .pill {
+      font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 999px;
+      background: var(--fire-bg); color: #c2410c; border: 1px solid var(--fire-bd); white-space: nowrap;
+    }
+    .kwork-note {
+      margin-top: 10px; padding: 8px 11px; border-radius: 11px;
+      background: #f8fafc; border: 1px solid var(--line); font-size: 12px; color: #334155;
+    }
+    .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 12px; }
+    .stat { background: #f8fafc; border: 1px solid var(--line); border-radius: 12px; padding: 8px 6px; text-align: center; }
+    .stat-num { font-size: 18px; font-weight: 800; line-height: 1.1; }
+    .stat-lbl { font-size: 10px; color: var(--muted); margin-top: 2px; font-weight: 700; }
+    .controls {
+      position: sticky; top: 0; z-index: 25;
+      background: rgba(241, 245, 249, 0.96);
+      backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+      padding: 8px 0 10px;
+    }
+    .tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; margin-bottom: 8px; }
+    .tab {
+      appearance: none; border: 1px solid var(--line); background: var(--surface); color: #334155;
+      border-radius: 11px; padding: 8px 4px; font-size: 11px; font-weight: 800;
+      cursor: pointer; min-height: 42px; font-family: inherit; line-height: 1.15;
+    }
+    .tab.active { background: var(--brand); color: #fff; border-color: var(--brand); }
+    .search-row { display: flex; gap: 8px; }
+    .search {
+      flex: 1; min-width: 0; height: 40px; border-radius: 11px; border: 1px solid var(--line);
+      background: var(--surface); padding: 0 12px; font-size: 14px; color: var(--ink);
+      font-family: inherit; outline: none;
+    }
+    .toggle-btn {
+      flex-shrink: 0; height: 40px; padding: 0 12px; border-radius: 11px; border: 1px solid var(--line);
+      background: var(--surface); color: #334155; font-size: 12px; font-weight: 700;
+      cursor: pointer; white-space: nowrap; font-family: inherit;
+    }
+    .toggle-btn.on { background: var(--vk); color: #fff; border-color: var(--vk); }
+    .card {
+      background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+      padding: 14px; margin-bottom: 11px; box-shadow: 0 3px 12px rgba(15, 23, 42, 0.04);
+    }
+    .card.is-sent { border-left: 4px solid var(--ok); }
+    .card.is-replied { border-left: 4px solid var(--vk); background: #f8fbff; }
+    .card.is-skip { opacity: 0.6; border-left: 4px solid #94a3b8; }
+    .card-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 6px; flex-wrap: wrap; }
+    .num { font-size: 11px; font-weight: 800; color: #0f172a; background: #e2e8f0; padding: 3px 8px; border-radius: 7px; }
+    .badge {
+      font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 8px; display: inline-block; line-height: 1.3;
+    }
+    .b-fire { background: var(--fire-bg); color: #c2410c; border: 1px solid var(--fire-bd); }
+    .b-vk { background: var(--vk-bg); color: #1d4ed8; border: 1px solid var(--vk-bd); }
+    .b-tg { background: var(--tg-bg); color: #0369a1; border: 1px solid var(--tg-bd); }
+    .b-bug { background: var(--bug-bg); color: #b91c1c; border: 1px solid var(--bug-bd); }
+    .b-ok { background: var(--ok-bg); color: #047857; border: 1px solid var(--ok-bd); }
+    .title { margin: 2px 0 4px; font-size: 17px; line-height: 1.25; letter-spacing: -0.015em; }
+    .meta { font-size: 12px; color: var(--muted); margin-bottom: 8px; }
+    .budget { font-size: 14px; font-weight: 800; color: #047857; margin-bottom: 6px; }
+    .desc { font-size: 13px; color: #334155; margin-bottom: 8px; }
+    .badges-row { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 8px; }
+    .msg {
+      background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px;
+      padding: 10px 12px; font-size: 13px; color: #1e293b; margin-bottom: 10px; white-space: pre-wrap;
+    }
+    .cta-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 8px; }
+    .cta-row.single { grid-template-columns: 1fr; }
+    .btn {
+      display: flex; align-items: center; justify-content: center; min-height: 44px;
+      padding: 0 10px; border-radius: 11px; font-size: 13px; font-weight: 700;
+      text-decoration: none; cursor: pointer; font-family: inherit; text-align: center; line-height: 1.2; border: 1px solid transparent;
+    }
+    .btn-copy { background: #f1f5f9; color: #0f172a; border-color: var(--line); }
+    .btn-copy.done { background: var(--ok-bg); color: #047857; border-color: var(--ok-bd); }
+    .btn-dark { background: #0f172a; color: #fff; }
+    .btn-vk { background: var(--vk); color: #fff; }
+    .btn-tg { background: var(--tg); color: #fff; }
+    .sec-link { font-size: 12px; font-weight: 700; color: #1d4ed8; text-decoration: none; }
+    .status-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; }
+    .st-btn {
+      min-height: 34px; border-radius: 8px; border: 1px solid var(--line);
+      background: #fff; color: #475569; font-size: 11px; font-weight: 700; cursor: pointer; font-family: inherit;
+    }
+    .st-btn.active[data-st="new"] { background: #e2e8f0; color: #0f172a; border-color: #cbd5e1; }
+    .st-btn.active[data-st="sent"] { background: var(--ok); color: #fff; border-color: var(--ok); }
+    .st-btn.active[data-st="replied"] { background: var(--vk); color: #fff; border-color: var(--vk); }
+    .st-btn.active[data-st="skip"] { background: #64748b; color: #fff; border-color: #64748b; }
+    .empty {
+      background: var(--surface); border: 1px dashed #cbd5e1; border-radius: var(--radius);
+      padding: 26px 14px; text-align: center; color: var(--muted); font-size: 14px;
+    }
+    details.cheat {
+      margin-top: 16px; background: var(--surface); border: 1px solid var(--line);
+      border-radius: var(--radius); padding: 6px 14px 14px;
+    }
+    details.cheat summary {
+      cursor: pointer; list-style: none; padding: 10px 0; font-size: 14px; font-weight: 800;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    details.cheat summary::-webkit-details-marker { display: none; }
+    .cheat-block { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 10px 12px; margin-top: 8px; font-size: 13px; }
+    .cheat-title { font-weight: 800; margin-bottom: 4px; }
+    .cheat-copy {
+      margin-top: 8px; padding: 6px 10px; border-radius: 8px; border: 1px solid var(--line);
+      background: #fff; font-size: 12px; font-weight: 700; cursor: pointer; font-family: inherit;
+    }
+    .cheat-copy.done { background: var(--ok-bg); color: #047857; border-color: var(--ok-bd); }
+    .foot { margin-top: 14px; text-align: center; font-size: 12px; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header class="hero">
+      <div class="hero-top">
+        <h1>Радар заказов · 29 дек</h1>
+        <span class="pill">8 агентов · 0 дублей с базой 250</span>
+      </div>
+      <div class="kwork-note">
+        <b>Kwork на 06:48 МСК:</b> входящих 0 · активна наша ставка <b>3230908 (socialmos, 19&nbsp;000&nbsp;₽, 9 откл., осталось 1&nbsp;д.&nbsp;14&nbsp;ч.)</b> · коннектов <b>20 из 30</b> · Экосервис перенесли на <b>12 января</b>.
+      </div>
+      <div class="stats">
+        <div class="stat"><div class="stat-num" id="stJobs">0</div><div class="stat-lbl">Заказы</div></div>
+        <div class="stat"><div class="stat-num" id="stCh">0</div><div class="stat-lbl">ТГ-каналы</div></div>
+        <div class="stat"><div class="stat-num" id="stVk">0</div><div class="stat-lbl">ВК чек+</div></div>
+        <div class="stat"><div class="stat-num" id="stTb">0</div><div class="stat-lbl">TG и Баги</div></div>
+      </div>
+    </header>
+
+    <div class="controls">
+      <div class="tabs">
+        <button type="button" class="tab active" data-tab="jobs">🔥 Заказы<br /><span id="cntJobs"></span></button>
+        <button type="button" class="tab" data-tab="channels">📡 ТГ-каналы<br /><span id="cntCh"></span></button>
+        <button type="button" class="tab" data-tab="vk">💙 ВК чек+<br /><span id="cntVk"></span></button>
+        <button type="button" class="tab" data-tab="tgbug">✈️ TG и Баги<br /><span id="cntTb"></span></button>
+      </div>
+      <div class="search-row">
+        <input type="search" id="searchInput" class="search" placeholder="Поиск: город, ниша, платформа, баг..." />
+        <button type="button" id="onlyNewBtn" class="toggle-btn">Только новые</button>
+      </div>
+    </div>
+
+    <section id="list"></section>
+
+    <details class="cheat">
+      <summary>Быстрые ответы после отклика</summary>
+      <div class="cheat-block">
+        <div class="cheat-title">1. «Покажите примеры работ»</div>
+        <div id="ch1">Вот свежие примеры для компаний из Подмосковья (всё открывается с телефона): https://fozy-qweqwe123.github.io/podolsk-demos/redesigns.html . Если стиль нравится, могу набросать первый экран под ваш бизнес</div>
+        <button type="button" class="cheat-copy" data-target="ch1">Копировать</button>
+      </div>
+      <div class="cheat-block">
+        <div class="cheat-title">2. «Сколько стоит?»</div>
+        <div id="ch2">Аккуратный мобильный сайт с прайсом, фото работ, картой и кнопками связи делаю от 10-12 тыс. руб. На чистом коде, без ежегодной подписки за конструкторы вроде Тильды, сайт полностью ваш</div>
+        <button type="button" class="cheat-copy" data-target="ch2">Копировать</button>
+      </div>
+      <div class="cheat-block">
+        <div class="cheat-title">3. Напоминание Экосервису (12 января)</div>
+        <div id="ch3">С прошедшими праздниками! Как договаривались в декабре, возвращаюсь по сайту ecoservice-podolsk.ru. Макет и наработки сохранил, когда удобно обсудить запуск?</div>
+        <button type="button" class="cheat-copy" data-target="ch3">Копировать</button>
+      </div>
+    </details>
+
+    <p class="foot">Статусы сохраняются в телефоне · безопасный темп ВК/TG: 5–7 сообщений в час</p>
+  </main>
+
+  <script>
+    const JOBS = [
+  {
+    "id": "fl-5533734-sortirovka-tovara",
+    "kind": "exchange",
+    "platform": "FL.ru · Бесплатный отклик",
+    "title": "Сортировка товара (Excel / обработка данных)",
+    "url": "https://www.fl.ru/projects/5533734/sortirovka-tovara-.html",
+    "budget": "10 000 ₽",
+    "meta": "28.12 21:34 МСК · Для всех (0 ₽ за отклик)",
+    "summary": "Настроить сортировку прихода товара по направлениям с сопоставлением с данными клиентов.",
+    "reply": "Здравствуйте! Помогу автоматизировать сортировку прихода товара и сопоставление с клиентской базой (Excel формулы/Power Query или лёгкий Python-скрипт с выгрузкой в готовую таблицу). Скиньте пример входного файла и желаемый итог, сразу назову точный срок. Примеры работ: https://fozy-qweqwe123.github.io/podolsk-demos/redesigns.html"
+  },
+  {
+    "id": "fl-5533561-odnostranichnik-wordpress",
+    "kind": "exchange",
+    "platform": "FL.ru",
+    "title": "Разработка одностраничного сайта на WordPress",
+    "url": "https://www.fl.ru/projects/5533561/razrabotka-odnostranichnogo-sayta-na-wordpress.html",
+    "budget": "25 000 ₽",
+    "meta": "26.12 14:01 МСК · PRO / платный отклик",
+    "summary": "Современный лендинг под ключ на WordPress из 6–8 блоков с индивидуальным дизайном, адаптивом и удобной админкой.",
+    "reply": "Добрый день! Соберу аккуратный адаптивный лендинг на WordPress (6–8 блоков) с чистым дизайном и понятной админкой, чтобы вы сами могли менять тексты и фото. Примеры моих свежих сайтов: https://fozy-qweqwe123.github.io/podolsk-demos/redesigns.html . Подскажите тематику проекта и есть ли готовые тексты?"
+  },
+  {
+    "id": "fl-5533751-naverstat-maket-figmy",
+    "kind": "exchange",
+    "platform": "FL.ru",
+    "title": "Наверстать страницу для клиники из Figma",
+    "url": "https://www.fl.ru/projects/5533751/naverstat-maket-iz-figmyi.html",
+    "budget": "по договорённости",
+    "meta": "29.12 00:04 МСК · PRO / платный отклик",
+    "summary": "Сверстать новую страницу для клиники (десктоп + мобилка), подключить форму к готовому обработчику, по возможности пару блоков в Битрикс.",
+    "reply": "Здравствуйте! Сверстаю страницу по вашему макету Figma один в один под ПК и смартфоны, чисто подключу форму к текущему обработчику. Примеры адаптивной вёрстки: https://fozy-qweqwe123.github.io/podolsk-demos/redesigns.html . Скиньте ссылку на макет, оценю точную цену и срок за 15 минут."
+  },
+  {
+    "id": "fl-5533659-mobilnyy-lending-mangaly",
+    "kind": "exchange",
+    "platform": "FL.ru",
+    "title": "Мобильный лендинг для трёх моделей мангалов",
+    "url": "https://www.fl.ru/projects/5533659/mobilnyiy-lending-dlya-trh-modeley-mangalov.html",
+    "budget": "по договорённости",
+    "meta": "28.12 09:13 МСК · PRO / платный отклик",
+    "summary": "Мобильный лендинг под ключ (структура, текст, дизайн, адаптив, публикация и Яндекс Метрика) для сравнения 3 моделей мангалов.",
+    "reply": "Приветствую! Сделаю мобильный лендинг под ключ для трёх моделей мангалов: сравнение характеристик, акцент на удобство с телефона, кнопка вопроса менеджеру и настройка Метрики. Свежие работы: https://fozy-qweqwe123.github.io/podolsk-demos/redesigns.html . Могу набросать структуру блоков до старта."
+  },
+  {
+    "id": "fl-5533737-seo-tilda",
+    "kind": "exchange",
+    "platform": "FL.ru",
+    "title": "Базовая внутренняя SEO-оптимизация на Tilda",
+    "url": "https://www.fl.ru/projects/5533737/bazovaya-vnutrennyaya-seo-optimizatsiya-sayta-na-tilda.html",
+    "budget": "4 500 – 5 000 ₽",
+    "meta": "28.12 21:35 МСК · PRO / платный отклик",
+    "summary": "Разовая настройка robots.txt, sitemap.xml, редиректов, 404, фавикона, H1–H3, ЧПУ и метатегов Title/Description.",
+    "reply": "Добрый день! Выполню всю базовую SEO-настройку на Tilda за 1–2 дня: robots, sitemap, редиректы, 404, фавикон, иерархия H1–H3, ЧПУ и метатеги по всем страницам с итоговым чек-листом. Скиньте ссылку на сайт и количество страниц, чтобы сразу договориться."
+  },
+  {
+    "id": "fl-5533612-video-skroling-tilda",
+    "kind": "exchange",
+    "platform": "FL.ru",
+    "title": "Привязать видео к скроллу мышью на Tilda",
+    "url": "https://www.fl.ru/projects/5533612/privyazat-blok-s-video-k-skrolingu-myishyu.html",
+    "budget": "4 000 ₽",
+    "meta": "27.12 09:11 МСК · PRO / платный отклик",
+    "summary": "Техническая задача на Tilda: привязать воспроизведение блока с видео к скроллу на десктопе и мобилке.",
+    "reply": "Здравствуйте! Реализую плавную привязку видео к прокрутке страницы через чистый JS-скрипт в Zero Block / T123 с корректной работой на ПК и смартфонах (включая iOS Safari). Скиньте ссылку на страницу и видеофайл, сделаю за 1 день."
+  },
+  {
+    "id": "fl-5533657-prognoz-defitsita-excel",
+    "kind": "exchange",
+    "platform": "FL.ru",
+    "title": "Прогноз дефицита и план производства (50 SKU)",
+    "url": "https://www.fl.ru/projects/5533657/prognoz-defitsita-i-plan-proizvodstva-po-50-artikulam.html",
+    "budget": "по договорённости",
+    "meta": "28.12 09:12 МСК · PRO / платный отклик",
+    "summary": "Ежедневная таблица расчёта дефицита и плана производства по 50 артикулам для двух маркетплейсов (остатки, пути, сроки, MOQ).",
+    "reply": "Добрый день! Соберу удобную автоматизированную таблицу (Excel или Google Sheets) с ежедневным расчётом дефицита по 50 артикулам, учётом поставок в пути, сроков выпуска и минимальной партии, плюс подсветка рисков. Покажите структуру ваших выгрузок, предложу решение."
+  },
+  {
+    "id": "fl-5533658-ii-pomoshchnik-sayt",
+    "kind": "exchange",
+    "platform": "FL.ru",
+    "title": "ИИ-помощник подбора комплекта товаров (до 50 SKU)",
+    "url": "https://www.fl.ru/projects/5533658/ii-pomoschnik-dlya-podbora-komplekta-tovarov-na-sayte.html",
+    "budget": "по договорённости",
+    "meta": "28.12 09:12 МСК · PRO / платный отклик",
+    "summary": "Виджет-помощник на сайт для подбора 2 комплектов снаряжения из каталога до 50 товаров с расчётом состава и цены.",
+    "reply": "Здравствуйте! Сделаю быстрый аккуратный виджет-подборщик под ваш каталог до 50 товаров: пошаговый опрос или диалог, выдача 2 готовых комплектов с итоговой суммой и передачей заявки в корзину/мессенджер. Примеры веба: https://fozy-qweqwe123.github.io/podolsk-demos/redesigns.html"
+  },
+  {
+    "id": "fl-5533614-lending-rezort",
+    "kind": "exchange",
+    "platform": "FL.ru",
+    "title": "Редизайн лендинга для резорта",
+    "url": "https://www.fl.ru/projects/5533614/lending-stranitsa-dlya-rezorta.html",
+    "budget": "по договорённости",
+    "meta": "27.12 10:02 МСК · PRO / платный отклик",
+    "summary": "Редизайн и рост конверсии посадочной страницы гостиничного сайта с перспективой серии страниц.",
+    "reply": "Добрый день! Занимаюсь редизайном сайтов с упором на мобильное удобство и конверсию. Посмотрите примеры до/после: https://fozy-qweqwe123.github.io/podolsk-demos/redesigns.html . Скиньте текущий лендинг, отмечу слабые места и предложу свежую структуру."
+  },
+  {
+    "id": "fl-5533726-chat-bot-maks",
+    "kind": "exchange",
+    "platform": "FL.ru",
+    "title": "Разработать чат-бот для мессенджера Max",
+    "url": "https://www.fl.ru/projects/5533726/razrabotat-chat-bot-dlya-maks.html",
+    "budget": "3 000 ₽",
+    "meta": "28.12 18:33 МСК · PRO / платный отклик",
+    "summary": "Чат-бот для автоматической рассылки в мессенджере Max на базе готового бизнес-аккаунта заказчика.",
+    "reply": "Здравствуйте! Разработаю и подключу бота под ваш бизнес-аккаунт в Max с удобной настройкой текстов и расписания рассылок через API. Напишите, какие сценарии и объёмы рассылки нужны."
+  },
+  {
+    "id": "fl-5533676-internet-magazin-wordpress",
+    "kind": "exchange",
+    "platform": "FL.ru",
+    "title": "Интернет-магазин кабеля на WordPress + УНФ",
+    "url": "https://www.fl.ru/projects/5533676/razrabotka-internet-magazin-kabelya-na-wordpress-katalog-filtryi-sinhronizatsiya-s-unf.html",
+    "budget": "по договорённости",
+    "meta": "28.12 09:23 МСК · PRO / платный отклик",
+    "summary": "Магазин на WordPress + WooCommerce с фильтрами, импортом CSV и связкой с 1С:УНФ.",
+    "reply": "Добрый день! Готов взять разработку каталога на WooCommerce: удобные фильтры, аккуратная мобильная карточка товара и автоматический импорт цен/остатков из CSV с последующей синхронизацией с 1С:УНФ. Примеры: https://fozy-qweqwe123.github.io/podolsk-demos/redesigns.html"
+  },
+  {
+    "id": "ws-19284-sayt-banka",
+    "kind": "exchange",
+    "platform": "Workspace.ru · Тендер",
+    "title": "Создание корпоративного сайта банка (перенос с Wix)",
+    "url": "https://workspace.ru/tenders/sozdanie-korporativnogo-sayta-banka-19284/",
+    "budget": "до 400 000 ₽",
+    "meta": "Приём заявок до 15.01.2027",
+    "summary": "Перенос сайта банка с Wix на новую безопасную платформу (файлы ТЗ в PRO или по приглашению).",
+    "reply": "Здравствуйте! Готовы рассмотреть перенос корпоративного сайта с Wix на чистый производительный стек с акцентом на безопасность и мобильную адаптивность. Портфолио: https://fozy-qweqwe123.github.io/podolsk-demos/redesigns.html"
+  },
+  {
+    "id": "tg-post-nikkireew-yt-covers",
+    "kind": "tg_post",
+    "platform": "TG @frilans",
+    "title": "Дизайнер обложек YouTube (6–12 шт/мес)",
+    "url": "https://t.me/frilans/1963",
+    "budget": "договорная",
+    "meta": "26.12.2026 · прямой контакт @nikkireew",
+    "summary": "Нужен дизайнер на постоянный объём 6–12 обложек YouTube в месяц по образцам и ТЗ.",
+    "reply": "Привет! Увидел пост про обложки YouTube (6–12 шт/мес) в канале @frilans. Делаю чистые кликабельные превью с нормальной типографикой и доработкой под стиль канала. Мои визуальные работы: https://fozy-qweqwe123.github.io/podolsk-demos/redesigns.html . Подскажите формат канала и желаемый бюджет за штуку?"
+  },
+  {
+    "id": "tg-post-karijun-3d-ai",
+    "kind": "tg_post",
+    "platform": "TG @frilans",
+    "title": "3D-моушн-дизайнер интерфейсов ИИ-сервисов",
+    "url": "https://t.me/frilans/1963",
+    "budget": "от $700",
+    "meta": "26.12.2026 · прямой контакт @karijun",
+    "summary": "Образовательная платформа ищет дизайнера анимации интерфейсов ИИ-сервисов в долгую.",
+    "reply": "Здравствуйте! По вашему посту в @frilans: работаю с современными веб-интерфейсами и визуализацией ИИ-продуктов, быстро вникаю в уроки и тайминги озвучки. Примеры работ: https://fozy-qweqwe123.github.io/podolsk-demos/redesigns.html . Можно уточнить объём роликов в месяц?"
+  },
+  {
+    "id": "kw-3280972-wp-copy",
+    "kind": "exchange",
+    "platform": "Kwork (через @kwork_birzha)",
+    "title": "Копия сайта на WordPress Elementor (покупатель 100%)",
+    "url": "https://kwork.ru/projects/3280972",
+    "budget": "5 000 – 15 000 ₽",
+    "meta": "28.12.2026 · 8digitalspb (100% из 170 проектов!)",
+    "summary": "Сделать копию сайта на WordPress Elementor, перенести товары и освежить дизайн за 1–2 дня.",
+    "reply": "Здравствуйте! Сделаю копию сайта на WordPress Elementor, аккуратно перенесу товары и обновлю визуал под мобильные устройства за 1–2 дня. Скиньте исходный сайт, сразу подтвержу точную цену и срок."
+  },
+  {
+    "id": "kw-3280869-club-landing",
+    "kind": "exchange",
+    "platform": "Kwork (через @kwork_birzha)",
+    "title": "Лендинг закрытого клуба предпринимателей",
+    "url": "https://kwork.ru/projects/3280869",
+    "budget": "30 000 – 90 000 ₽",
+    "meta": "26.12.2026 · GIA7 · премиум минимализм",
+    "summary": "Одностраничный сайт в минимализме с заявкой на вступление, FAQ и якорным меню.",
+    "reply": "Добрый день! Реализую минималистичный сайт закрытого клуба с акцентом на статус, якорной навигацией, FAQ и формой заявки (отправка в почту/CRM/бот). Сначала покажу концепт первого экрана, затем доведём до запуска."
+  },
+  {
+    "id": "kw-3280829-presentation-12",
+    "kind": "exchange",
+    "platform": "Kwork (через @kwork_birzha)",
+    "title": "Дизайн презентации с инфографикой (12 слайдов)",
+    "url": "https://kwork.ru/projects/3280829",
+    "budget": "1 000 – 3 000 ₽",
+    "meta": "26.12.2026 · biznespart · PPTX + PDF",
+    "summary": "Оформить 12 слайдов 16:9 по готовым текстам: схемы, диаграммы, таблицы, таймлайн.",
+    "reply": "Здравствуйте! Оформлю 12 слайдов 16:9 в чистом минималистичном стиле с аккуратными схемами, таблицами и таймлайном, передам редактируемый PPTX и PDF-превью. Готов сделать за 1–2 дня."
+  },
+  {
+    "id": "kw-3280912-1c-python",
+    "kind": "exchange",
+    "platform": "Kwork (через @kwork_birzha)",
+    "title": "1С:Фреш OData (read-only) + Python-автоматизация",
+    "url": "https://kwork.ru/projects/3280912",
+    "budget": "5 000 – 15 000 ₽",
+    "meta": "27.12.2026 · John02007 (бухгалтерия, 100 ИП)",
+    "summary": "Настроить доступ чтения к 1С:Фреш через OData/HTTP для выгрузки документов и дальнейшей Python-обработки.",
+    "reply": "Добрый день! Помогу настроить read-only подключение к 1С:Фреш через OData/HTTP, выгрузить нужные справочники/документы и подготовить чистый Python-скрипт для регулярной обработки. Уточните формат итогового отчёта."
+  },
+  {
+    "id": "agency-youx-tg",
+    "kind": "subcontract",
+    "platform": "Агентство TG · Субподряд",
+    "title": "Партнёрство: лендинги, Tilda, Figma, интеграции",
+    "url": "https://t.me/bornto1",
+    "budget": "проектно (сайты агентства от 60 000 ₽)",
+    "meta": "YouX Agency · Данил Зайцев (@bornto1) · youx.agency",
+    "summary": "Активное Tilda/SEO-агентство с разделом «Партнерам» — питчим быстрый white-label субподряд.",
+    "reply": "Данил, привет! Увидел на сайте YouX раздел для партнёров. Делаю чистые мобильные лендинги (HTML/CSS/JS, Tilda, WordPress), правки вёрстки и интеграции форм в TG/CRM. Могу подхватывать задачи на субподряд с адекватным чеком и без срыва сроков. Вот примеры: https://fozy-qweqwe123.github.io/podolsk-demos/redesigns.html"
+  },
+  {
+    "id": "agency-vprioritete-tg",
+    "kind": "subcontract",
+    "platform": "Агентство TG · Субподряд",
+    "title": "Субподряд: лендинги, правки и TG-боты под Директ",
+    "url": "https://t.me/adamovandrey",
+    "budget": "проектно",
+    "meta": "Агентство «Приоритет» · @adamovandrey · vprioritete.ru",
+    "summary": "Активная веб-студия полного цикла (декабрь 2026), есть разделы про подряд.",
+    "reply": "Андрей, добрый день! Нашёл «Приоритет», увидел что работаете с подрядчиками. Занимаюсь быстрой вёрсткой лендингов под Директ, доработками сайтов и Telegram-ботами. Буду рад стать резервным исполнителем на проектный субподряд. Свежие работы: https://fozy-qweqwe123.github.io/podolsk-demos/redesigns.html"
+  },
+  {
+    "id": "agency-askdigital-tg",
+    "kind": "subcontract",
+    "platform": "Агентство TG · Субподряд",
+    "title": "Субподряд: посадочные страницы под трафик (Москва)",
+    "url": "https://t.me/aaasimut",
+    "budget": "проектно",
+    "meta": "AskDigital · @aaasimut · askdigital.ru",
+    "summary": "Бутиковое московское агентство комплексного маркетинга и сайтов под ключ.",
+    "reply": "Приветствую! Пишу по поводу проектного субподряда для AskDigital. Быстро собираю адаптивные лендинги под рекламу, чиню старую вёрстку и привязываю формы/ботов. Если нужен надёжный человек в резерв под поток задач, буду рад знакомству. Портфолио: https://fozy-qweqwe123.github.io/podolsk-demos/redesigns.html"
+  },
+  {
+    "id": "agency-clever-dm-tg",
+    "kind": "subcontract",
+    "platform": "Агентство TG · Субподряд",
+    "title": "Субподряд: WordPress, лендинги, техподдержка",
+    "url": "https://t.me/Darvin58",
+    "budget": "проектно",
+    "meta": "Агентство «Клевер» · @Darvin58 · clever-dm.ru",
+    "summary": "Действующее агентство интернет-маркетинга, регулярно нужны лендинги и правки под SEO/Директ.",
+    "reply": "Добрый день! Предлагаю помощь на субподряде для «Клевера»: лендинги, доработки WordPress и мелкие технические правки под SEO и Директ. Работаю по-человечески, всегда на связи, чек самозанятого. Примеры работ: https://fozy-qweqwe123.github.io/podolsk-demos/redesigns.html"
+  },
+  {
+    "id": "agency-bannikon-tg",
+    "kind": "subcontract",
+    "platform": "Агентство TG · Субподряд",
+    "title": "Субподряд: HTML/CSS-вёрстка и интеграции",
+    "url": "https://t.me/seo_bannikon",
+    "budget": "проектно",
+    "meta": "Студия «Банникон» · @seo_bannikon · bannikon.ru",
+    "summary": "Активная веб-студия (SEO, вёрстка, WP, техподдержка), открыты к подрядчикам.",
+    "reply": "Здравствуйте! Увидел у «Банникона» упоминание подрядчиков. Помогу разгрузить по HTML/CSS-вёрстке, доработкам WordPress и простым интеграциям. Готов выполнить небольшую тестовую правку, чтобы показать скорость. Портфолио: https://fozy-qweqwe123.github.io/podolsk-demos/redesigns.html"
+  },
+  {
+    "id": "agency-rostseti-tg",
+    "kind": "subcontract",
+    "platform": "Агентство TG · Субподряд",
+    "title": "Партнёрство: экспресс-лендинги под Яндекс.Директ",
+    "url": "https://t.me/rostseti_3dopt",
+    "budget": "проектно",
+    "meta": "РостСети · @rostseti_3dopt · 3d-opt.ru",
+    "summary": "Команда практиков (сайты + ручной Директ), можно разгрузить по вёрстке и заявкам в TG.",
+    "reply": "Приветствую! Смотрел 3d-opt.ru, вы ведёте и сайты, и Директ. Могу забирать на субподряд типовую сборку мобильных лендингов и подключение заявок в Telegram, чтобы вы фокусировались на трафике. Примеры: https://fozy-qweqwe123.github.io/podolsk-demos/redesigns.html"
+  },
+  {
+    "id": "hh-141100628-landing-backoffice",
+    "kind": "subcontract",
+    "platform": "hh.ru · Проектная",
+    "title": "Дизайнер коммерческих лендингов (бэк-офис агентств)",
+    "url": "https://hh.ru/vacancy/141100628",
+    "budget": "110 000 – 160 000 ₽",
+    "meta": "25.12.2026 · свободный график, удалённо",
+    "summary": "Прямой проектный субподряд от бэк-офиса московских маркетинговых агентств.",
+    "reply": "Здравствуйте! Интересен проектный формат сотрудничества с вашими агентствами. Собираю конверсионные коммерческие лендинги под ключ (дизайн + чистая адаптивная вёрстка). Портфолио свежих проектов: https://fozy-qweqwe123.github.io/podolsk-demos/redesigns.html"
+  },
+  {
+    "id": "hh-141124023-kolko-site-marketing",
+    "kind": "subcontract",
+    "platform": "hh.ru · Частичная",
+    "title": "Младший интернет-маркетолог (сайт + ИИ)",
+    "url": "https://hh.ru/vacancy/141124023",
+    "budget": "20 000 – 60 000 ₽/мес",
+    "meta": "28.12.2026 · Kolko Group, part-time",
+    "summary": "Удалённо/гибрид, фокус на развитие сайта и ИИ-инструменты.",
+    "reply": "Добрый день! Готов закрывать задачи по сайту, оперативным правкам вёрстки, посадочным страницам и ИИ-автоматизации в гибком графике. Примеры работ: https://fozy-qweqwe123.github.io/podolsk-demos/redesigns.html"
+  },
+  {
+    "id": "hh-141066274-wp-vibe-tg",
+    "kind": "subcontract",
+    "platform": "hh.ru · Проектная",
+    "title": "WordPress-разработчик (AI Vibe Coding + TG-боты)",
+    "url": "https://hh.ru/vacancy/141066274",
+    "budget": "проектная",
+    "meta": "24.12.2026 · Jeni Zinovieva, удалённо",
+    "summary": "Стык WordPress/WooCommerce, автоворонок и Telegram-ботов, свободный график.",
+    "reply": "Приветствую! Работаю ровно на вашем стыке: быстрая сборка и доработки сайтов, AI-автоматизация и Telegram-боты на Python с подключением оплат и рассылок. Портфолио: https://fozy-qweqwe123.github.io/podolsk-demos/redesigns.html"
+  },
+  {
+    "id": "hh-140603239-finametrika-apps-script",
+    "kind": "subcontract",
+    "platform": "hh.ru · Проектная",
+    "title": "Разработчик Google Sheets / Apps Script",
+    "url": "https://hh.ru/vacancy/140603239",
+    "budget": "30 000 – 60 000 ₽/мес",
+    "meta": "17.12.2026 · Финаметрика, удалённо",
+    "summary": "Автоматизация клиентских таблиц, обработка данных, без жёстких требований к стажу.",
+    "reply": "Здравствуйте! Занимаюсь автоматизацией таблиц (Excel/Google Sheets), парсингом и Python-скриптами для обработки данных и отчётности. Готов взять тестовую задачу, чтобы показать подход."
+  },
+  {
+    "id": "hh-140459954-putinteam-ai-auto",
+    "kind": "subcontract",
+    "platform": "hh.ru · Почасовая",
+    "title": "Инженер по ИИ-автоматизации",
+    "url": "https://hh.ru/vacancy/140459954",
+    "budget": "почасовая ставка",
+    "meta": "14.12.2026 · Putin Team Russia, частичная",
+    "summary": "Частичная удалённая занятость по автоматизации процессов с Python/LLM.",
+    "reply": "Добрый день! Готов подключаться по часам для автоматизации рутины на Python/LLM, интеграции API и обработки документов. Расскажите, какие задачи стоят на первый месяц."
+  },
+  {
+    "id": "hh-140053194-roofevents-ai-auto",
+    "kind": "subcontract",
+    "platform": "hh.ru · Проектная",
+    "title": "Вайбкодер / AI-разработчик для автоматизации",
+    "url": "https://hh.ru/vacancy/140053194",
+    "budget": "от 60 000 ₽/мес",
+    "meta": "01.12.2026 · Roofevents, свободный формат",
+    "summary": "Автоматизация внутренних процессов ивент-команды (скрипты, боты, API).",
+    "reply": "Приветствую! Делаю быстрые Python-скрипты, Telegram-ботов и внутренние веб-инструменты под задачи бизнеса. Примеры интерфейсов: https://fozy-qweqwe123.github.io/podolsk-demos/redesigns.html"
+  }
+];
+    const TG_CHANNELS = [
+  {
+    "id": "ch-freelancetg-web",
+    "name": "freelance.tg · Веб-разработка",
+    "handle": "@freelancetg_web",
+    "url": "https://t.me/freelancetg_web",
+    "focus": "Сайты, лендинги, вёрстка, CMS",
+    "lastPostDate": "2026-12-29",
+    "subscribers": "294"
+  },
+  {
+    "id": "ch-freelancetg-dev",
+    "name": "freelance.tg · Программисты",
+    "handle": "@freelancetg_dev",
+    "url": "https://t.me/freelancetg_dev",
+    "focus": "TG-боты, Python, парсинг, ИИ-агенты",
+    "lastPostDate": "2026-12-29",
+    "subscribers": "450"
+  },
+  {
+    "id": "ch-freelancetg-design",
+    "name": "freelance.tg · Дизайн",
+    "handle": "@freelancetg_design",
+    "url": "https://t.me/freelancetg_design",
+    "focus": "Дизайн, презентации, брендинг",
+    "lastPostDate": "2026-12-29",
+    "subscribers": "197"
+  },
+  {
+    "id": "ch-kwork-birzha",
+    "name": "Kwork Биржа (лента заказов)",
+    "handle": "@kwork_birzha",
+    "url": "https://t.me/kwork_birzha",
+    "focus": "Свежие заказы Kwork без захода на сайт",
+    "lastPostDate": "2026-12-29",
+    "subscribers": "49"
+  },
+  {
+    "id": "ch-freelancetaverna",
+    "name": "Фриланс Таверна Official",
+    "handle": "@freelancetaverna",
+    "url": "https://t.me/freelancetaverna",
+    "focus": "Digital-удалёнка, прямые @username",
+    "lastPostDate": "2026-12-28",
+    "subscribers": "33K"
+  },
+  {
+    "id": "ch-frilans",
+    "name": "Фриланс | Удаленная работа",
+    "handle": "@frilans",
+    "url": "https://t.me/frilans",
+    "focus": "Tilda/Figma, обложки, монтаж, маркетинг",
+    "lastPostDate": "2026-12-28",
+    "subscribers": "15.8K"
+  },
+  {
+    "id": "ch-digitaltender",
+    "name": "DIGITAL Tender / freelance",
+    "handle": "@digitaltender",
+    "url": "https://t.me/digitaltender",
+    "focus": "Разовые задачи: сайты, Python/Excel",
+    "lastPostDate": "2026-12-27",
+    "subscribers": "23.4K"
+  },
+  {
+    "id": "ch-itjobs-nocode",
+    "name": "Вайб-кодинг | No Code",
+    "handle": "@itjobs_nocode",
+    "url": "https://t.me/itjobs_nocode",
+    "focus": "No-code, AI-интеграции, сборка лендингов",
+    "lastPostDate": "2026-12-28",
+    "subscribers": "9.55K"
+  },
+  {
+    "id": "ch-job-python",
+    "name": "Python Job | Вакансии",
+    "handle": "@job_python",
+    "url": "https://t.me/job_python",
+    "focus": "Python, автоматизация, парсинг, AI",
+    "lastPostDate": "2026-12-28",
+    "subscribers": "23.7K"
+  },
+  {
+    "id": "ch-rabotafrontend",
+    "name": "FrontEnd Работа",
+    "handle": "@rabotafrontend",
+    "url": "https://t.me/rabotafrontend",
+    "focus": "Вёрстка, React/Vue/TS, удалёнка",
+    "lastPostDate": "2026-12-28",
+    "subscribers": "3.91K"
+  },
+  {
+    "id": "ch-freeworkfeed",
+    "name": "FreeWorkFeed",
+    "handle": "@FreeWorkFeed",
+    "url": "https://t.me/FreeWorkFeed",
+    "focus": "Digital-удалёнка, IT, проекты",
+    "lastPostDate": "2026-12-28",
+    "subscribers": "26.3K"
+  },
+  {
+    "id": "ch-theyseeku",
+    "name": "Finder.work: вакансии",
+    "handle": "@theyseeku",
+    "url": "https://t.me/theyseeku",
+    "focus": "Удалёнка: автоматизация, AI, digital",
+    "lastPostDate": "2026-12-28",
+    "subscribers": "271K"
+  },
+  {
+    "id": "ch-normrabota",
+    "name": "Норм работа",
+    "handle": "@normrabota",
+    "url": "https://t.me/normrabota",
+    "focus": "Фронтенд, дизайн, контент, маркетинг",
+    "lastPostDate": "2026-12-28",
+    "subscribers": "144K"
+  },
+  {
+    "id": "ch-design-vacancy",
+    "name": "Вакансии для дизайнеров",
+    "handle": "@design_vacancy",
+    "url": "https://t.me/design_vacancy",
+    "focus": "UX/UI, инфографика, упаковка",
+    "lastPostDate": "2026-12-28",
+    "subscribers": "37.6K"
+  },
+  {
+    "id": "ch-cgfreelance",
+    "name": "CG Freelance",
+    "handle": "@cgfreelance",
+    "url": "https://t.me/cgfreelance",
+    "focus": "3D, моушн, проектная работа",
+    "lastPostDate": "2026-12-28",
+    "subscribers": "61.3K"
+  }
+];
+    const VK_LEADS = [
+  {
+    "id": "delta-kuhni-klin",
+    "name": "Кухни на заказ «Дельта»",
+    "city": "Клин, Ленинградское ш., влд. 91, стр. 2 (ТЦ «Авангард»)",
+    "niche": "Кухни и шкафы на заказ",
+    "vkUrl": "https://vk.com/deltaklin",
+    "vkSlug": "vk.com/deltaklin",
+    "activityProof": "VK: 1,8K подп., посты дек 2026 · Яндекс 5.0",
+    "presenceNote": "Без сайта · только VK и карты",
+    "message": "Здравствуйте! Понравились проекты кухонь у «Дельты» в Клину и честная пятёрка на Яндексе, а собственного сайта нет. Соберу аккуратную витрину с каталогом гарнитуров, примерами цен и записью на замер под поиск Яндекса. Если тема интересна, покажу пару образцов"
+  },
+  {
+    "id": "kashira-potolki",
+    "name": "Натяжные потолки Кашира, Ступино, Озёры, Коломна",
+    "city": "Кашира / Ступино / Коломна",
+    "niche": "Натяжные потолки",
+    "vkUrl": "https://vk.com/kashira_potolki",
+    "vkSlug": "vk.com/kashira_potolki",
+    "activityProof": "VK: 3,8K подп., посты 2026 и отзывы",
+    "presenceNote": "Без сайта · только VK и справочники",
+    "message": "Добрый день! Заглянул в вашу группу по потолкам (почти 4 тысячи участников в Кашире и Ступино), но отдельного сайта не нашёл. Для потолков классно работает калькулятор площади с выбором фактуры и мгновенной заявкой на выезд замерщика. Напишите, если планируете запускать страницу"
+  },
+  {
+    "id": "sd-ester-remont-mo",
+    "name": "СК «Эстер»",
+    "city": "Москва и МО (Локомотивный пр-д, 21, стр. 5)",
+    "niche": "Ремонт квартир и домов под ключ",
+    "vkUrl": "https://vk.com/sd_ester",
+    "vkSlug": "vk.com/sd_ester",
+    "activityProof": "VK: 2,9K подп., живые посты и карточка Яндекса",
+    "presenceNote": "Без сайта · только VK и карты",
+    "message": "Приветствую! Изучил портфолио ремонтов СК «Эстер» во ВКонтакте: почти 3 тысячи подписчиков, а полноценной посадочной в сети пока нет. Клиенты на ремонт под ключ часто сравнивают бригады в Яндексе по сметам и фото готовых комнат. Могу собрать солидный сайт с квизом расчёта сметы"
+  },
+  {
+    "id": "vorota-zabor-svarka-serpukhov",
+    "name": "Откатные ворота, заборы, сварка",
+    "city": "Серпухов / Чехов",
+    "niche": "Ворота, заборы и навесы",
+    "vkUrl": "https://vk.com/vorota_zabor_svarka",
+    "vkSlug": "vk.com/vorota_zabor_svarka",
+    "activityProof": "VK: 2,8K подп., регулярные посты",
+    "presenceNote": "Без сайта · только VK",
+    "message": "Доброго дня! Листал ваши работы по откатным воротам и заборам под Серпуховом: крепкая группа, но отдельной страницы в поиске нет. Владельцы участков ищут расчёт погонного метра именно через Яндекс. Готов сверстать простой сайт с типами заборов и расчётом под ваш участок"
+  },
+  {
+    "id": "stalmechta-scherbinka",
+    "name": "Стальная Мечта",
+    "city": "Щербинка, ул. Пушкинская, 2А",
+    "niche": "Окна и двери",
+    "vkUrl": "https://vk.com/stalmechta",
+    "vkSlug": "vk.com/stalmechta",
+    "activityProof": "VK: 2,4K подп. · Яндекс 4.8–4.9",
+    "presenceNote": "Без сайта · только VK, Авито и карты",
+    "message": "Здравствуйте! Мы соседи, сам из Подольска. Увидел «Стальную Мечту» в Щербинке: отличные отзывы по окнам и дверям, а своего сайта до сих пор нет. Сделаю светлую мобильную страницу с профилями, акциями и вызовом замерщика без абонентской платы за конструктор"
+  },
+  {
+    "id": "evrus-kuhni-lyubertsy",
+    "name": "Кухни на заказ «ЕвРус»",
+    "city": "Люберцы (Москва и МО)",
+    "niche": "Кухни и шкафы на заказ",
+    "vkUrl": "https://vk.com/superkuhni_moscow",
+    "vkSlug": "vk.com/superkuhni_moscow",
+    "activityProof": "VK: 657 подп., посты янв–фев 2026 · 2ГИС",
+    "presenceNote": "Без сайта · только VK, TG и карты",
+    "message": "Добрый день! Посмотрел кухни «ЕвРус» в Люберцах: симпатичные реализованные гарнитуры и отзывы, но нет собственной веб-страницы. Удобный мини-каталог по стилям (классика, лофт, модерн) и расчёт цены по размерам хорошо приводит заказы из поиска. Интересен такой вариант?"
+  },
+  {
+    "id": "kovka-voskresensk",
+    "name": "Воскресенск Ковка.ру",
+    "city": "Воскресенск (Коломна, Егорьевск, Раменское)",
+    "niche": "Ковка, ворота, лестницы",
+    "vkUrl": "https://vk.com/kovkavoskresensk",
+    "vkSlug": "vk.com/kovkavoskresensk",
+    "activityProof": "VK: 568 подп., посты включая декабрь",
+    "presenceNote": "Без сайта · только VK и справочники",
+    "message": "Приветствую! Заценили ваши кованые перила и ворота в Воскресенске, а отдельного сайта-галереи не нашёл. Художественная ковка очень выигрышно смотрится на тёмной презентабельной странице с разбивкой по изделиям и кнопкой оценки по эскизу. Готов обсудить, если актуально"
+  },
+  {
+    "id": "parnik-sp-sergiev-posad",
+    "name": "Parnik SP",
+    "city": "Сергиев Посад, ул. Стахановская, 1Б",
+    "niche": "Теплицы, навесы и металлоконструкции",
+    "vkUrl": "https://vk.com/parniksp1",
+    "vkSlug": "vk.com/parniksp1",
+    "activityProof": "VK: 300 подп. · Яндекс Карты ~4.4",
+    "presenceNote": "Без сайта · только VK и карты",
+    "message": "Доброго дня! Наткнулся на Parnik SP в Сергиевом Посаде: сейчас кроме ВК и карточки на карте своего сайта нет. К весне дачники заранее ищут навесы и теплицы в поиске. Помогу собрать наглядный каталог с размерами и прайсом, чтобы заявки шли круглый год"
+  },
+  {
+    "id": "yusal-mebel-scherbinka",
+    "name": "ЮсАль мебель",
+    "city": "Щербинка / Коммунарка",
+    "niche": "Кухни и шкафы на заказ",
+    "vkUrl": "https://vk.com/yusal_mebel",
+    "vkSlug": "vk.com/yusal_mebel",
+    "activityProof": "VK: 232 подп. · Яндекс 4.6 (Щербинка)",
+    "presenceNote": "Без сайта · только VK, TG и карты",
+    "message": "Здравствуйте! Сам рядом, в Подольске. Обратил внимание на салоны «ЮсАль мебель» в Щербинке и Коммунарке: живые отзывы, а своего домена и сайта нет. Могу оформить одну страницу сразу под оба шоурума с адресами, фото шкафов и формой на 3D-проект. Скинуть примеры?"
+  },
+  {
+    "id": "okna-dveri-podkluch-oz",
+    "name": "Окна ПВХ, сайдинг (Орехово-Зуево)",
+    "city": "Орехово-Зуево и МО",
+    "niche": "Окна, двери и сайдинг",
+    "vkUrl": "https://vk.com/oknadveripodkluch",
+    "vkSlug": "vk.com/oknadveripodkluch",
+    "activityProof": "VK: 234 подп., регулярные фотоотчёты",
+    "presenceNote": "Без сайта · только VK и справочники",
+    "message": "Добрый день! Вижу, что вы активно делаете остекление и сайдинг под Орехово-Зуево, но отдельной посадочной страницы в сети нет. Аккуратный лендинг с примерами балконов, гарантией и кнопкой быстрого замера помогает брать клиентов напрямую из Яндекса. Если нужно, набросаю макет"
+  },
+  {
+    "id": "remika-kolomna",
+    "name": "remika",
+    "city": "Коломна / Зарайск",
+    "niche": "Порошковая покраска и ремонт дисков",
+    "vkUrl": "https://vk.com/remika_zr",
+    "vkSlug": "vk.com/remika_zr",
+    "activityProof": "VK: ~1,3 тыс. подп., регулярные посты с работами",
+    "presenceNote": "Без сайта · только VK",
+    "message": "Приветствую! Классные работы по порошковой покраске дисков у remika в Коломне, больше тысячи участников, а своего сайта нет. У меня как раз есть готовый шаблон под покраску с подбором цвета RAL и расчётом по диаметру дисков. Могу показать, как это выглядит"
+  },
+  {
+    "id": "rancho13-sergiev-posad",
+    "name": "РАНЧО13",
+    "city": "Сергиев Посад, Московское ш., 29А",
+    "niche": "Детейлинг и оклейка PPF",
+    "vkUrl": "https://vk.com/rancho13",
+    "vkSlug": "vk.com/rancho13",
+    "activityProof": "VK: 300+ подп., отчёты 2026 · Яндекс 5.0 (~60 оц.)",
+    "presenceNote": "Без своего сайта · только clients.site, VK и TG",
+    "message": "Здравствуйте! Посмотрел «РАНЧО13» в Сергиевом Посаде: свежие отчёты по оклейке PPF и идеальные отзывы, но вместо своего сайта только автостраница Яндекса. Премиальный тёмный лендинг с пакетами бронирования и записью в TG подчёркивает уровень студии и приносит дорогие авто"
+  },
+  {
+    "id": "kot-garage-ramenskoe",
+    "name": "KoT-Garage (Кот-Гараж)",
+    "city": "Раменский г.о., д. Литвиново",
+    "niche": "Автосвет, Bi-LED линзы, тюнинг фар",
+    "vkUrl": "https://vk.com/club187543230",
+    "vkSlug": "vk.com/club187543230",
+    "activityProof": "VK: фото/видеоотчёты · Яндекс 5.0 (170+ оц.)",
+    "presenceNote": "Без сайта · только VK и карты",
+    "message": "Доброго дня! Впечатлили 170+ пятёрок у KoT-Garage по установке Bi-LED линз, а полноценной веб-страницы до сих пор нет. Для автосвета убойно работает сравнение света до/после и понятный прайс по типам оптики прямо с телефона. Если тема интересна, можем обсудить"
+  },
+  {
+    "id": "brooklyn-detailing-kolomna",
+    "name": "Brooklyn Детейлинг",
+    "city": "Коломна, ул. Ленина, 139Д",
+    "niche": "Детейлинг, керамика, полировка",
+    "vkUrl": "https://vk.com/detaling_brooklyn",
+    "vkSlug": "vk.com/detaling_brooklyn",
+    "activityProof": "VK: открытая группа · Яндекс 5.0 (70–90+ оц.)",
+    "presenceNote": "Без своего сайта · только clients.site, VK и карты",
+    "message": "Добрый день! У Brooklyn Детейлинг в Коломне твёрдая пятёрка по отзывам, но отдельного домена и сайта нет, только мини-карточка. Могу оформить стильную страницу с услугами по полировке, керамике и плёнке, чтобы владельцы свежих машин доверяли с первого экрана"
+  },
+  {
+    "id": "luhoilrepair-lukhovitsy",
+    "name": "LuhOilRepair",
+    "city": "Луховицы, ул. Куйбышева, 1А, стр. 1",
+    "niche": "Автосервис, ремонт ДВС и ГБЦ",
+    "vkUrl": "https://vk.com/luhoilrepair",
+    "vkSlug": "vk.com/luhoilrepair",
+    "activityProof": "VK: ~270 подп. · Яндекс 5.0 (100+ оц., Хорошее место)",
+    "presenceNote": "Без сайта · только VK и карты",
+    "message": "Приветствую! Нашёл LuhOilRepair в Луховицах: сто с лишним отличных оценок и знак «Хорошее место», а своего сайта не нашёл. Своя понятная страница с работами по ДВС, ходовой и автоэлектрике забирает людей из поиска, когда машина сломалась на трассе. Готов помочь под ключ"
+  },
+  {
+    "id": "plenka-detail-klin",
+    "name": "PLENKA | Детейлинг Клин",
+    "city": "Клин, д. Акулово, 42А",
+    "niche": "Детейлинг, бронеплёнка, химчистка",
+    "vkUrl": "https://vk.com/plenka.klin",
+    "vkSlug": "vk.com/plenka.klin",
+    "activityProof": "VK: открытая группа · Яндекс 5.0 (60+ отз., Хорошее место)",
+    "presenceNote": "Без сайта · только vk.link, VK и карты",
+    "message": "Здравствуйте! У студии PLENKA в Клину 60+ пятёрок, но вместо нормального сайта сейчас только короткая ссылка vk.link. Отдельная посадочная с зонами риска для бронеплёнки, фото работ и кнопкой записи отлично закрывает сомнения перед покупкой услуги. Могу показать концепт"
+  },
+  {
+    "id": "baza-sound-naro-fominsk",
+    "name": "Baza Sound × Baza Light",
+    "city": "Наро-Фоминск, ул. Чехова, 20",
+    "niche": "Автозвук, Bi-LED, шумоизоляция",
+    "vkUrl": "https://vk.com/bazasoundnf",
+    "vkSlug": "vk.com/bazasoundnf",
+    "activityProof": "VK: открытая группа · Яндекс 5.0 (60+ оц., Хорошее место)",
+    "presenceNote": "Без сайта · только VK, TG и карты",
+    "message": "Доброго дня! Крутое комбо у вас в Наро-Фоминске: автозвук плюс свет Bi-LED и рейтинг 5.0, но отдельного сайта нет. Могу собрать два чётких раздела (звук и оптика) на одном современном сайте с комплектами шумоизоляции и быстрой бронью бокса. Подскажите, актуально?"
+  },
+  {
+    "id": "detailing-108-serpukhov",
+    "name": "Детейлинг 108",
+    "city": "Серпухов, Московское ш., 108",
+    "niche": "Детейлинг, оклейка PPF, защита стекла",
+    "vkUrl": "https://vk.com/club234078470",
+    "vkSlug": "vk.com/club234078470",
+    "activityProof": "VK: открытая группа · Яндекс 5.0 (Хорошее место)",
+    "presenceNote": "Без сайта · только VK и карты",
+    "message": "Добрый день! Заметил «Детейлинг 108» на Московском шоссе в Серпухове: высокие оценки за оклейку PPF и защиту стёкол, а веб-сайта нет. Компактный мобильный сайт с прайсом на плёнку по классу авто и картой проезда отлично дополнит вашу группу ВК. Интересно посмотреть примеры?"
+  },
+  {
+    "id": "garant-klin",
+    "name": "Автосервис «Гарант»",
+    "city": "Клин, Ленинградское ш., 88-й км, к59",
+    "niche": "Автосервис, ремонт ДВС и КПП",
+    "vkUrl": "https://vk.com/garant_klin",
+    "vkSlug": "vk.com/garant_klin",
+    "activityProof": "VK: ~210 подп. · Яндекс 4.9",
+    "presenceNote": "Без сайта · только VK и карты",
+    "message": "Приветствую! Смотрел автосервис «Гарант» на Ленинградском шоссе в Клину: хорошая репутация 4.9, но кроме ВК и карт сайта нет. Когда водитель ищет ремонт КПП поблизости, он чаще кликает на живой сайт с перечнем услуг и удобной кнопкой маршрута. Готов сверстать под ключ"
+  },
+  {
+    "id": "kuzovpro-kolomna",
+    "name": "кузовPRO",
+    "city": "Коломна, Окский пр-т, 101",
+    "niche": "Кузовной ремонт и покраска",
+    "vkUrl": "https://vk.com/kuzovpro_klm",
+    "vkSlug": "vk.com/kuzovpro_klm",
+    "activityProof": "VK: портфолио фото/видео кузовного ремонта",
+    "presenceNote": "Без сайта · только VK и справочники",
+    "message": "Здравствуйте! Увидел ваши фотоотчёты в группе «кузовPRO» в Коломне: видно аккуратную покраску, а отдельной посадочной страницы нет. Для малярки лучше всего работает кнопка «прислать фото царапины на оценку» и галерея восстановления кузова. Если нужно, пришлю примеры"
+  }
+];
+    const TG_BUG_LEADS = [
+  {
+    "id": "rowe-motors-krasnogorsk",
+    "subtype": "TG",
+    "name": "Рове Моторс",
+    "city": "Красногорск",
+    "niche": "Автосервис",
+    "channelLabel": "TG @Rowe_motors (ЛС)",
+    "contactUrl": "https://t.me/Rowe_motors",
+    "secondaryUrl": "https://t.me/rowe_motors_service",
+    "secondaryLabel": "Канал ↗",
+    "badge": "Без сайта · TG + clients.site",
+    "activityProof": "TG-канал 168 подп., пост 25.12.2026",
+    "message": "Добрый день! Листал канал «Рове Моторс» в Красногорске: живые рабочие посты до конца декабря, а своего сайта нет, только clients.site. Могу собрать аккуратный сайт для автосервиса с видами работ, схемой заезда и прямой записью сюда в Telegram. Если тема близка, покажу примеры"
+  },
+  {
+    "id": "studio-selfy-balashikha",
+    "subtype": "TG",
+    "name": "Studio Selfy",
+    "city": "Балашиха",
+    "niche": "Фотостудия (автопортрет)",
+    "channelLabel": "TG @JuliaBugrova89 (ЛС)",
+    "contactUrl": "https://t.me/JuliaBugrova89",
+    "secondaryUrl": "https://t.me/studio_selfy_zheldor",
+    "secondaryLabel": "Канал ↗",
+    "badge": "Без сайта · TG + VK + clients.site",
+    "activityProof": "TG-канал 1,55K подп., пост 26.12.2026",
+    "message": "Здравствуйте, Юлия! Очень понравилась концепция Studio Selfy в Балашихе (1,5 тыс. человек в канале), но отдельной веб-страницы пока нет. Для автопортретной студии здорово заходит светлый сайт с тарифами, галереей съёмок и быстрой подачей сертификатов. Интересно посмотреть макет?"
+  },
+  {
+    "id": "bezlishnih-loft-khimki",
+    "subtype": "TG",
+    "name": "БезЛишних ЛОФТ",
+    "city": "Химки",
+    "niche": "Лофт и детские праздники",
+    "channelLabel": "TG @olga_animator (ЛС)",
+    "contactUrl": "https://t.me/olga_animator",
+    "secondaryUrl": "https://t.me/BezlichnihSloft",
+    "secondaryLabel": "Канал ↗",
+    "badge": "Без своего домена · TG + github.io",
+    "activityProof": "TG-канал 467 подп., пост 28.12.2026",
+    "message": "Приветствую, Ольга! Увидел ваш лофт «БезЛишних» в Химках: канал активно обновляется, а вместо своего сайта бесплатная визитка. Могу оформить яркую страницу на личном домене с залами, пакетами детских праздников и удобной кнопкой брони. Напишите, если планируете обновление"
+  },
+  {
+    "id": "sova-mk-balashikha",
+    "subtype": "TG",
+    "name": "Sova_mk",
+    "city": "Балашиха",
+    "niche": "Салон красоты, эстетика и йога",
+    "channelLabel": "TG @kamila_estetic (ЛС)",
+    "contactUrl": "https://t.me/kamila_estetic",
+    "secondaryUrl": "https://t.me/sova_ys",
+    "secondaryLabel": "Канал ↗",
+    "badge": "Без сайта · TG + YClients/Dikidi",
+    "activityProof": "TG-канал 252 подп., пост 28.12.2026",
+    "message": "Добрый день, Камила! Смотрел канал Sova_mk в Балашихе: классное сочетание эстетики и йоги, но собственного сайта нет. Красивая мобильная страница с направлениями, абонементами и переходом в онлайн-запись помогает привлекать новых гостей из поиска. Готов показать свежие работы"
+  },
+  {
+    "id": "kochnova-cake-krasnogorsk",
+    "subtype": "TG",
+    "name": "Кондитерская Яны Кочновой",
+    "city": "Красногорск",
+    "niche": "Торты на заказ",
+    "channelLabel": "TG @yana_kochnova (ЛС)",
+    "contactUrl": "https://t.me/yana_kochnova",
+    "secondaryUrl": "https://t.me/kochnova_cake",
+    "secondaryLabel": "Канал ↗",
+    "badge": "Без сайта · только TG и MAX",
+    "activityProof": "TG-канал 224 подп., пост 21.12.2026",
+    "message": "Здравствуйте, Яна! Очень красивые торты в вашем канале, но отдельной витрины с начинками и ценами нет. Удобный сайт-каталог сильно разгружает личку: клиент сразу видит разрезы, вес и оставляет дату праздника. Если формат откликается, могу скинуть пару примеров"
+  },
+  {
+    "id": "autocentrall-pushkino",
+    "subtype": "BUG",
+    "name": "Автоцентрол",
+    "city": "Пушкино",
+    "niche": "Автосервис и ремонт АКПП",
+    "channelLabel": "TG @NikkRY",
+    "contactUrl": "https://t.me/NikkRY",
+    "secondaryUrl": "https://autocentrall.ru/",
+    "secondaryLabel": "Сайт ↗",
+    "badge": "Баг: живой Lorem ipsum на главной",
+    "activityProof": "2ГИС 4.9, свежие отзывы 2026",
+    "message": "Добрый день! Зашёл на autocentrall.ru, чтобы посмотреть услуги по АКПП, а прямо на главной в блоке «Статья в блоге» висит шаблонная рыба Lorem ipsum dolor sit amet. Могу быстро вычистить текст-заглушку и при желании освежить страницу под смартфоны. Подскажите, актуально поправить?"
+  },
+  {
+    "id": "vethelper-kolomna",
+    "subtype": "BUG",
+    "name": "ВетХелпер",
+    "city": "Коломна",
+    "niche": "Ветеринарная клиника",
+    "channelLabel": "VK vk.com/vethelper",
+    "contactUrl": "https://vk.com/vethelper",
+    "secondaryUrl": "https://www.vethelper24.ru/",
+    "secondaryLabel": "Сайт ↗",
+    "badge": "Баг: SSL истёк 08.12.2017!",
+    "activityProof": "Яндекс 4.9–5.0, активные отзывы 2025–2026",
+    "message": "Здравствуйте! Пытался открыть vethelper24.ru, но браузер блокирует вход: сертификат безопасности истёк ещё в декабре 2017 года. Из-за этого владельцы питомцев просто закрывают вкладку со страшным предупреждением. Могу оперативно восстановить HTTPS и обновить сайт под телефоны"
+  },
+  {
+    "id": "kolomna-okna-lider",
+    "subtype": "BUG",
+    "name": "Окна «Лидер»",
+    "city": "Коломна",
+    "niche": "Окна ПВХ и балконы",
+    "channelLabel": "VK vk.com/oknavkolomne",
+    "contactUrl": "https://vk.com/oknavkolomne",
+    "secondaryUrl": "http://kolomna-okna.ru/",
+    "secondaryLabel": "Сайт ↗",
+    "badge": "Баг: нет HTTPS, копирайт © 2011-2020",
+    "activityProof": "Яндекс 5.0 (~50+ оценок)",
+    "message": "Доброго дня! Проверял kolomna-okna.ru: сайт вообще не работает по защищённому HTTPS и открывается с пометкой «Не защищено», плюс внизу стоит старый год 2020. Могу поднять сертификат, починить ошибки и сверстать свежий мобильный вариант под замеры окон. Интересно глянуть?"
+  },
+  {
+    "id": "vet-stupino-zoodomik",
+    "subtype": "BUG",
+    "name": "Ветзооцентр «Зоодомик»",
+    "city": "Ступино",
+    "niche": "Ветеринарная клиника",
+    "channelLabel": "VK vk.com/vetstupino",
+    "contactUrl": "https://vk.com/vetstupino",
+    "secondaryUrl": "https://vet-stupino.ru/",
+    "secondaryLabel": "Сайт ↗",
+    "badge": "Баг: нет viewport, нет телефона и мессенджеров",
+    "activityProof": "Яндекс 5.0 (1000+ оценок)",
+    "message": "Добрый день! У «Зоодомика» больше тысячи пятёрок на Яндексе, а на vet-stupino.ru с телефона всё мелкое (нет мобильной адаптации), нет кликабельного телефона и кнопок VK/Telegram. С удовольствием пересоберу сайт в чистый удобный формат для владельцев животных"
+  },
+  {
+    "id": "a-mast-dolgoprudny",
+    "subtype": "BUG",
+    "name": "Автомастер",
+    "city": "Долгопрудный",
+    "niche": "Автосервис и кузовной ремонт",
+    "channelLabel": "VK vk.com/public133643466",
+    "contactUrl": "https://vk.com/public133643466",
+    "secondaryUrl": "http://a-mast.ru/",
+    "secondaryLabel": "Сайт ↗",
+    "badge": "Баг: только HTTP, кодировка windows-1251",
+    "activityProof": "Яндекс 4.8 (1000+ оценок, 400+ отз.)",
+    "message": "Приветствую! У вашего сервиса «Автомастер» крутой рейтинг 4.8 на тысячу отзывов, но сайт a-mast.ru работает без шифрования HTTPS и на старом движке windows-1251. Это режет позиции в поиске и доверие со смартфонов. Готов перевести на современный быстрый адаптив"
+  },
+  {
+    "id": "zoodubna-dubna",
+    "subtype": "BUG",
+    "name": "ЗооДубна",
+    "city": "Дубна",
+    "niche": "Ветеринарная клиника (3 филиала)",
+    "channelLabel": "VK vk.com/club198754160",
+    "contactUrl": "https://vk.com/club198754160",
+    "secondaryUrl": "https://zoodubna.ru/",
+    "secondaryLabel": "Сайт ↗",
+    "badge": "Баг: нет viewport, нет tel:, 3 http-ресурса",
+    "activityProof": "Яндекс 4.5–4.9, 3 филиала с 1996 г.",
+    "message": "Здравствуйте! Открывал zoodubna.ru со смартфона: страница не адаптирована под телефон, номер не нажимается для звонка, и часть картинок грузится по незащищённому HTTP. Для клиники с тремя филиалами свежий мобильный сайт сильно упростит запись. Если актуально, обсудим"
+  },
+  {
+    "id": "ram-service-ramenskoe",
+    "subtype": "BUG",
+    "name": "RAM-SERVICE",
+    "city": "Раменское",
+    "niche": "Автосервис",
+    "channelLabel": "VK vk.com/ram_service_avto",
+    "contactUrl": "https://vk.com/ram_service_avto",
+    "secondaryUrl": "https://ram-service.ru/",
+    "secondaryLabel": "Сайт ↗",
+    "badge": "Баг: нет viewport, Drupal 7, © 2019",
+    "activityProof": "Яндекс 4.9 (сотни отзывов 2025–2026)",
+    "message": "Доброго дня! Заходил на ram-service.ru: на телефоне вёрстка разъезжается (нет мобильного тега viewport), сайт крутится на старой системе 2019 года. При этом отзывы у сервиса отличные. Могу аккуратно обновить главную и прайс под современные смартфоны с кнопкой записи"
+  },
+  {
+    "id": "kuhnium-dubna",
+    "subtype": "BUG",
+    "name": "Кухниум",
+    "city": "Дубна",
+    "niche": "Кухни и мебель на заказ",
+    "channelLabel": "TG @kuhnium_dubna",
+    "contactUrl": "https://t.me/kuhnium_dubna",
+    "secondaryUrl": "https://kuhnium.com/",
+    "secondaryLabel": "Сайт ↗",
+    "badge": "Баг: телефон не кликается (нет tel:)",
+    "activityProof": "Яндекс 4.6, активные VK и TG",
+    "message": "Приветствую! Смотрел kuhnium.com с телефона: хотел набрать ваш номер, но +7 (901) 342-34-34 указан просто текстом, нельзя позвонить в одно касание. Мелочь, но часть мобильных клиентов отваливается. Могу поправить кликабельность, добавить кнопки мессенджеров или обновить лендинг"
+  },
+  {
+    "id": "zub-ok-lobnya",
+    "subtype": "BUG",
+    "name": "ЗУБ-ОК!",
+    "city": "Лобня, ул. Чкалова, 13",
+    "niche": "Стоматология",
+    "channelLabel": "VK vk.com/club163233044",
+    "contactUrl": "https://vk.com/club163233044",
+    "secondaryUrl": "https://zub-ok.su/",
+    "secondaryLabel": "Сайт ↗",
+    "badge": "Баг: номер не кликается 3 раза (нет tel:)",
+    "activityProof": "Действующая клиника (Яндекс, 2ГИС, ПроДокторов)",
+    "message": "Добрый день! Проверял сайт клиники zub-ok.su со смартфона: телефон выведен трижды, но ни один не нажимается для звонка. Пациенту с зубной болью неудобно копировать цифры вручную. Готов оперативно починить ссылки и заодно подтянуть удобство мобильной записи"
+  },
+  {
+    "id": "vitadent-oz",
+    "subtype": "BUG",
+    "name": "ВитаДент",
+    "city": "Орехово-Зуево",
+    "niche": "Стоматология",
+    "channelLabel": "VK vk.com/vitadentoz",
+    "contactUrl": "https://vk.com/vitadentoz",
+    "secondaryUrl": "https://vitadent13.ru/",
+    "secondaryLabel": "Сайт ↗",
+    "badge": "Баг: телефоны без tel: ссылки",
+    "activityProof": "Яндекс 4.7, Хорошее место",
+    "message": "Здравствуйте! У «ВитаДент» отличная награда «Хорошее место», но на vitadent13.ru телефоны обоих филиалов не обёрнуты в ссылку для звонка с мобильного. Предлагаю поправить эту точку потери заявок и, если интересно, показать концепт более свежего оформления"
+  },
+  {
+    "id": "pilka-balashikha",
+    "subtype": "TG",
+    "name": "Пилка",
+    "city": "Балашиха",
+    "niche": "Салон красоты",
+    "channelLabel": "TG @pilkaartq",
+    "contactUrl": "https://t.me/pilkaartq",
+    "secondaryUrl": "",
+    "secondaryLabel": "",
+    "badge": "Без сайта · TG + Taplink + VK",
+    "activityProof": "TG 273 подп., пост 28.12.2026",
+    "message": "Добрый день! Вижу, что канал салона «Пилка» в Балашихе живой и с ежедневными постами, но вместо собственного сайта пока только Taplink. Красивая отдельная страница с прайсом, мастерами и быстрой записью выглядит на голову солиднее. Подскажите, рассматриваете сайт?"
+  },
+  {
+    "id": "nimbus-beauty-troitsk",
+    "subtype": "TG",
+    "name": "Nimbus Beauty",
+    "city": "Троицк (Новая Москва)",
+    "niche": "Салон красоты",
+    "channelLabel": "TG @mimbys_beauty",
+    "contactUrl": "https://t.me/mimbys_beauty",
+    "secondaryUrl": "",
+    "secondaryLabel": "",
+    "badge": "Без сайта · TG + VK + Dikidi",
+    "activityProof": "TG 206 подп., пост 26.12.2026",
+    "message": "Здравствуйте! Рядом с вами, сам работаю из Подольска. Обратил внимание на Nimbus Beauty в Троицке: свежий TG и запись в Dikidi, а отдельного сайта нет. Могу собрать аккуратную посадочную с услугами и кнопкой брони, чтобы приводить клиенток из поиска Яндекса"
+  },
+  {
+    "id": "happy-groom-khimki",
+    "subtype": "TG",
+    "name": "Happy Groom",
+    "city": "Химки",
+    "niche": "Зоосалон / груминг",
+    "channelLabel": "TG @groomhappy",
+    "contactUrl": "https://t.me/groomhappy",
+    "secondaryUrl": "",
+    "secondaryLabel": "",
+    "badge": "Без сайта · TG + Dikidi + clients.site",
+    "activityProof": "TG 103 подп., пост 05.12.2026",
+    "message": "Приветствую! Посмотрел ваш груминг-салон Happy Groom в Химках: уютный канал и онлайн-запись, но своего полноценного сайта нет. Для зоосалона отлично заходит страница с ценами по породам, фото стрижек и картой проезда. Если нужно, покажу готовые примеры"
+  },
+  {
+    "id": "salon-varvarka-odintsovo",
+    "subtype": "TG",
+    "name": "Варварка",
+    "city": "Одинцово",
+    "niche": "Семейная парикмахерская",
+    "channelLabel": "TG @salon_varvarka",
+    "contactUrl": "https://t.me/salon_varvarka",
+    "secondaryUrl": "",
+    "secondaryLabel": "",
+    "badge": "Без сайта · TG + VK + карты",
+    "activityProof": "TG 90 подп., пост 21.12.2026",
+    "message": "Доброго дня! Нашёл семейную парикмахерскую «Варварка» в Одинцово: ведёте соцсети и карты, а отдельной страницы с прайсом в интернете нет. Соберу чистый лёгкий сайт под телефоны с ценами на детские и взрослые стрижки и кнопкой записи. Интересен такой формат?"
+  },
+  {
+    "id": "ladysss-studio-kommunarka",
+    "subtype": "TG",
+    "name": "Lady's Secret",
+    "city": "Коммунарка (Новая Москва)",
+    "niche": "Салон красоты",
+    "channelLabel": "TG @ladysss_studio",
+    "contactUrl": "https://t.me/ladysss_studio",
+    "secondaryUrl": "",
+    "secondaryLabel": "",
+    "badge": "Баг: старая Тильда даёт 403",
+    "activityProof": "TG 99 подп., пост 15.11.2026",
+    "message": "Здравствуйте! Заметил, что тестовая страница Lady's Secret на Тильде сейчас выдаёт ошибку доступа 403, поэтому клиенты попадают в никуда. Перенесу ваши услуги и запись YClients на аккуратный работающий сайт на вашем домене без ежемесячных подписок за конструктор"
+  }
+];
+
+    const STORE_KEY = 'job_radar_29dec_v1';
+    let activeTab = 'jobs';
+    let onlyNew = false;
+
+    function loadState() {
+      try { return JSON.parse(localStorage.getItem(STORE_KEY) || '{}') || {}; } catch (e) { return {}; }
+    }
+    function saveState(st) {
+      try { localStorage.setItem(STORE_KEY, JSON.stringify(st)); } catch (e) {}
+    }
+    let state = loadState();
+    const getStatus = id => state[id] || 'new';
+    const setStatus = (id, val) => { state[id] = val; saveState(state); render(); };
+    const esc = s => String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+
+    function fallbackCopy(txt, cb) {
+      const ta = document.createElement('textarea');
+      ta.value = txt; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(ta);
+      if (cb) cb();
+    }
+    function silentCopy(txt) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(txt).catch(() => fallbackCopy(txt));
+      } else { fallbackCopy(txt); }
+    }
+    function copyText(txt, btn) {
+      const done = () => {
+        const orig = btn.dataset.orig || btn.textContent;
+        btn.dataset.orig = orig;
+        btn.textContent = 'Скопировано ✓';
+        btn.classList.add('done');
+        setTimeout(() => { btn.textContent = orig; btn.classList.remove('done'); }, 1300);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(txt).then(done).catch(() => fallbackCopy(txt, done));
+      } else { fallbackCopy(txt, done); }
+    }
+
+    function updateCounters() {
+      document.getElementById('stJobs').textContent = JOBS.length;
+      document.getElementById('stCh').textContent = TG_CHANNELS.length;
+      document.getElementById('stVk').textContent = VK_LEADS.length;
+      document.getElementById('stTb').textContent = TG_BUG_LEADS.length;
+      document.getElementById('cntJobs').textContent = '(' + JOBS.length + ')';
+      document.getElementById('cntCh').textContent = '(' + TG_CHANNELS.length + ')';
+      document.getElementById('cntVk').textContent = '(' + VK_LEADS.length + ')';
+      document.getElementById('cntTb').textContent = '(' + TG_BUG_LEADS.length + ')';
+    }
+
+    function cardCls(st) {
+      return st === 'sent' ? 'is-sent' : st === 'replied' ? 'is-replied' : st === 'skip' ? 'is-skip' : '';
+    }
+    function statusRow(id, st, labels) {
+      return `<div class="status-row">
+        <button type="button" class="st-btn ${st === 'new' ? 'active' : ''}" data-set="${esc(id)}" data-st="new">${labels[0]}</button>
+        <button type="button" class="st-btn ${st === 'sent' ? 'active' : ''}" data-set="${esc(id)}" data-st="sent">${labels[1]}</button>
+        <button type="button" class="st-btn ${st === 'replied' ? 'active' : ''}" data-set="${esc(id)}" data-st="replied">${labels[2]}</button>
+        <button type="button" class="st-btn ${st === 'skip' ? 'active' : ''}" data-set="${esc(id)}" data-st="skip">${labels[3]}</button>
+      </div>`;
+    }
+
+    function render() {
+      updateCounters();
+      const q = (document.getElementById('searchInput').value || '').trim().toLowerCase();
+      const box = document.getElementById('list');
+      let html = '';
+
+      if (activeTab === 'jobs') {
+        const arr = JOBS.filter(x => {
+          if (onlyNew && getStatus(x.id) !== 'new') return false;
+          if (!q) return true;
+          return (x.title + ' ' + x.platform + ' ' + x.budget + ' ' + x.meta + ' ' + x.summary).toLowerCase().includes(q);
+        });
+        html = arr.map((x, i) => {
+          const st = getStatus(x.id);
+          const bCls = x.kind === 'tg_post' ? 'b-tg' : x.kind === 'subcontract' ? 'b-vk' : 'b-fire';
+          return `<article class="card ${cardCls(st)}">
+            <div class="card-top">
+              <span class="num">#${JOBS.indexOf(x) + 1}</span>
+              <span class="badge ${bCls}">${esc(x.platform)}</span>
+            </div>
+            <h2 class="title">${esc(x.title)}</h2>
+            <div class="budget">${esc(x.budget)}</div>
+            <div class="meta">${esc(x.meta)}</div>
+            <div class="desc">${esc(x.summary)}</div>
+            <div class="msg">${esc(x.reply)}</div>
+            <div class="cta-row">
+              <button type="button" class="btn btn-copy" data-copy-tab="jobs" data-copy="${esc(x.id)}">1. Скопировать отклик</button>
+              <a class="btn btn-dark" href="${esc(x.url)}" target="_blank" rel="noopener noreferrer" data-open="${esc(x.id)}" data-tab="jobs">2. Открыть ↗</a>
+            </div>
+            ${statusRow(x.id, st, ['Новый', 'Откликнулся', 'В диалоге', 'Пропуск'])}
+          </article>`;
+        }).join('');
+      } else if (activeTab === 'channels') {
+        const arr = TG_CHANNELS.filter(x => {
+          if (onlyNew && getStatus(x.id) !== 'new') return false;
+          if (!q) return true;
+          return (x.name + ' ' + x.handle + ' ' + x.focus + ' ' + x.subscribers).toLowerCase().includes(q);
+        });
+        html = arr.map(x => {
+          const st = getStatus(x.id);
+          return `<article class="card ${cardCls(st)}">
+            <div class="card-top">
+              <span class="num">${esc(x.handle)}</span>
+              <span class="badge b-ok">Пост: ${esc(x.lastPostDate)} · ${esc(x.subscribers)}</span>
+            </div>
+            <h2 class="title">${esc(x.name)}</h2>
+            <div class="desc">${esc(x.focus)}</div>
+            <div class="cta-row single">
+              <a class="btn btn-tg" href="${esc(x.url)}" target="_blank" rel="noopener noreferrer" data-open="${esc(x.id)}" data-tab="channels">Открыть канал ↗</a>
+            </div>
+            ${statusRow(x.id, st, ['Новый', 'Подписан', 'Есть лид', 'Скрыть'])}
+          </article>`;
+        }).join('');
+      } else if (activeTab === 'vk') {
+        const arr = VK_LEADS.filter(x => {
+          if (onlyNew && getStatus(x.id) !== 'new') return false;
+          if (!q) return true;
+          return (x.name + ' ' + x.city + ' ' + x.niche + ' ' + x.activityProof + ' ' + x.vkSlug).toLowerCase().includes(q);
+        });
+        html = arr.map(x => {
+          const st = getStatus(x.id);
+          return `<article class="card ${cardCls(st)}">
+            <div class="card-top">
+              <span class="num">#${VK_LEADS.indexOf(x) + 1}</span>
+              <a class="sec-link" href="${esc(x.vkUrl)}" target="_blank" rel="noopener noreferrer">${esc(x.vkSlug)} ↗</a>
+            </div>
+            <h2 class="title">${esc(x.name)}</h2>
+            <div class="meta">${esc(x.niche)} · ${esc(x.city)}</div>
+            <div class="badges-row">
+              <span class="badge b-ok">Активен: ${esc(x.activityProof)}</span>
+              <span class="badge b-vk">${esc(x.presenceNote)}</span>
+            </div>
+            <div class="msg">${esc(x.message)}</div>
+            <div class="cta-row">
+              <button type="button" class="btn btn-copy" data-copy-tab="vk" data-copy="${esc(x.id)}">1. Скопировать текст</button>
+              <a class="btn btn-vk" href="${esc(x.vkUrl)}" target="_blank" rel="noopener noreferrer" data-open="${esc(x.id)}" data-tab="vk">2. Открыть ВК ↗</a>
+            </div>
+            ${statusRow(x.id, st, ['Новый', 'Отправлен', 'Ответил', 'Отказ'])}
+          </article>`;
+        }).join('');
+      } else {
+        const arr = TG_BUG_LEADS.filter(x => {
+          if (onlyNew && getStatus(x.id) !== 'new') return false;
+          if (!q) return true;
+          return (x.name + ' ' + x.city + ' ' + x.niche + ' ' + x.badge + ' ' + x.channelLabel + ' ' + x.activityProof).toLowerCase().includes(q);
+        });
+        html = arr.map(x => {
+          const st = getStatus(x.id);
+          const isBug = x.subtype === 'BUG';
+          const isVk = x.contactUrl.includes('vk.com');
+          const sec = x.secondaryUrl ? `<a class="sec-link" href="${esc(x.secondaryUrl)}" target="_blank" rel="noopener noreferrer">${esc(x.secondaryLabel)}</a>` : '';
+          return `<article class="card ${cardCls(st)}">
+            <div class="card-top">
+              <span class="num">#${TG_BUG_LEADS.indexOf(x) + 1} · ${esc(x.channelLabel)}</span>
+              ${sec}
+            </div>
+            <h2 class="title">${esc(x.name)}</h2>
+            <div class="meta">${esc(x.niche)} · ${esc(x.city)}</div>
+            <div class="badges-row">
+              <span class="badge ${isBug ? 'b-bug' : 'b-tg'}">${esc(x.badge)}</span>
+              <span class="badge b-ok">${esc(x.activityProof)}</span>
+            </div>
+            <div class="msg">${esc(x.message)}</div>
+            <div class="cta-row">
+              <button type="button" class="btn btn-copy" data-copy-tab="tgbug" data-copy="${esc(x.id)}">1. Скопировать текст</button>
+              <a class="btn ${isVk ? 'btn-vk' : 'btn-tg'}" href="${esc(x.contactUrl)}" target="_blank" rel="noopener noreferrer" data-open="${esc(x.id)}" data-tab="tgbug">2. Написать ↗</a>
+            </div>
+            ${statusRow(x.id, st, ['Новый', 'Отправлен', 'Ответил', 'Отказ'])}
+          </article>`;
+        }).join('');
+      }
+
+      box.innerHTML = html || '<div class="empty">Пусто по фильтру. Переключи вкладку или сними «Только новые».</div>';
+    }
+
+    function findMsg(tab, id) {
+      if (tab === 'jobs') return (JOBS.find(x => x.id === id) || {}).reply;
+      if (tab === 'vk') return (VK_LEADS.find(x => x.id === id) || {}).message;
+      if (tab === 'tgbug') return (TG_BUG_LEADS.find(x => x.id === id) || {}).message;
+      return '';
+    }
+
+    document.querySelectorAll('.tab').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        activeTab = btn.dataset.tab;
+        render();
+      });
+    });
+    document.getElementById('onlyNewBtn').addEventListener('click', function () {
+      onlyNew = !onlyNew;
+      this.classList.toggle('on', onlyNew);
+      render();
+    });
+    document.getElementById('searchInput').addEventListener('input', render);
+    document.getElementById('list').addEventListener('click', e => {
+      const stBtn = e.target.closest('[data-set]');
+      if (stBtn) { setStatus(stBtn.dataset.set, stBtn.dataset.st); return; }
+      const copyBtn = e.target.closest('[data-copy]');
+      if (copyBtn) {
+        const msg = findMsg(copyBtn.dataset.copyTab, copyBtn.dataset.copy);
+        if (msg) copyText(msg, copyBtn);
+        return;
+      }
+      const openBtn = e.target.closest('[data-open]');
+      if (openBtn) {
+        const msg = findMsg(openBtn.dataset.tab, openBtn.dataset.open);
+        if (msg) silentCopy(msg);
+        if (getStatus(openBtn.dataset.open) === 'new') setStatus(openBtn.dataset.open, 'sent');
+      }
+    });
+    document.querySelectorAll('.cheat-copy').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const el = document.getElementById(btn.dataset.target);
+        if (el) copyText(el.textContent.trim(), btn);
+      });
+    });
+    render();
+  </script>
+</body>
+</html>
