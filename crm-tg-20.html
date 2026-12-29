@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>CRM v6 · 19 прямых Telegram-лидов МО</title>
+  <style>
+    :root {
+      --bg: #f0f6fb;
+      --surface: #ffffff;
+      --ink: #0f172a;
+      --muted: #526071;
+      --line: #d4e1ec;
+      --tg: #0284c7;
+      --tg-dark: #0369a1;
+      --tg-bg: #f0f9ff;
+      --tg-tx: #0369a1;
+      --tg-bd: #bae6fd;
+      --bug-bg: #fef2f2;
+      --bug-tx: #b91c1c;
+      --bug-bd: #fecaca;
+      --ok-bg: #ecfdf5;
+      --ok-tx: #047857;
+      --ok-bd: #a7f3d0;
+      --radius: 16px;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0; padding: 0; background: var(--bg); color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      line-height: 1.45; -webkit-font-smoothing: antialiased;
+    }
+    .wrap { max-width: 720px; margin: 0 auto; padding: 12px 12px 84px; }
+    .top {
+      background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+      padding: 14px 16px; margin-bottom: 12px; box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+    }
+    .top-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+    h1 { margin: 0; font-size: 20px; letter-spacing: -0.02em; }
+    .pill {
+      font-size: 12px; font-weight: 700; background: var(--tg-bg); color: var(--tg-tx);
+      border: 1px solid var(--tg-bd); padding: 4px 10px; border-radius: 999px; white-space: nowrap;
+    }
+    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 12px; }
+    .stat { background: #f8fafc; border: 1px solid var(--line); border-radius: 12px; padding: 8px 10px; text-align: center; }
+    .stat-num { font-size: 20px; font-weight: 800; line-height: 1.1; }
+    .stat-lbl { font-size: 11px; color: var(--muted); margin-top: 2px; font-weight: 600; }
+    .progress { margin-top: 10px; height: 7px; border-radius: 999px; background: #e2e8f0; overflow: hidden; }
+    .progress-bar { height: 100%; width: 0%; background: linear-gradient(90deg, #0284c7, #16a34a); transition: width 0.25s ease; }
+    .pace-tip {
+      margin-top: 10px; font-size: 12px; font-weight: 600; color: #0c4a6e;
+      background: var(--tg-bg); border: 1px solid var(--tg-bd); border-radius: 10px; padding: 7px 10px; line-height: 1.35;
+    }
+    .controls {
+      position: sticky; top: 0; z-index: 20;
+      background: rgba(240, 246, 251, 0.94); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+      padding: 8px 0 10px;
+    }
+    .tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 8px; }
+    .tab {
+      appearance: none; border: 1px solid var(--line); background: var(--surface); color: #334155;
+      border-radius: 11px; padding: 9px 6px; font-size: 12px; font-weight: 700; cursor: pointer;
+      min-height: 40px; font-family: inherit;
+    }
+    .tab.active { background: #0f172a; color: #fff; border-color: #0f172a; }
+    .search-row { display: flex; gap: 8px; }
+    .search {
+      flex: 1; min-width: 0; height: 42px; border-radius: 11px; border: 1px solid var(--line);
+      background: var(--surface); padding: 0 12px; font-size: 14px; color: var(--ink); font-family: inherit; outline: none;
+    }
+    .toggle-btn {
+      flex-shrink: 0; height: 42px; padding: 0 12px; border-radius: 11px; border: 1px solid var(--line);
+      background: var(--surface); color: #334155; font-size: 12px; font-weight: 700; cursor: pointer; white-space: nowrap; font-family: inherit;
+    }
+    .toggle-btn.on { background: var(--tg); color: #fff; border-color: var(--tg); }
+    .card {
+      background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+      padding: 14px; margin-bottom: 12px; box-shadow: 0 3px 12px rgba(15, 23, 42, 0.04);
+    }
+    .card.is-sent { border-left: 4px solid #16a34a; }
+    .card.is-replied { border-left: 4px solid var(--tg); background: #f8fbff; }
+    .card.is-skip { opacity: 0.62; border-left: 4px solid #94a3b8; }
+    .card-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 6px; }
+    .num { font-size: 12px; font-weight: 800; color: #0f172a; background: #e2e8f0; padding: 3px 8px; border-radius: 8px; }
+    .sec-link {
+      font-size: 12px; font-weight: 700; color: var(--tg-tx); text-decoration: none;
+      padding: 4px 8px; border-radius: 8px; background: var(--tg-bg); border: 1px solid var(--tg-bd); white-space: nowrap;
+    }
+    .company { margin: 2px 0 3px; font-size: 18px; line-height: 1.25; letter-spacing: -0.015em; }
+    .meta { font-size: 13px; color: var(--muted); margin-bottom: 8px; }
+    .badge {
+      display: inline-block; font-size: 12px; font-weight: 700; padding: 4px 9px; border-radius: 9px;
+      margin: 0 4px 6px 0; line-height: 1.3;
+    }
+    .b-ok { color: var(--ok-tx); background: var(--ok-bg); border: 1px solid var(--ok-bd); }
+    .b-bug { color: var(--bug-tx); background: var(--bug-bg); border: 1px solid var(--bug-bd); }
+    .b-tg { color: var(--tg-tx); background: var(--tg-bg); border: 1px solid var(--tg-bd); }
+    .msg {
+      background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px;
+      padding: 11px 12px; font-size: 14px; color: #1e293b; margin: 4px 0 10px; white-space: pre-wrap;
+    }
+    .cta-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
+    .btn-copy {
+      display: flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 10px;
+      border-radius: 12px; border: 1px solid var(--line); background: #f1f5f9; color: #0f172a;
+      font-size: 13px; font-weight: 700; cursor: pointer; font-family: inherit; text-align: center;
+    }
+    .btn-copy.done { background: var(--ok-bg); color: var(--ok-tx); border-color: var(--ok-bd); }
+    .btn-tg {
+      display: flex; align-items: center; justify-content: center; min-height: 48px; border-radius: 12px;
+      background: var(--tg); color: #fff; font-size: 13px; font-weight: 700; text-decoration: none; padding: 0 10px; text-align: center;
+    }
+    .btn-tg:active { background: var(--tg-dark); }
+    .status-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+    .st-btn {
+      min-height: 36px; border-radius: 9px; border: 1px solid var(--line); background: #fff; color: #475569;
+      font-size: 12px; font-weight: 700; cursor: pointer; font-family: inherit;
+    }
+    .st-btn.active[data-st="new"] { background: #e2e8f0; color: #0f172a; border-color: #cbd5e1; }
+    .st-btn.active[data-st="sent"] { background: #16a34a; color: #fff; border-color: #16a34a; }
+    .st-btn.active[data-st="replied"] { background: var(--tg); color: #fff; border-color: var(--tg); }
+    .st-btn.active[data-st="skip"] { background: #64748b; color: #fff; border-color: #64748b; }
+    .empty {
+      background: var(--surface); border: 1px dashed #cbd5e1; border-radius: var(--radius);
+      padding: 28px 16px; text-align: center; color: var(--muted); font-size: 14px;
+    }
+    details.cheat {
+      margin-top: 18px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 6px 14px 14px;
+    }
+    details.cheat summary {
+      cursor: pointer; list-style: none; padding: 10px 0; font-size: 15px; font-weight: 800;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    details.cheat summary::-webkit-details-marker { display: none; }
+    .cheat-block { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 10px 12px; margin-top: 8px; font-size: 13px; }
+    .cheat-title { font-weight: 800; margin-bottom: 4px; }
+    .cheat-copy {
+      margin-top: 8px; padding: 7px 11px; border-radius: 9px; border: 1px solid var(--line);
+      background: #fff; font-size: 12px; font-weight: 700; cursor: pointer; font-family: inherit;
+    }
+    .cheat-copy.done { background: var(--ok-bg); color: var(--ok-tx); border-color: var(--ok-bd); }
+    .foot { margin-top: 14px; text-align: center; font-size: 12px; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header class="top">
+      <div class="top-row">
+        <h1>CRM v6 · Прямые TG-лиды</h1>
+        <span class="pill">10 редизайн + 9 без сайта</span>
+      </div>
+      <div class="stats">
+        <div class="stat"><div class="stat-num" id="stTotal">19</div><div class="stat-lbl">Всего</div></div>
+        <div class="stat"><div class="stat-num" id="stSent">0</div><div class="stat-lbl">Отправлено</div></div>
+        <div class="stat"><div class="stat-num" id="stReplied">0</div><div class="stat-lbl">Ответили</div></div>
+      </div>
+      <div class="progress"><div class="progress-bar" id="progBar"></div></div>
+      <div class="pace-tip">Безопасный темп TG: 4–5 новых ЛС в час, пауза 2–3 мин, без ссылок в 1-м сообщении</div>
+    </header>
+
+    <div class="controls">
+      <div class="tabs">
+        <button type="button" class="tab active" data-tab="redesign">Редизайн/Баги (10)</button>
+        <button type="button" class="tab" data-tab="nosite">Без сайта (9)</button>
+        <button type="button" class="tab" data-tab="all">Все 19</button>
+      </div>
+      <div class="search-row">
+        <input type="search" id="searchInput" class="search" placeholder="Поиск: город, ниша, баг, @handle..." />
+        <button type="button" id="onlyNewBtn" class="toggle-btn">Только новые</button>
+      </div>
+    </div>
+
+    <section id="cards"></section>
+
+    <details class="cheat">
+      <summary>Быстрые ответы, если написали в ответ</summary>
+      <div class="cheat-block">
+        <div class="cheat-title">1. «Покажите примеры работ»</div>
+        <div id="ch1">Вот свежие примеры для компаний из Подмосковья (всё открывается с телефона): https://fozy-qweqwe123.github.io/podolsk-demos/redesigns.html . Если стиль нравится, могу набросать первый экран под ваш бизнес</div>
+        <button type="button" class="cheat-copy" data-target="ch1">Копировать</button>
+      </div>
+      <div class="cheat-block">
+        <div class="cheat-title">2. «Сколько стоит?»</div>
+        <div id="ch2">Аккуратный мобильный сайт или редизайн с прайсом, фото и кнопками связи делаю от 10-12 тыс. руб. На чистом коде, без ежегодной подписки за конструкторы вроде Тильды, сайт полностью ваш</div>
+        <button type="button" class="cheat-copy" data-target="ch2">Копировать</button>
+      </div>
+    </details>
+
+    <p class="foot">0 пересечений со старыми ~290 лидами · статусы сохраняются в телефоне</p>
+  </main>
+
+  <script>
+    const LEADS = [
+  {
+    "id": "avtoservis-istrinskiy",
+    "kind": "redesign",
+    "name": "Автосервис «Истринский»",
+    "city": "Истра, ул. Московская, 56",
+    "niche": "Автосервис и кузовной ремонт",
+    "tgUrl": "https://t.me/alex_dein",
+    "tgHandle": "@alex_dein",
+    "siteUrl": "https://avtoservis-istra.ru",
+    "badge": "Баг: опечатки «Авторсервис» и «Московскская» + © 2021",
+    "activityProof": "Яндекс 4.8 (270+ оц., Хорошее место)",
+    "message": "Добрый день! Открывал avtoservis-istra.ru: в заголовке вкладки опечатка «Авторсервис», в адресе «ул. Московскская», а внизу год 2021. Мелочи, но с такими классными отзывами сайт явно просится на освежение. Могу быстро вычистить ошибки или пересобрать в свежий мобильный вариант"
+  },
+  {
+    "id": "avtostekla-mytishi",
+    "kind": "redesign",
+    "name": "Автостекла Мытищи.Ру",
+    "city": "Мытищи (2 филиала)",
+    "niche": "Замена и ремонт автостёкол",
+    "tgUrl": "https://t.me/Avtosteklamytishi",
+    "tgHandle": "@Avtosteklamytishi",
+    "siteUrl": "https://mytishi-msk-avtosteklo.ru",
+    "badge": "Баг: нет редиректа HTTP→HTTPS, mixed content, 40 <font>",
+    "activityProof": "Яндекс 5.0 (490+ отзывов)",
+    "message": "Здравствуйте! Заглянул на ваш сайт по автостёклам в Мытищах: при почти 500 пятёрках страница отдаётся по старому HTTP без переадресации, часть стилей ломает защиту браузера, а в коде десятки древних тегов. Готов аккуратно обновить вёрстку и перевести всё на чистый HTTPS"
+  },
+  {
+    "id": "1avtoklimat-balashikha",
+    "kind": "redesign",
+    "name": "1Автоклимат (ПУЛЬСАН)",
+    "city": "Балашиха, ул. Строителей, 6А",
+    "niche": "Автокондиционеры и отопители",
+    "tgUrl": "https://t.me/pullsuntaho",
+    "tgHandle": "@pullsuntaho",
+    "siteUrl": "https://xn--1-8sbah4alhjo3bg.xn--p1ai",
+    "badge": "Баг: мёртвый скрипт googlecode по HTTP + пустой title",
+    "activityProof": "Яндекс 5.0 (250+ оц.) · TG 310 подп.",
+    "message": "Приветствую! Смотрел сайт «1Автоклимат» в Балашихе: внутри висит давно мёртвый скрипт от Google Code по незащищённому HTTP, плюс заголовок для Яндекса почти пустой. Могу вычистить старый код, настроить нормальный SEO-заголовок и освежить мобильную подачу под запись"
+  },
+  {
+    "id": "online-okna-noginsk",
+    "kind": "redesign",
+    "name": "Окна Online",
+    "city": "Ногинск, ул. 1-я Ильича, 6/29",
+    "niche": "Пластиковые окна и остекление",
+    "tgUrl": "https://t.me/Onlineokna",
+    "tgHandle": "@Onlineokna",
+    "siteUrl": "https://online-okna.com",
+    "badge": "Баг: нет редиректа HTTP→HTTPS + IE8 скрипты",
+    "activityProof": "Яндекс 5.0 (90–100+ оценок)",
+    "message": "Доброго дня! Проверял online-okna.com: если зайти по HTTP, не перекидывает на защищённую версию, а в коде ещё тянутся костыли под старый Internet Explorer. При этом у шоурума твёрдая пятёрка. Могу навести порядок с безопасностью и ускорить страницу под смартфоны"
+  },
+  {
+    "id": "remmont-vannye",
+    "kind": "redesign",
+    "name": "Реммонт",
+    "city": "Москва",
+    "niche": "Ремонт ванных и санузлов под ключ",
+    "tgUrl": "https://t.me/Hdezz55",
+    "tgHandle": "@Hdezz55",
+    "siteUrl": "https://remmont.ru",
+    "badge": "Баг: телефон на главной без ссылки tel:",
+    "activityProof": "Живые отзывы Yell/Стройпортал · © 2026",
+    "message": "Здравствуйте! Листал remmont.ru с телефона: хотел позвонить по +7 (903) 549-22-79, а цифры просто текстом, нельзя тапнуть для набора. Плюс для ремонта ванных здорово добавить заметную кнопку расчёта сметы прямо сюда в TG. Могу быстро поправить или обновить главную"
+  },
+  {
+    "id": "domiato-ingenerka",
+    "kind": "redesign",
+    "name": "ООО «ДОМИАТО»",
+    "city": "Новоивановское / МО",
+    "niche": "Отопление, водоочистка и септики",
+    "tgUrl": "https://t.me/domiatoru",
+    "tgHandle": "@domiatoru",
+    "siteUrl": "https://domiato.ru",
+    "badge": "Баг: табличная шапка, <font>, jQuery 1.10.2",
+    "activityProof": "Яндекс 4.8 (70+ оц., 50+ отзывов)",
+    "message": "Добрый день! Заходил на domiato.ru по инженерным системам: видно, что компания живая и рейтинг 4.8, но шапка ещё собрана на старых таблицах и древнем jQuery. Свежий современный редизайн под мобильные заметно поднимает доверие на крупных чеках по отоплению и септикам. Интересно глянуть?"
+  },
+  {
+    "id": "okna911-pp",
+    "kind": "redesign",
+    "name": "ОКНА911",
+    "city": "Павловский Посад, ул. Интернациональная, 15",
+    "niche": "Пластиковые окна и остекление",
+    "tgUrl": "https://t.me/okna911ru",
+    "tgHandle": "@okna911ru",
+    "siteUrl": "https://okna911.ru",
+    "badge": "Баг: Drupal 7 снят с поддержки в 2025 г. + IE8 скрипт",
+    "activityProof": "Яндекс 5.0 (270 оц., 220+ отзывов)",
+    "message": "Приветствую! У «ОКНА911» шикарная репутация на картах, а сам сайт okna911.ru всё ещё крутится на седьмом Drupal, чья поддержка закончилась год назад. Это лишний риск взлома и медленная работа на телефонах. Могу перенести главную и каталог на лёгкий современный код без подписок"
+  },
+  {
+    "id": "bez-defektov-pdr",
+    "kind": "redesign",
+    "name": "«Без дефектов»",
+    "city": "Подольск, ул. Клемента Готвальда, 6В",
+    "niche": "Удаление вмятин без покраски (PDR)",
+    "tgUrl": "https://t.me/bezdefektov_ru",
+    "tgHandle": "@bezdefektov_ru",
+    "siteUrl": "https://bezdefektov.ru",
+    "badge": "Редизайн: старый IE8 html5shiv + легаси-стек",
+    "activityProof": "Яндекс 5.0 (120+ оц., Хорошее место)",
+    "message": "Здравствуйте, соседи из Подольска! Видел ваш bezdefektov.ru и отличную пятёрку за PDR: технически сайт ещё тянет скрипты под древний Internet Explorer и выглядит устаревшим для премиум-услуги. Сделаю быстрый тёмный лендинг с примерами до/после и кнопкой оценки вмятины по фото"
+  },
+  {
+    "id": "home-studio-kuhni",
+    "kind": "redesign",
+    "name": "HOME STUDIO",
+    "city": "Москва (2 шоурума)",
+    "niche": "Кухни и корпусная мебель на заказ",
+    "tgUrl": "https://t.me/HomeStudio_msk",
+    "tgHandle": "@HomeStudio_msk",
+    "siteUrl": "https://kuhni-nazakaz.msk.ru",
+    "badge": "Баг: копирайт не обновлялся с 2022 + jQuery 1.10.2",
+    "activityProof": "Яндекс 5.0 (30–35 отзывов)",
+    "message": "Доброго дня! Смотрел kuhni-nazakaz.msk.ru: кухни красивые и оценка 5.0, но в футере застрял 2022 год и старая версия jQuery, из-за чего страница ощущается заброшенной. Обновлю визуал под свежие стандарты и добавлю удобный расчёт проекта прямо в Telegram. Обсудим?"
+  },
+  {
+    "id": "atmosfera-profi-klimat",
+    "kind": "redesign",
+    "name": "Атмосфера-Профи",
+    "city": "Москва, 6-я Кожуховская ул., 29Б",
+    "niche": "Кондиционеры и сплит-системы",
+    "tgUrl": "https://t.me/Atmosfera_Profi_Klimt",
+    "tgHandle": "@Atmosfera_Profi_Klimt",
+    "siteUrl": "https://atmosfera-profi-klimat.ru",
+    "badge": "Баг: табличная вёрстка (16 таблиц в меню и баннерах)",
+    "activityProof": "Действующий магазин · отзывы Яндекс/Otzovik",
+    "message": "Добрый день! Зашёл на atmosfera-profi-klimat.ru: меню и баннеры там собраны на старых HTML-таблицах, из-за чего на современных экранах навигация выглядит тяжело. Помогу освежить главную и карточки сплит-систем под смартфоны, чтобы клиентам было проще оставлять заявку на монтаж"
+  },
+  {
+    "id": "vtt-lab-lyubertsy",
+    "kind": "nosite",
+    "name": "VTT_LAB",
+    "city": "Люберцы",
+    "niche": "Тюнинг, автосвет и детейлинг",
+    "tgUrl": "https://t.me/vtt_labs",
+    "tgHandle": "@vtt_labs",
+    "channelUrl": "https://t.me/vttlab",
+    "badge": "Без сайта · TG 1,47K + VK + clients.site",
+    "activityProof": "TG: 1,47K подп., пост 28.12.2026",
+    "message": "Приветствую! Классные проекты по автосвету и детейлингу у VTT_LAB в Люберцах, почти полторы тысячи человек в канале, а своего сайта нет, только clients.site. Соберу дерзкую тёмную страницу с услугами, кейсами до/после и записью в Telegram под поиск Яндекса. Показать примеры?"
+  },
+  {
+    "id": "olga-samsonova-podolsk",
+    "kind": "nosite",
+    "name": "Ольга Самсонова (Косметолог)",
+    "city": "Подольск",
+    "niche": "Косметология",
+    "tgUrl": "https://t.me/olgasamsonova75",
+    "tgHandle": "@olgasamsonova75",
+    "channelUrl": "https://t.me/drolgacosmetolog",
+    "badge": "Без сайта · TG + VK + MAX",
+    "activityProof": "TG: 129 подп., пост 29.12.2026",
+    "message": "Здравствуйте, Ольга! Мы в одном городе, сам из Подольска. Видел ваш свежий канал по косметологии, но отдельного сайта с процедурами и прайсом пока нет. Многие клиентки ищут косметолога через Яндекс. Сделаю спокойную элегантную страницу с записью в личку, без ежемесячных подписок"
+  },
+  {
+    "id": "aura-balashikha",
+    "kind": "nosite",
+    "name": "AURA",
+    "city": "Балашиха",
+    "niche": "Творческие мастер-классы и мероприятия",
+    "tgUrl": "https://t.me/chere14",
+    "tgHandle": "@chere14",
+    "channelUrl": "https://t.me/aurazhd",
+    "badge": "Без сайта · TG 936 + YClients + VK",
+    "activityProof": "TG: 936 подп., пост 26.12.2026",
+    "message": "Добрый день! Очень уютный канал у пространства AURA в Балашихе (почти тысяча подписчиков), но отдельной веб-витрины с афишей и подарочными сертификатами нет. Светлый сайт с расписанием мастер-классов и кнопкой YClients отлично собирает корпоративы и девичники из поиска. Интересно?"
+  },
+  {
+    "id": "kaay-mebel-khimki",
+    "kind": "nosite",
+    "name": "KAAY Мебель",
+    "city": "Химки",
+    "niche": "Кухни и мебель на заказ",
+    "tgUrl": "https://t.me/KaaY_Mebel",
+    "tgHandle": "@KaaY_Mebel",
+    "channelUrl": "https://t.me/kaaymebel",
+    "badge": "Без сайта · только TG и VK",
+    "activityProof": "TG: 371 подп., пост 09.12.2026",
+    "message": "Приветствую! Смотрел ваши кухни и шкафы в канале KAAY Мебель (Химки): работы стильные, но собственного сайта в выдаче нет. В мебельной нише хорошо работает каталог проектов с квизом расчёта стоимости под размеры клиента. Готов собрать под ключ за пару дней, если актуально"
+  },
+  {
+    "id": "about-permanent-mytishchi",
+    "kind": "nosite",
+    "name": "About Permanent",
+    "city": "Мытищи",
+    "niche": "Перманентный макияж и эстетика",
+    "tgUrl": "https://t.me/aboutpermanent",
+    "tgHandle": "@aboutpermanent",
+    "channelUrl": "https://t.me/about_permanent",
+    "badge": "Без сайта · TG + YClients + карты",
+    "activityProof": "TG: 367 подп., пост 29.12.2026",
+    "message": "Здравствуйте! Понравился канал студии About Permanent в Мытищах (свежие посты прямо сегодня), но отдельного сайта пока нет. Аккуратная посадочная с фото работ, ценами на зоны, ответами про заживление и кнопкой YClients усиливает доверие у новых клиенток из Яндекса"
+  },
+  {
+    "id": "genacvel-detailing-korolev",
+    "kind": "nosite",
+    "name": "Genacvel Detailing",
+    "city": "Королёв",
+    "niche": "Детейлинг",
+    "tgUrl": "https://t.me/GenacveI",
+    "tgHandle": "@GenacveI",
+    "channelUrl": "https://t.me/genacveldetailing",
+    "badge": "Без сайта · TG + карты + clients.site",
+    "activityProof": "TG: 165 подп., пост 23.12.2026",
+    "message": "Добрый день! Заглянул в канал Genacvel Detailing в Королёве: свежие декабрьские посты, а вместо нормального сайта только базовая визитка clients.site. Для детейлинга классно работает отдельный лендинг с пакетами полировки и керамики, чтобы ловить владельцев авто прямо из поиска"
+  },
+  {
+    "id": "studio-gaier-lyubertsy",
+    "kind": "nosite",
+    "name": "Studio Gaier",
+    "city": "Люберцы",
+    "niche": "Косметология",
+    "tgUrl": "https://t.me/CosmetologyGaier",
+    "tgHandle": "@CosmetologyGaier",
+    "channelUrl": "https://t.me/studiogaier",
+    "badge": "Без сайта · TG + YClients + clients.site",
+    "activityProof": "TG: 93 подп., пост 26.12.2026",
+    "message": "Доброго дня! Увидел канал Studio Gaier в Люберцах: активно ведёте посты и онлайн-запись, но отдельной веб-страницы с прайсом и специалистами нет. Могу сверстать чистую мобильную страницу в светлых тонах с прямым переходом на вашу запись. Если хотите, покажу образцы"
+  },
+  {
+    "id": "astashine-clinic-lyubertsy",
+    "kind": "nosite",
+    "name": "Клиника Молодости (Astashine)",
+    "city": "Люберцы",
+    "niche": "Косметология",
+    "tgUrl": "https://t.me/Astashine",
+    "tgHandle": "@Astashine",
+    "channelUrl": "https://t.me/astashine_clinic",
+    "badge": "Без сайта · TG + VK + clients.site",
+    "activityProof": "TG: 89 подп., пост 02.03.2026",
+    "message": "Здравствуйте! Обратил внимание на «Клинику Молодости» Astashine в Люберцах: пока в сети только соцсети и автостраница на картах. Полноценный сайт с направлениями ухода, ответами на вопросы и понятным адресом добавляет солидности клинике и приводит записи из Яндекса"
+  },
+  {
+    "id": "performance-syndicate-noginsk",
+    "kind": "nosite",
+    "name": "Performance Syndicate",
+    "city": "Ногинск",
+    "niche": "Детейлинг, тонировка, ремонт стёкол",
+    "tgUrl": "https://t.me/perfomanc550",
+    "tgHandle": "@perfomanc550",
+    "channelUrl": "https://t.me/Performance550",
+    "badge": "Без своего домена · TG + tilda.ws",
+    "activityProof": "TG: 87 подп., пост 15.07.2026",
+    "message": "Приветствую! Смотрел Performance Syndicate в Ногинске: сейчас кроме канала есть только бесплатный адрес на tilda.ws. Могу перенести услуги по тонировке и ремонту стёкол на ваш собственный домен с чистым быстрым дизайном под телефоны и без платных тарифов конструктора"
+  }
+];
+    const STORE_KEY = 'crm_tg_20_v1';
+    let activeTab = 'redesign';
+    let onlyNew = false;
+
+    function loadState() {
+      try { return JSON.parse(localStorage.getItem(STORE_KEY) || '{}') || {}; } catch (e) { return {}; }
+    }
+    function saveState(st) {
+      try { localStorage.setItem(STORE_KEY, JSON.stringify(st)); } catch (e) {}
+    }
+    let state = loadState();
+    const getStatus = id => state[id] || 'new';
+    const setStatus = (id, val) => { state[id] = val; saveState(state); render(); };
+    const esc = s => String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+
+    function fallback(txt, cb) {
+      const ta = document.createElement('textarea');
+      ta.value = txt; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(ta);
+      if (cb) cb();
+    }
+    function silentCopy(txt) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(txt).catch(() => fallback(txt));
+      } else { fallback(txt); }
+    }
+    function copyText(txt, btn) {
+      const done = () => {
+        const orig = btn.dataset.orig || btn.textContent;
+        btn.dataset.orig = orig;
+        btn.textContent = 'Скопировано ✓';
+        btn.classList.add('done');
+        setTimeout(() => { btn.textContent = orig; btn.classList.remove('done'); }, 1300);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(txt).then(done).catch(() => fallback(txt, done));
+      } else { fallback(txt, done); }
+    }
+
+    function renderStats() {
+      let sent = 0, replied = 0;
+      for (const l of LEADS) {
+        const s = getStatus(l.id);
+        if (s === 'sent') sent++;
+        if (s === 'replied') { sent++; replied++; }
+      }
+      document.getElementById('stTotal').textContent = LEADS.length;
+      document.getElementById('stSent').textContent = sent;
+      document.getElementById('stReplied').textContent = replied;
+      document.getElementById('progBar').style.width = Math.round((sent / LEADS.length) * 100) + '%';
+    }
+
+    function render() {
+      renderStats();
+      const q = (document.getElementById('searchInput').value || '').trim().toLowerCase();
+      const box = document.getElementById('cards');
+      const filtered = LEADS.filter(l => {
+        if (activeTab !== 'all' && l.kind !== activeTab) return false;
+        if (onlyNew && getStatus(l.id) !== 'new') return false;
+        if (q) {
+          const hay = (l.name + ' ' + l.city + ' ' + l.niche + ' ' + l.badge + ' ' + l.tgHandle + ' ' + l.activityProof).toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+      if (!filtered.length) {
+        box.innerHTML = '<div class="empty">Пусто по фильтру. Переключи вкладку или сними «Только новые».</div>';
+        return;
+      }
+      box.innerHTML = filtered.map(l => {
+        const num = LEADS.indexOf(l) + 1;
+        const st = getStatus(l.id);
+        const cls = st === 'sent' ? 'is-sent' : st === 'replied' ? 'is-replied' : st === 'skip' ? 'is-skip' : '';
+        const sec = l.siteUrl
+          ? `<a class="sec-link" href="${esc(l.siteUrl)}" target="_blank" rel="noopener noreferrer">Сайт ↗</a>`
+          : (l.channelUrl ? `<a class="sec-link" href="${esc(l.channelUrl)}" target="_blank" rel="noopener noreferrer">Канал ↗</a>` : '');
+        const bCls = l.kind === 'redesign' ? 'b-bug' : 'b-tg';
+        return `
+          <article class="card ${cls}">
+            <div class="card-top">
+              <span class="num">#${num} · ${esc(l.tgHandle)}</span>
+              ${sec}
+            </div>
+            <h2 class="company">${esc(l.name)}</h2>
+            <div class="meta">${esc(l.niche)} · ${esc(l.city)}</div>
+            <div>
+              <span class="badge ${bCls}">${esc(l.badge)}</span>
+              <span class="badge b-ok">${esc(l.activityProof)}</span>
+            </div>
+            <div class="msg">${esc(l.message)}</div>
+            <div class="cta-row">
+              <button type="button" class="btn-copy" data-copy="${esc(l.id)}">1. Скопировать текст</button>
+              <a class="btn-tg" href="${esc(l.tgUrl)}" target="_blank" rel="noopener noreferrer" data-open="${esc(l.id)}">2. Написать в TG ↗</a>
+            </div>
+            <div class="status-row">
+              <button type="button" class="st-btn ${st === 'new' ? 'active' : ''}" data-set="${esc(l.id)}" data-st="new">Новый</button>
+              <button type="button" class="st-btn ${st === 'sent' ? 'active' : ''}" data-set="${esc(l.id)}" data-st="sent">Отправлен</button>
+              <button type="button" class="st-btn ${st === 'replied' ? 'active' : ''}" data-set="${esc(l.id)}" data-st="replied">Ответил</button>
+              <button type="button" class="st-btn ${st === 'skip' ? 'active' : ''}" data-set="${esc(l.id)}" data-st="skip">Отказ</button>
+            </div>
+          </article>`;
+      }).join('');
+    }
+
+    document.querySelectorAll('.tab').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        activeTab = btn.dataset.tab;
+        render();
+      });
+    });
+    document.getElementById('onlyNewBtn').addEventListener('click', function () {
+      onlyNew = !onlyNew;
+      this.classList.toggle('on', onlyNew);
+      render();
+    });
+    document.getElementById('searchInput').addEventListener('input', render);
+    document.getElementById('cards').addEventListener('click', e => {
+      const stBtn = e.target.closest('[data-set]');
+      if (stBtn) { setStatus(stBtn.dataset.set, stBtn.dataset.st); return; }
+      const copyBtn = e.target.closest('[data-copy]');
+      if (copyBtn) {
+        const lead = LEADS.find(x => x.id === copyBtn.dataset.copy);
+        if (lead) copyText(lead.message, copyBtn);
+        return;
+      }
+      const openBtn = e.target.closest('[data-open]');
+      if (openBtn) {
+        const lead = LEADS.find(x => x.id === openBtn.dataset.open);
+        if (lead) silentCopy(lead.message);
+        if (getStatus(openBtn.dataset.open) === 'new') setStatus(openBtn.dataset.open, 'sent');
+      }
+    });
+    document.querySelectorAll('.cheat-copy').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const el = document.getElementById(btn.dataset.target);
+        if (el) copyText(el.textContent.trim(), btn);
+      });
+    });
+    render();
+  </script>
+</body>
+</html>
