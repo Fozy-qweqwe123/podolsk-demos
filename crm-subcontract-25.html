@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>CRM Субподряд · 25 верифицированных Telegram-контактов</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --ink: #0f172a;
+      --muted: #526071;
+      --line: #d4e1ec;
+      --tg: #0284c7;
+      --tg-dark: #0369a1;
+      --tg-bg: #f0f9ff;
+      --tg-tx: #0369a1;
+      --tg-bd: #bae6fd;
+      --mk-bg: #eef2ff;
+      --mk-tx: #4338ca;
+      --mk-bd: #c7d2fe;
+      --ag-bg: #fef3c7;
+      --ag-tx: #92400e;
+      --ag-bd: #fde68a;
+      --ok-bg: #ecfdf5;
+      --ok-tx: #047857;
+      --ok-bd: #a7f3d0;
+      --radius: 16px;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0; padding: 0; background: var(--bg); color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      line-height: 1.45; -webkit-font-smoothing: antialiased;
+    }
+    .wrap { max-width: 740px; margin: 0 auto; padding: 12px 12px 84px; }
+    .top {
+      background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+      padding: 14px 16px; margin-bottom: 12px; box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+    }
+    .top-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+    h1 { margin: 0; font-size: 20px; letter-spacing: -0.02em; }
+    .pill {
+      font-size: 12px; font-weight: 700; background: var(--tg-bg); color: var(--tg-tx);
+      border: 1px solid var(--tg-bd); padding: 4px 10px; border-radius: 999px; white-space: nowrap;
+    }
+    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 12px; }
+    .stat { background: #f8fafc; border: 1px solid var(--line); border-radius: 12px; padding: 8px 10px; text-align: center; }
+    .stat-num { font-size: 20px; font-weight: 800; line-height: 1.1; }
+    .stat-lbl { font-size: 11px; color: var(--muted); margin-top: 2px; font-weight: 600; }
+    .progress { margin-top: 10px; height: 7px; border-radius: 999px; background: #e2e8f0; overflow: hidden; }
+    .progress-bar { height: 100%; width: 0%; background: linear-gradient(90deg, #0284c7, #16a34a); transition: width 0.25s ease; }
+    .pace-tip {
+      margin-top: 10px; font-size: 12px; font-weight: 600; color: #0c4a6e;
+      background: var(--tg-bg); border: 1px solid var(--tg-bd); border-radius: 10px; padding: 7px 10px; line-height: 1.35;
+    }
+    .controls {
+      position: sticky; top: 0; z-index: 20;
+      background: rgba(241, 245, 249, 0.94); backdrop-filter: blur(8px);
+      padding: 8px 0 10px;
+    }
+    .tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 8px; }
+    .tab {
+      appearance: none; border: 1px solid var(--line); background: var(--surface); color: #334155;
+      border-radius: 11px; padding: 9px 6px; font-size: 12px; font-weight: 700; cursor: pointer;
+      min-height: 40px; font-family: inherit;
+    }
+    .tab.active { background: #0f172a; color: #fff; border-color: #0f172a; }
+    .search-row { display: flex; gap: 8px; }
+    .search {
+      flex: 1; min-width: 0; height: 42px; border-radius: 11px; border: 1px solid var(--line);
+      background: var(--surface); padding: 0 12px; font-size: 14px; color: var(--ink); font-family: inherit; outline: none;
+    }
+    .toggle-btn {
+      flex-shrink: 0; height: 42px; padding: 0 12px; border-radius: 11px; border: 1px solid var(--line);
+      background: var(--surface); color: #334155; font-size: 12px; font-weight: 700; cursor: pointer; white-space: nowrap; font-family: inherit;
+    }
+    .toggle-btn.on { background: var(--tg); color: #fff; border-color: var(--tg); }
+    .card {
+      background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+      padding: 14px; margin-bottom: 12px; box-shadow: 0 3px 12px rgba(15, 23, 42, 0.04);
+    }
+    .card.is-sent { border-left: 4px solid #16a34a; }
+    .card.is-replied { border-left: 4px solid var(--tg); background: #f8fbff; }
+    .card.is-skip { opacity: 0.62; border-left: 4px solid #94a3b8; }
+    .card-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 6px; }
+    .num { font-size: 12px; font-weight: 800; color: #0f172a; background: #e2e8f0; padding: 3px 8px; border-radius: 8px; }
+    .sec-link {
+      font-size: 12px; font-weight: 700; color: var(--tg-tx); text-decoration: none;
+      padding: 4px 8px; border-radius: 8px; background: var(--tg-bg); border: 1px solid var(--tg-bd); white-space: nowrap;
+    }
+    .company { margin: 2px 0 3px; font-size: 18px; line-height: 1.25; letter-spacing: -0.015em; }
+    .meta { font-size: 13px; color: var(--muted); margin-bottom: 6px; }
+    .proof { font-size: 12px; color: #334155; margin-bottom: 8px; }
+    .badge {
+      display: inline-block; font-size: 12px; font-weight: 700; padding: 4px 9px; border-radius: 9px;
+      margin: 0 4px 6px 0; line-height: 1.3;
+    }
+    .b-mk { color: var(--mk-tx); background: var(--mk-bg); border: 1px solid var(--mk-bd); }
+    .b-ag { color: var(--ag-tx); background: var(--ag-bg); border: 1px solid var(--ag-bd); }
+    .b-ok { color: var(--ok-tx); background: var(--ok-bg); border: 1px solid var(--ok-bd); }
+    .msg {
+      background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px;
+      padding: 11px 12px; font-size: 14px; color: #1e293b; margin: 4px 0 10px; white-space: pre-wrap;
+    }
+    .cta-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
+    .btn-copy {
+      display: flex; align-items: center; justify-content: center; min-height: 46px; padding: 0 10px;
+      border-radius: 12px; border: 1px solid var(--line); background: #f1f5f9; color: #0f172a;
+      font-size: 13px; font-weight: 700; cursor: pointer; font-family: inherit;
+    }
+    .btn-copy.done { background: var(--ok-bg); color: var(--ok-tx); border-color: var(--ok-bd); }
+    .btn-tg {
+      display: flex; align-items: center; justify-content: center; min-height: 46px; border-radius: 12px;
+      background: var(--tg); color: #fff; font-size: 13px; font-weight: 700; text-decoration: none; padding: 0 10px;
+    }
+    .btn-tg:active { background: var(--tg-dark); }
+    .status-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+    .st-btn {
+      min-height: 36px; border-radius: 9px; border: 1px solid var(--line); background: #fff; color: #475569;
+      font-size: 12px; font-weight: 700; cursor: pointer; font-family: inherit;
+    }
+    .st-btn.active[data-st="new"] { background: #e2e8f0; color: #0f172a; border-color: #cbd5e1; }
+    .st-btn.active[data-st="sent"] { background: var(--ok-bg); color: var(--ok-tx); border-color: var(--ok-bd); }
+    .st-btn.active[data-st="replied"] { background: var(--tg-bg); color: var(--tg-tx); border-color: var(--tg-bd); }
+    .st-btn.active[data-st="skip"] { background: #f1f5f9; color: #64748b; border-color: #cbd5e1; }
+    .empty { text-align: center; padding: 36px 16px; color: var(--muted); font-size: 14px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="top">
+      <div class="top-row">
+        <h1>Субподряд · 25 прямых Telegram</h1>
+        <span class="pill">0 пересечений · Nov–Dec 2026</span>
+      </div>
+      <div class="stats">
+        <div class="stat"><div class="stat-num" id="sTotal">25</div><div class="stat-lbl">Всего</div></div>
+        <div class="stat"><div class="stat-num" id="sSent">0</div><div class="stat-lbl">Отправлено</div></div>
+        <div class="stat"><div class="stat-num" id="sReply">0</div><div class="stat-lbl">Ответили</div></div>
+      </div>
+      <div class="progress"><div class="progress-bar" id="pBar"></div></div>
+      <div class="pace-tip">Все 25 контактов проверены HTTP как реальные личные ЛС (без ботов и каналов). Лучше писать волнами по 3–4 сообщения раз в 30–40 минут, начиная со 2–3 января или в рабочее время.</div>
+    </div>
+
+    <div class="controls">
+      <div class="tabs">
+        <button type="button" class="tab active" data-tab="all">Все (25)</button>
+        <button type="button" class="tab" data-tab="marketer">Маркетологи (12)</button>
+        <button type="button" class="tab" data-tab="agency">Студии (13)</button>
+      </div>
+      <div class="search-row">
+        <input type="search" id="q" class="search" placeholder="Поиск по имени, городу, @нику..." />
+        <button type="button" class="toggle-btn" id="onlyNew">Только новые</button>
+      </div>
+    </div>
+
+    <div id="list"></div>
+  </div>
+
+  <script>
+    const LEADS = [
+  {
+    "id": "polinabondareva",
+    "group": "marketer",
+    "name": "Полина Бондарева",
+    "role": "Директолог / эксперт Яндекс.Директ и веб-аналитики",
+    "city": "Москва",
+    "niche": "Настройка и ведение Яндекс.Директ, веб-аналитика (Метрика), бутик-агентство Digit и онлайн-школа Digit Education. Регулярно работает с посадочными страницами и клиентами, которым нужны лендинги и аналитика под рекламу.",
+    "tgHandle": "@polinabondareva",
+    "tgUrl": "https://t.me/polinabondareva",
+    "sourceUrl": "https://t.me/s/pbondareva",
+    "activityProof": "Живой пост в канале @pbondareva (19.3K) от 2026-12-23: https://t.me/pbondareva/3051",
+    "message": "Полина, добрый день! Читаю ваш канал про Яндекс.Директ и аналитику. Иногда у рекламодателей тормозится запуск из-за слабых посадочных: могу подстраховывать на субподряде по вёрстке быстрых мобильных лендингов и правкам под Метрику. Работаю строго в переписке, сроки держу чётко"
+  },
+  {
+    "id": "adskiy_direct",
+    "group": "marketer",
+    "name": "Антон Истомин",
+    "role": "Частный директолог (Яндекс.Директ)",
+    "city": "Москва",
+    "niche": "Частный специалист по контекстной рекламе и веб-аналитике с 2015 года (автор «ADSкий Яндекс Директ»). Выполняет аудиты сайтов на конверсию и настраивает кампании — частая потребность в доработке лендингов, вёрстке и Tilda на субподряде.",
+    "tgHandle": "@ADSkiy_direct",
+    "tgUrl": "https://t.me/ADSkiy_direct",
+    "sourceUrl": "https://t.me/s/directolog_yandexa",
+    "activityProof": "Живой пост в канале @directolog_yandexa (4.5K) от 2026-12-28: https://t.me/directolog_yandexa/542; сайт istomin-marketing.ru (копирайт 2026)",
+    "message": "Антон, приветствую! Попадались ваши разборы в ADSкий Яндекс Директ. Когда делаете аудит конверсии и клиенту нужно быстро пересобрать экран или переехать с тяжёлого конструктора на чистый код, могу закрыть техническую часть на субподряде. Если формат интересен, пришлю пару свежих примеров"
+  },
+  {
+    "id": "dimkagromov",
+    "group": "marketer",
+    "name": "Дмитрий Громов",
+    "role": "Директолог (Яндекс.Директ, РСЯ, Метрика)",
+    "city": "Россия (удалённо)",
+    "niche": "Автор экспертного канала о рекламных сервисах Яндекса, Директе, Метрике и РСЯ. Работает с performance-трафиком и конверсионными воронками, где регулярно требуются правки посадочных страниц и интеграции форм/ботов.",
+    "tgHandle": "@dimkagromov",
+    "tgUrl": "https://t.me/dimkagromov",
+    "sourceUrl": "https://t.me/s/ya_gromov",
+    "activityProof": "Живой пост в канале @ya_gromov (8.81K) от 2026-12-25: https://t.me/ya_gromov/688",
+    "message": "Дмитрий, добрый день! Слежу за заметками про РСЯ и Метрику. Предлагаю контакт на запас: собираю аккуратные лендинги с квизами, чиню мобильную вёрстку и связываю формы с Telegram. Удобно, когда не нужно отвлекаться на разработку ради одного запуска трафика"
+  },
+  {
+    "id": "yumashev56",
+    "group": "marketer",
+    "name": "Павел Юмашев",
+    "role": "Директолог (Яндекс.Директ, Google Ads) и SEO",
+    "city": "Москва / Оренбург",
+    "niche": "Руководитель бутик-команды «Юмашев Диджитал» (yumashev.digital): контекстная реклама, разработка лендингов, SEO и аналитика. Постоянно берёт клиентские проекты под ключ — подходит для субподряда на вёрстку, Tilda и боты.",
+    "tgHandle": "@yumashev56",
+    "tgUrl": "https://t.me/yumashev56",
+    "sourceUrl": "https://t.me/s/pavelumashev",
+    "activityProof": "Живой пост в канале @pavelumashev (642) от 2026-12-28: https://t.me/pavelumashev/412; сайт yumashev.digital (копирайт 2026)",
+    "message": "Павел, здравствуйте! Видел кейсы Юмашев Диджитал по контексту и разработке. Если в сезон будет перегруз по вёрстке лендингов, переносу с Tilda на быстрый код или Telegram-ботам для заявок, готов подключаться как удалённый подрядчик без созвонов. Буду рад остаться на связи"
+  },
+  {
+    "id": "exp_experience",
+    "group": "marketer",
+    "name": "Евгений Ванжула",
+    "role": "Performance-маркетолог (бутик AdsON)",
+    "city": "Москва",
+    "niche": "Основатель бутик-агентства AdsON (adson-agency.ru): комплексный performance-маркетинг для производства, B2B-оборудования, e-commerce и услуг (контекст, SEO, Telegram Ads, сквозная аналитика). Регулярно нуждается в лендингах и автоматизации лидогенерации.",
+    "tgHandle": "@exp_experience",
+    "tgUrl": "https://t.me/exp_experience",
+    "sourceUrl": "https://t.me/s/vanzhula",
+    "activityProof": "Живой пост в канале @vanzhula (5.64K) от 2026-12-24: https://t.me/vanzhula/1056; сайт adson-agency.ru (копирайт 2026)",
+    "message": "Евгений, добрый день! Смотрю блог про performance в AdsON. Для производственных и B2B-клиентов часто нужны отдельные посадочные и автосбор лидов: могу закрывать лендинги, калькуляторы цены и боты заявок на подряде. Всё по ТЗ в тексте, сдача от 2 дней"
+  },
+  {
+    "id": "antongladchenko",
+    "group": "marketer",
+    "name": "Антон Гладченко",
+    "role": "Маркетолог, SEO и контекстная реклама",
+    "city": "Санкт-Петербург",
+    "niche": "Руководитель бутик-агентства «Гладченко и партнеры» (bartstudio.ru): привлечение клиентов для B2B, стоматологий и e-commerce через SEO, контекст и аналитику. Высокий спрос на быстрые доработки сайтов, лендингов и CRM-связок.",
+    "tgHandle": "@antongladchenko",
+    "tgUrl": "https://t.me/antongladchenko",
+    "sourceUrl": "https://t.me/s/bossmarketer",
+    "activityProof": "Живой пост в канале @bossmarketer (5.16K) от 2026-12-29: https://t.me/bossmarketer/887; сайт bartstudio.ru (копирайт 2026)",
+    "message": "Антон, приветствую! Читал посты в канале про SEO и клиентов из медицины и B2B. Помогу разгрузить команду «Гладченко и партнеры» на точечных правках сайтов, мобильном редизайне и простых Telegram-ботах. Нужен ли сейчас резервный исполнитель в пул?"
+  },
+  {
+    "id": "zvoronin",
+    "group": "marketer",
+    "name": "Евгений Воронин",
+    "role": "Частный директолог (Яндекс.Директ) и таргетолог",
+    "city": "Россия (удалённо)",
+    "niche": "Практик по Яндекс.Директу и автор сайта zvoronin.ru. Ведёт клиентские рекламные кампании и обучение по Директу — потенциальный партнёр по разработке посадочных страниц, переносу на Tilda и правкам вёрстки.",
+    "tgHandle": "@zvoronin",
+    "tgUrl": "https://t.me/zvoronin",
+    "sourceUrl": "https://t.me/s/Directologi",
+    "activityProof": "Живой пост в канале @Directologi (1.11K) от 2026-11-09: https://t.me/Directologi/407; сайт zvoronin.ru (копирайт 2026)",
+    "message": "Евгений, здравствуйте! Попадался ваш блог по Директу. Когда приходит клиент с рекламой, а сайт не открывается нормально с телефона или нет посадочной, могу оперативно собрать чистый лендинг за пару дней. Готов скинуть подборку работ на оценку"
+  },
+  {
+    "id": "target7fox",
+    "group": "marketer",
+    "name": "Nikita Fox",
+    "role": "Таргетолог (Telegram Ads, Яндекс.Директ)",
+    "city": "Россия (удалённо)",
+    "niche": "Автор блога таргетолога (@target_fox), трафик в Telegram Ads и Яндекс.Директ для онлайн-школ и бизнеса. Воронки в Telegram напрямую требуют чат-ботов (aiogram/Python), автоворонок и посадочных страниц.",
+    "tgHandle": "@target7fox",
+    "tgUrl": "https://t.me/target7fox",
+    "sourceUrl": "https://t.me/s/target_fox",
+    "activityProof": "Живой пост в канале @target_fox (5.49K) от 2026-12-26: https://t.me/target_fox/917 (также кейсы @fox_keys от 2026-11-25)",
+    "message": "Никита, приветствую! Смотрел разборы по Telegram Ads и Яндекс.Директ. Под ваши воронки в телеге могу собирать ботов на aiogram (квизы, выдача лид-магнитов, пересылка заявок в таблицу) плюс простые посадочные под трафик. Работаю текстом, оплата по НПД"
+  },
+  {
+    "id": "vakravcov",
+    "group": "marketer",
+    "name": "Виталий Кравцов",
+    "role": "SEO и AI/GEO специалист",
+    "city": "Россия (удалённо)",
+    "niche": "Независимый SEO-эксперт с опытом в BigData/Programmatic SEO, AI и оптимизации под нейропоиск (kravcov.tech). Регулярно сталкивается с техническими правками HTML/CSS/JS, парсингом данных и AI-автоматизацией.",
+    "tgHandle": "@vakravcov",
+    "tgUrl": "https://t.me/vakravcov",
+    "sourceUrl": "https://t.me/s/seopraktika",
+    "activityProof": "Живой пост в канале @seopraktika (4.24K) от 2026-12-28: https://t.me/seopraktika/2827",
+    "message": "Виталий, добрый день! Давно полезен ваш канал про SEO и AI-подход. Если в проектах всплывает рутина по парсингу открытых данных на Python, техническим правкам вёрстки или небольшим AI-скриптам, с удовольствием подхвачу часть задач на субподряде"
+  },
+  {
+    "id": "victorpryad",
+    "group": "marketer",
+    "name": "Виктор Прядильщиков",
+    "role": "SEO-специалист и вебмастер",
+    "city": "Уфа",
+    "niche": "Практикующий SEO-специалист, вебмастер и CPA-маркетолог (блог SEO-aspirant). Создаёт и монетизирует контентные/партнёрские сайты — актуален субподряд по парсингу, Python-скриптам, вёрстке и небольшим AI-инструментам.",
+    "tgHandle": "@VictorPryad",
+    "tgUrl": "https://t.me/VictorPryad",
+    "sourceUrl": "https://t.me/s/seoaspirant",
+    "activityProof": "Живой пост в канале @seoaspirant (1.95K) от 2026-12-29: https://t.me/seoaspirant/2391",
+    "message": "Виктор, приветствую! Читаю SEO-aspirant. Знаю, как много времени на контентных проектах съедает рутинный парсинг, очистка Excel/CSV и мелкая фронтенд-правка. Могу закрывать такие куски на Python и HTML/CSS быстро и без лишних обсуждений"
+  },
+  {
+    "id": "ilyazenkovich",
+    "group": "marketer",
+    "name": "Илья Зенькович",
+    "role": "Авитолог (бутик Proreklamu)",
+    "city": "Санкт-Петербург / удалённо",
+    "niche": "Экс-сотрудник Авито и ЦИАН, со-основатель бутик-агентства по рекламе на Авито (Proreklamu). Клиентам с Авито часто требуются сайты-визитки/лендинги, Telegram-боты для обработки заявок и автоматизация таблиц/прайсов.",
+    "tgHandle": "@ilyazenkovich",
+    "tgUrl": "https://t.me/ilyazenkovich",
+    "sourceUrl": "https://t.me/s/avitopzen",
+    "activityProof": "Живой пост в канале @avitopzen от 2026-12-25: https://t.me/avitopzen/455",
+    "message": "Илья, добрый день! Попался ваш канал про Авито и Proreklamu. Клиентам с досок иногда нужен отдельный лендинг для доверия или Telegram-бот для обработки заявок вне Авито. Готов брать такие задачи в пару к вашей команде, чек закрываю по самозанятости"
+  },
+  {
+    "id": "dismind_q",
+    "group": "marketer",
+    "name": "Андрей Костюченко",
+    "role": "Авитолог, руководитель бутик-агентства",
+    "city": "Омск",
+    "niche": "Авитолог и предприниматель, ведущий кейсы и продвижение малого бизнеса на Авито (@AndreAvitolog). Подходит для субподряда на связку Авито → лендинг / Telegram-бот и Excel/Google Sheets автоматизацию отчётов.",
+    "tgHandle": "@Dismind_q",
+    "tgUrl": "https://t.me/Dismind_q",
+    "sourceUrl": "https://t.me/s/AndreAvitolog",
+    "activityProof": "Живой пост в канале @AndreAvitolog (637) от 2026-11-06: https://t.me/AndreAvitolog/419",
+    "message": "Андрей, здравствуйте! Видел кейсы по Авито в вашем канале. Для связки объявлений с собственным сайтом, таблицами заявок или уведомлениями в Telegram могу выступать техпартнёром на подряде. Если иногда приходят такие запросы от заказчиков, сохраню контакт"
+  },
+  {
+    "id": "fedor_mikhailov",
+    "group": "agency",
+    "name": "MIKHAILOV studio — Фёдор Михайлов",
+    "role": "Основатель / дизайнер и маркетолог (студия 5 чел.)",
+    "city": "Волгоград",
+    "niche": "Микро-студия: сайты на Tilda, веб-разработка, брендинг, дизайн-поддержка",
+    "tgHandle": "@fedor_mikhailov",
+    "tgUrl": "https://t.me/fedor_mikhailov",
+    "sourceUrl": "https://mikhailov.studio/",
+    "activityProof": "Сайт mikhailov.studio © 2020–2026; TG-канал @mikhailov_blog, пост 2026-12-25 («Предновогодний выходной вайб»)",
+    "message": "Фёдор, приветствую! Классные работы у MIKHAILOV studio. В пиковые месяцы могу разгружать студию по чистой адаптивной вёрстке, переносу проектов с Tilda на автономный код и Telegram-ботам. Работаю удалённо, всё согласование удобно в переписке"
+  },
+  {
+    "id": "komarovaa_digital",
+    "group": "agency",
+    "name": "Komarova Digital",
+    "role": "Основатель / контакт бутик-агентства (5 чел.)",
+    "city": "Краснодар",
+    "niche": "Бутик digital-агентство полного цикла: маркетинг, сайты на Tilda, SEO",
+    "tgHandle": "@komarovaa_digital",
+    "tgUrl": "https://t.me/komarovaa_digital",
+    "sourceUrl": "https://komarovaeee.com/",
+    "activityProof": "Сайт komarovaeee.com (Рейтинг Рунета 2026, топ-100 разработчиков сайтов); TG-канал @komarovaeeee, пост 2026-12-30 («Рабочий дом. Сезон 2026»)",
+    "message": "Добрый день! Поздравляю Komarova Digital с попаданием в топ Рейтинга Рунета. Предложу себя в резервный пул подрядчиков: лендинги на чистом HTML/CSS/JS, правки скорости, перенос с конструкторов и боты заявок. Можно начать с одной небольшой задачи на тест"
+  },
+  {
+    "id": "anna_prokopyeva",
+    "group": "agency",
+    "name": "nutich — Анна Прокопьева",
+    "role": "Фаундер и арт-директор (студия 8 чел.)",
+    "city": "Москва",
+    "niche": "Бутик-студия: сайты, презентации, айдентика (ИП Прокопьева А.)",
+    "tgHandle": "@anna_prokopyeva",
+    "tgUrl": "https://t.me/anna_prokopyeva",
+    "sourceUrl": "https://nutich.com/",
+    "activityProof": "Сайт nutich.com © 2019–2026; TG-канал @nutich_life, пост 2026-12-01 (кейс сайта для производителя шоколадной глазури)",
+    "message": "Анна, здравствуйте! Посмотрел кейсы nutich, очень аккуратная подача. Когда у клиентов после дизайна или презентации встаёт вопрос быстрой вёрстки сайта или переноса макета под мобильные, могу подхватить реализацию без лишней бюрократии. Актуально знакомство на 2027?"
+  },
+  {
+    "id": "nickechkin",
+    "group": "agency",
+    "name": "AVA digital — Никита Кечкин",
+    "role": "Основатель (студия 9 чел.)",
+    "city": "Санкт-Петербург",
+    "niche": "Бутик digital-студия: лендинги, веб-дизайн, брендинг",
+    "tgHandle": "@nickechkin",
+    "tgUrl": "https://t.me/nickechkin",
+    "sourceUrl": "https://ava-digital.ru/",
+    "activityProof": "Активный сайт ava-digital.ru; TG-канал @AVADIGITAL666, пост 2026-12-25 («Уходим на каникулы... В этом году мы знатно пошумели»)",
+    "message": "Никита, приветствую! Видел итоги года AVA digital, отличный темп. Хочу познакомиться как потенциальный подрядчик на январский поток: верстаю адаптивные лендинги, оптимизирую старые сайты, делаю Python-боты и ИИ-ассистентов для заявок. Буду рад прислать примеры"
+  },
+  {
+    "id": "olga_ok_studio",
+    "group": "agency",
+    "name": "ОТЛИЧНЫЙ КОНЦЕПТ — Ольга",
+    "role": "Проджект-менеджер / контакт студии (12 чел.)",
+    "city": "Одинцово (МО)",
+    "niche": "Брендинговое и SMM digital-агентство полного цикла (частый аутсорс сайтов/лендингов/ботов)",
+    "tgHandle": "@olga_ok_studio",
+    "tgUrl": "https://t.me/olga_ok_studio",
+    "sourceUrl": "https://ok-studio.ru/",
+    "activityProof": "Сайт ok-studio.ru © 2026; TG-канал @ok_conceptstudio, пост 2026-12-30 (новогодний пост с итогами 2026 и пожеланиями на 2027)",
+    "message": "Ольга, добрый день! Заметил новогодний пост «Отличного Концепта» и соседство по Подмосковью. Если SMM и брендинг-клиентам требуются быстрые лендинги, мини-сайты под акции или боты в Telegram, готов подстраховать команду на субподряде"
+  },
+  {
+    "id": "igolnaya",
+    "group": "agency",
+    "name": "OKTTA — Виталий Ягодкин",
+    "role": "Co-founder (студия 14 чел.)",
+    "city": "Ярославль",
+    "niche": "Цифровые продукты, лендинги, ИИ-агенты и автоматизация (релевантны TG-боты и фронт)",
+    "tgHandle": "@igolnaya",
+    "tgUrl": "https://t.me/igolnaya",
+    "sourceUrl": "https://oktta.ru/",
+    "activityProof": "Сайт oktta.ru © 2026; TG-канал @okttastudio, пост 2026-12-29 («Каким был наш 2026-й»)",
+    "message": "Виталий, здравствуйте! Посмотрел направление OKTTA по ИИ-агентам и цифровым продуктам. Работаю с Python, OpenAI API, ботами заявок и лёгким фронтом без конструкторов. Если в проектах появляются куски, которые выгодно отдать на аутсорс, готов обсудить тестовую задачу"
+  },
+  {
+    "id": "avinoff",
+    "group": "agency",
+    "name": "Beavers Brothers — Александр Устинов",
+    "role": "Founder & CEO (студия 15 чел.)",
+    "city": "Екатеринбург",
+    "niche": "Дизайн-агентство: сайты, UX/UI, брендинг (аутсорс фронтенда и переносов дизайна в код)",
+    "tgHandle": "@avinoff",
+    "tgUrl": "https://t.me/avinoff",
+    "sourceUrl": "https://beaversbrothers.ru/",
+    "activityProof": "Сайт beaversbrothers.ru © 2014–2026; TG-канал @beaversbrothersdesign, пост 2026-12-27; профиль https://ratingruneta.ru/agency-beaversbrothers/",
+    "message": "Александр, приветствую! Слежу за кейсами Beavers Brothers. Когда внутри команды плотная загрузка по UX/UI, могу закрывать фронтенд простых лендингов, доработки мобильной версии и аккуратный перенос макетов в чистый код. Всё по чеку самозанятого"
+  },
+  {
+    "id": "timbeloglazov",
+    "group": "agency",
+    "name": "DVIGA (ДВИГА) — Тимофей Белоглазов",
+    "role": "Основатель (студия 15 чел.)",
+    "city": "Владивосток",
+    "niche": "Разработка сайтов под ключ (в т.ч. Tilda), брендинг и маркетинговая стратегия",
+    "tgHandle": "@timbeloglazov",
+    "tgUrl": "https://t.me/timbeloglazov",
+    "sourceUrl": "https://www.dviga.marketing/",
+    "activityProof": "Активный сайт dviga.marketing; авторский TG-канал @tbeloglazov, пост 2026-12-30; профиль https://ratingruneta.ru/agency-dviga-marketing/",
+    "message": "Тимофей, добрый день! Читаю ваш канал и слежу за проектами DVIGA. Предложу кандидатуру в базу подрядчиков на 2027 год: вёрстка сайтов под ключ, перенос с Tilda ради скорости, парсинг и Telegram-боты. Откликаюсь текстом без созвонов, сроки держу"
+  },
+  {
+    "id": "vladimir_a5_daccel",
+    "group": "agency",
+    "name": "Daccel.tech (ex-A5) — Владимир",
+    "role": "Руководитель / контакт агентства (20 чел.)",
+    "city": "Москва",
+    "niche": "Разработка продающих сайтов и лендингов для бизнеса",
+    "tgHandle": "@vladimir_a5_daccel",
+    "tgUrl": "https://t.me/vladimir_a5_daccel",
+    "sourceUrl": "https://daccel.tech/",
+    "activityProof": "Сайт daccel.tech (статья от 27.10.2026); TG-канал @dacceltech, пост 2026-12-29",
+    "message": "Владимир, здравствуйте! Видел проекты Daccel.tech по конверсионным лендингам. Если понадобится дополнительный разработчик на пиковую загрузку по чистой вёрстке, квизам, переносу с конструкторов или автоматизации лидов в Telegram, с радостью подхвачу"
+  },
+  {
+    "id": "vyatkait",
+    "group": "agency",
+    "name": "Вятка IT — Евгений Лысков",
+    "role": "Founder (студия 20 чел.)",
+    "city": "Киров",
+    "niche": "Веб-студия: создание сайтов и лендингов под ключ",
+    "tgHandle": "@vyatkait",
+    "tgUrl": "https://t.me/vyatkait",
+    "sourceUrl": "https://vyatka-it.ru/",
+    "activityProof": "Сайт vyatka-it.ru (отзыв клиента от 15 июля 2026); TG-канал @eugene_lyskov, пост 2026-12-24 («Завтра корпорат. Подведем итоги года»)",
+    "message": "Евгений, приветствую! Заметил предновогодний пост про команду «Вятка IT». Формируете пул удалённых исполнителей на январь? Закрываю лендинги, мобильный редизайн, парсинг/Excel на Python и чат-боты, есть статус самозанятого и готовое портфолио"
+  },
+  {
+    "id": "mikhail_nn1",
+    "group": "agency",
+    "name": "WEBSHOP — Михаил Головкин",
+    "role": "Co-founder / учредитель (студия 21 чел.)",
+    "city": "Нижний Новгород",
+    "niche": "Веб-студия: разработка и продвижение сайтов, лендинги, маркетинг",
+    "tgHandle": "@mikhail_nn1",
+    "tgUrl": "https://t.me/mikhail_nn1",
+    "sourceUrl": "https://webshop.ru/",
+    "activityProof": "Сайт webshop.ru © 2012–2026; TG-канал @mArketing_and_me, пост 2026-12-17; профиль https://ratingruneta.ru/agency-webshop-nn/",
+    "message": "Михаил, добрый день! Читал ваш канал и смотрел профиль WEBSHOP. Готов быть запасным подрядчиком для клиентских лендингов, точечных правок вёрстки и Telegram-ботов с уведомлениями. Работаю быстро и прозрачно по переписке"
+  },
+  {
+    "id": "vldnkrs",
+    "group": "agency",
+    "name": "Старта — Кристина Володина",
+    "role": "Директор / исполнительный директор (студия 22 чел.)",
+    "city": "Красноярск",
+    "niche": "Разработка, продвижение и техническое сопровождение сайтов",
+    "tgHandle": "@vldnkrs",
+    "tgUrl": "https://t.me/vldnkrs",
+    "sourceUrl": "http://starta.ru/",
+    "activityProof": "Сайт starta.ru (Рейтинг Рунета 2026); TG-канал @team_starta, пост 2026-12-29 («итоги Старты»)",
+    "message": "Кристина, здравствуйте! Видел итоги года студии «Старта». При росте очереди на техподдержку и запуск новых посадочных могу разгружать по вёрстке, адаптиву и небольшим Python-скриптам/ботам. Напишите, если держите базу проверенных фрилансеров"
+  },
+  {
+    "id": "agent00m",
+    "group": "agency",
+    "name": "HEADSHOT — Алексей Милиненков",
+    "role": "CEO (агентство 25 чел.)",
+    "city": "Краснодар",
+    "niche": "Маркетинговое и SMM-агентство полного цикла (аутсорс лендингов, редизайнов, TG-ботов)",
+    "tgHandle": "@agent00m",
+    "tgUrl": "https://t.me/agent00m",
+    "sourceUrl": "http://smmheadshot.ru/",
+    "activityProof": "Активный сайт smmheadshot.ru; TG-канал @smmheadshot, пост 2026-12-04 (премия «Твёрдые знаки» за платформу WORKHUB)",
+    "message": "Алексей, приветствую! Отличный кейс с премией «Твёрдые знаки» у HEADSHOT. Когда SMM-заказчикам агентства нужен отдельный сайт под кампанию, квиз или Telegram-бот для приёма заявок, могу закрыть под ключ на субподряде"
+  }
+];
+    const STORAGE_KEY = 'crm_subcontract_25_v1';
+    let state = {};
+    try { state = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}'); } catch (e) { state = {}; }
+
+    let activeTab = 'all';
+    let onlyNew = false;
+
+    const listEl = document.getElementById('list');
+    const qEl = document.getElementById('q');
+    const onlyNewBtn = document.getElementById('onlyNew');
+
+    function save() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+    }
+
+    function esc(s) {
+      return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+    }
+
+    function updateStats() {
+      const vals = LEADS.map(l => state[l.id] || 'new');
+      const sent = vals.filter(v => v === 'sent' || v === 'replied').length;
+      const rep = vals.filter(v => v === 'replied').length;
+      document.getElementById('sTotal').textContent = LEADS.length;
+      document.getElementById('sSent').textContent = sent;
+      document.getElementById('sReply').textContent = rep;
+      document.getElementById('pBar').style.width = Math.round(sent / LEADS.length * 100) + '%';
+    }
+
+    function copyText(text, btn) {
+      const done = () => {
+        const orig = btn.textContent;
+        btn.textContent = 'Скопировано';
+        btn.classList.add('done');
+        setTimeout(() => { btn.textContent = orig; btn.classList.remove('done'); }, 1200);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done).catch(() => fallback(text, done));
+      } else fallback(text, done);
+    }
+
+    function fallback(txt, cb) {
+      const ta = document.createElement('textarea');
+      ta.value = txt; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(ta); cb();
+    }
+
+    function render() {
+      const q = qEl.value.trim().toLowerCase();
+      const filtered = LEADS.filter(l => {
+        const st = state[l.id] || 'new';
+        if (activeTab !== 'all' && l.group !== activeTab) return false;
+        if (onlyNew && st !== 'new') return false;
+        if (q) {
+          const hay = (l.name + ' ' + l.role + ' ' + l.city + ' ' + l.niche + ' ' + l.tgHandle).toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      if (!filtered.length) {
+        listEl.innerHTML = '<div class="empty">По выбранным фильтрам контактов не найдено.</div>';
+        return;
+      }
+
+      listEl.innerHTML = filtered.map((l, idx) => {
+        const st = state[l.id] || 'new';
+        const cls = st === 'sent' ? 'is-sent' : st === 'replied' ? 'is-replied' : st === 'skip' ? 'is-skip' : '';
+        const bCls = l.group === 'marketer' ? 'b-mk' : 'b-ag';
+        const bLbl = l.group === 'marketer' ? 'Директолог / Маркетолог' : 'Студия / Агентство';
+        return `
+          <article class="card ${cls}" data-id="${esc(l.id)}">
+            <div class="card-top">
+              <span class="num">#${idx + 1} · ${esc(l.tgHandle)}</span>
+              <a class="sec-link" href="${esc(l.sourceUrl)}" target="_blank" rel="noopener">Источник ↗</a>
+            </div>
+            <h2 class="company">${esc(l.name)}</h2>
+            <div class="meta">${esc(l.role)} · ${esc(l.city)}</div>
+            <div>
+              <span class="badge ${bCls}">${bLbl}</span>
+              <span class="badge b-ok">Личные ЛС проверены</span>
+            </div>
+            <div class="proof">${esc(l.activityProof)}</div>
+            <div class="msg">${esc(l.message)}</div>
+            <div class="cta-row">
+              <button type="button" class="btn-copy" data-copy-id="${esc(l.id)}">Скопировать текст</button>
+              <a class="btn-tg" href="${esc(l.tgUrl)}" target="_blank" rel="noopener">Открыть ${esc(l.tgHandle)}</a>
+            </div>
+            <div class="status-row">
+              <button type="button" class="st-btn ${st === 'new' ? 'active' : ''}" data-st="new">Новый</button>
+              <button type="button" class="st-btn ${st === 'sent' ? 'active' : ''}" data-st="sent">Отправлено</button>
+              <button type="button" class="st-btn ${st === 'replied' ? 'active' : ''}" data-st="replied">Ответил</button>
+              <button type="button" class="st-btn ${st === 'skip' ? 'active' : ''}" data-st="skip">Пропуск</button>
+            </div>
+          </article>`;
+      }).join('');
+    }
+
+    listEl.addEventListener('click', e => {
+      const copyBtn = e.target.closest('[data-copy-id]');
+      if (copyBtn) {
+        const lead = LEADS.find(x => x.id === copyBtn.dataset.copyId);
+        if (lead) copyText(lead.message, copyBtn);
+        return;
+      }
+      const stBtn = e.target.closest('[data-st]');
+      if (stBtn) {
+        const card = stBtn.closest('.card');
+        if (!card) return;
+        state[card.dataset.id] = stBtn.dataset.st;
+        save(); updateStats(); render();
+      }
+    });
+
+    document.querySelectorAll('.tab').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        activeTab = btn.dataset.tab;
+        render();
+      });
+    });
+
+    onlyNewBtn.addEventListener('click', () => {
+      onlyNew = !onlyNew;
+      onlyNewBtn.classList.toggle('on', onlyNew);
+      render();
+    });
+
+    qEl.addEventListener('input', render);
+
+    updateStats();
+    render();
+  </script>
+</body>
+</html>

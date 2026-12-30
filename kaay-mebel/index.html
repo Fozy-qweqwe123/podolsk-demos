@@ -1,0 +1,1055 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>KAAY Мебель — Кухни и шкафы на заказ в Химках и Москве</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f7f4ef;
+      --stone: #ece6dc;
+      --card: #fffdf9;
+      --ink: #1b1815;
+      --muted: #655d53;
+      --line: rgba(27, 24, 21, 0.11);
+      --accent: #a25e3b;
+      --accent-dark: #884b2c;
+      --accent-soft: rgba(162, 94, 59, 0.11);
+      --radius: 20px;
+      --shadow: 0 18px 46px rgba(27, 24, 21, 0.08);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    html, body {
+      margin: 0;
+      width: 100%;
+      max-width: 100%;
+      overflow-x: hidden;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, .serif {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      letter-spacing: -0.015em;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    img { display: block; max-width: 100%; }
+
+    .container {
+      width: 100%;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Header */
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(247, 244, 239, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 74px;
+    }
+    .brand {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.1;
+    }
+    .brand-name {
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    .brand-sub {
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 500;
+      margin-top: 2px;
+    }
+    .header-nav {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+    .header-nav a:hover { color: var(--ink); }
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .phone-link {
+      font-size: 14px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .phone-link:hover { color: var(--accent); }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 48px;
+      padding: 0 22px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 700;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: transform 0.16s ease, background 0.16s ease, border-color 0.16s ease;
+      white-space: nowrap;
+    }
+    .btn:active { transform: translateY(1px); }
+    .btn-primary {
+      background: var(--ink);
+      color: #fffdf9;
+    }
+    .btn-primary:hover { background: var(--accent-dark); }
+    .btn-accent {
+      background: var(--accent);
+      color: #fffdf9;
+    }
+    .btn-accent:hover { background: var(--accent-dark); }
+    .btn-outline {
+      background: transparent;
+      border-color: rgba(27, 24, 21, 0.24);
+      color: var(--ink);
+    }
+    .btn-outline:hover { border-color: var(--ink); background: rgba(27, 24, 21, 0.04); }
+    .btn-sm { min-height: 42px; padding: 0 18px; font-size: 13px; }
+
+    /* Hero */
+    .hero {
+      padding: 46px 0 64px;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.06fr) minmax(0, 0.94fr);
+      gap: 44px;
+      align-items: center;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: var(--stone);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 18px;
+    }
+    .eyebrow-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+    .hero h1 {
+      margin: 0 0 18px;
+      font-size: clamp(44px, 5.4vw, 68px);
+      font-weight: 600;
+      line-height: 1.01;
+      color: var(--ink);
+    }
+    .hero h1 em {
+      font-style: italic;
+      color: var(--accent);
+      font-weight: 500;
+    }
+    .hero-lead {
+      margin: 0 0 26px;
+      font-size: 17px;
+      color: var(--muted);
+      max-width: 520px;
+      line-height: 1.55;
+    }
+    .hero-offer {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 26px;
+      padding: 11px 16px;
+      border-radius: 14px;
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+      font-size: 14px;
+      font-weight: 700;
+    }
+    .hero-ctas {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 30px;
+    }
+    .proof-row {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      padding-top: 22px;
+      border-top: 1px solid var(--line);
+    }
+    .proof-item strong {
+      display: block;
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--ink);
+    }
+    .proof-item span {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .hero-media {
+      position: relative;
+    }
+    .hero-photo {
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      object-fit: cover;
+      border-radius: 26px;
+      box-shadow: var(--shadow);
+      background: var(--stone);
+    }
+    .hero-caption {
+      position: absolute;
+      left: 18px;
+      right: 18px;
+      bottom: 18px;
+      padding: 14px 18px;
+      border-radius: 16px;
+      background: rgba(27, 24, 21, 0.78);
+      backdrop-filter: blur(10px);
+      color: #fffdf9;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .hero-caption strong { display: block; font-size: 14px; font-weight: 700; }
+    .hero-caption span { font-size: 12px; color: rgba(255, 253, 249, 0.78); }
+    .hero-badge {
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--accent);
+      color: #fffdf9;
+      font-size: 12px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    /* Sections */
+    .section {
+      padding: 68px 0;
+    }
+    .section-stone {
+      background: var(--stone);
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+    .section-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 24px;
+      margin-bottom: 32px;
+      flex-wrap: wrap;
+    }
+    .section-head h2 {
+      margin: 0;
+      font-size: clamp(34px, 4vw, 48px);
+      font-weight: 600;
+      line-height: 1.05;
+    }
+    .section-head p {
+      margin: 8px 0 0;
+      color: var(--muted);
+      font-size: 15px;
+      max-width: 520px;
+    }
+
+    /* Quiz */
+    .quiz-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 26px;
+      padding: 32px;
+      box-shadow: var(--shadow);
+    }
+    .quiz-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+    .quiz-step-label {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .quiz-progress {
+      width: 100%;
+      height: 6px;
+      border-radius: 999px;
+      background: var(--stone);
+      overflow: hidden;
+      margin-bottom: 26px;
+    }
+    .quiz-progress-bar {
+      height: 100%;
+      width: 25%;
+      background: var(--accent);
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+    .quiz-q {
+      margin: 0 0 20px;
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+    .quiz-options {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+    .quiz-opt {
+      text-align: left;
+      padding: 18px 20px;
+      border-radius: 16px;
+      border: 1.5px solid var(--line);
+      background: var(--bg);
+      cursor: pointer;
+      font-family: inherit;
+      transition: border-color 0.16s ease, background 0.16s ease, transform 0.12s ease;
+    }
+    .quiz-opt:hover { border-color: rgba(162, 94, 59, 0.55); background: #fff; }
+    .quiz-opt.active {
+      border-color: var(--accent);
+      background: #fff;
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+    .quiz-opt strong {
+      display: block;
+      font-size: 16px;
+      color: var(--ink);
+      margin-bottom: 3px;
+    }
+    .quiz-opt span {
+      display: block;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .quiz-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .quiz-result {
+      display: none;
+    }
+    .quiz-result.active { display: block; }
+    .result-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+      gap: 28px;
+      align-items: center;
+    }
+    .result-price {
+      font-size: clamp(34px, 4.2vw, 48px);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: var(--ink);
+      margin: 8px 0 12px;
+    }
+    .result-summary {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 0 0 18px;
+      padding: 0;
+      list-style: none;
+    }
+    .result-summary li {
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--stone);
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .result-bonus {
+      padding: 14px 16px;
+      border-radius: 14px;
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+      font-size: 14px;
+      font-weight: 700;
+      margin-bottom: 18px;
+    }
+    .result-cta-box {
+      padding: 24px;
+      border-radius: 20px;
+      background: var(--ink);
+      color: #fffdf9;
+    }
+    .result-cta-box h3 {
+      margin: 0 0 8px;
+      font-size: 20px;
+    }
+    .result-cta-box p {
+      margin: 0 0 18px;
+      font-size: 14px;
+      color: rgba(255, 253, 249, 0.78);
+    }
+    .result-cta-box .btn-accent { width: 100%; }
+    .result-reset {
+      margin-top: 12px;
+      background: transparent;
+      border: 0;
+      color: rgba(255, 253, 249, 0.7);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      padding: 6px 0;
+      width: 100%;
+    }
+    .result-reset:hover { color: #fff; }
+
+    /* Filters & Gallery */
+    .filter-pills {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .pill {
+      padding: 9px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: var(--card);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .pill.active {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: #fffdf9;
+    }
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px;
+    }
+    .project-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .project-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow);
+    }
+    .project-card.hidden { display: none; }
+    .project-img-wrap {
+      aspect-ratio: 4 / 3;
+      overflow: hidden;
+      background: var(--stone);
+    }
+    .project-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.35s ease;
+    }
+    .project-card:hover .project-img-wrap img { transform: scale(1.03); }
+    .project-body {
+      padding: 20px 22px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      flex: 1;
+    }
+    .project-meta {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--accent);
+    }
+    .project-title {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 700;
+    }
+    .project-desc {
+      margin: 2px 0 12px;
+      font-size: 14px;
+      color: var(--muted);
+      flex: 1;
+    }
+    .project-link {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ink);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .project-link:hover { color: var(--accent); }
+
+    /* Steps */
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 18px;
+    }
+    .step-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 22px;
+    }
+    .step-num {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 36px;
+      font-weight: 600;
+      color: var(--accent);
+      line-height: 1;
+      margin-bottom: 10px;
+    }
+    .step-card h3 {
+      margin: 0 0 6px;
+      font-size: 17px;
+      font-weight: 700;
+    }
+    .step-card p {
+      margin: 0;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    /* Footer */
+    .footer {
+      background: var(--ink);
+      color: #fffdf9;
+      padding: 46px 0 28px;
+    }
+    .footer-grid {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 28px;
+      flex-wrap: wrap;
+      padding-bottom: 26px;
+      border-bottom: 1px solid rgba(255, 253, 249, 0.14);
+    }
+    .footer-brand {
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+    .footer-sub {
+      color: rgba(255, 253, 249, 0.68);
+      font-size: 14px;
+      max-width: 340px;
+    }
+    .footer-contacts {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
+    .footer-note {
+      padding-top: 18px;
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 12px;
+      color: rgba(255, 253, 249, 0.56);
+    }
+
+    .btn-text-short { display: none; }
+    /* Responsive */
+    @media (max-width: 960px) {
+      .header-nav { display: none; }
+      .hero-grid,
+      .result-grid { grid-template-columns: minmax(0, 1fr); }
+      .hero { padding-top: 28px; }
+      .hero-photo { aspect-ratio: 4 / 3; max-height: 460px; }
+      .steps-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 640px) {
+      .container { padding: 0 16px; }
+      .header-inner { min-height: 62px; gap: 10px; }
+      .brand-name { font-size: 16px; }
+      .brand-sub { font-size: 11px; }
+      .phone-link { display: none; }
+      .header-actions .btn-sm { min-height: 38px; padding: 0 14px; font-size: 12px; }
+      .header-actions .btn-text-full { display: none; }
+      .header-actions .btn-text-short { display: inline; }
+      .hero h1 { font-size: 38px; line-height: 1.04; }
+      .hero-lead { font-size: 15px; }
+      .hero-offer { font-size: 13px; padding: 10px 14px; }
+      .btn { min-height: 46px; white-space: normal; text-align: center; }
+      .hero-ctas .btn { width: 100%; }
+      .hero-caption { left: 12px; right: 12px; bottom: 12px; padding: 11px 14px; }
+      .proof-row { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+      .section { padding: 48px 0; }
+      .quiz-card { padding: 20px; border-radius: 20px; }
+      .quiz-q { font-size: 20px; }
+      .quiz-options,
+      .gallery-grid,
+      .steps-grid { grid-template-columns: minmax(0, 1fr); }
+    }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="container header-inner">
+      <a href="#" class="brand">
+        <span class="brand-name">KAAY Мебель</span>
+        <span class="brand-sub">Химки · Москва и область</span>
+      </a>
+      <nav class="header-nav" aria-label="Навигация">
+        <a href="#quiz">Расчёт цены</a>
+        <a href="#projects">Проекты</a>
+        <a href="#steps">Как работаем</a>
+      </nav>
+      <div class="header-actions">
+        <a class="phone-link" href="tel:+79272868888">+7 927 286-88-88</a>
+        <a class="btn btn-primary btn-sm" href="https://t.me/KaaY_Mebel" target="_blank" rel="noopener"><span class="btn-text-full">Написать в Telegram</span><span class="btn-text-short">Telegram</span></a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow"><span class="eyebrow-dot"></span>Прямой производитель · на связи 24/7</div>
+          <h1>Кухни и шкафы на заказ <em>под ваши размеры</em></h1>
+          <p class="hero-lead">
+            Замерим, спроектируем и изготовим встроенную мебель для квартир и домов в Химках, Москве и области. Без наценок салонов и переплаты за лишние сантиметры.
+          </p>
+          <div class="hero-offer">Каменная мойка в подарок при заказе кухни</div>
+          <div class="hero-ctas">
+            <a class="btn btn-accent" href="#quiz">Рассчитать стоимость за 1 минуту</a>
+            <a class="btn btn-outline" href="https://t.me/KaaY_Mebel" target="_blank" rel="noopener">Задать вопрос в Telegram</a>
+          </div>
+          <div class="proof-row">
+            <div class="proof-item">
+              <strong>До 30% выгоднее</strong>
+              <span>цены от производства без салонов</span>
+            </div>
+            <div class="proof-item">
+              <strong>Расчёт за 15 минут</strong>
+              <span>под ваши размеры в переписке</span>
+            </div>
+            <div class="proof-item">
+              <strong>По договору</strong>
+              <span>замер, доставка и монтаж под ключ</span>
+            </div>
+          </div>
+        </div>
+        <div class="hero-media">
+          <img class="hero-photo" src="assets/hero_khimki.jpg" alt="Двухцветная кухня KAAY Мебель в Химках с витринами и подсветкой" />
+          <div class="hero-caption">
+            <div>
+              <strong>Проект в Химках</strong>
+              <span>Витрины с подсветкой и встроенная техника</span>
+            </div>
+            <span class="hero-badge">Реализовано</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-stone" id="quiz">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Онлайн-расчёт стоимости</h2>
+            <p>Ответьте на 4 коротких вопроса — получите ориентировочный бюджет и готовую заявку в Telegram для точного расчёта за 15 минут.</p>
+          </div>
+        </div>
+
+        <div class="quiz-card">
+          <div id="quizFlow">
+            <div class="quiz-top">
+              <span class="quiz-step-label" id="stepLabel">Шаг 1 из 4</span>
+              <span style="font-size:13px;color:var(--muted);font-weight:600;">Без звонков и спама</span>
+            </div>
+            <div class="quiz-progress">
+              <div class="quiz-progress-bar" id="progressBar"></div>
+            </div>
+            <h3 class="quiz-q" id="quizQuestion"></h3>
+            <div class="quiz-options" id="quizOptions"></div>
+            <div class="quiz-footer">
+              <button type="button" class="btn btn-outline btn-sm" id="prevBtn" style="visibility:hidden;">Назад</button>
+              <button type="button" class="btn btn-primary btn-sm" id="nextBtn">Далее</button>
+            </div>
+          </div>
+
+          <div class="quiz-result" id="quizResult">
+            <div class="result-grid">
+              <div>
+                <span class="quiz-step-label">Ориентировочная стоимость</span>
+                <div class="result-price" id="resultPrice">145 000 – 185 000 ₽</div>
+                <ul class="result-summary" id="resultSummary"></ul>
+                <div class="result-bonus" id="resultBonus">Бонус по акции: каменная мойка в подарок к этой кухне</div>
+                <p style="margin:0;font-size:14px;color:var(--muted);">
+                  Итоговая цена зависит от фурнитуры, столешницы и наполнения. Пришлём точный расчёт и эскиз в Telegram за 15 минут.
+                </p>
+              </div>
+              <div class="result-cta-box">
+                <h3>Получить точный расчёт в Telegram</h3>
+                <p>Нажмите кнопку — откроется чат @KaaY_Mebel с уже заполненными параметрами вашего проекта.</p>
+                <a class="btn btn-accent" id="tgResultLink" href="https://t.me/KaaY_Mebel" target="_blank" rel="noopener">Отправить расчёт в @KaaY_Mebel</a>
+                <button type="button" class="result-reset" id="resetBtn">Изменить параметры расчёта</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="projects">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Реализованные проекты</h2>
+            <p>Живые фотографии мебели, которую мы уже собрали и установили клиентам в Химках, Москве и Подмосковье.</p>
+          </div>
+          <div class="filter-pills" role="tablist" aria-label="Фильтр проектов">
+            <button type="button" class="pill active" data-filter="all">Все работы</button>
+            <button type="button" class="pill" data-filter="kitchen">Кухни</button>
+            <button type="button" class="pill" data-filter="storage">Шкафы и прихожие</button>
+          </div>
+        </div>
+
+        <div class="gallery-grid" id="galleryGrid">
+          <article class="project-card" data-cat="kitchen">
+            <div class="project-img-wrap">
+              <img src="assets/hero_khimki.jpg" alt="Двухцветная кухня в Химках" loading="lazy" />
+            </div>
+            <div class="project-body">
+              <span class="project-meta">Кухня · Химки</span>
+              <h3 class="project-title">Двухцветная кухня с витринами</h3>
+              <p class="project-desc">Светлые нижние фасады, тёплый верхний ярус в потолок, встроенная техника и стеклянные витрины с тёплой подсветкой.</p>
+              <a class="project-link" href="#quiz">Рассчитать похожую →</a>
+            </div>
+          </article>
+
+          <article class="project-card" data-cat="storage">
+            <div class="project-img-wrap">
+              <img src="assets/hallway_greige.jpg" alt="Встроенный шкаф в прихожую с мягкой зоной" loading="lazy" />
+            </div>
+            <div class="project-body">
+              <span class="project-meta">Прихожая · Москва</span>
+              <h3 class="project-title">Шкаф до потолка и мягкая зона</h3>
+              <p class="project-desc">Встроенная система хранения с латунными ручками, антресолями, контурной подсветкой потолка и мягкой панелью для сидения.</p>
+              <a class="project-link" href="#quiz">Рассчитать похожий шкаф →</a>
+            </div>
+          </article>
+
+          <article class="project-card" data-cat="kitchen">
+            <div class="project-img-wrap">
+              <img src="assets/kitchen_island.jpg" alt="Светлая кухня с островом и витриной" loading="lazy" />
+            </div>
+            <div class="project-body">
+              <span class="project-meta">Кухня с островом · МО</span>
+              <h3 class="project-title">Светлая глянцевая кухня с островом</h3>
+              <p class="project-desc">Просторная планировка у окна с высоким пеналом-витриной, островом, золотой фурнитурой и продуманной рабочей зоной.</p>
+              <a class="project-link" href="#quiz">Рассчитать похожую →</a>
+            </div>
+          </article>
+
+          <article class="project-card" data-cat="kitchen">
+            <div class="project-img-wrap">
+              <img src="assets/studio_wood.jpg" alt="Кухня для студии с древесными фасадами" loading="lazy" />
+            </div>
+            <div class="project-body">
+              <span class="project-meta">Кухня-студия · Москва</span>
+              <h3 class="project-title">Компактная кухня с тёплым деревом</h3>
+              <p class="project-desc">Нижние фасады с выразительной текстурой дерева, светлый верх с рифлёной стеклянной витриной и мягкая подсветка фартука.</p>
+              <a class="project-link" href="#quiz">Рассчитать похожую →</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-stone" id="steps">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Как мы работаем</h2>
+            <p>Прозрачный маршрут от первого сообщения в Telegram до готовой установленной мебели.</p>
+          </div>
+        </div>
+        <div class="steps-grid">
+          <div class="step-card">
+            <div class="step-num">01</div>
+            <h3>Расчёт за 15 минут</h3>
+            <p>Пишете размеры или фото ниши в Telegram — называем понятную вилку цены без скрытых доплат.</p>
+          </div>
+          <div class="step-card">
+            <div class="step-num">02</div>
+            <h3>Замер и образцы</h3>
+            <p>Приезжаем на объект в Химках, Москве или области с образцами фасадов, столешниц и фурнитуры.</p>
+          </div>
+          <div class="step-card">
+            <div class="step-num">03</div>
+            <h3>Производство</h3>
+            <p>Согласуем 3D-проект, фиксируем смету и сроки в договоре и запускаем заказ на производстве.</p>
+          </div>
+          <div class="step-card">
+            <div class="step-num">04</div>
+            <h3>Доставка и монтаж</h3>
+            <p>Аккуратно привозим, поднимаем и собираем мебель под ключ, проверяем зазоры и подсветку.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand">KAAY Мебель</div>
+          <div class="footer-sub">Кухни, шкафы и прихожие на заказ в Химках, Москве и Московской области. Прямое производство, работа 24/7.</div>
+        </div>
+        <div class="footer-contacts">
+          <a class="btn btn-accent btn-sm" href="https://t.me/KaaY_Mebel" target="_blank" rel="noopener">Личный чат @KaaY_Mebel</a>
+          <a class="btn btn-outline btn-sm" style="color:#fffdf9;border-color:rgba(255,253,249,0.28);" href="https://t.me/kaaymebel" target="_blank" rel="noopener">Канал @kaaymebel</a>
+          <a class="btn btn-outline btn-sm" style="color:#fffdf9;border-color:rgba(255,253,249,0.28);" href="tel:+79272868888">+7 927 286-88-88</a>
+        </div>
+      </div>
+      <div class="footer-note">
+        <span>© KAAY Мебель · Химки и Москва</span>
+        <span>Демо-концепт первого экрана и квиз-расчёта (не для индексации)</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const steps = [
+        {
+          key: 'type',
+          q: 'Какую мебель хотите рассчитать?',
+          options: [
+            { label: 'Кухня на заказ', desc: 'Прямая, угловая или с островом', base: 105000, isKitchen: true },
+            { label: 'Шкаф до потолка', desc: 'Распашной или встроенный в нишу', base: 68000, isKitchen: false },
+            { label: 'Прихожая под ключ', desc: 'Шкаф, антресоли и мягкая зона', base: 78000, isKitchen: false },
+            { label: 'Комплект: кухня + шкаф', desc: 'Единый стиль для всей квартиры', base: 165000, isKitchen: true }
+          ]
+        },
+        {
+          key: 'shape',
+          q: 'Какая планировка планируется?',
+          options: [
+            { label: 'Прямая', desc: 'Вдоль одной стены', mult: 1.0 },
+            { label: 'Угловая', desc: 'Максимум места для хранения', mult: 1.24 },
+            { label: 'П-образная / с островом', desc: 'Просторный проект для кухни-гостиной', mult: 1.48 },
+            { label: 'Встроенная в нишу', desc: 'Точная подгонка от стены до стены', mult: 1.08 }
+          ]
+        },
+        {
+          key: 'size',
+          q: 'Примерная длина или ширина?',
+          options: [
+            { label: 'До 2,5 м', desc: 'Компактный формат для студии или коридора', mult: 0.92 },
+            { label: '2,5 – 4 м', desc: 'Самый популярный размер для квартир', mult: 1.18 },
+            { label: 'Более 4 м', desc: 'Крупный проект или загородный дом', mult: 1.45 },
+            { label: 'Пока не замеряли', desc: 'Посчитаем базовый ориентир и уточним на замере', mult: 1.1 }
+          ]
+        },
+        {
+          key: 'material',
+          q: 'Какие фасады нравятся больше?',
+          options: [
+            { label: 'Эмаль', desc: 'Гладкая или с фрезеровкой, любой оттенок', mult: 1.22 },
+            { label: 'AGT-панели', desc: 'Стойкое матовое или глянцевое покрытие', mult: 1.08 },
+            { label: 'Плёнка ПВХ', desc: 'Практичный и выгодный вариант на каждый день', mult: 0.94 },
+            { label: 'Шпон / дерево', desc: 'Выразительная фактура и премиальный вид', mult: 1.32 }
+          ]
+        }
+      ];
+
+      const state = {
+        idx: 0,
+        answers: {
+          type: 0,
+          shape: 0,
+          size: 1,
+          material: 1
+        }
+      };
+
+      const flowEl = document.getElementById('quizFlow');
+      const resultEl = document.getElementById('quizResult');
+      const stepLabel = document.getElementById('stepLabel');
+      const progressBar = document.getElementById('progressBar');
+      const questionEl = document.getElementById('quizQuestion');
+      const optionsEl = document.getElementById('quizOptions');
+      const prevBtn = document.getElementById('prevBtn');
+      const nextBtn = document.getElementById('nextBtn');
+      const resultPrice = document.getElementById('resultPrice');
+      const resultSummary = document.getElementById('resultSummary');
+      const resultBonus = document.getElementById('resultBonus');
+      const tgResultLink = document.getElementById('tgResultLink');
+      const resetBtn = document.getElementById('resetBtn');
+
+      function formatRub(val) {
+        const rounded = Math.round(val / 5000) * 5000;
+        return rounded.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' ₽';
+      }
+
+      function renderStep() {
+        const step = steps[state.idx];
+        stepLabel.textContent = 'Шаг ' + (state.idx + 1) + ' из ' + steps.length;
+        progressBar.style.width = ((state.idx + 1) / steps.length * 100) + '%';
+        questionEl.textContent = step.q;
+        prevBtn.style.visibility = state.idx === 0 ? 'hidden' : 'visible';
+        nextBtn.textContent = state.idx === steps.length - 1 ? 'Показать расчёт' : 'Далее';
+
+        optionsEl.innerHTML = '';
+        step.options.forEach(function (opt, i) {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'quiz-opt' + (state.answers[step.key] === i ? ' active' : '');
+          btn.innerHTML = '<strong>' + opt.label + '</strong><span>' + opt.desc + '</span>';
+          btn.addEventListener('click', function () {
+            state.answers[step.key] = i;
+            Array.from(optionsEl.children).forEach(function (c) { c.classList.remove('active'); });
+            btn.classList.add('active');
+          });
+          optionsEl.appendChild(btn);
+        });
+      }
+
+      function showResult() {
+        const t = steps[0].options[state.answers.type];
+        const s = steps[1].options[state.answers.shape];
+        const z = steps[2].options[state.answers.size];
+        const m = steps[3].options[state.answers.material];
+
+        const est = t.base * s.mult * z.mult * m.mult;
+        const low = formatRub(est * 0.88);
+        const high = formatRub(est * 1.15);
+
+        resultPrice.textContent = low.replace(' ₽', '') + ' – ' + high;
+        resultSummary.innerHTML =
+          '<li>' + t.label + '</li>' +
+          '<li>' + s.label + '</li>' +
+          '<li>' + z.label + '</li>' +
+          '<li>' + m.label + '</li>';
+
+        if (t.isKitchen) {
+          resultBonus.style.display = 'block';
+          resultBonus.textContent = 'Акция: каменная мойка в подарок при заказе этой кухни';
+        } else {
+          resultBonus.style.display = 'none';
+        }
+
+        const msg = 'Здравствуйте! Хочу точный расчёт с сайта: ' +
+          t.label + ', ' + s.label + ', длина ' + z.label + ', фасады ' + m.label +
+          ' (ориентир ' + low.replace(' ₽', '') + ' – ' + high + ').';
+        tgResultLink.href = 'https://t.me/KaaY_Mebel?text=' + encodeURIComponent(msg);
+
+        flowEl.style.display = 'none';
+        resultEl.classList.add('active');
+      }
+
+      prevBtn.addEventListener('click', function () {
+        if (state.idx > 0) {
+          state.idx -= 1;
+          renderStep();
+        }
+      });
+
+      nextBtn.addEventListener('click', function () {
+        if (state.idx < steps.length - 1) {
+          state.idx += 1;
+          renderStep();
+        } else {
+          showResult();
+        }
+      });
+
+      resetBtn.addEventListener('click', function () {
+        state.idx = 0;
+        resultEl.classList.remove('active');
+        flowEl.style.display = 'block';
+        renderStep();
+      });
+
+      renderStep();
+
+      // Gallery filter
+      const pills = document.querySelectorAll('.pill[data-filter]');
+      const cards = document.querySelectorAll('.project-card[data-cat]');
+      pills.forEach(function (pill) {
+        pill.addEventListener('click', function () {
+          const filter = pill.getAttribute('data-filter');
+          pills.forEach(function (p) { p.classList.remove('active'); });
+          pill.classList.add('active');
+          cards.forEach(function (card) {
+            const cat = card.getAttribute('data-cat');
+            if (filter === 'all' || cat === filter) {
+              card.classList.remove('hidden');
+            } else {
+              card.classList.add('hidden');
+            }
+          });
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
