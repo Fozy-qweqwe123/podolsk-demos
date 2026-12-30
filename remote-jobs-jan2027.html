@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Удалённые вакансии и проекты · Январь 2027</title>
+  <style>
+    :root {
+      --bg: #f1f5f9; --surface: #fff; --ink: #0f172a; --muted: #526071; --line: #d4e1ec;
+      --ai-bg: #eef2ff; --ai-tx: #4338ca; --ai-bd: #c7d2fe;
+      --web-bg: #ecfdf5; --web-tx: #047857; --web-bd: #a7f3d0;
+      --wb-bg: #fdf2f8; --wb-tx: #be185d; --wb-bd: #fbcfe8;
+      --ok-bg: #ecfdf5; --ok-tx: #047857; --ok-bd: #a7f3d0;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0; padding: 12px 12px 72px; background: var(--bg); color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; line-height: 1.45;
+    }
+    .wrap { max-width: 740px; margin: 0 auto; }
+    .top {
+      background: var(--surface); border: 1px solid var(--line); border-radius: 16px;
+      padding: 14px 16px; margin-bottom: 12px; box-shadow: 0 2px 10px rgba(15,23,42,0.04);
+    }
+    h1 { margin: 0 0 4px; font-size: 20px; letter-spacing: -0.02em; }
+    .sub { margin: 0; font-size: 13px; color: var(--muted); }
+    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 12px; }
+    .stat { background: #f8fafc; border: 1px solid var(--line); border-radius: 12px; padding: 8px; text-align: center; }
+    .stat strong { display: block; font-size: 20px; line-height: 1.1; }
+    .stat span { font-size: 11px; color: var(--muted); font-weight: 600; }
+    .tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin: 10px 0 12px; position: sticky; top: 0; z-index: 20; background: rgba(241,245,249,0.94); padding: 6px 0; }
+    .tab {
+      border: 1px solid var(--line); background: #fff; color: #334155; border-radius: 10px;
+      padding: 9px 4px; font-size: 12px; font-weight: 700; cursor: pointer; font-family: inherit;
+    }
+    .tab.active { background: #0f172a; color: #fff; border-color: #0f172a; }
+    .card {
+      background: var(--surface); border: 1px solid var(--line); border-radius: 16px;
+      padding: 14px; margin-bottom: 12px; box-shadow: 0 3px 12px rgba(15,23,42,0.04);
+    }
+    .card.is-done { border-left: 4px solid #16a34a; opacity: 0.78; }
+    .card-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 6px; }
+    .src { font-size: 11px; font-weight: 800; background: #e2e8f0; color: #0f172a; padding: 3px 8px; border-radius: 8px; }
+    .sal { font-size: 14px; font-weight: 800; color: #047857; }
+    h2 { margin: 2px 0 4px; font-size: 17px; line-height: 1.28; }
+    .meta { font-size: 13px; color: var(--muted); margin-bottom: 8px; }
+    .badge { display: inline-block; font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 8px; margin-bottom: 8px; }
+    .b-ai { background: var(--ai-bg); color: var(--ai-tx); border: 1px solid var(--ai-bd); }
+    .b-web { background: var(--web-bg); color: var(--web-tx); border: 1px solid var(--web-bd); }
+    .b-wb { background: var(--wb-bg); color: var(--wb-tx); border: 1px solid var(--wb-bd); }
+    .sum { font-size: 13px; color: #334155; margin-bottom: 8px; }
+    .msg { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 11px; padding: 10px 12px; font-size: 13px; color: #1e293b; margin-bottom: 10px; white-space: pre-wrap; }
+    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 8px; }
+    .btn-copy, .btn-open, .btn-st {
+      display: flex; align-items: center; justify-content: center; min-height: 44px; border-radius: 11px;
+      font-size: 13px; font-weight: 700; text-decoration: none; cursor: pointer; font-family: inherit; border: 1px solid var(--line);
+    }
+    .btn-copy { background: #0f172a; color: #fff; border-color: #0f172a; }
+    .btn-copy.done { background: #059669; border-color: #059669; }
+    .btn-open { background: #eef2ff; color: #3730a3; border-color: #c7d2fe; }
+    .btn-st { width: 100%; min-height: 36px; font-size: 12px; background: #fff; color: #475569; }
+    .btn-st.on { background: var(--ok-bg); color: var(--ok-tx); border-color: var(--ok-bd); }
+    @media (max-width: 520px) { .tabs { grid-template-columns: repeat(2, 1fr); } }
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <h1>Удалённые вакансии и проекты · Декабрь 2026 / Январь 2027</h1>
+    <p class="sub">Строго удалёнка, без офиса и холодных звонков. Все ссылки проверены HTTP 200, письма готовы к копированию в 1 тап.</p>
+    <div class="stats">
+      <div class="stat"><strong id="sAll">16</strong><span>Всего</span></div>
+      <div class="stat"><strong id="sDone">0</strong><span>Откликнулся</span></div>
+      <div class="stat"><strong>6 / 5 / 5</strong><span>ИИ / Веб / WB</span></div>
+    </div>
+  </div>
+  <div class="tabs">
+    <button type="button" class="tab active" data-t="all">Все (16)</button>
+    <button type="button" class="tab" data-t="ai_bots">ИИ и боты (6)</button>
+    <button type="button" class="tab" data-t="web_sites">Сайты (5)</button>
+    <button type="button" class="tab" data-t="wb_excel">WB и Excel (5)</button>
+  </div>
+  <div id="list"></div>
+</div>
+<script>
+const JOBS = [
+  {
+    "title": "Инженер по автоматизации и ИИ-агентам",
+    "company": "Lunar HARE",
+    "salary": "по договорённости",
+    "category": "ai_bots",
+    "source": "hh.ru",
+    "url": "https://hh.ru/vacancy/141167280",
+    "published_at": "2026-12-30",
+    "summary": "Нужно поэтапно реализовывать бэклог из 36 задач по автоматизации: интеграции через REST API, генерация документов, Telegram-боты, скрипты и ИИ-агенты на OpenAI/Claude. Формат полностью удалённый на фрилансе (40–80 часов в месяц), оплата почасовая или за задачу.",
+    "cover_letter": "Здравствуйте! Откликаюсь на задачу по автоматизации и ИИ-агентам. Работаю на Python и JS, собираю интеграции через REST API и вебхуки, Telegram-ботов и связки с OpenAI API, автоматизирую таблицы Excel и Google Sheets. Готов брать задачи из бэклога по одной, доводить до стабильной работы и передавать короткую понятную инструкцию для команды. Работаю полностью удалённо, оформлен как самозанятый (НПД), готов обсудить первые задачи и оценку по часам в переписке."
+  },
+  {
+    "title": "AI-инженер / Специалист по автоматизации и развитию бизнеса (ИИ-агенты, вайбкодинг)",
+    "company": "Идеальный турник",
+    "salary": "100 000 – 200 000 ₽ на руки",
+    "category": "ai_bots",
+    "source": "hh.ru",
+    "url": "https://hh.ru/vacancy/140781357",
+    "published_at": "2026-12-29",
+    "summary": "Торговая компания расширяет собственную инфраструктуру автономных ИИ-агентов для обработки заявок, закупок, расчёта маржи и логистики. Предстоит интегрировать ИИ-инструменты с CRM, почтой, парсерами и внутренними API на полностью удалённой основе.",
+    "cover_letter": "Добрый день! Заинтересовала ваша позиция по автоматизации бизнес-процессов на базе ИИ-агентов. Специализируюсь на прикладной автоматизации: Python-скрипты, парсинг данных, расчётные таблицы в Excel, чат-боты и интеграции с OpenAI API и CRM. Нацелен на быстрый запуск рабочих инструментов с измеримым эффектом в экономии времени. Работаю строго удалённо по НПД, удобно держать связь в чате."
+  },
+  {
+    "title": "ИИ-разработчик / ИИ-агенты для e-commerce (проект)",
+    "company": "Заказчик из TG FreeWorkFeed",
+    "salary": "80 000 ₽",
+    "category": "ai_bots",
+    "source": "Telegram",
+    "url": "https://t.me/FreeWorkFeed/4515",
+    "published_at": "2026-12-29",
+    "summary": "Сборка ИИ-агентов для e-commerce (Python/n8n, база знаний RAG, связка с Битрикс24 и Google Таблицами). Отклик через Google-форму внутри поста.",
+    "cover_letter": "Здравствуйте! Работаю с Python, OpenAI API, базами знаний (RAG), Telegram-ботами и автоматизацией Google Таблиц/CRM. Готов собрать решение под задачи e-commerce в понятном тексте без лишних созвонов, работаю по НПД с чеком. Буду рад обсудить детали и показать примеры."
+  },
+  {
+    "title": "Менеджер по AI-автоматизации контент-завода",
+    "company": "ООО МУЛЬСАН",
+    "salary": "от 120 000 ₽ на руки",
+    "category": "ai_bots",
+    "source": "hh.ru",
+    "url": "https://hh.ru/vacancy/140987081",
+    "published_at": "2026-12-22",
+    "summary": "Нужно объединить разрозненные этапы производства контента в единую систему на базе ИИ-агентов: приём исходников, обработка, согласование, публикация и сбор аналитики. Опыт не обязателен, важны самостоятельные запуски автоматизаций через API; формат полностью удалённый.",
+    "cover_letter": "Здравствуйте! Готов подключиться к сборке единого пайплайна для вашего контент-завода. Имею практический опыт связки сервисов через API, написания скриптов автоматизации на Python и подключения ИИ-моделей для обработки данных и отчётности. Умею выстраивать логику статусов, уведомлений и защиты от дублей, а также документировать процесс для команды. Работаю удалённо, самозанятый (НПД)."
+  },
+  {
+    "title": "Вайбкодер / AI-разработчик для автоматизации бизнеса",
+    "company": "Roofevents",
+    "salary": "от 60 000 ₽ на руки",
+    "category": "ai_bots",
+    "source": "hh.ru",
+    "url": "https://hh.ru/vacancy/140053194",
+    "published_at": "2026-12-01",
+    "summary": "Концертная компания ищет специалиста для поэтапной автоматизации внутренних процессов: связка Telegram, Google Sheets, сайтов и CRM, генерация документов и отчётов, создание ИИ-помощников. Полностью удалённый формат с постепенным развитием инструментов без лишней бюрократии.",
+    "cover_letter": "Привет! Отличная задача, как раз под мой профиль. Помогаю командам убирать рутину: настраиваю обмен данными между Telegram, Google Таблицами, Excel и сайтами, автоматизирую сборку документов и отчётов на Python, делаю компактных ИИ-помощников на базе OpenAI. Могу начать с пары самых болезненных ручных процессов и быстро показать рабочий результат. Формат: полностью удалённо, готов работать по НПД."
+  },
+  {
+    "title": "Разработка ИИ-ассистента на базе OpenAI для Wazzup24",
+    "company": "Заказчик на FL.ru",
+    "salary": "10 000 ₽",
+    "category": "ai_bots",
+    "source": "FL.ru",
+    "url": "https://www.fl.ru/projects/5533799/razrabotka-ii-assistenta-na-baze-openai-dlya-wazzup24.html",
+    "published_at": "2026-12-29",
+    "summary": "Требуется разработать ИИ-ассистента на базе OpenAI для автоматических ответов, консультаций и обработки входящих заявок через Wazzup24 с опорой на историю прошлых переписок. Нужна архитектура с передачей готовой заявки менеджеру и возможностью дообучать базу ответов.",
+    "cover_letter": "Здравствуйте! Готов реализовать ИИ-ассистента на базе OpenAI API с подключением к Wazzup24 через вебхуки и API, без обязательной привязки к Битрикс24. Историю переписок можно обезличить, очистить и загрузить в базу знаний (RAG) вместе со скриптом стиля ответов, чтобы вы могли сами обновлять примеры без передачи доступа к клиентской базе. Также настрою паузу бота при подключении менеджера и передачу тёплых заявок. Работаю удалённо, оформлен как самозанятый (НПД). Напишите, пожалуйста, ориентировочный объём диалогов в месяц для точной оценки сроков."
+  },
+  {
+    "title": "Веб / Digital-дизайнер",
+    "company": "СИНЕРГИЯ",
+    "salary": "100 000 ₽ на руки",
+    "category": "web_sites",
+    "source": "hh.ru",
+    "url": "https://hh.ru/vacancy/140400087",
+    "published_at": "2026-12-29",
+    "summary": "Нужно создавать лендинги с нуля от структуры и дизайна до сборки готовых адаптивных страниц, пересобирать страницы под новые акции и готовить рекламные креативы. Активно приветствуется практический опыт работы с ИИ-инструментами; работа полностью удалённая.",
+    "cover_letter": "Здравствуйте! Откликаюсь на вакансию Веб / Digital-дизайнера. Собираю адаптивные лендинги под ключ: от структуры и дизайна до готовой страницы на HTML/CSS/JS или Tilda, плюс использую нейросети для генерации визуалов и ускорения рутинных задач. Быстро вношу правки, аккуратно работаю с мобильной версией и сетками. Ищу полностью удалённый формат, работаю по НПД."
+  },
+  {
+    "title": "Верстальщик",
+    "company": "Инспиритум",
+    "salary": "до 80 000 ₽ на руки",
+    "category": "web_sites",
+    "source": "hh.ru",
+    "url": "https://hh.ru/vacancy/140841028",
+    "published_at": "2026-12-21",
+    "summary": "Международная IT-компания ищет HTML-верстальщика для адаптивной компонентной вёрстки страниц по макетам, развития CSS/JS-базы и работы с Git. Опыт с Laravel приветствуется, но не обязателен; формат полностью удалённый.",
+    "cover_letter": "Добрый день! Заинтересовала позиция HTML-верстальщика. Уверенно верстаю адаптивные страницы и лендинги на чистом HTML5, CSS3 (Flexbox, Grid) и JS, придерживаюсь компонентного подхода и аккуратного кода, работаю с Git. Готов оперативно прислать примеры готовых страниц и выполнить небольшое тестовое. Формат работы интересует строго удалённый, доступен по НПД."
+  },
+  {
+    "title": "Веб-дизайнер (UI/UX)",
+    "company": "Первая IT-компания",
+    "salary": "50 000 – 70 000 ₽ на руки",
+    "category": "web_sites",
+    "source": "hh.ru",
+    "url": "https://hh.ru/vacancy/140289299",
+    "published_at": "2026-12-09",
+    "summary": "Digital-агентство разрабатывает корпоративные сайты, лендинги, каталоги и веб-интерфейсы, где макеты сразу передаются в вёрстку. Нужен аккуратный специалист со знанием Figma, адаптива и состояний элементов; удалённая работа.",
+    "cover_letter": "Здравствуйте! Откликаюсь на вакансию веб-дизайнера в вашей команде. Помимо дизайна, сам занимаюсь вёрсткой лендингов на HTML/CSS/JS и Tilda, поэтому хорошо понимаю, как макет переходит в код: заранее продумываю сетки, адаптив под мобильные экраны и состояния кнопок и форм. Работаю полностью удалённо, сотрудничество по НПД подходит."
+  },
+  {
+    "title": "Сайт-витрина / каталог бренда уходовой косметики на Tilda (Zero Block + Потоки)",
+    "company": "Заказчик на FL.ru",
+    "salary": "по договорённости",
+    "category": "web_sites",
+    "source": "FL.ru",
+    "url": "https://www.fl.ru/projects/5533763/sayt-vitrina---katalog-brenda-uhodovoy-kosmetiki-na-tilda-zero-block--potoki.html",
+    "published_at": "2026-12-29",
+    "summary": "Нужно собрать имиджевый сайт-каталог бренда косметики на Tilda Publishing: главная в Zero Block под 4 разрешения, 5 карточек товаров с переходами на Ozon и Wildberries, блог на Потоках и скрытая страница /gift. Вся графика, логотип и 3D-рендеры у заказчика готовы; требуется аккуратная сборка и базовая технастройка.",
+    "cover_letter": "Здравствуйте! С удовольствием соберу сайт-витрину на Tilda с чистой типографикой и эстетикой минимализма. Сделаю главную в Zero Block с адаптацией под 4 разрешения, аккуратный каталог с переходом на карточки Ozon и WB, детальные страницы товаров, раздел блога на Потоках, страницу контактов и скрытую страницу /gift. Также подключу мета-теги, OpenGraph, фавикон, плашку cookie и Яндекс Метрику. Работаю удалённо как самозанятый (НПД). Готов обсудить сроки и точную стоимость после просмотра рендеров."
+  },
+  {
+    "title": "Мобильный лендинг для трёх моделей мангалов",
+    "company": "Заказчик на FL.ru",
+    "salary": "по договорённости",
+    "category": "web_sites",
+    "source": "FL.ru",
+    "url": "https://www.fl.ru/projects/5533659/mobilnyiy-lending-dlya-trh-modeley-mangalov.html",
+    "published_at": "2026-12-28",
+    "summary": "Требуется запуск мобильного лендинга под ключ для сравнения трёх моделей мангалов: структура, тексты, дизайн, адаптивная вёрстка, размещение и события в Яндекс Метрике с передачей кода модели. Важны простота выбора со смартфона и передача исходников с возможностью менять характеристики.",
+    "cover_letter": "Добрый день! Готов собрать быстрый мобильный лендинг под ключ с удобным сравнением трёх моделей на первом экране и понятным переходом к покупке или вопросу менеджеру. Могу реализовать как на Tilda, так и чистой вёрсткой HTML/CSS/JS с простым редактированием характеристик, передачей исходников, сохранением UTM-меток и точной настройкой целей в Яндекс Метрике без дублей. Работаю удалённо по НПД. Напишите, пожалуйста, есть ли уже фото и ссылки на карточки товаров, чтобы точно оценить срок и бюджет."
+  },
+  {
+    "title": "Дизайнер инфографики WB|Ozon",
+    "company": "Birka Art",
+    "salary": "от 80 000 ₽ на руки",
+    "category": "wb_excel",
+    "source": "hh.ru",
+    "url": "https://hh.ru/vacancy/140319208",
+    "published_at": "2026-12-30",
+    "summary": "Популярный бренд одежды и нижнего белья на Wildberries и Ozon ищет дизайнера продающей инфографики для карточек товаров. Полностью удалённый формат работы с регулярным потоком задач и оплатой от 80 000 ₽ на руки.",
+    "cover_letter": "Здравствуйте! Откликаюсь на вакансию дизайнера инфографики для WB и Ozon. Делаю чистые, читаемые на смартфонах карточки товаров с акцентом на преимущества и конверсию, учитываю зоны бейджей маркетплейсов и умею ускорять подготовку фонов с помощью нейросетей. Готов прислать примеры работ и выполнить тестовый слайд. Работаю полностью удалённо, оформлен по НПД."
+  },
+  {
+    "title": "Аналитик товаров на маркетплейсах (анализ и поиск новых товаров)",
+    "company": "ИП Чебаненко Илья Валентинович",
+    "salary": "60 000 – 80 000 ₽ на руки",
+    "category": "wb_excel",
+    "source": "hh.ru",
+    "url": "https://hh.ru/vacancy/140289288",
+    "published_at": "2026-12-30",
+    "summary": "Компания в нише электроники и бытовой техники ищет аналитика для расчёта продаж, прибыльности и оборачиваемости текущего ассортимента, а также поиска перспективных новинок на Wildberries и Ozon. Работа полностью удалённая, с фокусом на цифры и аналитические таблицы.",
+    "cover_letter": "Добрый день! Заинтересовала ваша вакансия аналитика товаров для маркетплейсов. Уверенно работаю с таблицами Excel и Google Sheets (формулы, сводные таблицы, юнит-экономика), умею собирать и структурировать данные с помощью Python-скриптов и парсинга для быстрого сравнения конкурентов. Нацелен на прозрачные отчёты без ручной рутины. Формат работы строго удалённый, самозанятый (НПД)."
+  },
+  {
+    "title": "Дизайнер карточек (маркетплейсы)",
+    "company": "Brands Go Digital",
+    "salary": "60 000 – 70 000 ₽ на руки",
+    "category": "wb_excel",
+    "source": "hh.ru",
+    "url": "https://hh.ru/vacancy/141049705",
+    "published_at": "2026-12-29",
+    "summary": "Агентство по управлению брендами на WB и Ozon ищет дизайнера для главных и дополнительных слайдов, инфографики и рич-контента, а также подготовки вариантов под A/B-тесты. Приветствуется использование ИИ для генерации и обработки изображений; работа полностью удалённая.",
+    "cover_letter": "Здравствуйте! Откликаюсь на позицию дизайнера карточек для WB и Ozon. Создаю серии слайдов, инфографику и рич-контент в единой айдентике, активно использую нейросети для генерации и обработки изображений и быстро готовлю вариации обложек под A/B-тесты. Комфортен удалённый формат и общение по задачам в чате, готов работать по НПД."
+  },
+  {
+    "title": "Дизайнер инфографики Wildberries",
+    "company": "ИП Абдуллаев Фархад Вагиф Оглы",
+    "salary": "от 50 000 ₽ на руки",
+    "category": "wb_excel",
+    "source": "hh.ru",
+    "url": "https://hh.ru/vacancy/140490753",
+    "published_at": "2026-12-30",
+    "summary": "Нужен дизайнер инфографики для WB и Ozon со знанием AI-инструментов: разработка главных слайдов, lifestyle-визуалов, слайдов преимуществ и характеристик, а также редизайн существующих карточек. Формат полностью удалённый, оплата от 50 000 ₽ на руки.",
+    "cover_letter": "Добрый день! Работаю как раз на стыке дизайна карточек для WB/Ozon и ИИ-инструментов. Собираю главные и дополнительные слайды с понятной иерархией текста и акцентами на выгоду, умею аккуратно интегрировать товар в lifestyle-сцены с помощью нейросетей и редизайнить старые карточки под актуальные требования площадок. Работаю полностью удалённо по НПД, готов прислать портфолио в переписке."
+  },
+  {
+    "title": "Инфографика для Ozon: складные мебельные кронштейны (6 слайдов + адаптация под 3 цвета)",
+    "company": "Заказчик на FL.ru",
+    "salary": "по договорённости",
+    "category": "wb_excel",
+    "source": "FL.ru",
+    "url": "https://www.fl.ru/projects/5533592/infografika-dlya-ozon-skladnyie-mebelnyie-kronshteynyi-6-slaydov--adaptatsiya-pod-3-tsveta.html",
+    "published_at": "2026-12-26",
+    "summary": "Нужно оформить продающую карточку товара на Ozon из 6 слайдов и адаптировать её под два дополнительных цвета (светло-серый, белый, чёрный). У заказчика уже готовы фотореалистичные 3D-рендеры кронштейнов в высоком разрешении.",
+    "cover_letter": "Здравствуйте! Отлично, что у вас уже готовы качественные 3D-рендеры во всех трёх цветах: смогу быстро и аккуратно собрать базовую серию из 6 слайдов с понятными размерами, комплектацией и акцентом на надёжность, а затем чисто адаптировать макеты под оставшиеся 2 цвета. Обязательно учту зоны плашек и бейджей Ozon, чтобы ничего не перекрывалось на мобильных экранах. Работаю удалённо как самозанятый (НПД). Напишите, пожалуйста, нужны ли правки по тексту или ТЗ уже готово, чтобы озвучить точную цену и срок."
+  }
+];
+const KEY = 'remote_jobs_jan2027_v1';
+let doneMap = {};
+try { doneMap = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) {}
+let tab = 'all';
+const listEl = document.getElementById('list');
+function esc(s) { return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]); }
+function save() { try { localStorage.setItem(KEY, JSON.stringify(doneMap)); } catch (e) {} }
+function copyTxt(t, b) {
+  const ok = () => { const o = b.textContent; b.textContent = 'Скопировано'; b.classList.add('done'); setTimeout(() => { b.textContent = o; b.classList.remove('done'); }, 1200); };
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(ok).catch(() => fb(t, ok));
+  else fb(t, ok);
+}
+function fb(t, cb) { const ta = document.createElement('textarea'); ta.value = t; ta.style.position = 'fixed'; ta.style.opacity = '0'; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); } catch (e) {} document.body.removeChild(ta); cb(); }
+function render() {
+  document.getElementById('sDone').textContent = JOBS.filter(j => doneMap[j.url]).length;
+  const rows = JOBS.filter(j => tab === 'all' || j.category === tab);
+  listEl.innerHTML = rows.map(j => {
+    const isDone = !!doneMap[j.url];
+    const bCls = j.category === 'ai_bots' ? 'b-ai' : j.category === 'web_sites' ? 'b-web' : 'b-wb';
+    const bLbl = j.category === 'ai_bots' ? 'ИИ и боты' : j.category === 'web_sites' ? 'Сайты и вёрстка' : 'WB и Excel';
+    return `<article class="card ${isDone ? 'is-done' : ''}">
+      <div class="card-top"><span class="src">${esc(j.source)} · ${esc(j.published_at)}</span><span class="sal">${esc(j.salary)}</span></div>
+      <h2>${esc(j.title)}</h2>
+      <div class="meta">${esc(j.company)}</div>
+      <span class="badge ${bCls}">${bLbl}</span>
+      <div class="sum">${esc(j.summary)}</div>
+      <div class="msg">${esc(j.cover_letter)}</div>
+      <div class="row">
+        <button type="button" class="btn-copy" data-copy-url="${esc(j.url)}">Коп. отклик</button>
+        <a class="btn-open" href="${esc(j.url)}" target="_blank" rel="noopener">Открыть ↗</a>
+      </div>
+      <button type="button" class="btn-st ${isDone ? 'on' : ''}" data-toggle="${esc(j.url)}">${isDone ? '✓ Отклик отмечен' : 'Отметить как отправленный'}</button>
+    </article>`;
+  }).join('');
+}
+listEl.addEventListener('click', e => {
+  const c = e.target.closest('[data-copy-url]');
+  if (c) { const j = JOBS.find(x => x.url === c.dataset.copyUrl); if (j) copyTxt(j.cover_letter, c); return; }
+  const t = e.target.closest('[data-toggle]');
+  if (t) { doneMap[t.dataset.toggle] = !doneMap[t.dataset.toggle]; save(); render(); }
+});
+document.querySelectorAll('.tab').forEach(b => b.addEventListener('click', () => {
+  document.querySelectorAll('.tab').forEach(x => x.classList.remove('active'));
+  b.classList.add('active'); tab = b.dataset.t; render();
+}));
+render();
+</script>
+</body>
+</html>
