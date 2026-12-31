@@ -535,22 +535,6 @@
       padding: 36px;
     }
 
-    .weld-stage {
-      width: 100%;
-      height: 84px;
-      margin-bottom: 28px;
-      border-radius: 2px;
-      background-color: #0E1218;
-      border: 1px solid var(--line-dark);
-      overflow: hidden;
-    }
-
-    .weld-stage svg {
-      width: 100%;
-      height: 100%;
-      display: block;
-    }
-
     .brief-panel h3 {
       margin: 0 0 8px;
       font-family: var(--font-display);
@@ -899,13 +883,13 @@
                 <span class="control-value" id="lblAlloy">Алюминий</span>
               </div>
               <div class="segmented" role="radiogroup" aria-label="Выбор металла">
-                <input type="radio" name="alloy" id="alloy-al" value="Алюминий" data-color="#D7E2EC" data-tint="#89C9F8" checked />
+                <input type="radio" name="alloy" id="alloy-al" value="Алюминий" checked />
                 <label for="alloy-al">Алюминий</label>
-                <input type="radio" name="alloy" id="alloy-ss" value="Нержавейка" data-color="#E7C98B" data-tint="#B88346" />
+                <input type="radio" name="alloy" id="alloy-ss" value="Нержавейка" />
                 <label for="alloy-ss">Нержавейка</label>
-                <input type="radio" name="alloy" id="alloy-ti" value="Титан и латунь" data-color="#76B7FF" data-tint="#9E7AF2" />
+                <input type="radio" name="alloy" id="alloy-ti" value="Титан и латунь" />
                 <label for="alloy-ti">Титан</label>
-                <input type="radio" name="alloy" id="alloy-st" value="Сталь и трубы" data-color="#9BA7B4" data-tint="#5E6B78" />
+                <input type="radio" name="alloy" id="alloy-st" value="Сталь и трубы" />
                 <label for="alloy-st">Сталь</label>
               </div>
             </div>
@@ -948,20 +932,6 @@
           </div>
 
           <aside class="brief-panel reveal" aria-live="polite">
-            <div class="weld-stage" aria-hidden="true">
-              <svg viewBox="0 0 480 84" preserveAspectRatio="none" id="weldSvg">
-                <defs>
-                  <linearGradient id="beadGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-                    <stop offset="0%" id="gradTop" stop-color="#D7E2EC" />
-                    <stop offset="52%" id="gradMid" stop-color="#89C9F8" />
-                    <stop offset="100%" id="gradBot" stop-color="#293543" />
-                  </linearGradient>
-                </defs>
-                <line x1="0" y1="42" x2="480" y2="42" stroke="rgba(242,245,248,0.12)" stroke-width="1" />
-                <g id="beadGroup"></g>
-              </svg>
-            </div>
-
             <h3>Точная смета по двум фото</h3>
             <p class="brief-note">Сделайте общий кадр детали и крупный план трещины с линейкой или монетой рядом. Честная цена без доплат на месте.</p>
 
@@ -1099,23 +1069,6 @@
 
       const waCta = document.getElementById('waCta');
       const copyBrief = document.getElementById('copyBrief');
-      const beadGroup = document.getElementById('beadGroup');
-      const gradTop = document.getElementById('gradTop');
-      const gradMid = document.getElementById('gradMid');
-
-      function drawBead(lengthCm, colorTop, colorMid) {
-        gradTop.setAttribute('stop-color', colorTop);
-        gradMid.setAttribute('stop-color', colorMid);
-        const count = Math.max(6, Math.min(28, Math.round(lengthCm / 3.4)));
-        const span = Math.min(420, count * 14.5);
-        const startX = (480 - span) / 2;
-        let out = '';
-        for (let i = 0; i < count; i++) {
-          const cx = startX + i * 14.5;
-          out += '<ellipse cx="' + cx.toFixed(1) + '" cy="42" rx="10" ry="15" fill="url(#beadGrad)" stroke="rgba(11,14,18,0.55)" stroke-width="1.2" />';
-        }
-        beadGroup.innerHTML = out;
-      }
 
       let currentText = '';
 
@@ -1123,8 +1076,6 @@
         const alloyEl = document.querySelector('input[name="alloy"]:checked');
         const methodEl = document.querySelector('input[name="method"]:checked');
         const alloy = alloyEl ? alloyEl.value : 'Алюминий';
-        const colorTop = alloyEl ? alloyEl.dataset.color : '#D7E2EC';
-        const colorMid = alloyEl ? alloyEl.dataset.tint : '#89C9F8';
         const method = methodEl ? methodEl.value : 'Аргон TIG';
         const lengthCm = Number(seamRange.value || 15);
         const formatText = calloutSwitch.checked
@@ -1139,8 +1090,6 @@
         sumMethod.textContent = method;
         sumLength.textContent = 'около ' + lengthCm + ' см';
         sumFormat.textContent = formatText;
-
-        drawBead(lengthCm, colorTop, colorMid);
 
         currentText = 'Здравствуйте! Нужна оценка сварки по фото. Металл: ' + alloy +
           '. Метод: ' + method + '. Длина шва около ' + lengthCm + ' см. Формат: ' + formatText + '.';
