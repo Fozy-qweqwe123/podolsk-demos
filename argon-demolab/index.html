@@ -1,0 +1,1203 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Сварщик аргон. Аргонодуговая сварка TIG в Подольске</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%230B0E12'/%3E%3Ccircle cx='32' cy='32' r='14' fill='%231FA6FF'/%3E%3C/svg%3E" />
+  <meta name="description" content="Аргонодуговая сварка алюминия, нержавейки, титана и латуни в Подольске на Гаражном проезде, 18. Точная оценка по фото детали за 10 минут." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Unbounded:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      /* Palette derived from forged steel, brushed aluminum, and electric argon arc */
+      --bg-dark: #0B0E12;
+      --surface-dark: #131820;
+      --surface-elevated: #1A212C;
+      --bg-aluminum: #EEF2F5;
+      --surface-aluminum: #E3E9EE;
+
+      --ink-light: #F2F5F8;
+      --ink-light-muted: #9BA7B4;
+      --ink-dark: #10151B;
+      --ink-dark-muted: #475361;
+
+      --line-dark: rgba(242, 245, 248, 0.13);
+      --line-light: rgba(16, 21, 27, 0.14);
+
+      --argon: #1FA6FF;
+      --argon-hover: #47B7FF;
+      --argon-ink: #06131E;
+
+      /* Typography: 2 families + strict 3-size body scale below hero */
+      --font-display: 'Unbounded', 'Manrope', sans-serif;
+      --font-body: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --text-heading: clamp(1.85rem, 3.1vw, 2.75rem);
+      --text-body: 1rem;
+      --text-sm: 0.875rem;
+
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+      --container: 1220px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      overflow-x: clip;
+    }
+
+    body {
+      margin: 0;
+      background-color: var(--bg-dark);
+      color: var(--ink-light);
+      font-family: var(--font-body);
+      font-size: var(--text-body);
+      line-height: 1.6;
+      font-variant-numeric: tabular-nums;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: clip;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+      height: auto;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--container);
+      margin: 0 auto;
+      padding: 0 28px;
+    }
+
+    /* Single-line borderless header bleeding cleanly over hero at y = 0 */
+    .site-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 50;
+      border-bottom: 1px solid transparent;
+      background-color: transparent;
+      transition: background-color 220ms var(--ease-out), border-color 220ms var(--ease-out);
+    }
+
+    .site-header.is-scrolled {
+      background-color: rgba(11, 14, 18, 0.94);
+      backdrop-filter: blur(12px);
+      border-bottom-color: var(--line-dark);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      height: 76px;
+    }
+
+    .wordmark {
+      font-family: var(--font-display);
+      font-size: 1.125rem;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      color: var(--ink-light);
+      white-space: nowrap;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+      font-size: var(--text-sm);
+      font-weight: 500;
+      color: var(--ink-light-muted);
+    }
+
+    .nav-links a {
+      transition: color 160ms var(--ease-out);
+      white-space: nowrap;
+    }
+
+    .nav-links a:hover,
+    .nav-links a:focus-visible {
+      color: var(--ink-light);
+    }
+
+    .header-phone {
+      font-size: var(--text-sm);
+      font-weight: 600;
+      color: var(--ink-light);
+      white-space: nowrap;
+      transition: color 160ms var(--ease-out);
+    }
+
+    .header-phone:hover,
+    .header-phone:focus-visible {
+      color: var(--argon);
+    }
+
+    /* Primary action button (at most one per section) */
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 54px;
+      padding: 0 28px;
+      border: 0;
+      border-radius: 4px;
+      background-color: var(--argon);
+      color: var(--argon-ink);
+      font-family: var(--font-body);
+      font-size: var(--text-body);
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 180ms var(--ease-out), transform 180ms var(--ease-out);
+    }
+
+    .btn-primary:hover,
+    .btn-primary:focus-visible {
+      background-color: var(--argon-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-primary:active {
+      transform: translateY(0);
+    }
+
+    .text-action {
+      display: inline-flex;
+      align-items: center;
+      background: transparent;
+      border: 0;
+      padding: 0;
+      color: var(--ink-light-muted);
+      font-family: var(--font-body);
+      font-size: var(--text-sm);
+      font-weight: 600;
+      text-decoration: underline;
+      text-underline-offset: 4px;
+      cursor: pointer;
+      transition: color 160ms var(--ease-out);
+    }
+
+    .text-action:hover,
+    .text-action:focus-visible {
+      color: var(--ink-light);
+    }
+
+    /* Full-bleed photographic takeover hero from y = 0 */
+    .hero {
+      position: relative;
+      min-height: 100dvh;
+      width: 100%;
+      display: flex;
+      align-items: flex-end;
+      padding: 132px 0 88px;
+      background-color: var(--bg-dark);
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 68% center;
+      z-index: 0;
+    }
+
+    .hero-scrim {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      background:
+        linear-gradient(90deg, rgba(11, 14, 18, 0.94) 0%, rgba(11, 14, 18, 0.72) 44%, rgba(11, 14, 18, 0.14) 78%, rgba(11, 14, 18, 0.22) 100%),
+        linear-gradient(180deg, rgba(11, 14, 18, 0.56) 0%, rgba(11, 14, 18, 0) 24%, rgba(11, 14, 18, 0.45) 100%);
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 740px;
+    }
+
+    .hero h1 {
+      margin: 0 0 24px;
+      font-family: var(--font-display);
+      font-size: clamp(2.45rem, 5.7vw, 4.95rem);
+      font-weight: 700;
+      line-height: 0.98;
+      letter-spacing: -0.035em;
+      color: var(--ink-light);
+    }
+
+    .hero-copy {
+      margin: 0 0 36px;
+      font-size: var(--text-body);
+      color: #CBD5E0;
+      max-width: 50ch;
+    }
+
+    /* Section 2: Brushed aluminum light surface for sharp chromatic contrast */
+    .section-aluminum {
+      background-color: var(--bg-aluminum);
+      color: var(--ink-dark);
+      padding: 112px 0;
+    }
+
+    .section-title {
+      margin: 0 0 20px;
+      font-family: var(--font-display);
+      font-size: var(--text-heading);
+      font-weight: 600;
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+      overflow-wrap: break-word;
+    }
+
+    .section-prose {
+      margin: 0;
+      font-size: var(--text-body);
+      max-width: 56ch;
+    }
+
+    .section-aluminum .section-prose {
+      color: var(--ink-dark-muted);
+    }
+
+    .macro-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: 64px;
+      align-items: start;
+    }
+
+    .macro-media {
+      margin: 0;
+    }
+
+    .macro-media img {
+      width: 100%;
+      aspect-ratio: 3 / 2;
+      object-fit: cover;
+      border-radius: 4px;
+    }
+
+    .macro-caption {
+      margin-top: 14px;
+      font-size: var(--text-sm);
+      color: var(--ink-dark-muted);
+      max-width: 58ch;
+    }
+
+    .alloy-list {
+      margin-top: 40px;
+      border-top: 1px solid var(--line-light);
+    }
+
+    .alloy-item {
+      padding: 20px 0;
+      border-bottom: 1px solid var(--line-light);
+      display: grid;
+      grid-template-columns: minmax(0, 160px) minmax(0, 1fr);
+      gap: 20px;
+      align-items: baseline;
+    }
+
+    .alloy-item h3 {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: var(--text-body);
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: var(--ink-dark);
+    }
+
+    .alloy-item p {
+      margin: 0;
+      font-size: var(--text-body);
+      color: var(--ink-dark-muted);
+    }
+
+    /* Section 3: Interactive Weld Estimator Workbench (Dark forged steel) */
+    .section-workbench {
+      background-color: var(--bg-dark);
+      color: var(--ink-light);
+      padding: 112px 0;
+      border-top: 1px solid var(--line-dark);
+    }
+
+    .workbench-head {
+      max-width: 680px;
+      margin-bottom: 56px;
+    }
+
+    .workbench-head .section-prose {
+      color: var(--ink-light-muted);
+    }
+
+    .workbench-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+      gap: 64px;
+      align-items: start;
+    }
+
+    .control-block {
+      margin-bottom: 34px;
+    }
+
+    .control-label {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      margin-bottom: 12px;
+      font-size: var(--text-sm);
+      font-weight: 600;
+      color: var(--ink-light-muted);
+    }
+
+    .control-value {
+      color: var(--ink-light);
+      font-weight: 700;
+    }
+
+    /* Connected segmented radio track (non-button selection control) */
+    .segmented {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      background-color: var(--surface-dark);
+      border: 1px solid var(--line-dark);
+      border-radius: 4px;
+      padding: 4px;
+      gap: 4px;
+    }
+
+    .segmented--3 {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .segmented input {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .segmented label {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 8px 10px;
+      border-radius: 2px;
+      font-size: var(--text-sm);
+      font-weight: 600;
+      color: var(--ink-light-muted);
+      text-align: center;
+      cursor: pointer;
+      transition: background-color 160ms var(--ease-out), color 160ms var(--ease-out);
+    }
+
+    .segmented input:checked + label {
+      background-color: var(--ink-light);
+      color: var(--ink-dark);
+    }
+
+    .segmented input:focus-visible + label {
+      outline: 2px solid var(--argon);
+      outline-offset: 1px;
+    }
+
+    /* Range slider */
+    .seam-range {
+      width: 100%;
+      height: 6px;
+      margin: 10px 0 8px;
+      appearance: none;
+      background: var(--surface-elevated);
+      border-radius: 2px;
+      outline: none;
+      cursor: pointer;
+    }
+
+    .seam-range::-webkit-slider-thumb {
+      appearance: none;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--argon);
+      border: 3px solid var(--bg-dark);
+      cursor: pointer;
+      transition: transform 140ms var(--ease-out);
+    }
+
+    .seam-range::-webkit-slider-thumb:hover {
+      transform: scale(1.1);
+    }
+
+    .seam-range::-moz-range-thumb {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--argon);
+      border: 3px solid var(--bg-dark);
+      cursor: pointer;
+    }
+
+    .range-scale {
+      display: flex;
+      justify-content: space-between;
+      font-size: var(--text-sm);
+      color: var(--ink-light-muted);
+    }
+
+    /* Switch control */
+    .switch-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 18px 0;
+      border-top: 1px solid var(--line-dark);
+      border-bottom: 1px solid var(--line-dark);
+      cursor: pointer;
+    }
+
+    .switch-title {
+      display: block;
+      font-size: var(--text-body);
+      font-weight: 600;
+      color: var(--ink-light);
+    }
+
+    .switch-sub {
+      display: block;
+      font-size: var(--text-sm);
+      color: var(--ink-light-muted);
+    }
+
+    .switch-input {
+      position: relative;
+      flex-shrink: 0;
+      width: 48px;
+      height: 28px;
+      appearance: none;
+      background-color: var(--surface-elevated);
+      border: 1px solid var(--line-dark);
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background-color 180ms var(--ease-out), border-color 180ms var(--ease-out);
+    }
+
+    .switch-input::after {
+      content: "";
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background-color: var(--ink-light);
+      transition: transform 180ms var(--ease-out);
+    }
+
+    .switch-input:checked {
+      background-color: var(--argon);
+      border-color: var(--argon);
+    }
+
+    .switch-input:checked::after {
+      transform: translateX(20px);
+      background-color: var(--argon-ink);
+    }
+
+    /* Right summary surface (clean tinted panel, no nested cards) */
+    .brief-panel {
+      background-color: var(--surface-dark);
+      border: 1px solid var(--line-dark);
+      border-radius: 4px;
+      padding: 36px;
+    }
+
+    .weld-stage {
+      width: 100%;
+      height: 84px;
+      margin-bottom: 28px;
+      border-radius: 2px;
+      background-color: #0E1218;
+      border: 1px solid var(--line-dark);
+      overflow: hidden;
+    }
+
+    .weld-stage svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .brief-panel h3 {
+      margin: 0 0 8px;
+      font-family: var(--font-display);
+      font-size: var(--text-body);
+      font-weight: 600;
+      color: var(--ink-light);
+    }
+
+    .brief-note {
+      margin: 0 0 26px;
+      font-size: var(--text-sm);
+      color: var(--ink-light-muted);
+    }
+
+    .spec-table {
+      margin: 0 0 28px;
+      border-top: 1px solid var(--line-dark);
+    }
+
+    .spec-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 16px;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--line-dark);
+      font-size: var(--text-sm);
+    }
+
+    .spec-row dt {
+      color: var(--ink-light-muted);
+      margin: 0;
+    }
+
+    .spec-row dd {
+      margin: 0;
+      color: var(--ink-light);
+      font-weight: 600;
+      text-align: right;
+    }
+
+    .brief-actions {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 16px;
+    }
+
+    .brief-actions .btn-primary {
+      width: 100%;
+    }
+
+    /* Section 4: Asymmetric Craft Gallery & Services (Machined iron surface) */
+    .section-craft {
+      background-color: var(--surface-dark);
+      color: var(--ink-light);
+      padding: 112px 0;
+      border-top: 1px solid var(--line-dark);
+    }
+
+    .craft-row {
+      display: grid;
+      grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.12fr);
+      gap: 64px;
+      align-items: center;
+      margin-bottom: 96px;
+    }
+
+    .craft-row--reverse {
+      grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+      margin-bottom: 0;
+    }
+
+    .craft-photo-portrait {
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      object-fit: cover;
+      border-radius: 4px;
+    }
+
+    .craft-photo-wide {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      border-radius: 4px;
+    }
+
+    .craft-copy .section-prose {
+      color: var(--ink-light-muted);
+      margin-bottom: 32px;
+    }
+
+    .service-index {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      border-top: 1px solid var(--line-dark);
+    }
+
+    .service-index li {
+      padding: 18px 0;
+      border-bottom: 1px solid var(--line-dark);
+    }
+
+    .service-index h3 {
+      margin: 0 0 6px;
+      font-family: var(--font-display);
+      font-size: var(--text-body);
+      font-weight: 600;
+      color: var(--ink-light);
+    }
+
+    .service-index p {
+      margin: 0;
+      font-size: var(--text-body);
+      color: var(--ink-light-muted);
+      max-width: 58ch;
+    }
+
+    /* Section 5: Direct Workshop Contacts & Footer */
+    .section-contacts {
+      background-color: var(--bg-dark);
+      color: var(--ink-light);
+      padding: 104px 0 48px;
+      border-top: 1px solid var(--line-dark);
+    }
+
+    .contacts-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 64px;
+      align-items: start;
+      padding-bottom: 72px;
+      border-bottom: 1px solid var(--line-dark);
+    }
+
+    .contacts-lead p {
+      margin: 0 0 32px;
+      color: var(--ink-light-muted);
+      max-width: 48ch;
+    }
+
+    .contact-facts {
+      margin: 0;
+      border-top: 1px solid var(--line-dark);
+    }
+
+    .contact-row {
+      display: grid;
+      grid-template-columns: minmax(0, 148px) minmax(0, 1fr);
+      gap: 20px;
+      padding: 18px 0;
+      border-bottom: 1px solid var(--line-dark);
+      align-items: baseline;
+    }
+
+    .contact-row dt {
+      margin: 0;
+      font-size: var(--text-sm);
+      color: var(--ink-light-muted);
+    }
+
+    .contact-row dd {
+      margin: 0;
+      font-size: var(--text-body);
+      font-weight: 600;
+      color: var(--ink-light);
+    }
+
+    .contact-row a {
+      text-decoration: underline;
+      text-underline-offset: 4px;
+      transition: color 160ms var(--ease-out);
+    }
+
+    .contact-row a:hover {
+      color: var(--argon);
+    }
+
+    .footer-bar {
+      padding-top: 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      font-size: var(--text-sm);
+      color: var(--ink-light-muted);
+    }
+
+    /* Subtle reveal motion that never traps elements at opacity 0 */
+    .reveal {
+      transition: opacity 420ms var(--ease-out), transform 420ms var(--ease-out);
+    }
+
+    .reveal.will-animate {
+      opacity: 0;
+      transform: translateY(18px);
+    }
+
+    .reveal.will-animate.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .reveal,
+      .reveal.will-animate,
+      .btn-primary,
+      .site-header,
+      .switch-input,
+      .switch-input::after {
+        transition: none;
+        transform: none;
+        opacity: 1;
+      }
+    }
+
+    @media (max-width: 980px) {
+      .nav-links { display: none; }
+      .macro-layout,
+      .workbench-grid,
+      .craft-row,
+      .craft-row--reverse,
+      .contacts-layout {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 40px;
+      }
+      .craft-row { margin-bottom: 64px; }
+      .craft-row--reverse .craft-photo-wide { order: -1; }
+      .hero-bg { object-position: 74% center; }
+    }
+
+    @media (max-width: 640px) {
+      .container { padding: 0 18px; }
+      .header-inner { height: 64px; }
+      .wordmark { font-size: 1rem; }
+      .hero {
+        min-height: 100svh;
+        padding: 112px 0 48px;
+      }
+      .hero-bg { object-position: 76% 35%; }
+      .hero-scrim {
+        background:
+          linear-gradient(180deg, rgba(11, 14, 18, 0.72) 0%, rgba(11, 14, 18, 0.45) 36%, rgba(11, 14, 18, 0.92) 74%, rgba(11, 14, 18, 0.98) 100%);
+      }
+      .hero h1 {
+        font-size: 2.15rem;
+        line-height: 1.03;
+      }
+      .hero .btn-primary { width: 100%; }
+      .section-aluminum,
+      .section-workbench,
+      .section-craft,
+      .section-contacts {
+        padding: 68px 0;
+      }
+      .alloy-item,
+      .contact-row {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 6px;
+      }
+      .segmented {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .segmented--3 {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .brief-panel { padding: 24px 20px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a href="#top" class="wordmark">Сварщик аргон</a>
+      <nav class="nav-links" aria-label="Разделы сайта">
+        <a href="#metals">Сплавы</a>
+        <a href="#calc">Оценка по фото</a>
+        <a href="#services">Работы</a>
+        <a href="#contacts">Мастерская</a>
+      </nav>
+      <a href="tel:+79854589086" class="header-phone">+7 (985) 458-90-86</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <img class="hero-bg" src="./assets/hero_argon.jpg" alt="Сварщик выполняет аргонодуговую сварку алюминиевого патрубка горелкой TIG на металлическом столе" width="1408" height="768" />
+      <div class="hero-scrim" aria-hidden="true"></div>
+      <div class="container">
+        <div class="hero-content">
+          <h1>Аргоновая сварка в Подольске</h1>
+          <p class="hero-copy">Варим алюминий, нержавейку, титан и латунь без прожогов и деформации. Называем точную цену по фото детали за десять минут.</p>
+          <a href="#calc" class="btn-primary">Рассчитать работу по фото</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-aluminum" id="metals">
+      <div class="container macro-layout">
+        <figure class="macro-media reveal">
+          <img src="./assets/seam_macro.jpg" alt="Макрофото ровного чешуйчатого шва аргоновой сварки на алюминиевой пластине" width="1248" height="832" loading="lazy" />
+          <figcaption class="macro-caption">Чистый аргоновый шов на алюминии: равномерная чешуйчатая геометрия, плотное проплавление корня и отсутствие пор.</figcaption>
+        </figure>
+
+        <div class="reveal">
+          <h2 class="section-title">Ровный герметичный шов под нагрузку</h2>
+          <p class="section-prose">Подбираем присадку, диаметр вольфрама и расход аргона под марку сплава и толщину стенки, чтобы деталь держала давление и геометрию после остывания.</p>
+
+          <div class="alloy-list">
+            <div class="alloy-item">
+              <h3>Алюминий</h3>
+              <p>Литые корпуса, поддоны, патрубки интеркулера, кронштейны и тонкостенные узлы.</p>
+            </div>
+            <div class="alloy-item">
+              <h3>Нержавейка</h3>
+              <p>Выхлопные трассы, пищевые ёмкости, баки, перила и фланцевые соединения.</p>
+            </div>
+            <div class="alloy-item">
+              <h3>Титан и латунь</h3>
+              <p>Ответственные детали с поддувом аргона и контролем зоны термического влияния.</p>
+            </div>
+            <div class="alloy-item">
+              <h3>Сталь и трубы</h3>
+              <p>Трубы отопления и водоснабжения, каркасы, опоры и усиление металлоконструкций.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-workbench" id="calc">
+      <div class="container">
+        <div class="workbench-head reveal">
+          <h2 class="section-title">Подготовьте заявку и узнайте цену по фото</h2>
+          <p class="section-prose">Укажите сплав, метод и ориентировочную длину шва. Сформируем точное сообщение для WhatsApp, к которому останется прикрепить два фото детали.</p>
+        </div>
+
+        <div class="workbench-grid">
+          <div class="reveal">
+            <div class="control-block">
+              <div class="control-label">
+                <span>Металл детали</span>
+                <span class="control-value" id="lblAlloy">Алюминий</span>
+              </div>
+              <div class="segmented" role="radiogroup" aria-label="Выбор металла">
+                <input type="radio" name="alloy" id="alloy-al" value="Алюминий" data-color="#D7E2EC" data-tint="#89C9F8" checked />
+                <label for="alloy-al">Алюминий</label>
+                <input type="radio" name="alloy" id="alloy-ss" value="Нержавейка" data-color="#E7C98B" data-tint="#B88346" />
+                <label for="alloy-ss">Нержавейка</label>
+                <input type="radio" name="alloy" id="alloy-ti" value="Титан и латунь" data-color="#76B7FF" data-tint="#9E7AF2" />
+                <label for="alloy-ti">Титан</label>
+                <input type="radio" name="alloy" id="alloy-st" value="Сталь и трубы" data-color="#9BA7B4" data-tint="#5E6B78" />
+                <label for="alloy-st">Сталь</label>
+              </div>
+            </div>
+
+            <div class="control-block">
+              <div class="control-label">
+                <span>Способ сварки</span>
+                <span class="control-value" id="lblMethod">Аргон TIG</span>
+              </div>
+              <div class="segmented segmented--3" role="radiogroup" aria-label="Способ сварки">
+                <input type="radio" name="method" id="method-tig" value="Аргон TIG" checked />
+                <label for="method-tig">Аргон TIG</label>
+                <input type="radio" name="method" id="method-mig" value="Полуавтомат MIG" />
+                <label for="method-mig">Полуавтомат</label>
+                <input type="radio" name="method" id="method-mma" value="Электроды MMA" />
+                <label for="method-mma">Электроды</label>
+              </div>
+            </div>
+
+            <div class="control-block">
+              <div class="control-label">
+                <label for="seamRange">Примерная длина шва или трещины</label>
+                <span class="control-value" id="lblLength">15 см</span>
+              </div>
+              <input class="seam-range" type="range" id="seamRange" min="5" max="100" step="5" value="15" />
+              <div class="range-scale">
+                <span>5 см</span>
+                <span>50 см</span>
+                <span>100 см</span>
+              </div>
+            </div>
+
+            <label class="switch-row" for="calloutSwitch">
+              <span>
+                <span class="switch-title">Нужен выезд мастера по Подольску</span>
+                <span class="switch-sub">Без отметки принимаем деталь в мастерской на Гаражном проезде, 18</span>
+              </span>
+              <input class="switch-input" type="checkbox" id="calloutSwitch" />
+            </label>
+          </div>
+
+          <aside class="brief-panel reveal" aria-live="polite">
+            <div class="weld-stage" aria-hidden="true">
+              <svg viewBox="0 0 480 84" preserveAspectRatio="none" id="weldSvg">
+                <defs>
+                  <linearGradient id="beadGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" id="gradTop" stop-color="#D7E2EC" />
+                    <stop offset="52%" id="gradMid" stop-color="#89C9F8" />
+                    <stop offset="100%" id="gradBot" stop-color="#293543" />
+                  </linearGradient>
+                </defs>
+                <line x1="0" y1="42" x2="480" y2="42" stroke="rgba(242,245,248,0.12)" stroke-width="1" />
+                <g id="beadGroup"></g>
+              </svg>
+            </div>
+
+            <h3>Точная смета по двум фото</h3>
+            <p class="brief-note">Сделайте общий кадр детали и крупный план трещины с линейкой или монетой рядом. Честная цена без доплат на месте.</p>
+
+            <dl class="spec-table">
+              <div class="spec-row">
+                <dt>Металл</dt>
+                <dd id="sumAlloy">Алюминий</dd>
+              </div>
+              <div class="spec-row">
+                <dt>Метод</dt>
+                <dd id="sumMethod">Аргон TIG</dd>
+              </div>
+              <div class="spec-row">
+                <dt>Длина шва</dt>
+                <dd id="sumLength">около 15 см</dd>
+              </div>
+              <div class="spec-row">
+                <dt>Формат</dt>
+                <dd id="sumFormat">В мастерской, Гаражный пр., 18</dd>
+              </div>
+            </dl>
+
+            <div class="brief-actions">
+              <a href="https://wa.me/79854589086" target="_blank" rel="noopener" class="btn-primary" id="waCta">Отправить заявку в WhatsApp</a>
+              <button type="button" class="text-action" id="copyBrief">Скопировать текст заявки</button>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-craft" id="services">
+      <div class="container">
+        <div class="craft-row reveal">
+          <img class="craft-photo-portrait" src="./assets/alloy_titanium.jpg" alt="Крупный план титанового фланца с ровным аргоновым швом и чистыми цветами побежалости" width="896" height="1152" loading="lazy" />
+          <div class="craft-copy">
+            <h2 class="section-title">Восстанавливаем узлы вместо дорогой замены</h2>
+            <p class="section-prose">Завариваем трещины в литых и тонкостенных деталях, восстанавливаем посадочные поверхности и привариваем фланцы без потери соосности.</p>
+            <ul class="service-index">
+              <li>
+                <h3>Аргонодуговая сварка TIG</h3>
+                <p>Точная работа по алюминию, нержавейке, титану и латуни с предварительной разделкой кромок и зачисткой зоны шва.</p>
+              </li>
+              <li>
+                <h3>Полуавтомат MIG и электроды</h3>
+                <p>Надёжный провар конструкционной стали, усиление рам, кронштейнов и массивных элементов под высокую нагрузку.</p>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="craft-row craft-row--reverse reveal">
+          <div class="craft-copy">
+            <h2 class="section-title">Трубы и каркасы по чертежу</h2>
+            <p class="section-prose">Собираем и монтируем узлы для частных домов, гаражей и небольших производств. Работаем на сварочном столе и выезжаем на объект по договорённости.</p>
+            <ul class="service-index">
+              <li>
+                <h3>Отопление и водоснабжение</h3>
+                <p>Врезка отводов, замена участков стальных и нержавеющих труб, герметичная обварка фланцев и коллекторов.</p>
+              </li>
+              <li>
+                <h3>Каркасы, опоры и нестандартные изделия</h3>
+                <p>Изготавливаем кронштейны, рамы, лестничные элементы и детали по вашим размерам с проверкой геометрии.</p>
+              </li>
+            </ul>
+          </div>
+          <img class="craft-photo-wide" src="./assets/workshop_pipes.jpg" alt="Сваренный коллектор из нержавеющих труб и стальные кронштейны на сборочном столе мастерской" width="1408" height="768" loading="lazy" />
+        </div>
+      </div>
+    </section>
+
+    <section class="section-contacts" id="contacts">
+      <div class="container">
+        <div class="contacts-layout">
+          <div class="contacts-lead reveal">
+            <h2 class="section-title">Мастерская на Красной Горке</h2>
+            <p>Работаем ежедневно без выходных. Привозите деталь в удобное время или сначала скиньте пару фотографий в WhatsApp для точной оценки и согласования времени.</p>
+            <a href="https://wa.me/79854589086" target="_blank" rel="noopener" class="btn-primary">Написать в WhatsApp</a>
+          </div>
+
+          <dl class="contact-facts reveal">
+            <div class="contact-row">
+              <dt>Адрес</dt>
+              <dd>Подольск, Гаражный проезд, 18, мкр. Красная Горка</dd>
+            </div>
+            <div class="contact-row">
+              <dt>График</dt>
+              <dd>Ежедневно с 09:00 до 21:00</dd>
+            </div>
+            <div class="contact-row">
+              <dt>Телефон</dt>
+              <dd><a href="tel:+79854589086">+7 (985) 458-90-86</a></dd>
+            </div>
+            <div class="contact-row">
+              <dt>Репутация</dt>
+              <dd>Рейтинг 5.0 на Яндекс Картах и 2ГИС, более 50 оценок</dd>
+            </div>
+          </dl>
+        </div>
+
+        <footer class="footer-bar">
+          <span>Сварщик аргон, Подольск</span>
+          <span>Гаражный проезд, 18</span>
+        </footer>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      const header = document.getElementById('siteHeader');
+      function updateHeader() {
+        if (window.scrollY > 32) {
+          header.classList.add('is-scrolled');
+        } else {
+          header.classList.remove('is-scrolled');
+        }
+      }
+      window.addEventListener('scroll', updateHeader, { passive: true });
+      updateHeader();
+
+      const alloyInputs = document.querySelectorAll('input[name="alloy"]');
+      const methodInputs = document.querySelectorAll('input[name="method"]');
+      const seamRange = document.getElementById('seamRange');
+      const calloutSwitch = document.getElementById('calloutSwitch');
+
+      const lblAlloy = document.getElementById('lblAlloy');
+      const lblMethod = document.getElementById('lblMethod');
+      const lblLength = document.getElementById('lblLength');
+
+      const sumAlloy = document.getElementById('sumAlloy');
+      const sumMethod = document.getElementById('sumMethod');
+      const sumLength = document.getElementById('sumLength');
+      const sumFormat = document.getElementById('sumFormat');
+
+      const waCta = document.getElementById('waCta');
+      const copyBrief = document.getElementById('copyBrief');
+      const beadGroup = document.getElementById('beadGroup');
+      const gradTop = document.getElementById('gradTop');
+      const gradMid = document.getElementById('gradMid');
+
+      function drawBead(lengthCm, colorTop, colorMid) {
+        gradTop.setAttribute('stop-color', colorTop);
+        gradMid.setAttribute('stop-color', colorMid);
+        const count = Math.max(6, Math.min(28, Math.round(lengthCm / 3.4)));
+        const span = Math.min(420, count * 14.5);
+        const startX = (480 - span) / 2;
+        let out = '';
+        for (let i = 0; i < count; i++) {
+          const cx = startX + i * 14.5;
+          out += '<ellipse cx="' + cx.toFixed(1) + '" cy="42" rx="10" ry="15" fill="url(#beadGrad)" stroke="rgba(11,14,18,0.55)" stroke-width="1.2" />';
+        }
+        beadGroup.innerHTML = out;
+      }
+
+      let currentText = '';
+
+      function updateBrief() {
+        const alloyEl = document.querySelector('input[name="alloy"]:checked');
+        const methodEl = document.querySelector('input[name="method"]:checked');
+        const alloy = alloyEl ? alloyEl.value : 'Алюминий';
+        const colorTop = alloyEl ? alloyEl.dataset.color : '#D7E2EC';
+        const colorMid = alloyEl ? alloyEl.dataset.tint : '#89C9F8';
+        const method = methodEl ? methodEl.value : 'Аргон TIG';
+        const lengthCm = Number(seamRange.value || 15);
+        const formatText = calloutSwitch.checked
+          ? 'Выезд по Подольску по согласованию'
+          : 'В мастерской, Гаражный пр., 18';
+
+        lblAlloy.textContent = alloy;
+        lblMethod.textContent = method;
+        lblLength.textContent = lengthCm + ' см';
+
+        sumAlloy.textContent = alloy;
+        sumMethod.textContent = method;
+        sumLength.textContent = 'около ' + lengthCm + ' см';
+        sumFormat.textContent = formatText;
+
+        drawBead(lengthCm, colorTop, colorMid);
+
+        currentText = 'Здравствуйте! Нужна оценка сварки по фото. Металл: ' + alloy +
+          '. Метод: ' + method + '. Длина шва около ' + lengthCm + ' см. Формат: ' + formatText + '.';
+        waCta.href = 'https://wa.me/79854589086?text=' + encodeURIComponent(currentText);
+      }
+
+      alloyInputs.forEach(function (el) { el.addEventListener('change', updateBrief); });
+      methodInputs.forEach(function (el) { el.addEventListener('change', updateBrief); });
+      seamRange.addEventListener('input', updateBrief);
+      calloutSwitch.addEventListener('change', updateBrief);
+
+      copyBrief.addEventListener('click', function () {
+        const done = function () {
+          const prev = copyBrief.textContent;
+          copyBrief.textContent = 'Текст заявки скопирован';
+          setTimeout(function () { copyBrief.textContent = prev; }, 1600);
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(currentText).then(done).catch(function () { fallbackCopy(done); });
+        } else {
+          fallbackCopy(done);
+        }
+      });
+
+      function fallbackCopy(cb) {
+        const ta = document.createElement('textarea');
+        ta.value = currentText;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); } catch (e) {}
+        document.body.removeChild(ta);
+        cb();
+      }
+
+      updateBrief();
+
+      const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (!prefersReduced && 'IntersectionObserver' in window) {
+        const items = document.querySelectorAll('.reveal');
+        const io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              io.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.06 });
+        items.forEach(function (el) {
+          if (el.getBoundingClientRect().top > window.innerHeight) {
+            el.classList.add('will-animate');
+            io.observe(el);
+          }
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
