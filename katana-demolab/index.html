@@ -1,0 +1,1957 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Катана, барбершоп в Подольске: 3 филиала и PS-зона</title>
+  <meta name="description" content="Барбершоп «Катана» в Подольске: ул. Кирова, 40, ул. Щеглова, 2/49 и ул. Ватутина, 49. Мужская стрижка от 800 ₽, борода 600 ₽, комбо 1 400 ₽, королевское бритьё 1 000 ₽, PS-зона. Ежедневно 10:00–22:00.">
+  <meta name="theme-color" content="#0B0C0E">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230B0C0E'/%3E%3Cpath d='M12 52L52 12' stroke='%23DF2929' stroke-width='7' stroke-linecap='square'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=Sofia+Sans+Condensed:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-obsidian: #0B0C0E;
+      --bg-slate: #14161A;
+      --bg-stone: #F1F2F4;
+      --ink-light: #F3F4F6;
+      --ink-light-muted: #9BA1AD;
+      --ink-dark: #101216;
+      --ink-dark-muted: #525866;
+      --accent: #C91F1F;
+      --accent-hover: #AD1818;
+      --accent-bright: #E63232;
+      --line-dark: rgba(243, 244, 246, 0.14);
+      --line-light: rgba(16, 18, 22, 0.14);
+      --font-display: 'Sofia Sans Condensed', sans-serif;
+      --font-body: 'Golos Text', sans-serif;
+      --text-heading: clamp(2rem, 3.8vw, 3.25rem);
+      --text-body: 1rem;
+      --text-sm: 0.875rem;
+      --container: 1280px;
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-obsidian);
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-obsidian);
+      color: var(--ink-light);
+      font-family: var(--font-body);
+      font-size: var(--text-body);
+      line-height: 1.55;
+      overflow-x: clip;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+      height: auto;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button,
+    input,
+    select {
+      font-family: inherit;
+      font-size: inherit;
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .nowrap {
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--container);
+      margin: 0 auto;
+      padding-inline: clamp(20px, 4vw, 48px);
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    /* Header */
+    .site-header {
+      position: fixed;
+      inset-block-start: 0;
+      inset-inline: 0;
+      z-index: 40;
+      border-bottom: 1px solid transparent;
+      transition: background-color 200ms var(--ease-out), border-color 200ms var(--ease-out);
+    }
+
+    .site-header.is-scrolled {
+      background-color: rgba(11, 12, 14, 0.94);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom-color: var(--line-dark);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      height: 76px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-display);
+      font-size: 1.625rem;
+      font-weight: 800;
+      line-height: 1;
+      letter-spacing: -0.02em;
+      color: var(--ink-light);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .brand::before {
+      content: "";
+      display: block;
+      width: 2px;
+      height: 22px;
+      background-color: var(--accent-bright);
+    }
+
+    .header-nav {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+      white-space: nowrap;
+    }
+
+    .header-nav a {
+      font-size: var(--text-sm);
+      font-weight: 500;
+      color: var(--ink-light-muted);
+      padding-block: 6px;
+      position: relative;
+      transition: color 180ms var(--ease-out);
+    }
+
+    .header-nav a:hover,
+    .header-nav a:focus-visible {
+      color: var(--ink-light);
+      outline: none;
+    }
+
+    .header-nav a::after {
+      content: "";
+      position: absolute;
+      inset-inline-start: 0;
+      inset-block-end: 0;
+      width: 100%;
+      height: 1px;
+      background-color: var(--accent-bright);
+      transform: scaleX(0);
+      transform-origin: left center;
+      transition: transform 200ms var(--ease-out);
+    }
+
+    .header-nav a:hover::after,
+    .header-nav a:focus-visible::after {
+      transform: scaleX(1);
+    }
+
+    .header-phone {
+      font-size: var(--text-sm);
+      font-weight: 600;
+      color: var(--ink-light);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: color 180ms var(--ease-out);
+    }
+
+    .header-phone:hover,
+    .header-phone:focus-visible {
+      color: var(--accent-bright);
+      outline: none;
+    }
+
+    .header-mobile-cta {
+      display: none;
+      font-size: var(--text-sm);
+      font-weight: 600;
+      color: var(--ink-light);
+      padding: 8px 14px;
+      background-color: var(--accent);
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: background-color 180ms var(--ease-out);
+    }
+
+    .header-mobile-cta:hover,
+    .header-mobile-cta:focus-visible {
+      background-color: var(--accent-hover);
+      outline: none;
+    }
+
+    /* Buttons */
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 52px;
+      padding: 0 28px;
+      border: 0;
+      border-radius: 0;
+      background-color: var(--accent);
+      color: #FFFFFF;
+      font-size: var(--text-body);
+      font-weight: 600;
+      line-height: 1;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 180ms var(--ease-out), transform 180ms var(--ease-out);
+    }
+
+    .btn-primary:hover {
+      background-color: var(--accent-hover);
+    }
+
+    .btn-primary:active {
+      transform: translateY(1px);
+    }
+
+    .btn-primary:focus-visible {
+      outline: 2px solid var(--ink-light);
+      outline-offset: 3px;
+    }
+
+    /* Hero */
+    .hero {
+      position: relative;
+      min-height: 100dvh;
+      display: flex;
+      align-items: flex-end;
+      background-color: var(--bg-obsidian);
+      overflow: hidden;
+    }
+
+    .hero-media {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+    }
+
+    .hero-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 68% center;
+    }
+
+    .hero-scrim {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      background:
+        linear-gradient(90deg, rgba(11, 12, 14, 0.92) 0%, rgba(11, 12, 14, 0.68) 44%, rgba(11, 12, 14, 0.12) 100%),
+        linear-gradient(0deg, rgba(11, 12, 14, 0.88) 0%, rgba(11, 12, 14, 0.25) 36%, rgba(11, 12, 14, 0.42) 100%);
+      pointer-events: none;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      padding-block-start: 132px;
+      padding-block-end: clamp(56px, 9vh, 108px);
+    }
+
+    .hero-stack {
+      max-width: 760px;
+    }
+
+    .hero-title {
+      margin: 0 0 24px;
+      font-family: var(--font-display);
+      font-size: clamp(3.25rem, 8.2vw, 7.25rem);
+      font-weight: 800;
+      line-height: 0.92;
+      letter-spacing: -0.025em;
+      color: var(--ink-light);
+      overflow-wrap: break-word;
+    }
+
+    .hero-copy {
+      margin: 0 0 36px;
+      max-width: 52ch;
+      font-size: var(--text-body);
+      line-height: 1.6;
+      color: #D5D8DF;
+    }
+
+    .section-stone,
+    .section-slate,
+    .section-obsidian {
+      scroll-margin-top: 72px;
+    }
+
+    /* Section base */
+    .section-stone {
+      background-color: var(--bg-stone);
+      color: var(--ink-dark);
+      padding-block: clamp(72px, 10vw, 128px);
+    }
+
+    .section-slate {
+      background-color: var(--bg-slate);
+      color: var(--ink-light);
+      padding-block: clamp(72px, 10vw, 128px);
+    }
+
+    .section-obsidian {
+      background-color: var(--bg-obsidian);
+      color: var(--ink-light);
+      padding-block: clamp(72px, 10vw, 128px);
+    }
+
+    .section-title {
+      margin: 0 0 clamp(32px, 5vw, 56px);
+      font-family: var(--font-display);
+      font-size: var(--text-heading);
+      font-weight: 700;
+      line-height: 1.02;
+      letter-spacing: -0.02em;
+      overflow-wrap: break-word;
+    }
+
+    .section-stone .section-title {
+      color: var(--ink-dark);
+    }
+
+    .section-slate .section-title,
+    .section-obsidian .section-title {
+      color: var(--ink-light);
+    }
+
+    /* Service Ledger */
+    .services-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 0.78fr) minmax(0, 1.22fr);
+      gap: clamp(32px, 5vw, 72px);
+      align-items: start;
+    }
+
+    .services-aside {
+      min-width: 0;
+    }
+
+    .services-photo {
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      overflow: hidden;
+      background-color: var(--bg-obsidian);
+      margin-bottom: 20px;
+    }
+
+    .services-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .services-note {
+      margin: 0;
+      max-width: 65ch;
+      font-size: var(--text-body);
+      line-height: 1.6;
+      color: var(--ink-dark-muted);
+    }
+
+    .ledger {
+      border-top: 1px solid var(--line-light);
+      min-width: 0;
+    }
+
+    .ledger-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 6px 24px;
+      align-items: baseline;
+      width: 100%;
+      padding: 24px 16px 24px 20px;
+      border: 0;
+      border-bottom: 1px solid var(--line-light);
+      background-color: transparent;
+      color: var(--ink-dark);
+      text-align: left;
+      cursor: pointer;
+      position: relative;
+      transition: background-color 180ms var(--ease-out), padding-inline-start 180ms var(--ease-out);
+    }
+
+    .ledger-row::before {
+      content: "";
+      position: absolute;
+      inset-inline-start: 0;
+      inset-block: 0;
+      width: 2px;
+      background-color: var(--accent);
+      transform: scaleY(0);
+      transform-origin: center;
+      transition: transform 200ms var(--ease-out);
+    }
+
+    .ledger-row:hover,
+    .ledger-row:focus-visible,
+    .ledger-row.is-selected {
+      background-color: rgba(16, 18, 22, 0.035);
+      outline: none;
+    }
+
+    .ledger-row:hover::before,
+    .ledger-row:focus-visible::before,
+    .ledger-row.is-selected::before {
+      transform: scaleY(1);
+    }
+
+    .ledger-name {
+      font-size: var(--text-body);
+      font-weight: 700;
+      color: var(--ink-dark);
+      line-height: 1.35;
+    }
+
+    .ledger-price {
+      font-size: var(--text-body);
+      font-weight: 700;
+      color: var(--ink-dark);
+      text-align: right;
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .ledger-desc {
+      grid-column: 1 / -1;
+      max-width: 60ch;
+      font-size: var(--text-sm);
+      color: var(--ink-dark-muted);
+      line-height: 1.5;
+    }
+
+    .ledger-status {
+      min-height: 24px;
+      margin-top: 16px;
+      font-size: var(--text-sm);
+      color: var(--accent);
+      font-weight: 500;
+      opacity: 0;
+      transition: opacity 200ms var(--ease-out);
+    }
+
+    .ledger-status.is-visible {
+      opacity: 1;
+    }
+
+    /* Lounge & Royal Shave */
+    .lounge-top {
+      display: grid;
+      grid-template-columns: minmax(0, 1.54fr) minmax(0, 0.65fr);
+      gap: clamp(20px, 3vw, 36px);
+      align-items: stretch;
+      margin-bottom: clamp(32px, 5vw, 56px);
+    }
+
+    .lounge-frame-wide {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      overflow: hidden;
+      background-color: var(--bg-obsidian);
+    }
+
+    .lounge-frame-portrait {
+      width: 100%;
+      height: 100%;
+      min-height: 0;
+      overflow: hidden;
+      background-color: var(--bg-obsidian);
+      position: relative;
+    }
+
+    .lounge-frame-portrait img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 20%;
+    }
+
+    .lounge-frame-wide img,
+    .lounge-frame-portrait img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .lounge-bottom {
+      display: grid;
+      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+      gap: clamp(32px, 5vw, 72px);
+      align-items: start;
+    }
+
+    .lounge-lead {
+      min-width: 0;
+    }
+
+    .lounge-copy {
+      margin: 0 0 32px;
+      max-width: 58ch;
+      font-size: var(--text-body);
+      line-height: 1.65;
+      color: #D0D4DC;
+    }
+
+    .detail-rows {
+      border-top: 1px solid var(--line-dark);
+      min-width: 0;
+    }
+
+    .detail-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 24px;
+      padding-block: 20px;
+      border-bottom: 1px solid var(--line-dark);
+    }
+
+    .detail-label {
+      font-size: var(--text-body);
+      font-weight: 600;
+      color: var(--ink-light);
+    }
+
+    .detail-value {
+      font-size: var(--text-sm);
+      color: var(--ink-light-muted);
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Booking Workbench */
+    .booking-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+      gap: clamp(32px, 5vw, 64px);
+      align-items: start;
+    }
+
+    .controls-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 36px;
+      min-width: 0;
+    }
+
+    .control-group {
+      margin: 0;
+      padding: 0;
+      border: 0;
+      min-width: 0;
+    }
+
+    .control-legend {
+      display: block;
+      width: 100%;
+      padding: 0;
+      margin: 0 0 14px;
+      font-size: var(--text-body);
+      font-weight: 600;
+      color: var(--ink-light);
+    }
+
+    /* Connected segmented radio tracks */
+    .segmented-track {
+      display: grid;
+      grid-auto-flow: column;
+      grid-auto-columns: minmax(0, 1fr);
+      border: 1px solid var(--line-dark);
+      background-color: transparent;
+    }
+
+    .segmented-option {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 50px;
+      padding: 10px 14px;
+      border-inline-end: 1px solid var(--line-dark);
+      color: var(--ink-light-muted);
+      font-size: var(--text-sm);
+      font-weight: 500;
+      text-align: center;
+      cursor: pointer;
+      user-select: none;
+      transition: background-color 180ms var(--ease-out), color 180ms var(--ease-out);
+    }
+
+    .segmented-option:last-child {
+      border-inline-end: 0;
+    }
+
+    .segmented-option:hover {
+      color: var(--ink-light);
+      background-color: rgba(243, 244, 246, 0.04);
+    }
+
+    .segmented-option input {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .segmented-option:has(input:checked) {
+      background-color: var(--ink-light);
+      color: var(--ink-dark);
+      font-weight: 600;
+    }
+
+    .segmented-option:has(input:focus-visible) {
+      outline: 2px solid var(--accent-bright);
+      outline-offset: -2px;
+    }
+
+    /* Hairline radio list for services */
+    .radio-list {
+      border-top: 1px solid var(--line-dark);
+    }
+
+    .radio-row {
+      position: relative;
+      display: grid;
+      grid-template-columns: 20px minmax(0, 1fr) auto;
+      gap: 14px;
+      align-items: center;
+      padding: 16px 4px;
+      border-bottom: 1px solid var(--line-dark);
+      cursor: pointer;
+      transition: background-color 180ms var(--ease-out);
+    }
+
+    .radio-row:hover {
+      background-color: rgba(243, 244, 246, 0.035);
+    }
+
+    .radio-row input {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .radio-dot {
+      width: 16px;
+      height: 16px;
+      border: 1.5px solid var(--ink-light-muted);
+      border-radius: 50%;
+      position: relative;
+      transition: border-color 180ms var(--ease-out);
+    }
+
+    .radio-dot::after {
+      content: "";
+      position: absolute;
+      inset: 3px;
+      border-radius: 50%;
+      background-color: var(--accent-bright);
+      transform: scale(0);
+      transition: transform 180ms var(--ease-out);
+    }
+
+    .radio-row:has(input:checked) .radio-dot {
+      border-color: var(--accent-bright);
+    }
+
+    .radio-row:has(input:checked) .radio-dot::after {
+      transform: scale(1);
+    }
+
+    .radio-row:has(input:focus-visible) {
+      outline: 2px solid var(--accent-bright);
+      outline-offset: -2px;
+    }
+
+    .radio-label {
+      font-size: var(--text-body);
+      font-weight: 500;
+      color: var(--ink-light);
+    }
+
+    .radio-row:has(input:checked) .radio-label {
+      font-weight: 600;
+    }
+
+    .radio-price {
+      font-size: var(--text-sm);
+      font-weight: 600;
+      color: var(--ink-light-muted);
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .radio-row:has(input:checked) .radio-price {
+      color: var(--ink-light);
+    }
+
+    /* Hairline toggle switches for add-ons */
+    .switch-list {
+      border-top: 1px solid var(--line-dark);
+    }
+
+    .switch-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 16px;
+      align-items: center;
+      padding: 16px 4px;
+      border-bottom: 1px solid var(--line-dark);
+      cursor: pointer;
+      transition: opacity 180ms var(--ease-out);
+    }
+
+    .switch-row.is-disabled {
+      cursor: not-allowed;
+      opacity: 0.48;
+    }
+
+    .switch-meta {
+      min-width: 0;
+    }
+
+    .switch-title {
+      display: block;
+      font-size: var(--text-body);
+      font-weight: 500;
+      color: var(--ink-light);
+    }
+
+    .switch-hint {
+      display: block;
+      margin-top: 2px;
+      font-size: var(--text-sm);
+      color: var(--ink-light-muted);
+    }
+
+    .switch-control {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      width: 44px;
+      height: 24px;
+      flex-shrink: 0;
+    }
+
+    .switch-control input {
+      position: absolute;
+      opacity: 0;
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      cursor: inherit;
+    }
+
+    .switch-track {
+      width: 44px;
+      height: 24px;
+      border: 1px solid var(--line-dark);
+      background-color: transparent;
+      border-radius: 999px;
+      position: relative;
+      transition: background-color 180ms var(--ease-out), border-color 180ms var(--ease-out);
+    }
+
+    .switch-track::after {
+      content: "";
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background-color: var(--ink-light-muted);
+      transition: transform 180ms var(--ease-out), background-color 180ms var(--ease-out);
+    }
+
+    .switch-control input:checked + .switch-track {
+      background-color: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .switch-control input:checked + .switch-track::after {
+      transform: translateX(20px);
+      background-color: #FFFFFF;
+    }
+
+    .switch-control input:focus-visible + .switch-track {
+      outline: 2px solid var(--ink-light);
+      outline-offset: 2px;
+    }
+
+    /* Summary Panel */
+    .summary-panel {
+      background-color: var(--bg-slate);
+      border: 1px solid var(--line-dark);
+      padding: clamp(24px, 4vw, 40px);
+      position: sticky;
+      top: 96px;
+      min-width: 0;
+    }
+
+    .summary-branch-name {
+      margin: 0 0 4px;
+      font-size: var(--text-body);
+      font-weight: 700;
+      color: var(--ink-light);
+    }
+
+    .summary-branch-meta {
+      margin: 0 0 24px;
+      font-size: var(--text-sm);
+      color: var(--ink-light-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .summary-rows {
+      border-top: 1px solid var(--line-dark);
+      margin-bottom: 24px;
+    }
+
+    .summary-item {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 16px;
+      padding-block: 14px;
+      border-bottom: 1px solid var(--line-dark);
+      font-size: var(--text-sm);
+    }
+
+    .summary-item-label {
+      color: var(--ink-light-muted);
+    }
+
+    .summary-item-value {
+      color: var(--ink-light);
+      font-weight: 600;
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .summary-total-label {
+      margin: 0 0 4px;
+      font-size: var(--text-sm);
+      color: var(--ink-light-muted);
+    }
+
+    .summary-total-value {
+      margin: 0 0 10px;
+      font-family: var(--font-display);
+      font-size: var(--text-heading);
+      font-weight: 700;
+      line-height: 1;
+      letter-spacing: -0.02em;
+      color: var(--ink-light);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .summary-disclaimer {
+      margin: 0 0 28px;
+      font-size: var(--text-sm);
+      line-height: 1.5;
+      color: var(--ink-light-muted);
+    }
+
+    .summary-cta {
+      width: 100%;
+    }
+
+    .summary-utilities {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px 24px;
+      margin-top: 18px;
+    }
+
+    .util-link {
+      padding: 0;
+      border: 0;
+      background: transparent;
+      color: var(--ink-light-muted);
+      font-size: var(--text-sm);
+      text-decoration: underline;
+      text-underline-offset: 4px;
+      text-decoration-color: rgba(155, 161, 173, 0.45);
+      cursor: pointer;
+      transition: color 180ms var(--ease-out), text-decoration-color 180ms var(--ease-out);
+    }
+
+    .util-link:hover,
+    .util-link:focus-visible {
+      color: var(--ink-light);
+      text-decoration-color: var(--ink-light);
+      outline: none;
+    }
+
+    /* Branches Directory */
+    .branches-list {
+      border-top: 1px solid var(--line-light);
+      margin-bottom: clamp(40px, 6vw, 64px);
+    }
+
+    .branch-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.75fr) auto auto;
+      gap: 12px 32px;
+      align-items: center;
+      padding: 26px 16px 26px 20px;
+      border-bottom: 1px solid var(--line-light);
+      position: relative;
+      transition: background-color 180ms var(--ease-out);
+    }
+
+    .branch-row::before {
+      content: "";
+      position: absolute;
+      inset-inline-start: 0;
+      inset-block: 0;
+      width: 3px;
+      background-color: var(--accent);
+      opacity: 0;
+      transition: opacity 180ms var(--ease-out);
+    }
+
+    .branch-row.is-active::before {
+      opacity: 1;
+    }
+
+    .branch-row.is-active {
+      background-color: rgba(16, 18, 22, 0.028);
+    }
+
+    .branch-address {
+      font-size: var(--text-body);
+      font-weight: 700;
+      color: var(--ink-dark);
+    }
+
+    .branch-rating {
+      display: block;
+      margin-top: 2px;
+      font-size: var(--text-sm);
+      color: var(--ink-dark-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .branch-hours {
+      font-size: var(--text-sm);
+      color: var(--ink-dark-muted);
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .branch-select-btn {
+      padding: 0;
+      border: 0;
+      background: transparent;
+      color: var(--ink-dark);
+      font-size: var(--text-sm);
+      font-weight: 600;
+      text-decoration: underline;
+      text-underline-offset: 4px;
+      text-decoration-color: rgba(16, 18, 22, 0.35);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: color 180ms var(--ease-out), text-decoration-color 180ms var(--ease-out);
+    }
+
+    .branch-select-btn:hover,
+    .branch-select-btn:focus-visible {
+      color: var(--accent);
+      text-decoration-color: var(--accent);
+      outline: none;
+    }
+
+    .branch-row.is-active .branch-select-btn {
+      color: var(--accent);
+      text-decoration: none;
+      cursor: default;
+    }
+
+    .branch-map-link {
+      font-size: var(--text-sm);
+      font-weight: 500;
+      color: var(--ink-dark-muted);
+      white-space: nowrap;
+      transition: color 180ms var(--ease-out);
+    }
+
+    .branch-map-link:hover,
+    .branch-map-link:focus-visible {
+      color: var(--ink-dark);
+      outline: none;
+    }
+
+    .contacts-strip {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 24px 36px;
+      padding-top: 28px;
+      border-top: 1px solid var(--line-light);
+    }
+
+    .contact-label {
+      display: block;
+      font-size: var(--text-sm);
+      color: var(--ink-dark-muted);
+      margin-bottom: 4px;
+    }
+
+    .contact-value {
+      font-size: var(--text-body);
+      font-weight: 700;
+      color: var(--ink-dark);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .contact-value:hover,
+    .contact-value:focus-visible {
+      color: var(--accent);
+      outline: none;
+    }
+
+    .contact-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 20px;
+    }
+
+    .contact-links a {
+      font-size: var(--text-body);
+      font-weight: 600;
+      color: var(--ink-dark);
+      text-decoration: underline;
+      text-underline-offset: 4px;
+      text-decoration-color: rgba(16, 18, 22, 0.28);
+      transition: color 180ms var(--ease-out), text-decoration-color 180ms var(--ease-out);
+    }
+
+    .contact-links a:hover,
+    .contact-links a:focus-visible {
+      color: var(--accent);
+      text-decoration-color: var(--accent);
+      outline: none;
+    }
+
+    /* Footer */
+    .site-footer {
+      background-color: var(--bg-obsidian);
+      color: var(--ink-light-muted);
+      border-top: 1px solid var(--line-dark);
+      padding-block: 28px;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px 24px;
+      font-size: var(--text-sm);
+    }
+
+    .footer-brand {
+      color: var(--ink-light);
+      font-weight: 600;
+    }
+
+    /* Subtle reveal animation (never hides hero) */
+    .reveal {
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity 520ms var(--ease-out), transform 520ms var(--ease-out);
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      .reveal {
+        opacity: 1;
+        transform: none;
+        transition: none;
+      }
+
+      *,
+      *::before,
+      *::after {
+        transition-duration: 0.01ms !important;
+      }
+    }
+
+    /* Responsive */
+    @media (max-width: 960px) {
+      .services-grid,
+      .lounge-top,
+      .lounge-bottom,
+      .booking-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .services-photo {
+        max-width: 440px;
+      }
+
+      .lounge-frame-portrait {
+        max-width: 420px;
+        height: auto;
+        aspect-ratio: 3 / 4;
+      }
+
+      .lounge-frame-portrait img {
+        position: static;
+      }
+
+      .summary-panel {
+        position: static;
+      }
+
+      .branch-row {
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: 8px 20px;
+      }
+
+      .branch-hours {
+        grid-column: 1 / 2;
+      }
+
+      .branch-select-btn {
+        grid-column: 2 / 3;
+        grid-row: 1 / 2;
+        justify-self: end;
+      }
+
+      .branch-map-link {
+        grid-column: 2 / 3;
+        grid-row: 2 / 3;
+        justify-self: end;
+      }
+
+      .contacts-strip {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 760px) {
+      .header-nav {
+        display: none;
+      }
+
+      .header-phone {
+        display: none;
+      }
+
+      .header-mobile-cta {
+        display: inline-flex;
+        align-items: center;
+      }
+
+      .segmented-track {
+        grid-auto-flow: row;
+        grid-template-columns: 1fr;
+      }
+
+      .segmented-option {
+        border-inline-end: 0;
+        border-bottom: 1px solid var(--line-dark);
+        justify-content: flex-start;
+        padding-inline: 16px;
+        text-align: left;
+      }
+
+      .segmented-option:last-child {
+        border-bottom: 0;
+      }
+
+      .segmented-track--time {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .segmented-track--time .segmented-option {
+        justify-content: center;
+        text-align: center;
+        border-inline-end: 1px solid var(--line-dark);
+      }
+
+      .segmented-track--time .segmented-option:nth-child(2n) {
+        border-inline-end: 0;
+      }
+
+      .segmented-track--time .segmented-option:nth-child(n+3) {
+        border-bottom: 0;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .header-inner {
+        height: 64px;
+      }
+
+      .hero-media img {
+        object-position: 74% center;
+      }
+
+      .hero-scrim {
+        background:
+          linear-gradient(0deg, rgba(11, 12, 14, 0.94) 0%, rgba(11, 12, 14, 0.72) 52%, rgba(11, 12, 14, 0.34) 100%);
+      }
+
+      .hero-content {
+        padding-block-end: 48px;
+      }
+
+      .hero-stack .btn-primary {
+        width: 100%;
+      }
+
+      .branch-row {
+        grid-template-columns: 1fr;
+        padding-inline-start: 16px;
+        gap: 10px;
+      }
+
+      .branch-select-btn,
+      .branch-map-link {
+        grid-column: 1 / 2;
+        grid-row: auto;
+        justify-self: start;
+      }
+
+      .detail-row {
+        flex-direction: column;
+        gap: 4px;
+      }
+
+      .detail-value {
+        text-align: left;
+      }
+
+      .ledger-row {
+        padding-inline: 14px 12px;
+        gap: 6px 14px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a href="#top" class="brand">Катана</a>
+
+      <nav class="header-nav" aria-label="Основная навигация">
+        <a href="#services">Прайс</a>
+        <a href="#lounge">PS-зона</a>
+        <a href="#booking">Запись</a>
+        <a href="#branches">Филиалы</a>
+      </nav>
+
+      <a href="tel:+79999252626" class="header-phone">+7 (999) 925-26-26</a>
+      <a href="#booking" class="header-mobile-cta">Запись</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero" aria-label="Барбершоп Катана в Подольске">
+      <div class="hero-media">
+        <img src="assets/hero_katana.jpg" alt="Мастер выполняет точную стрижку ножницами в барбершопе Катана" width="1344" height="756" loading="eager">
+      </div>
+      <div class="hero-scrim" aria-hidden="true"></div>
+
+      <div class="container hero-content">
+        <div class="hero-stack">
+          <h1 class="hero-title">Точный срез в Подольске</h1>
+          <p class="hero-copy">Три филиала барбершопа «Катана» с честным прайсом, королевским бритьём и PS-зоной для гостей. Работаем ежедневно с 10:00 до 22:00.</p>
+          <a href="#booking" class="btn-primary">Записаться в филиал</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-stone" id="services">
+      <div class="container">
+        <h2 class="section-title reveal">Услуги и честный прайс</h2>
+
+        <div class="services-grid">
+          <div class="services-aside reveal">
+            <div class="services-photo">
+              <img src="assets/craft_blade.jpg" alt="Кованые ножницы барбера, опасная бритва и стальной гребень на тёмном базальте" width="864" height="1152" loading="lazy">
+            </div>
+            <p class="services-note">Прозрачные цены во всех трёх филиалах Подольска без скрытых доплат. Нажмите на нужную строку, чтобы сразу перенести услугу в расчёт записи.</p>
+          </div>
+
+          <div class="reveal">
+            <div class="ledger" id="serviceLedger" role="list" aria-label="Прайс-лист услуг">
+              <button type="button" class="ledger-row" data-pick-service="haircut" role="listitem">
+                <span class="ledger-name">Мужская стрижка</span>
+                <span class="ledger-price">от&nbsp;800&nbsp;₽</span>
+                <span class="ledger-desc">Классика, фейд или повседневная форма с аккуратной окантовкой</span>
+              </button>
+              <button type="button" class="ledger-row" data-pick-service="scissors" role="listitem">
+                <span class="ledger-name">Стрижка ножницами</span>
+                <span class="ledger-price">1&nbsp;000&nbsp;₽</span>
+                <span class="ledger-desc">Точная работа ножницами для средней длины и текстурных форм</span>
+              </button>
+              <button type="button" class="ledger-row" data-pick-service="kids" role="listitem">
+                <span class="ledger-name">Детская стрижка</span>
+                <span class="ledger-price">700&nbsp;₽</span>
+                <span class="ledger-desc">Аккуратная стрижка для юных гостей с понятным результатом</span>
+              </button>
+              <button type="button" class="ledger-row" data-pick-service="beard" role="listitem">
+                <span class="ledger-name">Оформление бороды</span>
+                <span class="ledger-price">600&nbsp;₽</span>
+                <span class="ledger-desc">Моделирование геометрии, ровные контуры и уход</span>
+              </button>
+              <button type="button" class="ledger-row" data-pick-service="combo" role="listitem">
+                <span class="ledger-name">Комбо: стрижка + борода</span>
+                <span class="ledger-price">1&nbsp;400&nbsp;₽</span>
+                <span class="ledger-desc">Полный образ за один визит в выбранном филиале</span>
+              </button>
+              <button type="button" class="ledger-row" data-pick-service="shave" role="listitem">
+                <span class="ledger-name">Королевское бритьё</span>
+                <span class="ledger-price">1&nbsp;000&nbsp;₽</span>
+                <span class="ledger-desc">Классический ритуал бритья с распариванием и гладкой кожей</span>
+              </button>
+            </div>
+            <div class="ledger-status" id="ledgerStatus" role="status" aria-live="polite"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-slate" id="lounge">
+      <div class="container">
+        <h2 class="section-title reveal">Отдых в PS-зоне и ритуал бритья</h2>
+
+        <div class="lounge-top reveal">
+          <div class="lounge-frame-wide">
+            <img src="assets/lounge_ps.jpg" alt="Тёмная минималистичная PS-зона ожидания с кожаным диваном и геймпадами" width="1344" height="756" loading="lazy">
+          </div>
+          <div class="lounge-frame-portrait">
+            <img src="assets/grooming_shave.jpg" alt="Классический ритуал королевского бритья с горячим полотенцем" width="864" height="1152" loading="lazy">
+          </div>
+        </div>
+
+        <div class="lounge-bottom reveal">
+          <div class="lounge-lead">
+            <p class="lounge-copy">Пока освобождается кресло или после визита, можно спокойно отдохнуть в PS-зоне. А в самом кресле мастера держат фокус на геометрии среза, работе ножницами и классическом королевском бритье с распариванием.</p>
+            <a href="#booking" class="btn-primary">Занять время</a>
+          </div>
+
+          <div class="detail-rows">
+            <div class="detail-row">
+              <span class="detail-label">PS-зона для гостей</span>
+              <span class="detail-value">Для отдыха до и после стрижки</span>
+            </div>
+            <div class="detail-row">
+              <span class="detail-label">Стрижка ножницами</span>
+              <span class="detail-value">1&nbsp;000&nbsp;₽</span>
+            </div>
+            <div class="detail-row">
+              <span class="detail-label">Королевское бритьё</span>
+              <span class="detail-value">1&nbsp;000&nbsp;₽</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-obsidian" id="booking">
+      <div class="container">
+        <h2 class="section-title reveal">Соберите запись в свой филиал</h2>
+
+        <div class="booking-grid reveal">
+          <div class="controls-stack">
+            <fieldset class="control-group">
+              <legend class="control-legend">Филиал в Подольске</legend>
+              <div class="segmented-track" role="radiogroup" aria-label="Выберите филиал">
+                <label class="segmented-option">
+                  <input type="radio" name="branch" value="kirova" checked>
+                  <span>ул. Кирова, 40</span>
+                </label>
+                <label class="segmented-option">
+                  <input type="radio" name="branch" value="shcheglova">
+                  <span>ул. Щеглова, 2/49</span>
+                </label>
+                <label class="segmented-option">
+                  <input type="radio" name="branch" value="vatutina">
+                  <span>ул. Ватутина, 49</span>
+                </label>
+              </div>
+            </fieldset>
+
+            <fieldset class="control-group">
+              <legend class="control-legend">Основная услуга</legend>
+              <div class="radio-list" role="radiogroup" aria-label="Выберите основную услугу">
+                <label class="radio-row">
+                  <input type="radio" name="service" value="haircut" checked>
+                  <span class="radio-dot" aria-hidden="true"></span>
+                  <span class="radio-label">Мужская стрижка</span>
+                  <span class="radio-price">от&nbsp;800&nbsp;₽</span>
+                </label>
+                <label class="radio-row">
+                  <input type="radio" name="service" value="scissors">
+                  <span class="radio-dot" aria-hidden="true"></span>
+                  <span class="radio-label">Стрижка ножницами</span>
+                  <span class="radio-price">1&nbsp;000&nbsp;₽</span>
+                </label>
+                <label class="radio-row">
+                  <input type="radio" name="service" value="combo">
+                  <span class="radio-dot" aria-hidden="true"></span>
+                  <span class="radio-label">Комбо: стрижка + борода</span>
+                  <span class="radio-price">1&nbsp;400&nbsp;₽</span>
+                </label>
+                <label class="radio-row">
+                  <input type="radio" name="service" value="beard">
+                  <span class="radio-dot" aria-hidden="true"></span>
+                  <span class="radio-label">Оформление бороды</span>
+                  <span class="radio-price">600&nbsp;₽</span>
+                </label>
+                <label class="radio-row">
+                  <input type="radio" name="service" value="kids">
+                  <span class="radio-dot" aria-hidden="true"></span>
+                  <span class="radio-label">Детская стрижка</span>
+                  <span class="radio-price">700&nbsp;₽</span>
+                </label>
+                <label class="radio-row">
+                  <input type="radio" name="service" value="shave">
+                  <span class="radio-dot" aria-hidden="true"></span>
+                  <span class="radio-label">Королевское бритьё</span>
+                  <span class="radio-price">1&nbsp;000&nbsp;₽</span>
+                </label>
+              </div>
+            </fieldset>
+
+            <fieldset class="control-group">
+              <legend class="control-legend">Добавить к визиту</legend>
+              <div class="switch-list">
+                <label class="switch-row" id="addonBeardRow">
+                  <span class="switch-meta">
+                    <span class="switch-title">Оформление бороды (+600&nbsp;₽)</span>
+                    <span class="switch-hint" id="addonBeardHint">Моделирование геометрии и ровные контуры</span>
+                  </span>
+                  <span class="switch-control">
+                    <input type="checkbox" role="switch" id="addonBeard">
+                    <span class="switch-track" aria-hidden="true"></span>
+                  </span>
+                </label>
+
+                <label class="switch-row" id="addonShaveRow">
+                  <span class="switch-meta">
+                    <span class="switch-title">Королевское бритьё (+1&nbsp;000&nbsp;₽)</span>
+                    <span class="switch-hint" id="addonShaveHint">Классический ритуал с распариванием</span>
+                  </span>
+                  <span class="switch-control">
+                    <input type="checkbox" role="switch" id="addonShave">
+                    <span class="switch-track" aria-hidden="true"></span>
+                  </span>
+                </label>
+              </div>
+            </fieldset>
+
+            <fieldset class="control-group">
+              <legend class="control-legend">Удобное время (10:00–22:00)</legend>
+              <div class="segmented-track segmented-track--time" role="radiogroup" aria-label="Выберите удобное время">
+                <label class="segmented-option">
+                  <input type="radio" name="time" value="Сегодня" checked>
+                  <span>Сегодня</span>
+                </label>
+                <label class="segmented-option">
+                  <input type="radio" name="time" value="Завтра">
+                  <span>Завтра</span>
+                </label>
+                <label class="segmented-option">
+                  <input type="radio" name="time" value="Утро 10:00–13:00">
+                  <span>Утро 10–13</span>
+                </label>
+                <label class="segmented-option">
+                  <input type="radio" name="time" value="Вечер 18:00–22:00">
+                  <span>Вечер 18–22</span>
+                </label>
+              </div>
+            </fieldset>
+          </div>
+
+          <aside class="summary-panel" aria-label="Сводка заявки">
+            <p class="summary-branch-name" id="summaryBranchAddress">Подольск, ул. Кирова, 40</p>
+            <p class="summary-branch-meta" id="summaryBranchMeta">5.0 на Яндекс Картах (130+ оценок) · Ежедневно 10:00–22:00</p>
+
+            <div class="summary-rows" id="summaryRows"></div>
+
+            <p class="summary-total-label">Ориентировочный расчёт</p>
+            <p class="summary-total-value" id="summaryTotal">от&nbsp;800&nbsp;₽</p>
+            <p class="summary-disclaimer">Точную стоимость и свободное окно подтвердит администратор выбранного филиала.</p>
+
+            <a href="https://wa.me/79999252626" target="_blank" rel="noopener noreferrer" class="btn-primary summary-cta" id="waCta">Записаться в WhatsApp</a>
+
+            <div class="summary-utilities">
+              <button type="button" class="util-link" id="copyBtn">Скопировать заявку</button>
+              <a href="https://t.me/Katana_Barber" target="_blank" rel="noopener noreferrer" class="util-link">Открыть @Katana_Barber в Telegram</a>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-stone" id="branches">
+      <div class="container">
+        <h2 class="section-title reveal">Три филиала в Подольске</h2>
+
+        <div class="branches-list reveal" id="branchesList">
+          <div class="branch-row is-active" data-branch-row="kirova">
+            <div>
+              <div class="branch-address">Подольск, ул. Кирова, 40</div>
+              <span class="branch-rating">5.0 на Яндекс Картах (130+ оценок)</span>
+            </div>
+            <div class="branch-hours">Ежедневно 10:00–22:00</div>
+            <button type="button" class="branch-select-btn" data-select-branch="kirova" aria-pressed="true">Выбран для записи</button>
+            <a href="https://yandex.ru/maps/?text=%D0%9F%D0%BE%D0%B4%D0%BE%D0%BB%D1%8C%D1%81%D0%BA,+%D1%83%D0%BB.+%D0%9A%D0%B8%D1%80%D0%BE%D0%B2%D0%B0,+40+%D0%B1%D0%B0%D1%80%D0%B1%D0%B5%D1%80%D1%88%D0%BE%D0%BF+%D0%9A%D0%B0%D1%82%D0%B0%D0%BD%D0%B0" target="_blank" rel="noopener noreferrer" class="branch-map-link">Яндекс Карты ↗</a>
+          </div>
+
+          <div class="branch-row" data-branch-row="shcheglova">
+            <div>
+              <div class="branch-address">Подольск, ул. Щеглова, 2/49</div>
+              <span class="branch-rating">4.4 на Яндекс Картах</span>
+            </div>
+            <div class="branch-hours">Ежедневно 10:00–22:00</div>
+            <button type="button" class="branch-select-btn" data-select-branch="shcheglova" aria-pressed="false">Выбрать для записи</button>
+            <a href="https://yandex.ru/maps/?text=%D0%9F%D0%BE%D0%B4%D0%BE%D0%BB%D1%8C%D1%81%D0%BA,+%D1%83%D0%BB.+%D0%A9%D0%B5%D0%B3%D0%BB%D0%BE%D0%B2%D0%B0,+2/49+%D0%B1%D0%B0%D1%80%D0%B1%D0%B5%D1%80%D1%88%D0%BE%D0%BF+%D0%9A%D0%B0%D1%82%D0%B0%D0%BD%D0%B0" target="_blank" rel="noopener noreferrer" class="branch-map-link">Яндекс Карты ↗</a>
+          </div>
+
+          <div class="branch-row" data-branch-row="vatutina">
+            <div>
+              <div class="branch-address">Подольск, ул. Ватутина, 49</div>
+              <span class="branch-rating">Филиал в Подольске</span>
+            </div>
+            <div class="branch-hours">Ежедневно 10:00–22:00</div>
+            <button type="button" class="branch-select-btn" data-select-branch="vatutina" aria-pressed="false">Выбрать для записи</button>
+            <a href="https://yandex.ru/maps/?text=%D0%9F%D0%BE%D0%B4%D0%BE%D0%BB%D1%8C%D1%81%D0%BA,+%D1%83%D0%BB.+%D0%92%D0%B0%D1%82%D1%83%D1%82%D0%B8%D0%BD%D0%B0,+49+%D0%B1%D0%B0%D1%80%D0%B1%D0%B5%D1%80%D1%88%D0%BE%D0%BF+%D0%9A%D0%B0%D1%82%D0%B0%D0%BD%D0%B0" target="_blank" rel="noopener noreferrer" class="branch-map-link">Яндекс Карты ↗</a>
+          </div>
+        </div>
+
+        <div class="contacts-strip reveal">
+          <div>
+            <span class="contact-label">Единый телефон</span>
+            <a href="tel:+79999252626" class="contact-value">+7 (999) 925-26-26</a>
+          </div>
+          <div>
+            <span class="contact-label">Режим работы</span>
+            <span class="contact-value">Ежедневно 10:00–22:00</span>
+          </div>
+          <div>
+            <span class="contact-label">Связаться онлайн</span>
+            <div class="contact-links">
+              <a href="https://vk.ru/katana_barber" target="_blank" rel="noopener noreferrer">ВКонтакте ↗</a>
+              <a href="https://t.me/Katana_Barber" target="_blank" rel="noopener noreferrer">Telegram ↗</a>
+              <a href="https://wa.me/79999252626" target="_blank" rel="noopener noreferrer" id="footerWaLink">WhatsApp ↗</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div><span class="footer-brand">Катана</span> · Подольск · Три филиала · Ежедневно 10:00–22:00</div>
+      <div>Демо-концепт сайта · Реальные фото филиалов подключаются при запуске</div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const BRANCHES = {
+        kirova: {
+          key: 'kirova',
+          address: 'Подольск, ул. Кирова, 40',
+          short: 'ул. Кирова, 40',
+          rating: '5.0 на Яндекс Картах (130+ оценок)'
+        },
+        shcheglova: {
+          key: 'shcheglova',
+          address: 'Подольск, ул. Щеглова, 2/49',
+          short: 'ул. Щеглова, 2/49',
+          rating: '4.4 на Яндекс Картах'
+        },
+        vatutina: {
+          key: 'vatutina',
+          address: 'Подольск, ул. Ватутина, 49',
+          short: 'ул. Ватутина, 49',
+          rating: 'Филиал в Подольске'
+        }
+      };
+
+      const SERVICES = {
+        haircut: { name: 'Мужская стрижка', price: 800, isFrom: true, includesBeard: false, includesShave: false },
+        scissors: { name: 'Стрижка ножницами', price: 1000, isFrom: false, includesBeard: false, includesShave: false },
+        combo: { name: 'Комбо: стрижка + борода', price: 1400, isFrom: false, includesBeard: true, includesShave: false },
+        beard: { name: 'Оформление бороды', price: 600, isFrom: false, includesBeard: true, includesShave: false },
+        kids: { name: 'Детская стрижка', price: 700, isFrom: false, includesBeard: false, includesShave: false },
+        shave: { name: 'Королевское бритьё', price: 1000, isFrom: false, includesBeard: false, includesShave: true }
+      };
+
+      const ADDON_PRICES = {
+        beard: 600,
+        shave: 1000
+      };
+
+      const state = {
+        branch: 'kirova',
+        service: 'haircut',
+        beard: false,
+        shave: false,
+        time: 'Сегодня'
+      };
+
+      const siteHeader = document.getElementById('siteHeader');
+      const addonBeard = document.getElementById('addonBeard');
+      const addonShave = document.getElementById('addonShave');
+      const addonBeardRow = document.getElementById('addonBeardRow');
+      const addonShaveRow = document.getElementById('addonShaveRow');
+      const addonBeardHint = document.getElementById('addonBeardHint');
+      const addonShaveHint = document.getElementById('addonShaveHint');
+      const summaryBranchAddress = document.getElementById('summaryBranchAddress');
+      const summaryBranchMeta = document.getElementById('summaryBranchMeta');
+      const summaryRows = document.getElementById('summaryRows');
+      const summaryTotal = document.getElementById('summaryTotal');
+      const waCta = document.getElementById('waCta');
+      const footerWaLink = document.getElementById('footerWaLink');
+      const copyBtn = document.getElementById('copyBtn');
+      const ledgerStatus = document.getElementById('ledgerStatus');
+
+      let statusTimer = null;
+      let copyTimer = null;
+      let currentMessage = '';
+
+      function formatRub(amount, isFrom) {
+        const grouped = String(amount).replace(/\B(?=(\d{3})+(?!\d))/g, '\u00A0');
+        return (isFrom ? 'от\u00A0' : '') + grouped + '\u00A0₽';
+      }
+
+      function updateHeaderScroll() {
+        if (!siteHeader) return;
+        if (window.scrollY > 48) {
+          siteHeader.classList.add('is-scrolled');
+        } else {
+          siteHeader.classList.remove('is-scrolled');
+        }
+      }
+
+      function syncAddonsAvailability() {
+        const svc = SERVICES[state.service];
+
+        if (svc.includesBeard) {
+          state.beard = false;
+          addonBeard.checked = false;
+          addonBeard.disabled = true;
+          addonBeardRow.classList.add('is-disabled');
+          addonBeardHint.textContent = 'Уже входит в выбранную услугу';
+        } else {
+          addonBeard.disabled = false;
+          addonBeardRow.classList.remove('is-disabled');
+          addonBeardHint.textContent = 'Моделирование геометрии и ровные контуры';
+        }
+
+        if (svc.includesShave) {
+          state.shave = false;
+          addonShave.checked = false;
+          addonShave.disabled = true;
+          addonShaveRow.classList.add('is-disabled');
+          addonShaveHint.textContent = 'Уже входит в выбранную услугу';
+        } else {
+          addonShave.disabled = false;
+          addonShaveRow.classList.remove('is-disabled');
+          addonShaveHint.textContent = 'Классический ритуал с распариванием';
+        }
+      }
+
+      function buildMessage(totalText) {
+        const branch = BRANCHES[state.branch];
+        const svc = SERVICES[state.service];
+        const items = [svc.name];
+        if (state.beard) items.push('Оформление бороды');
+        if (state.shave) items.push('Королевское бритьё');
+
+        return [
+          'Здравствуйте! Хочу записаться в барбершоп «Катана».',
+          'Филиал: ' + branch.address,
+          'Услуги: ' + items.join(', '),
+          'Удобное время: ' + state.time,
+          'Ориентировочный расчёт: ' + totalText.replace(/\u00A0/g, ' ')
+        ].join('\n');
+      }
+
+      function renderSummary() {
+        syncAddonsAvailability();
+
+        const branch = BRANCHES[state.branch];
+        const svc = SERVICES[state.service];
+
+        summaryBranchAddress.textContent = branch.address;
+        summaryBranchMeta.textContent = '';
+        summaryBranchMeta.appendChild(document.createTextNode(branch.rating + ' · Ежедневно '));
+        const hoursSpan = document.createElement('span');
+        hoursSpan.className = 'nowrap';
+        hoursSpan.textContent = '10:00–22:00';
+        summaryBranchMeta.appendChild(hoursSpan);
+
+        let total = svc.price;
+        const rows = [
+          { label: svc.name, value: formatRub(svc.price, svc.isFrom) }
+        ];
+
+        if (state.beard) {
+          total += ADDON_PRICES.beard;
+          rows.push({ label: 'Оформление бороды', value: formatRub(ADDON_PRICES.beard, false) });
+        }
+
+        if (state.shave) {
+          total += ADDON_PRICES.shave;
+          rows.push({ label: 'Королевское бритьё', value: formatRub(ADDON_PRICES.shave, false) });
+        }
+
+        rows.push({ label: 'Удобное время', value: state.time });
+
+        summaryRows.textContent = '';
+        rows.forEach(function (row) {
+          const item = document.createElement('div');
+          item.className = 'summary-item';
+
+          const labelEl = document.createElement('span');
+          labelEl.className = 'summary-item-label';
+          labelEl.textContent = row.label;
+
+          const valueEl = document.createElement('span');
+          valueEl.className = 'summary-item-value';
+          valueEl.textContent = row.value;
+
+          item.appendChild(labelEl);
+          item.appendChild(valueEl);
+          summaryRows.appendChild(item);
+        });
+
+        const totalText = formatRub(total, svc.isFrom);
+        summaryTotal.textContent = totalText;
+
+        currentMessage = buildMessage(totalText);
+        const waUrl = 'https://wa.me/79999252626?text=' + encodeURIComponent(currentMessage);
+        waCta.href = waUrl;
+        if (footerWaLink) {
+          footerWaLink.href = waUrl;
+        }
+
+        document.querySelectorAll('input[name="branch"]').forEach(function (input) {
+          input.checked = input.value === state.branch;
+        });
+
+        document.querySelectorAll('input[name="service"]').forEach(function (input) {
+          input.checked = input.value === state.service;
+        });
+
+        document.querySelectorAll('[data-pick-service]').forEach(function (btn) {
+          btn.classList.toggle('is-selected', btn.dataset.pickService === state.service);
+        });
+
+        document.querySelectorAll('[data-branch-row]').forEach(function (row) {
+          const active = row.dataset.branchRow === state.branch;
+          row.classList.toggle('is-active', active);
+          const btn = row.querySelector('[data-select-branch]');
+          if (btn) {
+            btn.textContent = active ? 'Выбран для записи' : 'Выбрать для записи';
+            btn.setAttribute('aria-pressed', String(active));
+          }
+        });
+      }
+
+      document.querySelectorAll('input[name="branch"]').forEach(function (input) {
+        input.addEventListener('change', function () {
+          if (input.checked) {
+            state.branch = input.value;
+            renderSummary();
+          }
+        });
+      });
+
+      document.querySelectorAll('input[name="service"]').forEach(function (input) {
+        input.addEventListener('change', function () {
+          if (input.checked) {
+            state.service = input.value;
+            renderSummary();
+          }
+        });
+      });
+
+      document.querySelectorAll('input[name="time"]').forEach(function (input) {
+        input.addEventListener('change', function () {
+          if (input.checked) {
+            state.time = input.value;
+            renderSummary();
+          }
+        });
+      });
+
+      addonBeard.addEventListener('change', function () {
+        state.beard = addonBeard.checked;
+        renderSummary();
+      });
+
+      addonShave.addEventListener('change', function () {
+        state.shave = addonShave.checked;
+        renderSummary();
+      });
+
+      document.querySelectorAll('[data-pick-service]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const key = btn.dataset.pickService;
+          if (!SERVICES[key]) return;
+          state.service = key;
+          renderSummary();
+
+          ledgerStatus.textContent = 'Услуга «' + SERVICES[key].name + '» добавлена в расчёт записи.';
+          ledgerStatus.classList.add('is-visible');
+          clearTimeout(statusTimer);
+          statusTimer = setTimeout(function () {
+            ledgerStatus.classList.remove('is-visible');
+          }, 2600);
+
+          const booking = document.getElementById('booking');
+          if (booking) {
+            booking.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+        });
+      });
+
+      document.querySelectorAll('[data-select-branch]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const key = btn.dataset.selectBranch;
+          if (!BRANCHES[key]) return;
+          state.branch = key;
+          renderSummary();
+          const booking = document.getElementById('booking');
+          if (booking) {
+            booking.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+        });
+      });
+
+      function fallbackCopy(text) {
+        const area = document.createElement('textarea');
+        area.value = text;
+        area.setAttribute('readonly', '');
+        area.style.position = 'fixed';
+        area.style.top = '-9999px';
+        document.body.appendChild(area);
+        area.select();
+        let ok = false;
+        try {
+          ok = document.execCommand('copy');
+        } catch (err) {
+          ok = false;
+        }
+        document.body.removeChild(area);
+        return ok;
+      }
+
+      copyBtn.addEventListener('click', function () {
+        const done = function () {
+          copyBtn.textContent = 'Заявка скопирована';
+          clearTimeout(copyTimer);
+          copyTimer = setTimeout(function () {
+            copyBtn.textContent = 'Скопировать заявку';
+          }, 2400);
+        };
+
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(currentMessage).then(done).catch(function () {
+            if (fallbackCopy(currentMessage)) done();
+          });
+        } else if (fallbackCopy(currentMessage)) {
+          done();
+        }
+      });
+
+      window.addEventListener('scroll', updateHeaderScroll, { passive: true });
+      updateHeaderScroll();
+      renderSummary();
+
+      const revealEls = document.querySelectorAll('.reveal');
+      const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      if (prefersReduced || !('IntersectionObserver' in window)) {
+        revealEls.forEach(function (el) {
+          el.classList.add('is-visible');
+        });
+      } else {
+        const observer = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+
+        revealEls.forEach(function (el) {
+          observer.observe(el);
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
