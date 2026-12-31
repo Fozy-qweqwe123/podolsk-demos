@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Катана: барбершоп в Подольске, 3 филиала и PS-зона</title>
+  <meta name="description" content="Барбершоп «Катана» в Подольске: ул. Кирова, 40, ул. Щеглова, 2/49 и ул. Ватутина, 49. Мужская стрижка от 800 ₽, борода 600 ₽, комбо 1 400 ₽, королевское бритьё 1 000 ₽, PS-зона. Ежедневно 10:00-22:00.">
+  <meta name="theme-color" content="#0B0C0E">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230D0E10'/%3E%3Cpath d='M12 52L52 12' stroke='%23DF2929' stroke-width='7' stroke-linecap='square'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=Sofia+Sans+Condensed:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="stage-loader" id="stageLoader" aria-hidden="true">
+    <span class="loader-word">КАТАНА</span>
+  </div>
+
+  <header class="corner-header" id="cornerHeader" inert>
+    <a href="#top" class="corner-brand" id="backToTop">Катана</a>
+    <div class="corner-actions">
+      <button type="button" class="corner-btn corner-btn--ghost" id="openPriceBtn">Прайс</button>
+      <button type="button" class="corner-btn corner-btn--primary" id="openBookingBtn">Записаться</button>
+    </div>
+  </header>
+
+  <main class="stage" id="stage" aria-label="Барбершоп Катана в Подольске">
+    <div class="scene-frame" id="sceneFrame">
+      <!-- Scene 1: Cover Entrance with Z-sandwiched monumental title -->
+      <section class="scene scene-1" id="scene1" aria-label="Вход в барбершоп Катана">
+        <img class="layer layer-scene" id="s1Scene" src="assets/layers/s1-scene.webp" alt="Минималистичный тёмный фасад барбершопа Катана со светящейся дверью" width="1920" height="1080" loading="eager">
+        <div class="cover-title-wrap" id="coverTitle">
+          <h1 class="cover-title">КАТАНА</h1>
+          <p class="cover-sub">Барбершоп в Подольске. Три филиала, ежедневно 10:00-22:00.</p>
+        </div>
+        <img class="layer layer-near" id="s1Near" src="assets/layers/s1-near.webp" alt="" aria-hidden="true" width="1920" height="1080" loading="eager">
+      </section>
+
+      <!-- Scene 2: Main Floor & Scissor Cut -->
+      <section class="scene scene-2" id="scene2" aria-label="Зал и точность среза">
+        <img class="layer layer-scene" id="s2Scene" src="assets/layers/s2-scene.webp" alt="Барбер выполняет стрижку ножницами в тёмном минималистичном зале" width="1920" height="1080" loading="eager">
+        <img class="layer layer-mid" id="s2Mid" src="assets/layers/s2-mid.webp" alt="" aria-hidden="true" width="1920" height="1080" loading="eager">
+        <img class="layer layer-near" id="s2Near" src="assets/layers/s2-near.webp" alt="" aria-hidden="true" width="1920" height="1080" loading="eager">
+        <div class="copy-pocket copy-pocket--left" id="s2Copy">
+          <h2 class="beat-title">Точный срез и живая техника</h2>
+          <p class="beat-body">Классика, фейд и работа ножницами без спешки. Мужская стрижка от&nbsp;800&nbsp;₽, детская&nbsp;700&nbsp;₽, стрижка ножницами&nbsp;1&nbsp;000&nbsp;₽.</p>
+          <button type="button" class="beat-btn" data-open-price>Открыть прайс</button>
+        </div>
+      </section>
+
+      <!-- Scene 3: Steel & Royal Shave Workbench (revealed behind concrete column wipe) -->
+      <section class="scene scene-3" id="scene3" aria-label="Королевское бритьё и работа с бородой">
+        <img class="layer layer-scene" id="s3Scene" src="assets/layers/s3-scene.webp" alt="Горячее полотенце с паром, чаша и опасная бритва на тёмном базальте" width="1920" height="1080" loading="eager">
+        <img class="layer layer-mid" id="s3Mid" src="assets/layers/s3-mid.webp" alt="" aria-hidden="true" width="1920" height="1080" loading="eager">
+        <div class="copy-pocket copy-pocket--right" id="s3Copy">
+          <h2 class="beat-title">Королевское бритьё и геометрия бороды</h2>
+          <p class="beat-body">Классический ритуал с распариванием и ровные контуры. Оформление бороды&nbsp;600&nbsp;₽, королевское бритьё&nbsp;1&nbsp;000&nbsp;₽, комбо&nbsp;1&nbsp;400&nbsp;₽.</p>
+          <button type="button" class="beat-btn" data-open-booking="combo">Рассчитать визит</button>
+        </div>
+      </section>
+
+      <!-- Concrete Column Wipe (between Scene 2 and Scene 3) -->
+      <div class="wipe-layer wipe-column" id="wipeColumn" aria-hidden="true">
+        <img class="layer" id="s2Wipe" src="assets/layers/s2-wipe.webp" alt="" width="1920" height="1080" loading="eager">
+      </div>
+
+      <!-- Scene 4: PS-Zone Lounge (revealed behind parting sliding doors) -->
+      <section class="scene scene-4" id="scene4" aria-label="PS-зона для гостей">
+        <img class="layer layer-scene" id="s4Scene" src="assets/layers/s4-scene.webp" alt="Тёмный архитектурный лаунж с кожаным диваном в барбершопе Катана" width="1920" height="1080" loading="eager">
+        <img class="layer layer-mid" id="s4Mid" src="assets/layers/s4-mid.webp" alt="" aria-hidden="true" width="1920" height="1080" loading="eager">
+        <div class="copy-pocket copy-pocket--top-left" id="s4Copy">
+          <h2 class="beat-title">Отдых в PS-зоне до и после кресла</h2>
+          <p class="beat-body">Пока ждёте мастера или после стрижки, можно спокойно переключиться в лаунж-зоне с консолью. Работаем во всех филиалах без выходных.</p>
+          <button type="button" class="beat-btn" data-open-booking="haircut">Выбрать филиал</button>
+        </div>
+      </section>
+
+      <!-- Symmetrical Sliding Doors Wipe (between Scene 3 and Scene 4) -->
+      <div class="wipe-doors" id="wipeDoors" aria-hidden="true">
+        <img class="door-panel door-panel--left" id="s3DoorLeft" src="assets/layers/s3-door-left.webp" alt="" width="1000" height="1080" loading="eager">
+        <img class="door-panel door-panel--right" id="s3DoorRight" src="assets/layers/s3-door-right.webp" alt="" width="1000" height="1080" loading="eager">
+      </div>
+
+      <!-- Scene 5: Finale Vista & 3 Branches -->
+      <section class="scene scene-5" id="scene5" aria-label="Три филиала в Подольске и запись">
+        <img class="layer layer-scene" id="s5Scene" src="assets/layers/s5-scene.webp" alt="Три пустых минималистичных кресла барбершопа в вечернем свете" width="1920" height="1080" loading="eager">
+        <img class="layer layer-mid" id="s5Mid" src="assets/layers/s5-mid.webp" alt="" aria-hidden="true" width="1920" height="1080" loading="eager">
+        <div class="copy-pocket copy-pocket--finale" id="s5Copy">
+          <h2 class="beat-title">Три филиала в Подольске</h2>
+          <p class="beat-body">Единый номер записи и честный прайс на каждом адресе. Ежедневно 10:00-22:00.</p>
+
+          <div class="finale-branches">
+            <button type="button" class="finale-branch" data-open-branch="kirova">
+              <span class="fb-addr">ул. Кирова, 40</span>
+              <span class="fb-meta">5.0 на Яндекс Картах, 130+ оценок</span>
+            </button>
+            <button type="button" class="finale-branch" data-open-branch="shcheglova">
+              <span class="fb-addr">ул. Щеглова, 2/49</span>
+              <span class="fb-meta">4.4 на Яндекс Картах</span>
+            </button>
+            <button type="button" class="finale-branch" data-open-branch="vatutina">
+              <span class="fb-addr">ул. Ватутина, 49</span>
+              <span class="fb-meta">Филиал в Подольске</span>
+            </button>
+          </div>
+
+          <div class="finale-actions">
+            <button type="button" class="beat-btn beat-btn--solid" data-open-booking="haircut">Записаться в филиал</button>
+            <a href="tel:+79999252626" class="finale-phone">+7 (999) 925-26-26</a>
+          </div>
+
+          <div class="finale-links">
+            <a href="https://t.me/Katana_Barber" target="_blank" rel="noopener noreferrer">Telegram @Katana_Barber</a>
+            <a href="https://vk.ru/katana_barber" target="_blank" rel="noopener noreferrer">ВКонтакте</a>
+            <a href="https://wa.me/79999252626" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <div class="scroll-track" id="scrollTrack" aria-hidden="true"></div>
+
+  <!-- Price Dialog -->
+  <dialog class="katana-dialog" id="priceDialog" aria-labelledby="priceDialogTitle">
+    <div class="dialog-head">
+      <h2 class="dialog-title" id="priceDialogTitle">Прайс-лист</h2>
+      <button type="button" class="dialog-close" data-close-dialog="priceDialog" aria-label="Закрыть">Закрыть</button>
+    </div>
+    <p class="dialog-sub">Нажмите на любую услугу, чтобы сразу подставить её в расчёт записи.</p>
+    <div class="dialog-ledger">
+      <button type="button" class="dl-row" data-pick-service="haircut">
+        <span class="dl-name">Мужская стрижка</span>
+        <span class="dl-price">от&nbsp;800&nbsp;₽</span>
+        <span class="dl-desc">Классика, фейд или повседневная форма с аккуратной окантовкой</span>
+      </button>
+      <button type="button" class="dl-row" data-pick-service="scissors">
+        <span class="dl-name">Стрижка ножницами</span>
+        <span class="dl-price">1&nbsp;000&nbsp;₽</span>
+        <span class="dl-desc">Точная работа ножницами для средней длины и текстурных форм</span>
+      </button>
+      <button type="button" class="dl-row" data-pick-service="kids">
+        <span class="dl-name">Детская стрижка</span>
+        <span class="dl-price">700&nbsp;₽</span>
+        <span class="dl-desc">Аккуратная стрижка для юных гостей с понятным результатом</span>
+      </button>
+      <button type="button" class="dl-row" data-pick-service="beard">
+        <span class="dl-name">Оформление бороды</span>
+        <span class="dl-price">600&nbsp;₽</span>
+        <span class="dl-desc">Моделирование геометрии, ровные контуры и уход</span>
+      </button>
+      <button type="button" class="dl-row" data-pick-service="combo">
+        <span class="dl-name">Комбо: стрижка + борода</span>
+        <span class="dl-price">1&nbsp;400&nbsp;₽</span>
+        <span class="dl-desc">Полный образ за один визит в выбранном филиале</span>
+      </button>
+      <button type="button" class="dl-row" data-pick-service="shave">
+        <span class="dl-name">Королевское бритьё</span>
+        <span class="dl-price">1&nbsp;000&nbsp;₽</span>
+        <span class="dl-desc">Классический ритуал бритья с распариванием и гладкой кожей</span>
+      </button>
+    </div>
+  </dialog>
+
+  <!-- Booking Calculator Dialog -->
+  <dialog class="katana-dialog katana-dialog--wide" id="bookingDialog" aria-labelledby="bookingDialogTitle">
+    <div class="dialog-head">
+      <h2 class="dialog-title" id="bookingDialogTitle">Собрать запись</h2>
+      <button type="button" class="dialog-close" data-close-dialog="bookingDialog" aria-label="Закрыть">Закрыть</button>
+    </div>
+
+    <div class="booking-grid">
+      <div class="controls-stack">
+        <fieldset class="control-group">
+          <legend class="control-legend">Филиал в Подольске</legend>
+          <div class="segmented-track" role="radiogroup" aria-label="Выбор филиала">
+            <label class="seg-opt">
+              <input type="radio" name="branch" value="kirova" checked>
+              <span>ул. Кирова, 40</span>
+            </label>
+            <label class="seg-opt">
+              <input type="radio" name="branch" value="shcheglova">
+              <span>ул. Щеглова, 2/49</span>
+            </label>
+            <label class="seg-opt">
+              <input type="radio" name="branch" value="vatutina">
+              <span>ул. Ватутина, 49</span>
+            </label>
+          </div>
+        </fieldset>
+
+        <fieldset class="control-group">
+          <legend class="control-legend">Основная услуга</legend>
+          <div class="radio-list" role="radiogroup" aria-label="Выбор услуги">
+            <label class="radio-row">
+              <input type="radio" name="service" value="haircut" checked>
+              <span class="radio-dot" aria-hidden="true"></span>
+              <span class="radio-name">Мужская стрижка</span>
+              <span class="radio-price">от&nbsp;800&nbsp;₽</span>
+            </label>
+            <label class="radio-row">
+              <input type="radio" name="service" value="scissors">
+              <span class="radio-dot" aria-hidden="true"></span>
+              <span class="radio-name">Стрижка ножницами</span>
+              <span class="radio-price">1&nbsp;000&nbsp;₽</span>
+            </label>
+            <label class="radio-row">
+              <input type="radio" name="service" value="combo">
+              <span class="radio-dot" aria-hidden="true"></span>
+              <span class="radio-name">Комбо: стрижка + борода</span>
+              <span class="radio-price">1&nbsp;400&nbsp;₽</span>
+            </label>
+            <label class="radio-row">
+              <input type="radio" name="service" value="beard">
+              <span class="radio-dot" aria-hidden="true"></span>
+              <span class="radio-name">Оформление бороды</span>
+              <span class="radio-price">600&nbsp;₽</span>
+            </label>
+            <label class="radio-row">
+              <input type="radio" name="service" value="kids">
+              <span class="radio-dot" aria-hidden="true"></span>
+              <span class="radio-name">Детская стрижка</span>
+              <span class="radio-price">700&nbsp;₽</span>
+            </label>
+            <label class="radio-row">
+              <input type="radio" name="service" value="shave">
+              <span class="radio-dot" aria-hidden="true"></span>
+              <span class="radio-name">Королевское бритьё</span>
+              <span class="radio-price">1&nbsp;000&nbsp;₽</span>
+            </label>
+          </div>
+        </fieldset>
+
+        <fieldset class="control-group">
+          <legend class="control-legend">Добавить к визиту</legend>
+          <div class="switch-list">
+            <label class="switch-row" id="addonBeardRow">
+              <span class="switch-meta">
+                <span class="switch-title">Оформление бороды (+600&nbsp;₽)</span>
+                <span class="switch-hint" id="addonBeardHint">Геометрия и ровные контуры</span>
+              </span>
+              <span class="switch-control">
+                <input type="checkbox" role="switch" id="addonBeard">
+                <span class="switch-track" aria-hidden="true"></span>
+              </span>
+            </label>
+            <label class="switch-row" id="addonShaveRow">
+              <span class="switch-meta">
+                <span class="switch-title">Королевское бритьё (+1&nbsp;000&nbsp;₽)</span>
+                <span class="switch-hint" id="addonShaveHint">Классический ритуал с распариванием</span>
+              </span>
+              <span class="switch-control">
+                <input type="checkbox" role="switch" id="addonShave">
+                <span class="switch-track" aria-hidden="true"></span>
+              </span>
+            </label>
+          </div>
+        </fieldset>
+
+        <fieldset class="control-group">
+          <legend class="control-legend">Удобное время (10:00-22:00)</legend>
+          <div class="segmented-track segmented-track--time" role="radiogroup" aria-label="Время визита">
+            <label class="seg-opt">
+              <input type="radio" name="time" value="Сегодня" checked>
+              <span>Сегодня</span>
+            </label>
+            <label class="seg-opt">
+              <input type="radio" name="time" value="Завтра">
+              <span>Завтра</span>
+            </label>
+            <label class="seg-opt">
+              <input type="radio" name="time" value="Утро 10:00-13:00">
+              <span>Утро 10-13</span>
+            </label>
+            <label class="seg-opt">
+              <input type="radio" name="time" value="Вечер 18:00-22:00">
+              <span>Вечер 18-22</span>
+            </label>
+          </div>
+        </fieldset>
+      </div>
+
+      <div class="summary-pane">
+        <p class="sum-branch" id="sumBranchAddress">Подольск, ул. Кирова, 40</p>
+        <p class="sum-meta" id="sumBranchMeta">5.0 на Яндекс Картах, 130+ оценок. Ежедневно 10:00-22:00.</p>
+        <div class="sum-rows" id="sumRows"></div>
+        <p class="sum-label">Ориентировочный расчёт</p>
+        <p class="sum-total" id="sumTotal">от&nbsp;800&nbsp;₽</p>
+        <p class="sum-note">Точную стоимость и свободное окно подтвердит администратор выбранного филиала.</p>
+        <a href="https://wa.me/79999252626" target="_blank" rel="noopener noreferrer" class="beat-btn beat-btn--solid sum-cta" id="waCta">Записаться в WhatsApp</a>
+        <div class="sum-utils">
+          <button type="button" class="sum-util" id="copyBtn">Скопировать заявку</button>
+          <a href="https://t.me/Katana_Barber" target="_blank" rel="noopener noreferrer" class="sum-util">@Katana_Barber в Telegram</a>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>
